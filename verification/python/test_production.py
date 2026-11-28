@@ -380,6 +380,20 @@ def test_manifest_reports_operating_point():
         assert flat.get(k) == pytest.approx(v, rel=1e-9), k
 
 
+def test_production_operating_point_matches_op_v12():
+    """B-13: production defaults γ_sig = 7.5 and r_max = 10 s⁻¹ and the OPERATING_POINT_V12 preset equal
+    the registered OP-V12; the canonical default θ₀ stays 0.35 (test_default_theta0_is_canonical)."""
+    op = registry.load("configurations.json")["operating_points"][0]
+    v = {k: float(x) for k, x in op["values"].items()}
+    assert 1.0 / CFG["ignite_tau"] == pytest.approx(v["gamma_sig"], rel=1e-12)
+    assert CFG["r_max"] == v["r_max"]
+    pre = PCFG.OPERATING_POINT_V12
+    assert pre["theta_base"] == pre["theta_0"] == v["theta_baseline"]
+    assert 1.0 / pre["ignite_tau"] == pytest.approx(v["gamma_sig"], rel=1e-12) and pre["r_max"] == v["r_max"]
+    rep = R.operating_point(1.0 / pre["ignite_tau"], pre["theta_base"], pre["r_max"])
+    assert rep["propensity_floor"] <= 0.01 and rep["baseline_rate"] <= 0.1
+
+
 @divergence("SSOT-P8")
 def test_ema_weights_follow_reference_windows():
     """EQ-EMA-2: α_EMA = 1 − exp(−dt/T_window), T_window = 5 s (extero), 10 s (intero)."""
@@ -562,6 +576,10 @@ def test_production_constant_input_has_no_division_by_zero():
 # --------------------------- TC-19 stochastic reproducibility (task 68b) ----
 TC19_RUNS = 200
 TC19_STEPS = 300
+# TC-19 compares two implementations, not operating points. It runs at a fixed high-event-rate test point
+# (the pre-OP-V12 defaults, τ_σ = 0.5 and r_max = 100 s⁻¹) so that several ignitions per run give the
+# power check its power; at the OP-V12 defaults a 300-step run sees about two events.
+TC19_POINT = {"ignite_tau": 0.5, "tau_sigma": 0.5, "r_max": 100.0}
 
 
 def _tc19_inputs():
@@ -612,13 +630,13 @@ def test_cross_implementation_event_distribution():
     xe, xi = _tc19_inputs()
     root = np.random.SeedSequence(20261127)
     prod_seeds, ref_seeds = root.spawn(2)
-    p0 = _pipe()
+    p0 = _pipe(**TC19_POINT)
     ref_p = _ref_params(p0.config)
 
     def prod_runs():
         out = []
         for ss in prod_seeds.spawn(TC19_RUNS):
-            p = _pipe()
+            p = _pipe(**TC19_POINT)
             p.rng = np.random.Generator(np.random.PCG64(ss))
             B = [_step(p, a, b)["B"] for a, b in zip(xe, xi)]
             out.append(B)

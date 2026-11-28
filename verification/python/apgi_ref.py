@@ -341,6 +341,11 @@ def run_core(x_e, x_i, u, p: dict | None = None) -> tuple[dict, list[dict], dict
     return s, logs, clamp_report(logs)
 
 
+#: B-13: the declared v1.2 design operating point (specification/configurations.json OP-V12). A named
+#: point for runs reported as model predictions; CORE_DEFAULTS and the canonical θ₀ = 0.35 are unchanged.
+OP_V12 = dict(gamma_sig=7.5, theta0=0.62, r_max=10.0)
+
+
 def operating_point(gamma_sig: float, theta0: float, r_max: float) -> dict:
     """R1 / TC-14 report: γ_sig·θ₀, the soft floor σ(−γ_sig·θ₀) and the stimulus-free hazard
     r_max·σ(−γ_sig·θ₀) (s⁻¹, before noise in S; EQ-FLOOR-1)."""

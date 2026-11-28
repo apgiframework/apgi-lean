@@ -215,7 +215,8 @@ def record_status_check(P, E, C) -> list[dict]:
               "bridges.json": B.get("bridges", []) + B.get("observables", []),
               "requirements.json": Q.get("requirements", []),
               "hypotheses.json": optional("hypotheses.json").get("predictions", [])
-              + [r for g in optional("hypotheses.json").get("registers", []) for r in g["rows"]]}
+              + [r for g in optional("hypotheses.json").get("registers", []) for r in g["rows"]],
+              "blockers.json": optional("blockers.json").get("blockers", [])}
     out = []
     for file, recs in groups.items():
         ids = [r["id"] for r in recs]

@@ -290,11 +290,16 @@ def verify_hypotheses(pages_cache: dict, raw_pages: dict | None = None) -> dict:
     return out
 
 
+def unnumbered(line: str) -> str:
+    """A Markdown heading without its section number (SSOT D3: '## **19.3 Master …' -> '## **Master …')."""
+    return re.sub(r"^(#{1,6} \*\*)\d+(?:\.\d+)*\.? ", r"\1", line)
+
+
 def draft_table_rows(path: Path, heading: str) -> list[list[str]]:
     """Body rows of the first Markdown table after the line starting with `heading`, cells unescaped
     and unbolded (the v1.2 draft's copy of a registered table, for the fidelity comparison)."""
     lines = path.read_text(encoding="utf-8").split("\n")
-    i = next(k for k, line in enumerate(lines) if line.startswith(heading))
+    i = next(k for k, line in enumerate(lines) if unnumbered(line).startswith(unnumbered(heading)))
     rows: list[list[str]] = []
     for line in lines[i + 1:]:
         if not line.startswith("|"):

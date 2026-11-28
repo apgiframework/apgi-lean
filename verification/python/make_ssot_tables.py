@@ -69,7 +69,8 @@ def facts() -> dict:
     manifest = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf-8"))
     mathlib = next((p for p in manifest["packages"] if p["name"] == "mathlib"), {})
     tc = [r for r in Q if r["id"].startswith("REQ-TC-")]
-    return dict(spec=P["spec_version"], E=E, C=C, Q=Q, thms=thms, aud=aud, per_module=per_module,
+    blockers = load("blockers.json")["blockers"] if (ROOT / "specification" / "blockers.json").exists() else []
+    return dict(spec=P["spec_version"], E=E, C=C, Q=Q, thms=thms, aud=aud, per_module=per_module, blockers=blockers,
                 fams=fams, golden_meta=g.get("_meta", {}),
                 toolchain=(ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),
                 mathlib=mathlib.get("inputRev") or mathlib.get("rev", "?"),
@@ -132,7 +133,8 @@ def block_theorems(F) -> list[str]:
         if not names:
             continue
         cl = ", ".join(by_eq.get(e["id"], [])) or "—"
-        out.append(f"| **{e['id']}** | {esc('; '.join(names))} | {cl} |")
+        label = f"**{e['id']}**" + (f" (D6: {esc(e['ssot_relation'])})" if e.get("ssot_relation") else "")
+        out.append(f"| {label} | {esc('; '.join(names))} | {cl} |")
     return out
 
 
@@ -151,7 +153,27 @@ def block_targets(F) -> list[str]:
             "a proved claim establishes a consequence of the definitions, never that APGI describes the brain."]
 
 
-BLOCKS = {"golden-vectors": block_golden, "lean-status": block_status, "theorem-register": block_theorems,
+def block_blockers(F) -> list[str]:
+    """SSOT §30.1 (D12): the release-blocker register, from specification/blockers.json."""
+    out = ["| ID | Blocker | Closure evidence | Status |", "| :---- | :---- | :---- | :---- |"]
+    for b in F["blockers"]:
+        out.append(f"| **{b['id']}** | **{esc(b['blocker'])}** | {esc(b['closure_evidence'])} | {esc(b['status'])} |")
+    closed = sum(b["status"].startswith("Closed") for b in F["blockers"])
+    return out + ["", f"{closed} of {len(F['blockers'])} blockers closed. Gate records: §32."]
+
+
+def block_gates(F) -> list[str]:
+    """SSOT §32: one gate record per blocker (acceptance criterion 6), from specification/blockers.json."""
+    out = ["| Blocker | Decision owner | Date | Commit | Decision | Independent reviewer |",
+           "| :---- | :---- | :---- | :---- | :---- | :---- |"]
+    for b in F["blockers"]:
+        g = b["gate"]
+        out.append(f"| **{b['id']}** | {esc(g['decision_owner'] or '—')} | {g['date'] or '—'} | {g['commit'] or '—'} | "
+                   f"{esc(g['decision'])} | {esc(g['independent_reviewer'] or 'pending (B-17)')} |")
+    return out
+
+
+BLOCKS = {"blockers": block_blockers, "gate-records": block_gates, "golden-vectors": block_golden, "lean-status": block_status, "theorem-register": block_theorems,
           "claim-register": block_claims, "open-targets": block_targets}
 
 

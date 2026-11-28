@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-27T23:35:49+00:00",
+  "generated": "2026-11-28T03:55:45+00:00",
   "tool": "extract_sources.py --corpus",
   "source_pins": {
     "SRC-NOTATION": {
@@ -38,12 +38,12 @@
       "file": "Pesochin (2026) - Thresholds make consciousness selective- Allostatic precision-gated ignition via predictive processing.pdf"
     },
     "SRC-MATHSPEC-V12D": {
-      "sha256": "cd8bde371731663dd0cae6630579887b95caba61f209179c4bfc83c95bb85bc1",
+      "sha256": "7121224b52235f1fd5a1ff06114592aa15ae123cd7dc0d9ced1a48a0376ec81c",
       "found": true,
       "file": "APGI-Mathematical-Specifications.md"
     },
     "SRC-SSOT-V12D": {
-      "sha256": "b3ce00523bf8aaf5ff2a8bf841e4b91ce4f5e0f2b310012efb89a4559d4cc3fd",
+      "sha256": "3169b7c7203457b768fad644ead80f1882edc472718582fe2014f37d93076267",
       "found": true,
       "file": "APGI-Single-Source-of-Truth.md"
     }

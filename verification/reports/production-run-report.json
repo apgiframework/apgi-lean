@@ -1,7 +1,7 @@
 {
   "schema": "apgi-production-run-report/1",
   "purpose": "SSOT §23 TC-10 (clamped-step fraction) and TC-14 (operating point, stimulus-free event rate) for the pinned production core; apgi_ref on identical inputs and draws.",
-  "production_commit": "67a6c3fb18f51288b02ed124491422df61ff635e",
+  "production_commit": "7ec63136638d9b8ed04c8e61aa530a38e2e4c490",
   "input": {
     "kind": "stimulus-free N(0,1) per channel",
     "seed": 20261127,
@@ -15,26 +15,26 @@
       "production": {
         "precision_clamped_fraction": 0.0,
         "ne_clamped_fraction": 0.0,
-        "events": 38,
-        "event_rate_per_s": 0.633333333,
+        "events": 21,
+        "event_rate_per_s": 0.35,
         "precision_range": [
           0.907736046,
           1.112141273
         ],
         "operating_point": {
-          "gamma_sig_theta0": 0.7,
-          "propensity_floor": 0.331812228,
-          "baseline_rate": 33.181222783
+          "gamma_sig_theta0": 2.625,
+          "propensity_floor": 0.067546691,
+          "baseline_rate": 0.675466911
         }
       },
       "reference": {
         "precision_clamped_fraction": 0.0,
         "ne_clamped_fraction": 0.0,
-        "events": 38,
+        "events": 21,
         "operating_point": {
-          "gamma_sig_theta0": 0.7,
-          "propensity_floor": 0.331812228,
-          "baseline_rate": 33.181222783
+          "gamma_sig_theta0": 2.625,
+          "propensity_floor": 0.067546691,
+          "baseline_rate": 0.675466911
         }
       }
     },
@@ -44,26 +44,26 @@
       "production": {
         "precision_clamped_fraction": 0.0,
         "ne_clamped_fraction": 0.0,
-        "events": 253,
-        "event_rate_per_s": 4.216666667,
+        "events": 122,
+        "event_rate_per_s": 2.033333333,
         "precision_range": [
           0.907736046,
           1.112141273
         ],
         "operating_point": {
-          "gamma_sig_theta0": 0.7,
-          "propensity_floor": 0.331812228,
-          "baseline_rate": 33.181222783
+          "gamma_sig_theta0": 2.625,
+          "propensity_floor": 0.067546691,
+          "baseline_rate": 0.675466911
         }
       },
       "reference": {
         "precision_clamped_fraction": 0.0,
         "ne_clamped_fraction": 0.0,
-        "events": 253,
+        "events": 122,
         "operating_point": {
-          "gamma_sig_theta0": 0.7,
-          "propensity_floor": 0.331812228,
-          "baseline_rate": 33.181222783
+          "gamma_sig_theta0": 2.625,
+          "propensity_floor": 0.067546691,
+          "baseline_rate": 0.675466911
         }
       }
     }

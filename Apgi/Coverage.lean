@@ -114,6 +114,32 @@ theorem floor_le_one_percent_iff (k θ : ℝ) :
   norm_num at h ⊢
   exact h
 
+/-- B-13: the declared v1.2 operating point OP-V12 (γ_sig = 15/2, θ₀ = 31/50 AU) has a soft floor
+σ(−γ_sig·θ₀) ≤ 1 %. Proof: log 99 ≤ 4.65, because
+e⁴·e^0.65 ≥ 2.7182818283⁴ · (1 + 0.65 + 0.65²/2) > 99. -/
+theorem opV12_floor_le_one_percent : ignitionProb (15 / 2) 0 (31 / 50) ≤ 1 / 100 := by
+  rw [floor_le_one_percent_iff]
+  have he : (2.7182818283 : ℝ) < Real.exp 1 := Real.exp_one_gt_d9
+  have hq : (1 : ℝ) + 0.65 + 0.65 ^ 2 / 2 ≤ Real.exp 0.65 :=
+    Real.quadratic_le_exp_of_nonneg (by norm_num)
+  have h4 : Real.exp 4 = Real.exp 1 ^ 4 := by
+    rw [← Real.exp_nat_mul]; norm_num
+  have hsplit : Real.exp ((15 / 2 : ℝ) * (31 / 50)) = Real.exp 4 * Real.exp 0.65 := by
+    rw [← Real.exp_add]; norm_num
+  rw [Real.log_le_iff_le_exp (by norm_num), hsplit, h4]
+  have ha : (54.5 : ℝ) ≤ Real.exp 1 ^ 4 := by
+    have : (2.7182818283 : ℝ) ^ 4 ≤ Real.exp 1 ^ 4 := by gcongr
+    nlinarith
+  have hb : (1.86 : ℝ) ≤ Real.exp 0.65 := by nlinarith
+  have hb0 : (0 : ℝ) ≤ Real.exp 0.65 := (Real.exp_pos _).le
+  nlinarith [mul_le_mul ha hb (by norm_num) (by positivity)]
+
+/-- B-13: at OP-V12 (r_max = 10 s⁻¹) the stimulus-free hazard r_max·σ(−γ_sig·θ₀) is at most 0.1 s⁻¹
+(before noise in S, EQ-FLOOR-1). -/
+theorem opV12_baseline_hazard_le : 10 * ignitionProb (15 / 2) 0 (31 / 50) ≤ 1 / 10 := by
+  have := opV12_floor_le_one_percent
+  linarith
+
 /-! ## EQ-STEP-1 -/
 
 /-- The step rule dt ≤ τ/10 implies the forward-Euler precondition dt ≤ τ. -/
@@ -354,6 +380,14 @@ end
 /-- info: 'Apgi.floor_le_one_percent_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Apgi.floor_le_one_percent_iff
+
+/-- info: 'Apgi.opV12_floor_le_one_percent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.opV12_floor_le_one_percent
+
+/-- info: 'Apgi.opV12_baseline_hazard_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.opV12_baseline_hazard_le
 
 /-- info: 'Apgi.euler_step_mem_Icc_of_stepRule' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

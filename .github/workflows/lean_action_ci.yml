@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: apgiframework/apgi-implementation
-          ref: 67a6c3fb18f51288b02ed124491422df61ff635e
+          ref: 7ec63136638d9b8ed04c8e61aa530a38e2e4c490
           path: apgi-implementation
       - uses: actions/setup-python@v6
         with:
