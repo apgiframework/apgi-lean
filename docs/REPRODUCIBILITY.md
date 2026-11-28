@@ -45,16 +45,20 @@ APGI_VALIDATION_PATH=/path/to/apgi-validation python -m pytest -q -rxs test_prod
 ```
 
 On Windows, `verification/verify_all.ps1` runs the whole routine, including the SSOT
-regeneration (`make_ssot_tables.py`, which re-pins SRC-SSOT-V12D) and source extraction, and
-writes `.verify.log`.
+regeneration (`make_ssot_tables.py`, which re-pins SRC-SSOT-V12D), the release-corpus scan
+(`release_corpus.py --zenodo DIR --write`, which needs the v1.1 deposit folder and exits 1 while an
+uncited corpus-pattern hit remains in the v1.2 drafts) and source extraction, and writes
+`.verify.log`. To check a PDF export of the SSOT before depositing it:
+`python verification/python/release_corpus.py --export FILE.pdf` (it must state the current
+registry version and carry every section title and equation ID of the committed section index).
 
 ## 3. Source pins (needs the corpus)
 
 The v1.1 PDFs and the v1.2 drafts are not in this public repository. `source-manifest.json`
 pins each by sha256; `extract_sources.py --corpus DIR --write` locates the files by hash and
 re-verifies every evidence quote of `parameters.json` and `bridges.json` and every row of
-the registered tables (`hypotheses.json`: OSF Table 15, pp. 53–58, and Tables 12 and 13,
-pp. 43–50, of the locked pre-registration), writing `verification/reports/extraction.json`. The
+the registered tables (`hypotheses.json`: OSF Table 15, pp. 53–58, Tables 12 and 13,
+pp. 43–50, and Table 16, pp. 58–59, of the locked pre-registration), writing `verification/reports/extraction.json`. The
 locked PDF's table font emits private-use code points for some punctuation; the glyph map that
 undoes this is stored with each table record and applied to that one source only, because other PDFs in the corpus
 use the same code points for other glyphs. `check_consistency.py` then fails on any registry

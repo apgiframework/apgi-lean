@@ -27,14 +27,20 @@ that APGI describes the brain. See `specification/epistemic-claims.json` and
   resolves against the numbered SSOT, and anchored locators (an equation's own locator, a
   requirement's conformance test, the claim register) must cite the section that holds the record
   (`verification/python/ssot_locators.py`; CI uses the committed `verification/reports/ssot-index.json`).
-- **Registered (OSF):** three tables of the locked pre-registration are in
+- **Registered (OSF):** four tables of the locked pre-registration are in
   `specification/hypotheses.json`, cell for cell: the Master Prediction Register (Table 15), the
-  falsifiable hypothesis register (Table 12) and the non-falsifiable, conditional or asymmetric
-  commitments (Table 13). Source extraction checks every row against the sha256-pinned PDF and
+  falsifiable hypothesis register (Table 12), the non-falsifiable, conditional or asymmetric
+  commitments (Table 13) and the framework-level falsifiers F1, F2 and F_res (Table 16). Source extraction checks every row against the sha256-pinned PDF and
   that the rows reproduce each table with nothing dropped or added; a cross-table check finds
   where the record disagrees with itself (two open tier conflicts, KC-OSF-TIER-1F and
-  KC-OSF-TIER-H5). TC-26 is partial: Tables 16, 17 and 19 and the admissibility rules are not yet
+  KC-OSF-TIER-H5). TC-26 is partial: Tables 17 and 19 and the admissibility rules are not yet
   registered.
+- **Release corpus (v1.1 → v1.2):** the v1.1 Zenodo deposit manifest is committed
+  (`verification/data/zenodo-v1.1-SHA256SUMS.txt`); `verification/python/release_corpus.py` matches
+  each deposit file to its v1.2 draft and source pin, scans both for the corpus defect patterns
+  (TC-21; `docs/v1.2-release-corpus.md`), and with `--export` rejects a PDF rendering of the SSOT
+  that is not the current draft. The 17-row execution table of the Mathematical Specification and
+  the 15-step SSOT pipeline are mapped step by step (EQ-PIPE-1 crosswalk).
 - **Release state:** `specification/blockers.json` registers the 18 SSOT release blockers (12 closed)
   and generates the SSOT's blocker table and gate records; `verification/reports/doi-check.json`
   records the Crossref/DataCite check of every bibliography DOI; the declared operating point
@@ -55,7 +61,7 @@ apgi-lean/
 │   ├── equations.json        equation IDs → Lean theorems → Python → tests
 │   ├── requirements.json     SSOT requirement → proof/test traceability (REQ-*)
 │   ├── bridges.json          bridge and measurement assumptions with falsifiers
-│   ├── hypotheses.json       OSF Tables 15, 12 and 13 (predictions, hypotheses), verbatim, PDF-verified
+│   ├── hypotheses.json       OSF Tables 15, 12, 13 and 16 (predictions, hypotheses, falsifiers), verbatim, PDF-verified
 │   ├── blockers.json         SSOT §30.1 release blockers with closure evidence and §32 gate records
 │   ├── units.json            base dimensions (AU is its own dimension)
 │   ├── epistemic-claims.json proved / tested / assumed / empirical / unresolved
@@ -83,7 +89,9 @@ apgi-lean/
 │                             traceability-matrix.md, assumption-inventory.md (generated)
 └── verification/
     ├── python/               reference implementation, generator, checker, extractor, tests
+    ├── data/                 zenodo-v1.1-SHA256SUMS.txt (the published v1.1 deposit manifest, verbatim)
     ├── reports/              conflicts, extraction, proof status, release manifest, traceability.csv,
+    │                         v12-release-corpus.json (v1.1 deposit vs v1.2 drafts, TC-21 scan),
     │                         recovery-pipeline.json (TC-08d–g study),
     │                         production-run-report.json (TC-10/TC-14, pinned production core)
     └── verify_all.ps1        the full local routine
