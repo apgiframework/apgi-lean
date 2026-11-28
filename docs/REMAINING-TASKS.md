@@ -1,100 +1,95 @@
 # APGI verification: remaining tasks
 
-State as of 2026-11-27 19:10 ET (round 77). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, sha256 b3ce0052…, pinned as SRC-SSOT-V12D; unchanged this round). Registry **spec 0.6.0**, twelve files, registry hash now 516242ee… (Apgi/Spec.lean).
+State as of 2026-11-27 23:20 ET (round 78). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, now sha256 3169b7c7…, pinned as SRC-SSOT-V12D). Registry **spec 0.6.0**, thirteen files (blockers.json added), registry hash in Apgi/Spec.lean.
 
 - Repositories, all `main` only:
-  - apgi-lean: round 76 (caa6a83) is on origin/main and its CI is **green** (run 46081343683). Round 77 is local, **not pushed** (this session has no push key: `git fetch` → Permission denied (publickey)): 36f137b (TC-26 second slice, F24) and the docs commit.
-  - apgi-implementation: origin/main at 28de9af (pushed by the author after round 76); pin **67a6c3f** unchanged.
+  - apgi-lean: round 77 (5802022) is on origin/main and its CI is **green** (run 46088485414). Round 78 is local, **not pushed**: 351cad2 (blockers, OP-V12, SSOT corrections) and the docs commit.
+  - apgi-implementation: **new pin 7ec6313** (local, one commit ahead of origin/main 28de9af, **not pushed**): B-13 defaults γ_sig = 7.5 (τ_σ = 1/7.5) and r_max = 10 s⁻¹, preset `config.OPERATING_POINT_V12`, golden master regenerated.
   - apgi-validation: pin 604a3d9, unchanged.
-  - **Push:** apgi-lean only (`git -C C:\Claude\Projects\apgi-lake push origin main`); the CI checks out the unchanged pins.
-- Round 77 checks (this PC, Windows, Python 3.12.9, numpy 2.1.3; `verify_all.ps1 -Impl C:\Claude\Projects\apgi-impl-pin`, a worktree at 67a6c3f): SSOT tables current; extraction **158 verified, 0 failed** (98 parameters, 8 bridge records, 52 prediction-register records: 34 + 12 + 3 rows and 3 table records); `generate_lean.py` wrote Spec.lean; **`lake build --wfail`: Build completed successfully (7248 jobs)**, exit 0; consistency **3 open (acknowledged), 0 unacknowledged, 0 stale** (the three open items are the new tier conflicts in the locked record, F24); manifest, traceability and production reports regenerated; apgi-lean pytest with production **386 passed, 1 skipped** (start: 369 passed, 1 skipped); test_production_validation.py at 604a3d9 **15 passed, 2 skipped**; make_report.py: 196/196 theorems axiom-audited, Spec.lean hash equals the registry hash. The recovery report regenerated under numpy 2.1.3 differs only in its numpy field and was not recommitted. Clean clone of 36f137b without drafts or corpus (the CI path), production at the pin: Spec.lean in sync, consistency 3/0/0, traceability current, pytest **379 passed, 8 skipped** (the seven draft-dependent checks and the validation module).
-- Rating against the SSOT (1–100, nine dimensions): **overall 93 → 93**. Reasons at the end of this file.
+  - **Push order: apgi-implementation first, then apgi-lean.** The apgi-lean CI checks out 7ec6313, which does not exist on GitHub until apgi-implementation is pushed.
+- Outside the repositories: `C:\Claude\Projects\Neuro-Brain\APGI-References.bib` gained five entries (B-18; backup `.scratch\APGI-References.pre-r78.bib`). The SSOT and Math Spec v1.2 drafts were edited (D1–D6, D12, D13, B-13 text; backups in `.scratch\backup-r78\`).
+- Round 78 checks (this PC, Windows, Python 3.12.9, numpy 2.1.3; `verify_all.ps1 -Impl C:\Claude\Projects\apgi-implementation` at 7ec6313): SSOT tables current (SRC-SSOT-V12D re-pinned to 3169b7c7…; SRC-MATHSPEC-V12D re-pinned to 7121224b… after D5); extraction **158 verified, 0 failed**, every pin found on the live drafts; `lake build --wfail`: **Build completed successfully (7248 jobs)**; consistency **3 open (acknowledged), 0 unacknowledged, 0 stale**; pytest with production **401 passed, 1 skipped** (start: 386 passed, 1 skipped); test_production_validation.py at 604a3d9 **15 passed, 2 skipped**; make_report: 198/198 theorems axiom-audited. apgi-implementation full suite at the change: **2858 passed, 2 skipped**; mypy clean. DOI check: **490 verified, 6 accepted, 3 draft-only, 0 unresolved**. Clean clone: fresh clone of 351cad2 without drafts or corpus, production at 7ec6313: Spec.lean regenerates unchanged, consistency 3/0/0, generated documents unchanged, pytest **392 passed, 10 skipped** (402 in all, as locally; the skips are the nine draft-dependent checks and the validation module).
+- Rating against the SSOT (1–100, nine dimensions): **overall 93 → 94**. Reasons at the end of this file.
 
 ## Completion against the SSOT (numerator / denominator)
 
-- Release blockers closed (SSOT §30.1): **10 of 18** (unchanged): B-01, 02, 03, 04, 05, 06, 08, 10, 12, 15. Open: B-07 (machine half done for Tables 12, 13 and 15; the second reader remains, and the record's own tier conflicts F24 need an author decision), B-09, B-11, B-13, B-14, B-16, B-17, B-18. The SSOT's own §30.1 table still lists B-05, B-10, B-12 and B-15 as open (F22).
-- Conformance tests TC-01…TC-26: **23 pass**, **2 partial** (TC-01, approval dates; TC-26, Tables 12, 13 and 15 registered), **1 not implemented** (TC-25).
-- Lean: **196 theorems in 10 modules** (unchanged), every one axiom-pinned with `#guard_msgs`; no sorry, no admit, no axiom declaration. No Lean source changed; Spec.lean regenerated (new registry hash) and rebuilt.
-- Equations: 59 of 59 with a Lean-backed statement.
-- Claims: 46: 41 proved, 2 assumed (CL-8, CL-46), 3 unresolved (CL-7, CL-26, CL-36).
-- Requirements: 44 (38 pass, 2 partial, 3 open, 1 not implemented).
-- Parameters: 99. Registered predictions: **34 rows, 42 codes** (OSF Table 15); registered hypotheses: **12 falsifiable** (Table 12) and **3 non-falsifiable, conditional or asymmetric** (Table 13), H1–H15 exactly once; all PDF-verified.
-- Production divergences: apgi-implementation **0 open of 22**; apgi-validation **0 open of 7**, 1 declared variant (SSOT-V1).
-- Known conflicts: **2 open entries, 3 detections** (KC-OSF-TIER-1F on 1.F; KC-OSF-TIER-H5 on 3.C and 3.D), all in the locked pre-registration, owner Uxod.
+- Release blockers closed (SSOT §30.1, now generated from specification/blockers.json): **12 of 18** (round 77: 10). Closed this round: **B-09** (registry completeness) and **B-18** (bibliography). Open: B-07 (external: second reader; checklist ready), B-11 (author: v1.2 tag and Zenodo DOI, after release), B-13 (declared OP-V12; r_max fit pending data), B-14 (author: Amendment 2 drafted, four values to set, then file), B-16 (author: tasks 23 and 25 at the release; 44 applied, 22 decided), B-17 (external: reviewers; packet ready). F22 / D12 resolved: the SSOT table can no longer drift from the registry.
+- Conformance tests TC-01…TC-26: **23 pass, 2 partial** (TC-01: approvals, review list ready; TC-26: Tables 12, 13, 15 registered), **1 not implemented** (TC-25, application layer).
+- Lean: **198 theorems in 10 modules** (+2: `opV12_floor_le_one_percent`, `opV12_baseline_hazard_le`), all axiom-pinned; no sorry, admit or axiom declaration.
+- Equations: 59 of 59 with a Lean-backed statement; the six registry-only IDs state their SSOT relation (D6).
+- Claims: 46 (41 proved, 2 assumed, 3 unresolved). Requirements: 44 (38 pass, 2 partial, 3 open, 1 not implemented).
+- Parameters: 99; every SSOT parameter row registered (B-09). Registered predictions and hypotheses as in round 77.
+- Known conflicts: **2 open entries, 3 detections** (KC-OSF-TIER-1F, KC-OSF-TIER-H5), now **decided** by the author; they stay open, and detected, until Amendment 2 is filed.
+- Records: 324, 0 approved (61a); 112 flagged for reading in docs/record-approval-list.md.
 
-## Done this round (2026-11-27, round 77)
+## Done this round (2026-11-27, round 78)
 
-**Initial audit.** HEAD caa6a83 (round 76) is on origin/main and its CI run 46081343683 is green (checked through the GitHub API; the author pushed both repositories after round 76, so the backlog's first step was already done). Lean sources re-scanned on the final tree: no `sorry`, `admit`, `native_decide` or `implemented_by` outside doc comments, and no `axiom` declaration.
+**Author decisions recorded** (asked and answered in this session): F24, Pred 1.F is tier B (Table 15 and the p. 68 rule govern; the p. 25 rule that classification lives in Table 15 was quote-checked), and H5 takes per-code tiers with the p. 148 crosswalk corrected to 3.A–3.D. B-13: the named operating point OP-V12 (γ_sig 7.5, θ₀ 0.62 AU, r_max 10 s⁻¹); the canonical θ₀ = 0.35 stays. R4: a noradrenergic (atomoxetine) arm for Pred 0.B. R10: Pred 1.E and H3 move to Severity B, and a no-report neural bifurcation test becomes Severity A. R8: Pred 4.A re-registered to the equations, with all five required fixes. §17: register the 20 % gate and the five dispositions. Task 22: remove the κ overhead sentence. SSOT edits D1–D6 and D12 approved. 61a: review list first. B-17: packet first. Recorded in revisions.json (R4, R8, R10), known-conflicts.json (`decision` on both F24 entries) and blockers.json.
 
-**TC-26, second slice: OSF Tables 12 and 13 are in the registry (TC-26 stays partial).** specification/hypotheses.json gains `registers`: the falsifiable hypothesis register (OSF-T12, pp. 43–49, 12 rows, 8 columns: #, Pred-ID, hypothesis, evidence tier, benchmark, falsifier, minimum n, severity) and the non-falsifiable, conditional or asymmetric commitments (OSF-T13, p. 50, 3 rows: H7, H10, H15). Cells are verbatim; `codes` is read from the Pred-ID cell only, `severity_tier` is the first letter of the Severity cell, nothing else is derived. Five rows are split by page breaks (H2, H3, H5, H8, H14) and are registered as head and tail cells that must join to the full cells. The text layer uses the same private-use glyphs as Table 15 plus one more, E0A1 = ± ("∼3.2 Hz crossover (±0.5 octave)", p. 46), fixed by context and stored with the table. extract_sources.py: one verifier, `verify_table`, now serves every registered table (Table 15 through the same function, its record hashes unchanged), and it gained a check that rows are registered in table order (planted fault 8 below found that gap). check_consistency.hypothesis_check() covers every register; the record-status axis (TC-01) covers the new rows. Result against the real PDF: **158 verified, 0 failed**.
+**B-09 closed.** New test `test_every_ssot_parameter_row_is_registered`: all 75 SSOT parameter rows map to registered parameters, 7 of them through a stated spelling alias; together with the existing 53-of-53 equation check, nothing is left to "add to registry". D4 removed the stale sentence that promised flagged rows.
 
-**B-07, machine half for Tables 12 and 13; F24.** New check `register_tier_check`: every Table 12 code must be registered in Table 15 (all are) and carry the same severity tier there. The locked record **disagrees with itself** in two places, now detected and acknowledged as open author items, not resolved here: **KC-OSF-TIER-1F**, where H4 / Pred 1.F is Severity A in Table 12 (p. 45) but B in Table 15 (p. 54), and the multiplicity rule calls Pred 1.F "a secondary test (α = 0.05)" (p. 68, quote-verified); and **KC-OSF-TIER-H5**, where H5 is "Pred 3.A–3.D", Severity A, in Table 12, but Table 15 gives 3.C and 3.D Severity B, and the record's H↔Pred crosswalk reads "H5 ↔ Pred 3.A, 3.B, 3.D" (p. 148, quote-verified), a third reading. The SSOT and the v1.2 draft copy both tables unchanged, so they inherit both conflicts.
+**B-18 closed.** `check_dois.py` resolves every DOI of the bibliography (504 entries with a DOI, of 537) and of the v1.2 drafts at Crossref, falling back to DataCite. It compares title, year (±1) and first author. Result: 490 verified; 6 accepted with a stated reason (4 reissues of the same book, 2 self-citations whose DOI is the containing record); 3 draft-only (Zenodo concept and v1.0 DOIs, eLife work-level DOI); 0 unresolved, 0 unexplained. Naccache et al. (2025), *Neuroscience of Consciousness* niaf037, was added from Crossref, together with Zeng et al. (2022), Samuel et al. (2022), Bauer et al. (2012) and Bartra et al. (2013), which the drafts cite but the bibliography lacked. The first run found 21 "unresolved" DOIs; all were truncations from Markdown escapes in the drafts (a checker bug, fixed), not bad DOIs. test_dois.py checks the committed report.
 
-**Tests (test_hypothesis_register.py, 17 cases).** Extraction coverage and hashes per table; ids and record-status fields; codes against a hand-read oracle; tier as a literal reading; Tables 12 and 13 partition H1–H15 and every Table 12 row states a falsifier; no Table 13 commitment names a Table 15 code; Table 12 codes ⊆ Table 15; the tier disagreements are exactly {1.F, 3.C, 3.D} and all acknowledged; the registry's "OSF Table 13 H7" and "OSF H10" citations name Table 13 entries; the SSOT-sourced α_DFA band [0.85, 0.95] and falsifier < 0.70 are the locked H8 row; α_psy = 10 is the H3 benchmark; the v1.2 draft's Tables 12 and 13 equal the locked rows cell for cell (they do); the SSOT's condensed Tables 12 and 13 name the same hypotheses with the same codes and tiers and state no number the locked row does not (two numbers the SSOT writes as digits, H2's "≥ 2" and H8's "2 datasets", are "Two or more retention criteria" and "Two resting-state datasets" in the locked cells; SSOT section references are ignored). REQ-TC-26 lists the new tests; the traceability matrix lists the registered hypotheses.
+**B-13 declared, not closed.** OP-V12 is registered in configurations.json (`operating_points`), mirrored in `apgi_ref.OP_V12` and proved in Lean: floor ≤ 1 % (log 99 ≤ 4.65, via e⁴·e^0.65 > 99) and stimulus-free hazard ≤ 0.1 s⁻¹. `test_operating_point_op_v12` cross-checks registry, reference and Lean names. In apgi-implementation (7ec6313), the defaults become τ_σ = 1/7.5 and r_max = 10 s⁻¹, and `config.OPERATING_POINT_V12` adds θ₀ = 0.62. Golden masters were regenerated, with the changes stated in the commit (prod ignitions 7 → 5, staging 2 → 0, dev unchanged). One edit was reverted after a test caught it: TAU_SIGMA's provenance row belongs to the reduced model, which keeps 0.5 by the 2026-11-25 decision. At production defaults (canonical θ₀ 0.35) the stimulus-free rate is now 0.35 events/s, against about 33 events/s before. B-13 stays open because its closure evidence says *fitted* r_max, and no data exist.
 
-**Planted faults** (registry mutated in memory, checked against the real page text of the pinned PDF): row H9 dropped; a Table 13 row invented; H1 falsifier 0.10 → 0.15; H6 severity A → B; split-row tail α 0.048 → 0.05 (H14); H7 κ band 10⁴ → 10⁵; glyph map without ±; rows H11 and H12 swapped across a page break (**missed at first**: page reproduction was checked per page only; fixed by the table-order check, then caught); Table 15 1.F tier changed so the conflict disappears (caught: stale known conflict); Table 12 H11 tier changed (caught: unacknowledged conflict). **10 of 10 caught** after the fix.
+**D12 and §32.** specification/blockers.json registers all 18 blockers with closure evidence, artifacts and a gate record (owner, date, commit, decision, independent reviewer). make_ssot_tables.py generates SSOT §30.1 and the new §32 Gate records from it. test_blockers.py requires existing artifacts for every closed blocker, and refuses an invented reviewer. The gate records of B-09 and B-18 carry no commit hash yet: they landed in 351cad2 and are filled next round.
+
+**SSOT corrections.** D1 author "Dmitry Pesochin · info@apgiframework.com". D2: duplicate SRC-MATHSPEC and the four unpinned IDs dropped, the two pinned drafts listed, SRC-CODATA's exemption stated. D3: headings numbered (title unnumbered, document control §1), §32 created; all internal § references now resolve, and two were corrected to their intended targets (TC-03 → §5.1; the rank-4 "§13" is the Math Spec's). D4. D5: θ̃ = (θ_eff − S)/u₀ in Math Spec §7.7 (7.7a–c) and EQ-CUSP-1. D6: the legacy equation IDs map to SSOT equations. **D13** (new, found here): the SSOT called 10.5281/zenodo.23551315 the concept DOI; DataCite shows it is the v1.1 release, and 21632263 is the concept.
+
+**Documents** (author's private docs): [APGI OSF Amendment 2 — draft](https://claude.ai/artifact/KoqCqBjwHTPNSG5Swghgqn) covers A2.1 errata, A2.2 R4, A2.3 R10, A2.4 R8, A2.5 §17 and the OP-V12 disclosure, with four values the registration does not state left for the author. [APGI v1.2 independent review packet](https://claude.ai/artifact/PN6uVT6GuaejCnRHuYA8rP) holds the B-07 second-reader checklist, four B-17 role checklists and a sign-off form. In the repository, docs/record-approval-list.md (61a) is generated by make_approval_list.py; approve_records.py applies a decision but has not been run.
 
 ## Findings this round
 
-- **F24 (open, author):** two tier conflicts inside the locked pre-registration (KC-OSF-TIER-1F, KC-OSF-TIER-H5; above). Options: an erratum fixing the Table 12 Severity cells, or Amendment 2 (B-14) restating the tiers; for H5 also decide whether 3.C belongs to H5 (Table 12) or not (p. 148). The two 1.F rows also word the estimand differently (Table 12: association beyond Πᵉ with the ±√0.02 interval; Table 15: moderator slope β_std ≥ 0.36); that is for the B-07 second reader, not a mechanical check.
-- **F25 (tooling, fixed):** page reproduction did not enforce row order across pages; `verify_table` now requires rows in table order.
-- **Limitation (unchanged in kind):** squash() drops whitespace, brackets and dashes, so "cell for cell" means equal up to those characters; a sign is never verified by quote matching alone.
-- Unchanged: F22 / D12 (SSOT §30.1 blocker statuses), F23 (Table 15 row order 2.F/2.G in the SSOT), F2 (operating point, B-13), F3 (TC-15 Appendix-A stimulus), F7 (memory), F8 (the 17-step loop is rejected by SSOT §8; the canonical 15-step pipeline is the one formalized, Apgi/Pipeline.lean), F10 (pushes need the author's key). CI note on Node 20 artifact actions unchanged.
+- **F25 (fixed):** a backup of the edited Math Spec draft inside docs/apgi-v-1-2/ satisfied the old SRC-MATHSPEC-V12D pin, so extraction verified the pre-edit file. The backups were moved out, the draft re-pinned, and `test_v12_draft_pins_are_the_live_drafts` now fails on any stale draft pin.
+- **F26 (open, machine):** about 250 SSOT § locators in the registry (equations.json, requirements.json, epistemic-claims.json and others) follow an older SSOT numbering, offset by +1 or +2 depending on the section (for example "SSOT §23 TC-n" is now §24, and "§8" for the pipeline is §10). The SSOT's own references resolve after D3; the registry's do not yet. The remap needs per-locator checking, not a fixed offset.
+- **F27 (fixed):** the TC-19 power check depended on the production default operating point; it now runs at a fixed high-event-rate test point.
+- **D13 (fixed in the SSOT):** prior-release DOI roles corrected.
+- **Lint:** `lake env lean` does not apply the lakefile's linter options; two long lines passed a standalone compile and failed `lake build --wfail`. Use `lake build` for checks.
+- **Tooling:** ruff is not installed on this PC, so apgi-implementation formatting was checked by hand against line-length 100 (E501 is ignored; ruff format owns length). CI's lint gate will confirm it.
+- Unchanged: F2 → B-13 declared; F3, F7, F8, F10; F23 (Table 15 row order 2.F/2.G in the SSOT, cosmetic).
 
-## Previous round (2026-11-27, round 76)
+## Previous round (2026-11-27, round 77)
 
-TC-26 first slice (OSF Table 15 registered and PDF-verified, 34 rows, 42 codes; dcd0623), B-07 machine half for Table 15 (6f97bcf), task 60 (K7 gate table committed, rerun bit-identical; apgi-implementation 28de9af), F21 (run_k7 git state, apgi-implementation 5802bf2). Details in git history (caa6a83).
+TC-26 second slice (OSF Tables 12 and 13 registered and PDF-verified), `verify_table` for every register, the cross-table tier check that found F24. Details in git history (36f137b, 5802022).
 
 ## Remaining tasks
 
 ### Next step (one at a time)
 
-**Push apgi-lean** and confirm its CI is green (pins unchanged; CI exercises the committed extraction report and skips the four draft-dependent checks):
+**Push apgi-implementation, then apgi-lean**, and confirm both CIs are green:
 
 ```powershell
+git -C C:\Claude\Projects\apgi-implementation push origin main
 git -C C:\Claude\Projects\apgi-lake push origin main
 ```
 
-After that: **F24 (author decision)**, the two tier conflicts in the locked record (KC-OSF-TIER-1F, KC-OSF-TIER-H5): erratum or Amendment 2. When decided, record it in the registry and set the two known conflicts to `resolved` with the fix. The next machine step, **TC-26 next slice**, registers the H↔Pred crosswalk (p. 148) and checks it against Tables 12 and 13 (it already shows the H5 discrepancy), then Tables 16, 17 and 19.
+### Author (Owner: Uxod)
+**B-14.** Set the four open values in the Amendment 2 draft (Pred 1.F estimand; atomoxetine arm details and the 0.B threshold for it; Pred 1.G method and decision rule, and its relation to 6.A; the R8 criterion-shift rule), confirm no Protocol 0, 1 or 4 data exist, and file on OSF. Then tell Claude the DOI and date: the registry closes B-14 and both F24 conflicts and re-tiers the Table 12/15 records.
+**61a.** Read docs/record-approval-list.md (112 flagged records), assign the 69 manifest-free parameters (Core, Extension or measurement/decision), then approve. Closes TC-01.
+**B-07 / B-17.** Recruit the second reader and four reviewers; send the review packet; enter signed rows in blockers.json.
+**B-11 / B-16 at release.** Task 23 (v1.1 PDFs still named "Version 1.0"; drop the duplicate companion PDF), task 22 (remove the κ overhead sentence from APGI-Advances p. 13), task 25 (re-hash and re-source after publishing), then tag v1.2 and mint the DOI.
+**B-13.** Fit r_max when data exist; OP-V12 is declared until then.
+**D7–D8.** D7 (licenses) and D8 (B-15 status) are now covered by blockers.json and the generated table; nothing left by hand.
 
-### Phase A remainder
-**61a (author).** Approve the derived record statuses (set approval_date) or correct them; review which parameter rows belong to Extension modules. Closes TC-01, one of the two partial conformance tests (TC-26 is the other).
-**61b (optional).** Have production count clamped steps itself in `manifest()`; the harness report already satisfies TC-10.
-
-### Phase B remainder
-**62b remainder.** Behavior-level recovery (fits to reports, not events, e.g. by particle filtering). Bounded above by the event-level study (CL-46); the dispositions do not depend on it.
-**70 remainder.** Register r_max·T_W once B-13 fixes r_max.
-**TC-25.** End-to-end assessment → scoring → storage → analysis with schema and consent checks: belongs to the application layer (apgi-validation / apgi-implementation), not this repository.
-**TC-26 remainder.** Done: OSF Table 15 (round 76), Tables 12 and 13 (round 77). Next: the H↔Pred crosswalk (p. 148), then Tables 16, 17 and 19, the exclusion and data-admissibility rules (e.g. the EEG trial-rejection gates) and the methods, each quote-verified against SRC-OSF; the comparison with analysis code belongs to apgi-validation (application layer). Pairs with B-07.
-
-### Phase C: author decisions and documents (Owner: Uxod)
-**57. SSOT corrections** remaining: D1 author name and email; D2 source registry; D3 section numbers; D4 missing rows; D5 task 44; D6 legacy EQ IDs; D8 B-15 status; **D12 (new, F22)**: the §30.1 table lists B-05, B-10, B-12 and B-15 as open, and the "Required before release (B-10)" paragraph lists golden-vector families that exist. Options: correct by hand, or register the blockers with their closure evidence so make_ssot_tables.py generates the table. Optional: F23 (Table 15 row order 2.F/2.G).
-**33 / B-13.** r_max and the operating point (F2).
-**B-14.** OSF Amendment 2: R4 before P0, R10 before P1 steepness, R8 before P4, the recovery readings and the 71a dispositions.
-**B-07.** Second-reader check of the hypothesis register. Machine half done for Tables 15 (round 76), 12 and 13 (round 77); the record's own tier conflicts (F24) are open.
-**F24 (new).** Decide the severity tier of Pred 1.F (Table 12 A vs Table 15 B and p. 68 "secondary") and of H5's codes 3.C and 3.D (Table 12 A vs Table 15 B; p. 148 omits 3.C from H5). Erratum or Amendment 2 (pairs with B-14).
-**B-17.** Independent reviewers (scientific, mathematical, implementation, statistical).
-**B-18.** Add Naccache et al. (2025); Crossref-verify all DOIs.
-
-### Phase D: next Zenodo release (v1.2)
-**22.** APGI-Advances p13: restate the κ overhead as R_L, or remove it.
-**23.** The v1.1 PDFs are still named "Version 1.0"; drop the duplicate companion PDF.
-**44.** §7.7 θ̃ wording (also SSOT-D5).
-**25.** After publishing: re-hash every source; re-source EQ-CUSP-1, the task-53/54/54b rows, τ_Π, α_Π, the SSOT-sourced parameter rows and the bridges.json quotes to the published documents; retire SRC-MATHSPEC-V12D and SRC-SSOT-V12D; re-run extraction; confirm 0 corpus defects; fill the tag and DOI in the release manifest (B-11).
+### Machine (next rounds)
+**F26.** Remap the registry's SSOT § locators to the numbered SSOT, each checked against the heading it names, and add a test that every registry locator resolves.
+**Gate commits.** Fill the B-09 and B-18 gate-record commit (351cad2).
+**TC-26 remainder.** The H↔Pred crosswalk (p. 148), Tables 16, 17 and 19, the admissibility rules and the methods.
+**62b remainder, 70 remainder, 61b, TC-25** as in round 77 (TC-25 belongs to the application layer).
 
 ## Rating (1–100) against the SSOT
 
-Initial (start of round 77: caa6a83, its CI observed green) → final (this round, verified as stated above):
-- Architecture 94 → 95: one verifier (`verify_table`) now serves every registered table, with per-table columns and glyph maps; Table 15's records and hashes pass through it unchanged.
-- Mathematical correctness 93 → 93: no Lean source change; Spec.lean regenerated and `lake build --wfail` green.
-- Specification coverage 98 → 98: Tables 12 and 13 registered and the B-07 machine half extended to them. Deductions unchanged in kind: TC-25, the rest of TC-26 (crosswalk, Tables 16, 17, 19, admissibility rules, methods), TC-01 approvals, behavior-level recovery.
-- Implementation 94 → 94: no production change.
-- Proof completeness 89 → 89.
-- Testing 98 → 98: 17 new cases; 10 planted faults, one gap found and fixed (cross-page row order).
-- Reproducibility 92 → 93 (initial raised from 92: round 76 CI observed green); round 77 is not pushed, so its CI is not observed.
-- Documentation 93 → 93: README, REPRODUCIBILITY, verification report, traceability matrix (registered hypotheses).
-- Publication readiness 75 → 75: more of the locked record is machine-checked, and that check found two contradictions inside it (F24), which are new author items. Blockers B-07, B-11, B-13, B-14, B-16, B-17, B-18, TC-25, the rest of TC-26 and approvals (61a) remain.
-- **Overall 93 → 93.** A perfect specification score would still not be a claim of scientific truth (SSOT §32).
+Initial (start of round 78: round 77 final, its CI observed green) → final (this round, verified as stated above):
+- Architecture 95 → 96: blockers and gate records are registry records that generate the SSOT; the operating point is one registry record shared by Lean, the reference and production.
+- Mathematical correctness 93 → 94: two new theorems bound the declared operating point; the cusp form is now dimensionally consistent (θ̃, D5).
+- Specification coverage 98 → 99: every SSOT parameter row and equation is now checked as registered (B-09), and every internal § reference of the SSOT resolves. Deductions: TC-25, the rest of TC-26, TC-01 approvals, F26.
+- Implementation 94 → 95: production no longer runs at a placeholder that produced 33 stimulus-free events/s; the preset and defaults are tested against the registry.
+- Proof completeness 89 → 89: open claims unchanged.
+- Testing 98 → 98: about 20 new cases; this round's own mistakes (stale pin, provenance scope, lint, over-broad D4 check) were each caught by a test or the build, and the tests that exposed them stay.
+- Reproducibility 93 → 93: round 78 is not pushed, so its CI is not observed.
+- Documentation 93 → 95: generated blocker table and gate records, numbered SSOT, Amendment 2 draft, review packet, approval list.
+- Publication readiness 75 → 80: blockers 10 → 12 of 18, every open blocker has its artifact prepared and an owner, and all author decisions are recorded. What is left is the author's filing and approvals and external review, plus fitting r_max.
+- **Overall 93 → 94.** A perfect specification score would still not be a claim of scientific truth (SSOT §31); the §32 gate records record decisions, not truth.
 
 ---
 
@@ -112,6 +107,7 @@ lake build --wfail
 python verification\python\check_consistency.py
 python verification\python\make_release_manifest.py
 python verification\python\make_traceability.py
+python verification\python\make_approval_list.py   # 61a review list (docs/record-approval-list.md)
 python verification\python\make_recovery_report.py   # TC-08d–g study, about 2.5 min
 $env:APGI_IMPL_PATH = "C:\Claude\Projects\apgi-implementation"; python verification\python\production_report.py; Remove-Item Env:APGI_IMPL_PATH   # TC-10/TC-14 report (task 61b)
 cd verification\python
@@ -127,4 +123,6 @@ git commit
 git push origin main
 ```
 
-`generate_lean.py` hashes all twelve registry files (now including bridges.json, requirements.json and hypotheses.json), so regenerate and rebuild after changing a production pin. If `test_production.py::test_production_run_report_is_current` fails, production or the pin changed: rerun production_report.py with APGI_IMPL_PATH at the pin and review the diff. If `test_recovery_pipeline.py::test_report_is_current` fails, the study design or code changed: rerun make_recovery_report.py and review the report diff (and GATE_EXPECTED if a gate outcome flips). If `check_consistency.py` reports `extraction_unverified`, `bridge_unverified`, `prediction_unverified` or `prediction_register_unverified`, a registry value, bridge record or prediction row changed without re-running extraction. If it reports `register_tier_conflict` or `register_code_unregistered`, Table 12 and Table 15 of the locked record disagree: that is an author item to acknowledge in known-conflicts.json, never something to fix by editing a verbatim cell. To find an evidence quote, run `python verification\python\find_quote.py SRC-ID "regex"`; to check one, run `python verification\python\find_quote.py SRC-ID --check "quote" PAGE`. A `declared_variant` divergence needs `module` and `model_form` fields, and the module must export that MODEL_FORM. New register tables go in hypotheses.json `registers` (table description with `columns`, rows with verbatim cells and page evidence; a page-split row as head and tail `cells`); extraction then verifies them with `verify_table`. New Lean theorems need an equation link in equations.json and a `#guard_msgs` axiom pin; `axiom_check` rejects any axiom outside [propext, Classical.choice, Quot.sound].
+`generate_lean.py` hashes all thirteen registry files (now including blockers.json), so regenerate and rebuild after changing a production pin. If `test_production.py::test_production_run_report_is_current` fails, production or the pin changed: rerun production_report.py with APGI_IMPL_PATH at the pin and review the diff. If `test_recovery_pipeline.py::test_report_is_current` fails, the study design or code changed: rerun make_recovery_report.py and review the report diff (and GATE_EXPECTED if a gate outcome flips). If `check_consistency.py` reports `extraction_unverified`, `bridge_unverified`, `prediction_unverified` or `prediction_register_unverified`, a registry value, bridge record or prediction row changed without re-running extraction. If it reports `register_tier_conflict` or `register_code_unregistered`, Table 12 and Table 15 of the locked record disagree: that is an author item to acknowledge in known-conflicts.json, never something to fix by editing a verbatim cell. To find an evidence quote, run `python verification\python\find_quote.py SRC-ID "regex"`; to check one, run `python verification\python\find_quote.py SRC-ID --check "quote" PAGE`. A `declared_variant` divergence needs `module` and `model_form` fields, and the module must export that MODEL_FORM. New register tables go in hypotheses.json `registers` (table description with `columns`, rows with verbatim cells and page evidence; a page-split row as head and tail `cells`); extraction then verifies them with `verify_table`. New Lean theorems need an equation link in equations.json and a `#guard_msgs` axiom pin; `axiom_check` rejects any axiom outside [propext, Classical.choice, Quot.sound].
+
+After editing a v1.2 draft, re-pin it in source-manifest.json (`test_v12_draft_pins_are_the_live_drafts` fails otherwise) and keep backups outside docs/apgi-v-1-2/ and the corpus: extraction finds pinned files by hash anywhere in the corpus, so a backup there can satisfy a stale pin. After a bibliography change, run `python verification\python\check_dois.py --bib C:\Claude\Projects\Neuro-Brain\APGI-References.bib --md docs\apgi-v-1-2 --write` (needs the network; Windows reaches Crossref, the VM does not).

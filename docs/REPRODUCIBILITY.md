@@ -77,3 +77,10 @@ A green run means: every Lean theorem elaborates with only `propext`, `Classical
 `Quot.sound`; every registry record is complete, typed and traced; every evidence quote was
 found in its pinned source; and the reference and pinned production code satisfy the same
 statements numerically. It does not mean that APGI describes the brain (SSOT §32).
+
+## 4. Bibliography DOIs (needs the network)
+
+`python verification/python/check_dois.py --bib <APGI-References.bib> --md docs/apgi-v-1-2 --write`
+resolves every DOI of the bibliography and of the v1.2 drafts at Crossref (DataCite for Zenodo DOIs)
+and writes `verification/reports/doi-check.json`; `test_dois.py` checks the committed report. The
+bibliography is not in this repository; the report records its sha256.

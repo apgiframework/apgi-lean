@@ -31,6 +31,10 @@ that APGI describes the brain. See `specification/epistemic-claims.json` and
   where the record disagrees with itself (two open tier conflicts, KC-OSF-TIER-1F and
   KC-OSF-TIER-H5). TC-26 is partial: Tables 16, 17 and 19 and the admissibility rules are not yet
   registered.
+- **Release state:** `specification/blockers.json` registers the 18 SSOT release blockers (12 closed)
+  and generates the SSOT's blocker table and gate records; `verification/reports/doi-check.json`
+  records the Crossref/DataCite check of every bibliography DOI; the declared operating point
+  OP-V12 (`configurations.json`) is proved in Lean and used by the reference and production.
 - **Assumed / empirical:** bridges and registered hypotheses (`specification/bridges.json`,
   CL-* claims). They are stated as hypotheses and never proved.
 
@@ -48,6 +52,7 @@ apgi-lean/
 │   ├── requirements.json     SSOT requirement → proof/test traceability (REQ-*)
 │   ├── bridges.json          bridge and measurement assumptions with falsifiers
 │   ├── hypotheses.json       OSF Tables 15, 12 and 13 (predictions, hypotheses), verbatim, PDF-verified
+│   ├── blockers.json         SSOT §30.1 release blockers with closure evidence and §32 gate records
 │   ├── units.json            base dimensions (AU is its own dimension)
 │   ├── epistemic-claims.json proved / tested / assumed / empirical / unresolved
 │   ├── symbols.json, configurations.json, revisions.json
