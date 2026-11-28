@@ -1,12 +1,12 @@
 # APGI verification: remaining tasks
 
-State as of 2026-11-28 17:00 ET (round 80, closed after the author's approval of D14 at 16:00). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, now sha256 a2293b40…, pinned as SRC-SSOT-V12D; D14 applied). Registry **spec 0.6.0**, thirteen files, registry hash in Apgi/Spec.lean.
+State as of 2026-11-28 17:30 ET (round 80, closed after the author's decisions on D14 at 16:00 and the author name at 16:43). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, now sha256 d701dfe0…, pinned as SRC-SSOT-V12D; D14 and D15 applied). Registry **spec 0.6.0**, thirteen files, registry hash in Apgi/Spec.lean.
 
-- Repositories, all `main` only (pushed by the author on 2026-11-28 up to the commits named):
-  - apgi-lean: origin/main 265f6ff; CI **green** (run 46187153676; round 79's 6c51961 green in run 46172676921). Local, **not pushed**: 12a6279 (update plan), b9ef232 (D14, F34, F35) and the docs commit after it.
+- Repositories, all `main` only (pushed by the author on 2026-11-28):
+  - apgi-lean: origin/main 14b8dcb; CI **green** (run 46192811167; 12a6279 in 46188609250, 265f6ff in 46187153676). Local, **not pushed**: the D15 commits of this session.
   - apgi-implementation: origin/main **1078826** (B-13 pin 7ec6313 plus the lint fix); CI **green** (run 46172623145), including the mypy gate.
   - apgi-validation: pin 604a3d9, unchanged.
-- Round 80 final checks (this PC, Windows, Python 3.12.9; `verify_all.ps1 -Impl C:\Claude\Projects\apgi-implementation` at 1078826, after D14): SSOT tables current; section index **239 registry locators, 0 problems**; release corpus **20 deposit files, 8 with a v1.2 draft, 0 uncited hits in the drafts, 0 pin problems** (exit 0); extraction **162 verified, 0 failed**; `lake build --wfail`: **Build completed successfully (7248 jobs)**; consistency **3 open (acknowledged), 0 unacknowledged, 0 stale**; pytest with production **434 passed, 1 skipped** (start of round: 409 passed, 1 skipped); test_production_validation.py at 604a3d9 **15 passed, 2 skipped**; make_report: 198 theorems axiom-audited. SSOT PDF rendered from a2293b40… passes `release_corpus.py --export`; the earlier rendering in the ZENODO folder fails it (no draft hash; it predates D14). apgi-implementation `mypy .` clean at the CI pins (also green in its CI).
+- Round 80 final checks (this PC, Windows, Python 3.12.9; `verify_all.ps1 -Impl C:\Claude\Projects\apgi-implementation` at 1078826, after D14): SSOT tables current; section index **239 registry locators, 0 problems**; release corpus **20 deposit files, 8 with a v1.2 draft, 0 uncited hits in the drafts, 0 pin problems** (exit 0); extraction **162 verified, 0 failed**; `lake build --wfail`: **Build completed successfully (7248 jobs)**; consistency **3 open (acknowledged), 0 unacknowledged, 0 stale**; pytest with production **434 passed, 1 skipped** (start of round: 409 passed, 1 skipped); test_production_validation.py at 604a3d9 **15 passed, 2 skipped**; make_report: 198 theorems axiom-audited. SSOT PDF rendered from d701dfe0… passes `release_corpus.py --export`; the copy in the ZENODO folder (rendered from a2293b40…, before D15) fails it with "rendered from draft a2293b409e6b…, current pin d701dfe0f8e5…". apgi-implementation `mypy .` clean at the CI pins (also green in its CI).
 - Rating against the SSOT (1–100, nine dimensions): **overall 94 (round 79, as recorded) → 93 (re-rated after this round's audit findings) → 94**. Reasons at the end of this file.
 
 ## Completion against the SSOT (numerator / denominator)
@@ -44,6 +44,7 @@ State as of 2026-11-28 17:00 ET (round 80, closed after the author's approval of
 - **Dynamical Formulation v1.2 draft (F34, fixed; backup .scratch/r80/APGI-Dynamical-Formulation.pre-r80b.md):** Eq. 31 now reads P(B(t) = 1) = 1 − exp(−r_max·Bₜ·dt), Bₜ = σ(γ_sig·Δ(t)); Eq. 32 samples Bernoulli(1 − exp(−r_max·Bₜ·dt)); §19 Table 3 step 15 likewise; "the 17-step canonical pipeline (Mathematical Specification §13)" now reads "the canonical pipeline (Mathematical Specification §13, Table 3; 15-step core, SSOT §10)". Bₜ means the propensity everywhere, as in the SSOT, Math Spec and Notation Appendix. Eq. 38 was left as is: the text already names it the trial-window form. The §19 step order is not changed: aligning it or declaring a variant is the author's choice (update plan §3).
 - **Export check strengthened (F35, fixed):** version and headings alone could not tell two drafts apart after a one-sentence edit such as D14, so the ZENODO PDF would still have passed. `--export` now also requires the statement "SSOT draft sha256 <hash>" equal to the SRC-SSOT-V12D pin; the rendering puts it in the subtitle. New rendering: `Claude outputs/APGI-Single-Source-of-Truth-v1.2-draft-a2293b40.pdf` (53 pages, sha256 8078c246…).
 - **.xlsx scanning:** release_corpus.py now scans the sheet XML and shared strings of an .xlsx, so the Supplementary Materials hit (sheet P2-Parameter-Estimation, retired loop-gain form) is reported by machine.
+- **D15 (author decision, 16:43; backup .scratch/r80/APGI-SSOT.pre-D15.md):** the author's name is spelled "Dimitry Pesochin", as in all 20 v1.1 files and the other v1.2 drafts. SSOT §1 (both copies) now reads "Dimitry Pesochin"; this reverses the spelling part of D1. SRC-SSOT-V12D re-pinned a2293b40… → d701dfe0…. No other repository or draft used "Dmitry". New rendering: `Claude outputs/APGI-Single-Source-of-Truth-v1.2-draft-d701dfe0.pdf` (sha256 0e0fbf7a…). The strengthened export check caught the one-word change in the copied PDF, as intended.
 - `--export` reports a missing file instead of a traceback. Tests: +3 (missing file, .xlsx, the draft-hash cases inside the export test).
 
 ## Findings this round
@@ -53,6 +54,7 @@ State as of 2026-11-28 17:00 ET (round 80, closed after the author's approval of
 - **F32 (fixed):** Notation Appendix v1.2 draft γ_NE default sign.
 - **F33 (fixed):** DOI roles in source-manifest.json.
 - **D14 (applied, author-approved 2026-11-28 16:00):** see above.
+- **D15 (applied, author decision 2026-11-28 16:43):** author name spelled Dimitry Pesochin.
 - **F34 (fixed):** Dynamical Formulation draft used Bₜ for the per-step probability.
 - **F35 (fixed):** the export check could not tell drafts with identical headings apart.
 - Unchanged: F2 → B-13 declared; F3, F7, F8, F10; F23.
@@ -74,17 +76,18 @@ Round 79 (2026-11-28): F26 closed (every SSOT locator resolves; 201 registry and
 
 ### Next step (one at a time)
 
-**Decide the author line**, copy the new SSOT rendering into the deposit folder, then work through `docs/v1.2-update-plan.md` (what each of the 20 deposit files needs for v1.2). Then push apgi-lean (`git -C C:\Claude\Projects\apgi-lake push origin main`) and check its CI.
-
-### Author (Owner: Uxod)
-**Author line.** Every v1.1 file and every v1.2 draft except the SSOT say "Dimitry Pesochin · dimitry@apgiframework.com"; the SSOT (D1) says "Dmitry Pesochin · info@apgiframework.com". Pick one; Claude then applies it to the drafts.
-**SSOT PDF.** `ZENODO\APGI-Single-Source-of-Truth-v1.2.pdf` (14046cf2…) renders draft 5f11f6fd…, before D14, and now fails `--export`. Replace it with the new rendering:
+**Copy the d701dfe0 rendering into the deposit folder** and push apgi-lean:
 
 ```powershell
-Copy-Item "C:\Claude\Projects\apgi-lake\Claude outputs\APGI-Single-Source-of-Truth-v1.2-draft-a2293b40.pdf" C:\Claude\Projects\ZENODO\APGI-Single-Source-of-Truth-v1.2.pdf
+Copy-Item "C:\Claude\Projects\apgi-lake\Claude outputs\APGI-Single-Source-of-Truth-v1.2-draft-d701dfe0.pdf" C:\Claude\Projects\ZENODO\APGI-Single-Source-of-Truth-v1.2.pdf
+git -C C:\Claude\Projects\apgi-lake push origin main
 ```
 
-Re-render after any SSOT edit (pandoc → Edge, with "SSOT draft sha256 <hash>" in the subtitle). If the SSOT is also kept in Google Docs, that copy predates rounds 40–80.
+Then one decision: the author e-mail address (below). After that, `docs/v1.2-update-plan.md` file by file.
+
+### Author (Owner: Uxod)
+**Author e-mail.** Name decided (Dimitry Pesochin, D15). The address still differs: the SSOT gives info@apgiframework.com, every other document dimitry@apgiframework.com. Pick one; Claude applies it to the drafts. (Local git commits in the three repositories are still authored "Dmitry Pesochin <info@apgiframework.com>" by git config; history is not rewritten.)
+**SSOT PDF.** Re-render after any SSOT edit (pandoc → Edge, with "SSOT draft sha256 <hash>" in the subtitle) and check with `release_corpus.py --export`. If the SSOT is also kept in Google Docs, that copy predates rounds 40–80.
 **Dynamical Formulation §19 step order.** Align Table 3 with Math Spec Table 3 / SSOT §10 (Π before the Σ update, reservoir advanced last, add the r(t) step, reference windows exclude εₜ) or declare the 19-step table a variant.
 **F31 / B-16.** Confirm task 22 is satisfied by the v1.1 APGI-Advances (or name the passage to remove); then tasks 23 and 25 at the release.
 **v1.2 documents.** Decide, per deposit file without a v1.2 draft, whether v1.2 carries it forward unchanged (re-versioned) or revises it. Competing-Theories must change: it writes λ_θ twice (KC-LAMBDA-THETA; use γ_θ or η_θ). Then `release_corpus.py --zenodo … --write` shows the release corpus.

@@ -2,8 +2,8 @@
 
 Scope: the apgi-lean repository (Lean 4 proofs, the machine-readable registry, the Python
 reference implementation and its tests) measured against the APGI Single Source of Truth
-(SSOT), framework v1.2, sha256 a2293b40… (round 79's draft with its registry-generated registers
-regenerated and the author-approved wording edit D14). Production code is checked through pinned cross-tests: apgi-implementation at
+(SSOT), framework v1.2, sha256 d701dfe0… (round 79's draft with its registry-generated registers
+regenerated, the author-approved wording edit D14 and the author-name decision D15). Production code is checked through pinned cross-tests: apgi-implementation at
 **7ec6313** (run here at 1078826, which adds only a lint fix) and apgi-validation at 604a3d9. The
 locked OSF pre-registration (v1.1, Amendment 1) is checked through its sha256-pinned PDF. New this
 round: the published v1.1 corpus is checked through the Zenodo deposit manifest
@@ -38,10 +38,10 @@ TC-01 waits on approvals, and TC-21 and TC-26 are partial.
 
 This PC (Windows, Python 3.12.9, numpy 2.1.3, Lean 4.36.0, Mathlib v4.36.0),
 `verification/verify_all.ps1` with apgi-implementation at 1078826, on the final tree:
-- `make_ssot_tables.py`: both SSOT copies current; SRC-SSOT-V12D re-pinned 68697dd1… → 5f11f6fd… → a2293b40… (D14).
+- `make_ssot_tables.py`: both SSOT copies current; SRC-SSOT-V12D re-pinned 68697dd1… → 5f11f6fd… → a2293b40… (D14) → d701dfe0… (D15).
 - `ssot_locators.py --write`: **239 registry locators, 0 problems**.
 - `release_corpus.py --zenodo … --write`: **20 deposit files, 8 with a v1.2 draft; 0 uncited hits in the drafts; 0 pin problems** (exit 0). v1.1 files without a draft: 3 uncited hits (Competing-Theories 2, Supplementary Materials 1).
-- `release_corpus.py --export`: the original deposit-folder SSOT PDF **STALE** (registry 0.3.1; 2 of 105 section titles missing); the first v1.2 rendering (5f11f6fd…) **STALE** after D14 (no draft hash); the rendering of a2293b40… **OK**.
+- `release_corpus.py --export`: the original deposit-folder SSOT PDF **STALE** (registry 0.3.1; 2 of 105 section titles missing); the first v1.2 rendering (5f11f6fd…) **STALE** after D14 (no draft hash); the rendering of a2293b40… **STALE** after D15 ("rendered from draft a2293b409e6b…, current pin d701dfe0f8e5…"); the rendering of d701dfe0… **OK**.
 - Extraction: **162 verified, 0 failed** (start of round: 158).
 - **`lake build --wfail`: Build completed successfully (7248 jobs)**; 198 theorems.
 - `check_consistency.py`: **3 open (acknowledged), 0 unacknowledged, 0 stale**.
@@ -52,7 +52,7 @@ This PC (Windows, Python 3.12.9, numpy 2.1.3, Lean 4.36.0, Mathlib v4.36.0),
 
 - Clean clone after D14: clean clone of b9ef232 (no drafts, no corpus, no deposit folder: the CI path), production at 1078826: `generate_lean.py --check` in sync; consistency 3 open (acknowledged) / 0 / 0; `make_traceability.py --check` in sync; `ssot_locators.py` 239 registry locators, 0 problems; pytest **419 passed, 16 skipped** (435 in all, as locally: 434 + 1). `lake build` not repeated in the clone; the local `--wfail` build covers the same sources, and CI repeats it on push.
 
-CI: all three repositories pushed by the author on 2026-11-28; apgi-lean 265f6ff green (run 46187153676),
+CI: all three repositories pushed by the author on 2026-11-28; apgi-lean 14b8dcb green (run 46192811167),
 apgi-implementation 1078826 green (run 46172623145, mypy gate included).
 
 ## 3. Proof and test coverage
@@ -143,7 +143,7 @@ Reasons for each score are in docs/REMAINING-TASKS.md ("Rating").
 
 ## 8. Genuine blockers
 
-- Author: copy the a2293b40 rendering into the deposit folder; decide the author line; align or declare the Dynamical Formulation §19 step order; work through docs/v1.2-update-plan.md; confirm task 22 against the v1.1 Advances
+- Author: copy the d701dfe0 rendering into the deposit folder; choose the author e-mail (name decided: Dimitry Pesochin, D15); align or declare the Dynamical Formulation §19 step order; work through docs/v1.2-update-plan.md; confirm task 22 against the v1.1 Advances
   (F31); decide carry-forward or revision for the 12 deposit files without a v1.2 draft (Competing-
   Theories must change); file Amendment 2 (B-14); approve records (61a); release steps (B-11, B-16);
   fit r_max when data exist (B-13).
