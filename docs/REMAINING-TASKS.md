@@ -2,11 +2,10 @@
 
 State as of 2026-11-28 14:45 ET (round 80). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, now sha256 5f11f6fd…, pinned as SRC-SSOT-V12D; only its registry-generated registers changed). Registry **spec 0.6.0**, thirteen files, registry hash in Apgi/Spec.lean.
 
-- Repositories, all `main` only:
-  - apgi-lean: round 77 (5802022) is on origin/main, CI green (run 46088485414). Rounds 78, 79 and 80 are local, **not pushed**.
-  - apgi-implementation: pin **7ec6313** (B-13), plus **1078826** (lint only), both local, **not pushed** (origin/main 28de9af).
+- Repositories, all `main` only, **all pushed** (author, 2026-11-28):
+  - apgi-lean: origin/main 265f6ff; CI **green** (run 46187153676; round 79's 6c51961 green in run 46172676921).
+  - apgi-implementation: origin/main **1078826** (B-13 pin 7ec6313 plus the lint fix); CI **green** (run 46172623145), including the mypy gate.
   - apgi-validation: pin 604a3d9, unchanged.
-  - **Push order: apgi-implementation first, then apgi-lean.** The apgi-lean CI checks out 7ec6313, which does not exist on GitHub until apgi-implementation is pushed. Pushing failed again this round: `ssh -T github-apgi` returns `Permission denied (publickey)` from this session's Windows shell, so the push is the author's step.
 - Round 80 checks (this PC, Windows, Python 3.12.9; `verify_all.ps1 -Impl C:\Claude\Projects\apgi-implementation` at 1078826): SSOT tables current; section index **239 registry locators, 0 problems**; release corpus **20 deposit files, 8 with a v1.2 draft, 1 uncited corpus-pattern hit, 0 pin problems**; extraction **162 verified, 0 failed**; `lake build --wfail`: **Build completed successfully (7248 jobs)**; consistency **3 open (acknowledged), 0 unacknowledged, 0 stale**; pytest with production **432 passed, 1 skipped** (start of round: 409 passed, 1 skipped); test_production_validation.py at 604a3d9 **15 passed, 2 skipped**; make_report: 198 theorems axiom-audited. apgi-implementation at 1078826 in a fresh venv at the CI pins (mypy 1.19.0, numpy 1.26.4): `mypy .` **Success: no issues found in 105 source files**.
 - Rating against the SSOT (1–100, nine dimensions): **overall 94 (round 79, as recorded) → 93 (re-rated after this round's audit findings) → 94**. Reasons at the end of this file.
 
@@ -42,7 +41,7 @@ State as of 2026-11-28 14:45 ET (round 80). Measured against **APGI Single Sourc
 
 ## Findings this round
 
-- **F30 (open, author):** stale SSOT PDF in the v1.1 deposit folder; see above. Do not upload it.
+- **F30 (closed by the author):** stale SSOT PDF in the v1.1 deposit folder, replaced by the v1.2 rendering.
 - **F31 (open, author):** task 22 targets a file that is not the v1.1 deposit.
 - **F32 (fixed):** Notation Appendix v1.2 draft γ_NE default sign.
 - **F33 (fixed):** DOI roles in source-manifest.json.
@@ -55,7 +54,7 @@ State as of 2026-11-28 14:45 ET (round 80). Measured against **APGI Single Sourc
 - **Final tree, full routine,** run twice (the second after the crosswalk and B-16 edits); numbers at the top of this file.
 - **Clean clone of dbc3296** (no v1.2 drafts, no corpus, no deposit folder: the CI path), production at 1078826: `generate_lean.py --check` in sync; consistency 3 open (acknowledged) / 0 / 0; `make_traceability.py --check` in sync; `ssot_locators.py` 239 registry locators, 0 problems against the committed index; `release_corpus.py` keeps the committed report; pytest **417 passed, 16 skipped** (433 in all, as locally: 432 + 1; the skips are the draft-, corpus- and validation-dependent checks). `lake build` was not repeated in the clone (it needs the Mathlib build cache); the local `--wfail` build covers the same sources, and CI repeats it.
 - **Defects the tools caught this round:** the release scan found the Notation default sign (F32) and the SSOT's uncited mention; the pin check found SRC-ADVANCES; the export check found F30; a hand check of the DOI roles prompted by the deposit README found F33; the first routine run with release_corpus.py crashed on a cp1252 console when printing a hit (fixed: UTF-8 stdout).
-- **Limits.** The same agent did the work and the audit, on one PC; rounds 78–80 have no CI run; the push needs the author's key; the second reader and the four reviewers are human steps this audit does not replace. The cited-mention rule trusts that a pattern ID near a match means the text forbids the form; a sentence that cites the ID while endorsing the form would pass.
+- **Limits.** The same agent did the work and the audit, on one PC (CI has since run green on 265f6ff); the second reader and the four reviewers are human steps this audit does not replace. The cited-mention rule trusts that a pattern ID near a match means the text forbids the form; a sentence that cites the ID while endorsing the form would pass.
 
 ## Previous rounds
 
@@ -65,15 +64,10 @@ Round 79 (2026-11-28): F26 closed (every SSOT locator resolves; 201 registry and
 
 ### Next step (one at a time)
 
-**Push apgi-implementation, then apgi-lean**, and confirm both CIs are green:
-
-```powershell
-git -C C:\Claude\Projects\apgi-implementation push origin main
-git -C C:\Claude\Projects\apgi-lake push origin main
-```
+**Decide the author line and D14**, then work through `docs/v1.2-update-plan.md` (what each of the 20 deposit files needs for v1.2). Pushes are done and both CIs are green.
 
 ### Author (Owner: Uxod)
-**F30.** Replace or delete `C:\Claude\Projects\ZENODO\APGI-Single-Source-of-Truth.pdf` before any upload; regenerate from the pinned draft at release (the rendering in `Claude outputs/` passes `release_corpus.py --export`). If the SSOT is also kept in Google Docs, that copy predates rounds 40–80 and should be replaced from the Markdown.
+**F30 (done by the author, 2026-11-28).** The stale PDF is replaced by `ZENODO\APGI-Single-Source-of-Truth-v1.2.pdf` (sha256 14046cf2…, the rendering of draft 5f11f6fd…); `release_corpus.py --export` passes. Re-render after any SSOT edit. If the SSOT is also kept in Google Docs, that copy predates rounds 40–80.
 **D14.** Approve or reject the one-line SSOT wording edit above.
 **F31 / B-16.** Confirm task 22 is satisfied by the v1.1 APGI-Advances (or name the passage to remove); then tasks 23 and 25 at the release.
 **v1.2 documents.** Decide, per deposit file without a v1.2 draft, whether v1.2 carries it forward unchanged (re-versioned) or revises it. Competing-Theories must change: it writes λ_θ twice (KC-LAMBDA-THETA; use γ_θ or η_θ). Then `release_corpus.py --zenodo … --write` shows the release corpus.
@@ -87,7 +81,7 @@ git -C C:\Claude\Projects\apgi-lake push origin main
 **TC-26 remainder.** Tables 17 and 19, the H↔Pred crosswalk (p. 148), the admissibility rules and the methods. Table 17 (pp. 59–61, six columns, cells split across lines) and Table 19 need their own page ranges and row splitting; Table 16 showed the glyph map carries over.
 **TC-21 remainder.** Rerun `release_corpus.py` as v1.2 drafts arrive; 0 uncited hits over all 20 deposit files closes it.
 **62b remainder, 70 remainder, 61b, TC-25** as in round 77 (TC-25 belongs to the application layer).
-**After the push:** observe both CIs.
+**Proposed fixes in v1.2 drafts** (docs/v1.2-update-plan.md §3), on approval: Dynamical Formulation Bₜ notation (Eq. 31, §19 step 15) and its §19 step order.
 
 ## Rating (1–100) against the SSOT
 
@@ -98,7 +92,7 @@ Three columns: round 79 as recorded → initial (round 79's tree re-rated with t
 - Implementation 95 → 95 → 95: no production change; the mypy gate is now shown green at the CI pins, which removes an open doubt but changes no code.
 - Proof completeness 89 → 89 → 89: open claims unchanged (CL-7, CL-26, CL-36 unresolved; CL-8, CL-46 assumed).
 - Testing 98 → 98 → 98: 22 new tests, with planted faults for the cited-mention rule, the pin check, the export check and zip members.
-- Reproducibility 94 → 94 → 95: the v1.1 deposit hashes are committed and every published pin is checked against them; mypy reproduced at the CI pins. Rounds 78–80 are not pushed, so their CI is not observed.
+- Reproducibility 94 → 94 → 95: the v1.1 deposit hashes are committed and every published pin is checked against them; mypy reproduced at the CI pins. Rounds 78–80 are pushed and CI is green (run 46187153676).
 - Documentation 96 → 95 → 96: the manifest's DOI roles were swapped (F33) and SRC-ADVANCES did not say it was not the deposit; both fixed, and the release corpus is documented per file.
 - Publication readiness 80 → 78 → 79: a stale SSOT PDF sat in the deposit folder and 12 of 20 deposit files have no v1.2 draft; neither was tracked. Both are now tracked and the export check guards the PDF, but the release is not closer: blockers stay 12 of 18.
 - **Overall 94 → 93 → 94.** A perfect specification score would still not be a claim of scientific truth (SSOT §31); the §32 gate records record decisions, not truth.

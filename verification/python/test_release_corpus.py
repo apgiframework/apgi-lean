@@ -95,3 +95,10 @@ def test_export_check_flags_a_stale_rendering(tmp_path):
     old.write_text("Registry version apgi-lean specification 0.3.1 · " + body.replace("Gate records", ""), encoding="utf-8")
     pr = R.check_export(old, index, spec)
     assert any("0.3.1" in p for p in pr) and any("section titles missing" in p for p in pr)
+
+
+def test_export_of_a_missing_file_fails(tmp_path, monkeypatch, capsys):
+    """A renamed or moved export is reported, not a traceback (seen 2026-11-28 after the v1.2 rename)."""
+    monkeypatch.setattr("sys.argv", ["release_corpus.py", "--export", str(tmp_path / "nope.pdf")])
+    assert R.main() == 1
+    assert "file not found" in capsys.readouterr().out

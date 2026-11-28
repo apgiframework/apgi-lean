@@ -30,8 +30,7 @@ preprint; the framework release is not publication-ready.** Every proof builds w
 are closed. Of the 6 open, 4 wait on the author (B-11, B-13, B-14, B-16) and 2 on external people
 (B-07, B-17). Only 8 of the 20 v1.1 deposit files have a v1.2 draft, one uncited corpus-pattern hit
 remains in the drafts, the SSOT PDF in the deposit folder is stale, TC-25 is not implemented,
-TC-01 waits on approvals, TC-21 and TC-26 are partial, and rounds 78–80 are not pushed, so their CI
-is not observed.
+TC-01 waits on approvals, and TC-21 and TC-26 are partial.
 
 ## 2. Evidence
 
@@ -49,7 +48,8 @@ This PC (Windows, Python 3.12.9, numpy 2.1.3, Lean 4.36.0, Mathlib v4.36.0),
 - apgi-implementation at 1078826 at the CI pins (fresh venv, mypy 1.19.0, numpy 1.26.4): `mypy .` no issues in 105 source files.
 - Clean clone of dbc3296 (no v1.2 drafts, no corpus, no deposit folder: the CI path), production at 1078826: `generate_lean.py --check` in sync; consistency 3 open (acknowledged) / 0 / 0; `make_traceability.py --check` in sync; `ssot_locators.py` 239 registry locators, 0 problems against the committed index; `release_corpus.py` keeps the committed report; pytest **417 passed, 16 skipped** (433 in all, as locally: 432 + 1; the skips are the draft-, corpus- and validation-dependent checks). `lake build` was not repeated in the clone (it needs the Mathlib build cache); the local `--wfail` build covers the same sources, and CI repeats it.
 
-CI: round 77 (5802022) green on GitHub (run 46088485414). Rounds 78–80 not pushed.
+CI: all three repositories pushed by the author on 2026-11-28; apgi-lean 265f6ff green (run 46187153676),
+apgi-implementation 1078826 green (run 46172623145, mypy gate included).
 
 ## 3. Proof and test coverage
 
@@ -116,7 +116,7 @@ The full list is generated in docs/assumption-inventory.md. The main items:
   The first routine run with the new tool crashed on a cp1252 console; fixed.
 - **Clean clone of dbc3296** (no v1.2 drafts, no corpus, no deposit folder: the CI path), production at 1078826: `generate_lean.py --check` in sync; consistency 3 open (acknowledged) / 0 / 0; `make_traceability.py --check` in sync; `ssot_locators.py` 239 registry locators, 0 problems against the committed index; `release_corpus.py` keeps the committed report; pytest **417 passed, 16 skipped** (433 in all, as locally: 432 + 1; the skips are the draft-, corpus- and validation-dependent checks). `lake build` was not repeated in the clone (it needs the Mathlib build cache); the local `--wfail` build covers the same sources, and CI repeats it.
 
-Limits: the same agent did the work and the audit, on one PC; rounds 78–80 have no CI run; the
+Limits: the same agent did the work and the audit, on one PC (CI has since run green); the
 push needs the author's SSH key (`Permission denied (publickey)` again this round); the second
 reader and the four reviewers are human steps this audit does not replace.
 
@@ -137,8 +137,7 @@ Reasons for each score are in docs/REMAINING-TASKS.md ("Rating").
 
 ## 8. Genuine blockers
 
-- Pushes (author's key): apgi-implementation 7ec6313 and 1078826 first, then apgi-lean rounds 78–80.
-- Author: replace the stale SSOT PDF (F30); approve D14; confirm task 22 against the v1.1 Advances
+- Author: approve D14; decide the author line; work through docs/v1.2-update-plan.md; confirm task 22 against the v1.1 Advances
   (F31); decide carry-forward or revision for the 12 deposit files without a v1.2 draft (Competing-
   Theories must change); file Amendment 2 (B-14); approve records (61a); release steps (B-11, B-16);
   fit r_max when data exist (B-13).

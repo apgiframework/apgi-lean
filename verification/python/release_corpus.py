@@ -231,8 +231,10 @@ def render(r: dict) -> str:
 
 
 def main() -> int:
-    if hasattr(sys.stdout, "reconfigure"):   # Windows consoles default to cp1252; hit contexts are Unicode
+    try:   # Windows consoles default to cp1252; hit contexts are Unicode
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError, OSError):
+        pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--zenodo", type=Path)
     ap.add_argument("--export", type=Path, action="append", default=[])
@@ -243,7 +245,7 @@ def main() -> int:
         spec = registry.load("parameters.json")["spec_version"]
         bad = 0
         for f in a.export:
-            pr = check_export(f, index, spec)
+            pr = check_export(f, index, spec) if f.is_file() else ["file not found"]
             print(("STALE " if pr else "OK    ") + str(f))
             for p in pr:
                 print("      " + p)
