@@ -89,8 +89,16 @@ def test_export_check_flags_a_stale_rendering(tmp_path):
     spec = registry.load("parameters.json")["spec_version"]
     body = " ".join(f"{n} {s['title']}" for n, s in index["sections"].items()) + " " + " ".join(index["eq_order"])
     good = tmp_path / "good.md"
-    good.write_text(f"Registry version apgi-lean specification {spec} · " + body, encoding="utf-8")
+    good.write_text(f"SSOT draft sha256 {index['ssot_sha256']} · Registry version apgi-lean specification {spec} · "
+                    + body, encoding="utf-8")
     assert R.check_export(good, index, spec) == []
+    other = tmp_path / "other.md"   # same version and headings, another draft (a sentence edit such as D14)
+    other.write_text(f"SSOT draft sha256 {'0' * 64} · Registry version apgi-lean specification {spec} · " + body,
+                     encoding="utf-8")
+    assert [p for p in R.check_export(other, index, spec) if "rendered from draft" in p]
+    bare = tmp_path / "bare.md"
+    bare.write_text(f"Registry version apgi-lean specification {spec} · " + body, encoding="utf-8")
+    assert [p for p in R.check_export(bare, index, spec) if "cannot tell which draft" in p]
     old = tmp_path / "old.md"   # the 0.3.1 export found in the v1.1 deposit folder on 2026-11-28 (F30)
     old.write_text("Registry version apgi-lean specification 0.3.1 · " + body.replace("Gate records", ""), encoding="utf-8")
     pr = R.check_export(old, index, spec)
@@ -102,3 +110,15 @@ def test_export_of_a_missing_file_fails(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["release_corpus.py", "--export", str(tmp_path / "nope.pdf")])
     assert R.main() == 1
     assert "file not found" in capsys.readouterr().out
+
+
+def test_xlsx_cells_are_scanned(tmp_path):
+    """Supplementary Materials ship as .xlsx; inline and shared strings are scanned (round 80: sheet
+    P2-Parameter-Estimation states the retired loop-gain form)."""
+    import zipfile
+    f = tmp_path / "s.xlsx"
+    with zipfile.ZipFile(f, "w") as z:
+        z.writestr("xl/worksheets/sheet1.xml",
+                   '<c t="inlineStr"><is><t>stability condition (γ_ψ² &lt; 1/(C_down·C_up))</t></is></c>')
+        z.writestr("xl/styles.xml", "<x>λ_θ</x>")   # not a text part
+    assert R.summarise(R.scan_file(f))["uncited_by_pattern"] == {"KC-LOOPGAIN-NO-TAU": 1}

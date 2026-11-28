@@ -13,7 +13,8 @@ working drafts live in docs/apgi-v-1-2/ (git-ignored). This tool reports, per de
   * with --zenodo DIR, the same scan of the v1.1 deposit files (what a v1.2 revision still has to fix).
 
 --export PDF checks a PDF export of the SSOT against the committed section index (ssot-index.json): it must state
-the current registry version and carry every numbered section title and every registered equation ID. A stale
+the current registry version, carry every numbered section title and every registered equation ID, and state
+"SSOT draft sha256 <64 hex>" equal to the SRC-SSOT-V12D pin (render with that line in the title). A stale
 export (an older draft rendered to PDF) fails.
 
   python release_corpus.py                      print the report from the live drafts (exit 1 on a problem)
@@ -40,8 +41,9 @@ REPORT = ROOT / "verification" / "reports" / "v12-release-corpus.json"
 DOC = ROOT / "docs" / "v1.2-release-corpus.md"
 INDEX = ROOT / "verification" / "reports" / "ssot-index.json"
 CITE_WINDOW = 160
-SCANNABLE = {".pdf", ".md", ".txt", ".docx", ".bib", ".zip"}
+SCANNABLE = {".pdf", ".md", ".txt", ".docx", ".bib", ".zip", ".xlsx"}
 ZIP_MEMBERS = {".json", ".md", ".txt"}
+DRAFT_SHA = re.compile(r"ssotdraftsha256([0-9a-f]{64})")   # matched on the flattened text (_flat)
 REG_VERSION = re.compile(r"apgi\s*-?\s*lean\s+specification\s+(\d+\s*\.\s*\d+\s*\.\s*\d+)", re.I)
 
 
@@ -75,6 +77,11 @@ def pages_of(path: Path) -> list[str]:
         with zipfile.ZipFile(path) as z:
             return [z.read(n).decode("utf-8", errors="replace") for n in sorted(z.namelist())
                     if Path(n).suffix.lower() in ZIP_MEMBERS]
+    if path.suffix.lower() == ".xlsx":   # one 'page' per sheet XML plus the shared strings, markup stripped
+        import zipfile
+        with zipfile.ZipFile(path) as z:
+            return [re.sub(r"<[^>]+>", " ", z.read(n).decode("utf-8", errors="replace")) for n in sorted(z.namelist())
+                    if n == "xl/sharedStrings.xml" or (n.startswith("xl/worksheets/") and n.endswith(".xml"))]
     if path.suffix.lower() == ".bib":
         return [path.read_text(encoding="utf-8", errors="replace")]
     return X.read_pages(path)
@@ -132,6 +139,14 @@ def check_export(pdf: Path, index: dict, spec_version: str) -> list[str]:
     found = re.sub(r"\s", "", m.group(1)) if m else None
     if found != spec_version:
         out.append(f"registry version stated {found!r}, current {spec_version!r}")
+    # The rendering must name the draft it was made from (round 80, after D14): version and headings alone
+    # cannot tell two drafts apart when an edit changes a sentence, not a heading.
+    stated = DRAFT_SHA.findall(flat)
+    pin = index["ssot_sha256"]
+    if not stated:
+        out.append("no 'SSOT draft sha256 <hash>' statement: cannot tell which draft was rendered")
+    elif pin not in stated:
+        out.append(f"rendered from draft {stated[0][:12]}…, current pin {pin[:12]}…")
     miss_t = [f"§{n} {s['title']}" for n, s in index["sections"].items() if _flat(s["title"]) not in flat]
     miss_e = [q for q in index["eq_order"] if _flat(q) not in flat]
     if miss_t:

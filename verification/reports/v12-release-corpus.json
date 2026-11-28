@@ -24,22 +24,12 @@
   "drafts_not_in_deposit": [
     {
       "v12_draft": "APGI-Single-Source-of-Truth.md",
-      "v12_sha256": "5f11f6fd750d0b02fb5fd0cb03143b0f0f014aab65cf845d2a8da0170e63eefa",
+      "v12_sha256": "a2293b409e6b5416bcb5f8d7674059278bc756f9229ee14c81c55f161b363796",
       "v12_scan": {
-        "uncited": 1,
-        "cited": 5,
-        "uncited_by_pattern": {
-          "KC-KAPPA-OVERHEAD": 1
-        },
-        "uncited_hits": [
-          {
-            "id": "KC-KAPPA-OVERHEAD",
-            "severity": "P1",
-            "page": 1,
-            "cited": false,
-            "text": "bit, never mol ATP/bit (KC-KAPPA-UNITS). The dimensionless “overhead ≈ 1.7 × 10³” is R_L under a deprecated meaning of κ (task 22). ## ## **"
-          }
-        ]
+        "uncited": 0,
+        "cited": 6,
+        "uncited_by_pattern": {},
+        "uncited_hits": []
       }
     },
     {
@@ -53,7 +43,7 @@
       }
     }
   ],
-  "v12_uncited_hits": 1,
+  "v12_uncited_hits": 0,
   "pin_problems": [],
   "files": [
     {
@@ -87,7 +77,7 @@
         "SRC-DYN"
       ],
       "v12_draft": "APGI-Dynamical-Formulation.md",
-      "v12_sha256": "dc0301b79c647ad1965064a871d41a04d2425affd4afa9c5a75a64fe4429e521",
+      "v12_sha256": "3a2d68505522fcfcf3fbd70a89593b4f01146319f63dbb866d719cbb93198260",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -305,7 +295,13 @@
       "v11_sha256": "e1c117f050e8846853bf3a04075cd9e4b9f3d6f578723879e6cc2b8032a2da7c",
       "pinned_by": [],
       "v12_draft": null,
-      "v11_scan": "not scannable (.xlsx)"
+      "v11_scan": {
+        "uncited": 1,
+        "cited": 0,
+        "uncited_by_pattern": {
+          "KC-LOOPGAIN-NO-TAU": 1
+        }
+      }
     },
     {
       "file": "APGI-References.bib",
