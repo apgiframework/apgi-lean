@@ -8,6 +8,7 @@ function Run($name, $block) { "=== $name ===" | Out-File -Encoding utf8 -Append 
 "START $(Get-Date -Format o) impl=$Impl ($(git -C $Impl rev-parse --short HEAD))" | Out-File -Encoding utf8 $log
 Run "ssot-tables" { python verification\python\make_ssot_tables.py }   # D10: registry-derived SSOT parts; re-pins SRC-SSOT-V12D
 Run "ssot-index" { python verification\python\ssot_locators.py --write }   # F26: section index for CI; fails on any unresolved SSOT locator
+Run "release-corpus" { python verification\python\release_corpus.py --zenodo C:\Claude\Projects\ZENODO --write }   # round 80: v1.1 deposit vs v1.2 drafts, TC-21 scan (exit 1 while uncited hits remain)
 Run "extract" { python verification\python\extract_sources.py --corpus C:\Claude\Projects\Neuro-Brain\Neuro-Input --corpus C:\Claude\Projects\apgi-lake\docs\apgi-v-1-2 --write }
 Run "generate_lean" { python verification\python\generate_lean.py }
 Run "lake" { lake build --wfail }

@@ -111,10 +111,15 @@ def build() -> dict[str, str]:
         L.append("")
         for g in H.get("registers", []):
             T, RS = g["table"], g["rows"]
-            L += [f"## Registered hypotheses ({T['id']}, {T['title']}; TC-26 second slice)", "",
+            kind, part = ("framework-level falsifiers", "third") if T["id"] == "OSF-T16" else ("hypotheses", "second")
+            L += [f"## Registered {kind} ({T['id']}, {T['title']}; TC-26 {part} slice)", "",
                   f"{len(RS)} rows, cells verbatim from {T['source']} pp. {T['first_page']}–{T['last_page']} and "
-                  "verified against the pinned PDF by `extract_sources.py`. Codes are read from the Pred-ID cell only.", ""]
+                  "verified against the pinned PDF by `extract_sources.py`."
+                  + ("" if T["id"] == "OSF-T16" else " Codes are read from the Pred-ID cell only."), ""]
             for r in RS:
+                if "trigger" in r:   # OSF Table 16 (round 80): ID, Source, Trigger
+                    L.append(f"- **{r['falsifier_id']}** ({r['adjudicated_in']}): {r['trigger']}")
+                    continue
                 codes = ", ".join(r["codes"]) or "no Table 15 code"
                 if "falsifier" in r:
                     L.append(f"- **{r['h']}** ({codes}; tier {r['severity_tier']}; {r['evidence_tier']}): "

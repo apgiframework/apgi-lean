@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T12:11:49+00:00",
+  "generated": "2026-11-28T19:24:03+00:00",
   "tool": "extract_sources.py --corpus",
   "source_pins": {
     "SRC-NOTATION": {
@@ -43,7 +43,7 @@
       "file": "APGI-Mathematical-Specifications.md"
     },
     "SRC-SSOT-V12D": {
-      "sha256": "68697dd1090f7c742988571bfa9956abb290f94222e8b8df007b7f1b30af02dc",
+      "sha256": "5f11f6fd750d0b02fb5fd0cb03143b0f0f014aab65cf845d2a8da0170e63eefa",
       "found": true,
       "file": "APGI-Single-Source-of-Truth.md"
     }
@@ -2920,6 +2920,45 @@
             "record_hash": "cb4cb73112f82ead291fd7da634aa8189c8b6d8de92410d8f58ee20d68282593",
             "pages": [
               50
+            ],
+            "detail": null
+          }
+        }
+      },
+      "OSF-T16": {
+        "table": {
+          "id": "OSF-T16",
+          "status": "verified",
+          "problems": [],
+          "rows": 3,
+          "pages": [
+            58,
+            59
+          ]
+        },
+        "rows": {
+          "T16-F1": {
+            "status": "verified",
+            "record_hash": "49d539698ea7ae04d8c7bf9ac580bf1b464a6bd2c5024157677c5d7e2fdd573d",
+            "pages": [
+              58
+            ],
+            "detail": null
+          },
+          "T16-F2": {
+            "status": "verified",
+            "record_hash": "3ebd8bf9b8250ca697b96263b9d9539bb2c610b9f46fc1e4702776eb19588abc",
+            "pages": [
+              58
+            ],
+            "detail": null
+          },
+          "T16-F-res": {
+            "status": "verified",
+            "record_hash": "482f289aa9a222c81927b6afad2726c2762bd45b252c95edff786f204eddff04",
+            "pages": [
+              58,
+              59
             ],
             "detail": null
           }

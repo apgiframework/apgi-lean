@@ -313,7 +313,8 @@
       "closure_evidence": "Tasks 22 (κ overhead), 23 (file names), 44 (θ̃ wording), 25 (re-hash and re-source)",
       "status": "Open (author: next Zenodo release)",
       "artifacts": [
-        "docs/apgi-v-1-2/APGI-Mathematical-Specifications.md §7.7 (task 44)"
+        "docs/apgi-v-1-2/APGI-Mathematical-Specifications.md §7.7 (task 44)",
+        "docs/v1.2-release-corpus.md (round 80, F31: the task-22 sentence, 'Biological overhead ≈ 1.7 × 10³', is in the 23-page v1.0 APGI-Advances that SRC-ADVANCES pins and absent from the v1.1 deposit's APGI-Advances.pdf, sha256 00f6509e…)"
       ],
       "gate": {
         "decision_owner": "Uxod",

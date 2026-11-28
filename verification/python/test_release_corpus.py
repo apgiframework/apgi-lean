@@ -1,0 +1,97 @@
+"""Round 80: the v1.1 -> v1.2 release corpus (release_corpus.py). Deposit inventory, source pins against the
+Zenodo v1.1 manifest, the TC-21 corpus scan of the v1.2 drafts with the cited-mention rule, and the SSOT export
+check that catches a stale PDF rendering of an older draft."""
+from __future__ import annotations
+
+import copy
+import json
+
+import pytest
+
+import registry
+import release_corpus as R
+
+REPORT = json.loads(R.REPORT.read_text(encoding="utf-8"))
+
+
+def test_deposit_manifest_is_the_v11_release():
+    sums = R.deposit()
+    assert len(sums) == 20
+    assert {"APGI-OSF-Preregistration.pdf", "APGI-Notation-Appendix.pdf", "APGI-Protocols-JSON.zip",
+            "README.txt", "CHANGELOG.txt"} <= set(sums)
+    assert "APGI-Single-Source-of-Truth.pdf" not in sums   # the SSOT was never part of the v1.1 deposit
+    assert REPORT["sums_sha256"] == R.sha256(R.SUMS)
+    rel = registry.load("source-manifest.json")["release"]
+    assert rel["sha256sums_sha256"] == R.sha256(R.SUMS)
+    assert (rel["doi"], rel["concept_doi"]) == ("10.5281/zenodo.23551315", "10.5281/zenodo.21632263")   # F33
+
+
+def test_published_source_pins_are_deposit_files():
+    """Runs in CI: every PDF source pin is a v1.1 deposit file or says why not (SRC-ADVANCES pins a v1.0 file)."""
+    assert R.pin_problems(registry.load("source-manifest.json"), R.deposit()) == []
+    by_sha = {v: k for k, v in R.deposit().items()}
+    pins = {s["id"]: by_sha.get(s.get("sha256")) for s in registry.load("source-manifest.json")["sources"]}
+    assert pins["SRC-OSF"] == "APGI-OSF-Preregistration.pdf"
+    assert pins["SRC-NOTATION"] == "APGI-Notation-Appendix.pdf"
+    assert pins["SRC-PRED-REG"] == "APGI-Protocols.pdf"
+
+
+def test_pin_check_catches_an_undeclared_foreign_pin():
+    m = {"sources": [{"id": "SRC-X", "kind": "pdf", "sha256": "0" * 64}]}
+    assert R.pin_problems(m, R.deposit())
+    m["sources"][0]["deposit"] = "v1.0 file"
+    assert R.pin_problems(m, R.deposit()) == []
+    m["sources"][0]["sha256"] = R.deposit()["APGI-Glossary.pdf"]   # a note on a real deposit pin is an error
+    assert R.pin_problems(m, R.deposit())
+
+
+@pytest.mark.parametrize("text, pid, cited", [
+    ("The cusp sign is +θ̃·x (corpus pattern KC-CUSP-SIGN flags −θ·x).", "KC-CUSP-SIGN", True),
+    ("κ is a molecule count per bit, never mol ATP/bit (KC-KAPPA-UNITS)", "KC-KAPPA-UNITS", True),
+    ("The cusp term −θ·x appears here, see KC-KAPPA-UNITS.", "KC-CUSP-SIGN", False),   # another pattern's ID
+    ("−θ·x" + " filler" * 40 + " KC-CUSP-SIGN", "KC-CUSP-SIGN", False),               # ID too far away
+])
+def test_cited_mention_rule(text, pid, cited):
+    import re
+    p = next(q for q in R.X.active_patterns() if q["id"] == pid)
+    m = re.search(p["pattern"], text)
+    assert R.is_cited(text, m.start(), m.end(), pid) is cited
+
+
+def test_uncited_defect_is_reported(tmp_path):
+    f = tmp_path / "draft.md"
+    f.write_text("γ_NE couples NE to the threshold; default > 0. The Landauer value 2.87 × 10⁻²¹ J "
+                 "is flagged by corpus pattern KC-LANDAUER-287.\n", encoding="utf-8")
+    s = R.summarise(R.scan_file(f))
+    assert s["uncited_by_pattern"] == {"KC-GAMMA-NE-SIGN": 1} and s["cited"] == 1
+
+
+def test_report_is_current():
+    if not R.DRAFTS.exists():
+        pytest.skip("v1.2 drafts not present (untracked); the committed report stands")
+    built = R.build(None)
+    committed = copy.deepcopy(REPORT)
+    for row in committed["files"]:       # the v1.1 scan needs the deposit folder; compare the draft side only
+        row.pop("v11_scan", None)
+    assert committed == json.loads(json.dumps(built)), "run release_corpus.py --zenodo DIR --write"
+
+
+def test_report_counts():
+    """Runs in CI: the committed report's own arithmetic."""
+    rows = [r for r in REPORT["files"] if r.get("v12_scan")] + REPORT["drafts_not_in_deposit"]
+    assert REPORT["v12_uncited_hits"] == sum(r["v12_scan"]["uncited"] for r in rows)
+    assert REPORT["with_v12_draft"] == sum(1 for r in REPORT["files"] if r["v12_draft"])
+    assert REPORT["patterns"] == sorted(p["id"] for p in R.X.active_patterns())
+
+
+def test_export_check_flags_a_stale_rendering(tmp_path):
+    index = json.loads(R.INDEX.read_text(encoding="utf-8"))
+    spec = registry.load("parameters.json")["spec_version"]
+    body = " ".join(f"{n} {s['title']}" for n, s in index["sections"].items()) + " " + " ".join(index["eq_order"])
+    good = tmp_path / "good.md"
+    good.write_text(f"Registry version apgi-lean specification {spec} · " + body, encoding="utf-8")
+    assert R.check_export(good, index, spec) == []
+    old = tmp_path / "old.md"   # the 0.3.1 export found in the v1.1 deposit folder on 2026-11-28 (F30)
+    old.write_text("Registry version apgi-lean specification 0.3.1 · " + body.replace("Gate records", ""), encoding="utf-8")
+    pr = R.check_export(old, index, spec)
+    assert any("0.3.1" in p for p in pr) and any("section titles missing" in p for p in pr)

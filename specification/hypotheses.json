@@ -1,6 +1,6 @@
 {
   "schema": "apgi-hypotheses/1",
-  "note": "Master Prediction Register (OSF Table 15) of the locked pre-registration SRC-OSF (v1.1, Amendment 1, osf.io/yk29g), one record per table row, cells verbatim. extract_sources.py --corpus verifies every row cell for cell on its stated page of the sha256-pinned PDF and that the rows reproduce the table with nothing dropped or added (TC-26, first slice). severity_tier and label are read literally from the Severity cell (tier A/B; label Exploratory, CE or Speculative when the cell states one); no other classification is derived. registers holds OSF Tables 12 (falsifiable hypothesis register, H1–H14 without H7 and H10) and 13 (non-falsifiable, conditional or asymmetric commitments: H7, H10, H15), verified the same way (TC-26, second slice); codes are read from the Pred-ID cell only, severity_tier is the first letter of the Severity cell. Not yet registered: Tables 16, 17, 19, the exclusion and data-admissibility rules and the methods.",
+  "note": "Master Prediction Register (OSF Table 15) of the locked pre-registration SRC-OSF (v1.1, Amendment 1, osf.io/yk29g), one record per table row, cells verbatim. extract_sources.py --corpus verifies every row cell for cell on its stated page of the sha256-pinned PDF and that the rows reproduce the table with nothing dropped or added (TC-26, first slice). severity_tier and label are read literally from the Severity cell (tier A/B; label Exploratory, CE or Speculative when the cell states one); no other classification is derived. registers holds OSF Tables 12 (falsifiable hypothesis register, H1–H14 without H7 and H10) and 13 (non-falsifiable, conditional or asymmetric commitments: H7, H10, H15), verified the same way (TC-26, second slice); codes are read from the Pred-ID cell only, severity_tier is the first letter of the Severity cell. registers also holds OSF Table 16 (framework-level falsifiers F1, F2, F_res; TC-26, third slice, round 80; the F_res row is split across pages 58-59 and registered as head and tail cells). Not yet registered: Tables 17, 19, the exclusion and data-admissibility rules and the methods.",
   "table": {
     "id": "OSF-T15",
     "title": "Master Prediction Register",
@@ -1473,6 +1473,104 @@
             {
               "source": "SRC-OSF",
               "page": 50
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        }
+      ]
+    },
+    {
+      "table": {
+        "id": "OSF-T16",
+        "title": "Framework-level falsifiers adjudicated across protocols",
+        "source": "SRC-OSF",
+        "first_page": 58,
+        "last_page": 59,
+        "start_after": "Table 16. Framework-level Falsifiers Adjudicated Across Protocols",
+        "header": "ID Source Trigger",
+        "end_before": "3.6 Falsification criteria by epistemic tier and severity",
+        "text_layer_map": {
+          "E081": "(",
+          "E082": ")",
+          "E083": "[",
+          "E084": "]",
+          "E088": "-",
+          "E089": "–",
+          "E092": ":",
+          "E09D": "+",
+          "E09E": "−",
+          "E0A1": "±"
+        },
+        "text_layer_map_note": "Same private-use assignments as OSF-T12 and OSF-T15 in this pinned SRC-OSF PDF; on pages 58-59 they supply the parentheses of '(model comparison)', '(GNWT-only or Standard PP)', '(ΔBIC = …)', '(substrate model retained)' and '(Table 13 status until then)'. Applied to this source only.",
+        "columns": [
+          "falsifier_id",
+          "adjudicated_in",
+          "trigger"
+        ],
+        "draft": {
+          "file": "docs/apgi-v-1-2/APGI-OSF-Preregistration.md",
+          "table_heading": "**Table 16\\. Framework-level Falsifiers Adjudicated Across Protocols**"
+        }
+      },
+      "rows": [
+        {
+          "id": "T16-F1",
+          "falsifier_id": "F1",
+          "adjudicated_in": "Scenario E aggregation",
+          "trigger": "Two or more primary protocols independently produce Scenario E results.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 58
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T16-F2",
+          "falsifier_id": "F2",
+          "adjudicated_in": "Protocol 2 (model comparison)",
+          "trigger": "The full APGI model achieves no lower BIC than the best alternative architecture (GNWT-only or Standard PP) across all pre-registered Protocol 2 datasets (ΔBIC = BIC_best alternative − BIC_APGI ≤ 0).",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 58
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T16-F-res",
+          "falsifier_id": "F_res",
+          "adjudicated_in": "Reservoir readout",
+          "trigger": "Reservoir weight w_res supported as practically negligible under the registered model-comparison or equivalence criterion in the pre-registered model comparison; reservoir term dropped from the ignition equation (substrate model retained). w_res enters the reservoir-augmented ignition equation of Paper 2, not the four canonical equations of §1.5; F_res is therefore a conditional commitment, adjudicated only after its dataset, model and comparison criterion are registered by amendment (Table 13 status until then).",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 58,
+              "cells": [
+                "F_res",
+                "Reservoir readout",
+                "Reservoir weight w_res supported as practically negligible under the registered model-comparison or equivalence criterion in the pre-registered model comparison; reservoir term dropped from the ignition equation (substrate model retained). w_res enters the reservoir-augmented ignition equation of Paper 2, not the four canonical equations of §1.5; F_res is therefore a conditional commitment,"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 59,
+              "cells": [
+                "",
+                "",
+                "adjudicated only after its dataset, model and comparison criterion are registered by amendment (Table 13 status until then)."
+              ]
             }
           ],
           "verification": "extracted",
