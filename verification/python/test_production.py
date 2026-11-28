@@ -277,7 +277,7 @@ def test_standardization_does_not_share_the_precision_estimator():
 
 @divergence("SSOT-P2")
 def test_precision_uses_variance_before_current_sample():
-    """SSOT §8 step 4: Π(t) = clip(1/(Σ(t) + ε_stab)); ε(t) enters Σ only at step 14."""
+    """SSOT §10 step 4: Π(t) = clip(1/(Σ(t) + ε_stab)); ε(t) enters Σ only at step 14."""
     p = _pipe()
     s2 = p.state.sigma2_e
     r = _step(p, 3.0, 0.0)
@@ -296,7 +296,7 @@ def test_default_accumulator_is_exact_leak():
 
 @divergence("SSOT-P3")
 def test_signal_state_is_signed():
-    """S is signed and never overwritten by a compression (log1p is a read-out only, SSOT §5.5/§6.4):
+    """S is signed and never overwritten by a compression (log1p is a read-out only, SSOT §7.5/§8.4):
     from S = −0.3 with zero error the state stays negative."""
     p = _pipe(beta=0.0, stochastic_ignition=False)
     p.S = -0.3
@@ -359,7 +359,7 @@ def test_gamma_ne_has_no_default_sign():
 
 @divergence("SSOT-P7")
 def test_default_theta0_is_canonical():
-    """SSOT §4.1: θ₀ = 0.35 AU (registry theta_baseline)."""
+    """SSOT §6.1: θ₀ = 0.35 AU (registry theta_baseline)."""
     th0 = float(P["theta_baseline"]["value"])
     assert CFG["theta_base"] == th0 and CFG.get("theta_0", th0) == th0
 
@@ -403,7 +403,7 @@ def test_ema_weights_follow_reference_windows():
 
 @divergence("SSOT-P9")
 def test_default_dopamine_bias_is_zero():
-    """SSOT §4.2: β_DA = 0 by default (registry beta_DA, value verified against SRC-SSOT-V12D; F4)."""
+    """SSOT §6.2: β_DA = 0 by default (registry beta_DA, value verified against SRC-SSOT-V12D; F4)."""
     assert float(P["beta_DA"]["value"]) == 0.0
     assert CFG["beta"] == float(P["beta_DA"]["value"])
 
@@ -460,7 +460,7 @@ def test_production_core_matches_reference_trajectory(over):
 
 
 def test_extensions_are_labelled_legacy():
-    """SSOT §9: an enabled extension runs the v1.1 pipeline and says so (model_form and manifest)."""
+    """SSOT §11: an enabled extension runs the v1.1 pipeline and says so (model_form and manifest)."""
     p = _pipe(use_hierarchical=True)
     assert p.model_form == "legacy_v1_1" and "hierarchical" in p.extensions_active
     assert p.manifest()["model_form"] == "legacy_v1_1"
@@ -603,7 +603,7 @@ def _ks_statistic(a, b) -> float:
 
 def test_production_rng_algorithm_is_pcg64_and_seed_reproducible():
     """TC-19: fixed RNG algorithm (numpy PCG64 via default_rng) and seeds. The same seed
-    reproduces the same event sequence within one platform; SSOT §23 notes that seeds alone
+    reproduces the same event sequence within one platform; SSOT §24 notes that seeds alone
     do not guarantee cross-platform equality, hence the distributional test below."""
     import numpy as np
 
@@ -761,7 +761,7 @@ def _legacy(**over):
 
 @divergence("SSOT-P10")
 def test_hierarchical_precision_ode_is_the_only_precision():
-    """SSOT §8 shortcuts / EQ-PREC-ODE-1: the hierarchical precision ODE and the inverse-variance
+    """SSOT §10.1 shortcuts / EQ-PREC-ODE-1: the hierarchical precision ODE and the inverse-variance
     precision (EQ-PREC-2) are never combined in one simulation. With the ODE on, a change that
     acts only on the inverse-variance chain (g_ACh scales Πᵉ_eff = g_ACh·Πᵉ) must not change S
     while the ODE precisions are unchanged. Before 67a6c3f (SSOT-P10 a) S moved, because
@@ -919,7 +919,7 @@ def test_legacy_neuromodulator_offsets_are_read_out_only(over):
 @divergence("SSOT-P13")
 @pytest.mark.parametrize("gamma_ne", [0.2, -0.3])
 def test_nonzero_gamma_ne_runs_both_ne_pathways(gamma_ne):
-    """SSOT §11 (NE row: 'Both pathways share one clamped g_NE') and EQ-THEFF-1: with γ_NE ≠ 0 the
+    """SSOT §14 (NE row: 'Both pathways share one clamped g_NE') and EQ-THEFF-1: with γ_NE ≠ 0 the
     canonical step applies g_NE to Πⁱ_eff and (1 + γ_NE·g_NE) to θ_eff, so θ_eff and the event
     train match apgi_ref on identical inputs and draws. Before 67a6c3f (SSOT-P13) the production
     default ne_on_threshold = False silently dropped the threshold pathway."""

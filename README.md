@@ -23,6 +23,10 @@ that APGI describes the brain. See `specification/epistemic-claims.json` and
   reference step for step (TC-04), and its clamped-step fraction, operating point and
   stimulus-free event rate are reported (TC-10, TC-14; `verification/reports/production-run-report.json`).
   Known production divergences are strict xfails, so a fix fails CI until it is recorded.
+- **Located:** every SSOT section locator in the registry and in the Lean, Python and CI sources
+  resolves against the numbered SSOT, and anchored locators (an equation's own locator, a
+  requirement's conformance test, the claim register) must cite the section that holds the record
+  (`verification/python/ssot_locators.py`; CI uses the committed `verification/reports/ssot-index.json`).
 - **Registered (OSF):** three tables of the locked pre-registration are in
   `specification/hypotheses.json`, cell for cell: the Master Prediction Register (Table 15), the
   falsifiable hypothesis register (Table 12) and the non-falsifiable, conditional or asymmetric

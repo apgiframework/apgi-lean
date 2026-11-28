@@ -266,32 +266,32 @@ Flagged ⚑: Proposed, Extension, Deprecated, Open or Retired records: the ones 
 - ⚑ `REQ-BRIDGE-T3-T2` The Tier-3 → Tier-2 mapping is unresolved; no AU-to-bit calibration may be presented as…
 - ⚑ `REQ-BRIDGE-KAPPA` κ calibration and retirement rule (OSF Table 13 H7, Table 17); κ has no canonical value.
 - ⚑ `REQ-UNITS` AU is its own dimension; κ is ATP/bit; additive terms are dimensionally compatible.
-- ⚑ `REQ-TC-01` Conformance test TC-01 (SSOT §23).
-- ⚑ `REQ-TC-02` Conformance test TC-02 (SSOT §23).
-- ⚑ `REQ-TC-03` Conformance test TC-03 (SSOT §23).
-- ⚑ `REQ-TC-04` Conformance test TC-04 (SSOT §23).
-- ⚑ `REQ-TC-05` Conformance test TC-05 (SSOT §23).
-- ⚑ `REQ-TC-06` Conformance test TC-06 (SSOT §23).
-- ⚑ `REQ-TC-07` Conformance test TC-07 (SSOT §23).
-- ⚑ `REQ-TC-08` Conformance test TC-08 (SSOT §23).
-- ⚑ `REQ-TC-09` Conformance test TC-09 (SSOT §23).
-- ⚑ `REQ-TC-10` Conformance test TC-10 (SSOT §23).
-- ⚑ `REQ-TC-11` Conformance test TC-11 (SSOT §23).
-- ⚑ `REQ-TC-12` Conformance test TC-12 (SSOT §23).
-- ⚑ `REQ-TC-13` Conformance test TC-13 (SSOT §23).
-- ⚑ `REQ-TC-14` Conformance test TC-14 (SSOT §23).
-- ⚑ `REQ-TC-15` Conformance test TC-15 (SSOT §23).
-- ⚑ `REQ-TC-16` Conformance test TC-16 (SSOT §23).
-- ⚑ `REQ-TC-17` Conformance test TC-17 (SSOT §23).
-- ⚑ `REQ-TC-18` Conformance test TC-18 (SSOT §23).
-- ⚑ `REQ-TC-19` Conformance test TC-19 (SSOT §23).
-- ⚑ `REQ-TC-20` Conformance test TC-20 (SSOT §23).
-- ⚑ `REQ-TC-21` Conformance test TC-21 (SSOT §23).
-- ⚑ `REQ-TC-22` Conformance test TC-22 (SSOT §23).
-- ⚑ `REQ-TC-23` Conformance test TC-23 (SSOT §23).
-- ⚑ `REQ-TC-24` Conformance test TC-24 (SSOT §23).
-- ⚑ `REQ-TC-25` Conformance test TC-25 (SSOT §23).
-- ⚑ `REQ-TC-26` Conformance test TC-26 (SSOT §23).
+- ⚑ `REQ-TC-01` Conformance test TC-01 (SSOT §24).
+- ⚑ `REQ-TC-02` Conformance test TC-02 (SSOT §24).
+- ⚑ `REQ-TC-03` Conformance test TC-03 (SSOT §24).
+- ⚑ `REQ-TC-04` Conformance test TC-04 (SSOT §24).
+- ⚑ `REQ-TC-05` Conformance test TC-05 (SSOT §24).
+- ⚑ `REQ-TC-06` Conformance test TC-06 (SSOT §24).
+- ⚑ `REQ-TC-07` Conformance test TC-07 (SSOT §24).
+- ⚑ `REQ-TC-08` Conformance test TC-08 (SSOT §24).
+- ⚑ `REQ-TC-09` Conformance test TC-09 (SSOT §24).
+- ⚑ `REQ-TC-10` Conformance test TC-10 (SSOT §24).
+- ⚑ `REQ-TC-11` Conformance test TC-11 (SSOT §24).
+- ⚑ `REQ-TC-12` Conformance test TC-12 (SSOT §24).
+- ⚑ `REQ-TC-13` Conformance test TC-13 (SSOT §24).
+- ⚑ `REQ-TC-14` Conformance test TC-14 (SSOT §24).
+- ⚑ `REQ-TC-15` Conformance test TC-15 (SSOT §24).
+- ⚑ `REQ-TC-16` Conformance test TC-16 (SSOT §24).
+- ⚑ `REQ-TC-17` Conformance test TC-17 (SSOT §24).
+- ⚑ `REQ-TC-18` Conformance test TC-18 (SSOT §24).
+- ⚑ `REQ-TC-19` Conformance test TC-19 (SSOT §24).
+- ⚑ `REQ-TC-20` Conformance test TC-20 (SSOT §24).
+- ⚑ `REQ-TC-21` Conformance test TC-21 (SSOT §24).
+- ⚑ `REQ-TC-22` Conformance test TC-22 (SSOT §24).
+- ⚑ `REQ-TC-23` Conformance test TC-23 (SSOT §24).
+- ⚑ `REQ-TC-24` Conformance test TC-24 (SSOT §24).
+- ⚑ `REQ-TC-25` Conformance test TC-25 (SSOT §24).
+- ⚑ `REQ-TC-26` Conformance test TC-26 (SSOT §24).
 
 ## bridges.json (8)
 

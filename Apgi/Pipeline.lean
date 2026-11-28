@@ -4,11 +4,11 @@ public import Apgi.Coverage
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
-# The canonical 15-step pipeline as one step function (SSOT §8, EQ-PIPE-1)
+# The canonical 15-step pipeline as one step function (SSOT §10, EQ-PIPE-1)
 
 `coreStep` (Apgi/Core.lean) covers steps 10–13 and takes S_inst, C and V as inputs.
 This module composes steps 2–15 into one function, `pipeStep`, with the same order as
-SSOT §8 and `apgi_ref.core_step`:
+SSOT §10 and `apgi_ref.core_step`:
 
  2 errors against the previous predictions · 3 standardization against reference
  statistics that exclude ε_t · 4 precision from the separate variance estimate, clamped ·
@@ -28,7 +28,7 @@ What is proved here:
 * estimator separation and ordering (TC-17);
 * read-out non-interference for the whole step (TC-11);
 * the hazard sampler realizes EQ-HAZARD-1 under a uniform draw (`sampler_volume`);
-* the rejected 17-step orders (SSOT §8, "not adopted") are not equivalent to the canonical
+* the rejected 17-step orders (SSOT §10, "not adopted") are not equivalent to the canonical
   order: ignition after accumulation makes the decision depend on the current drive, and
   statistics before standardization shrinks z by (1 − α).
 
@@ -329,7 +329,7 @@ theorem traj_S_le {W : Type*} (R : RefEstimator W) {p : PipeParams} (hp : PipeAd
     unfold leakStep
     nlinarith [hp.lam_mem.1, hp.lam_mem.2]
 
-/-! ## Causal order (SSOT §8) -/
+/-! ## Causal order (SSOT §10) -/
 
 /-- The one-step lag: the propensity and the sampled event at t do not depend on the
     inputs at t (they read S_t, which integrates errors up to t − 1). -/
@@ -442,7 +442,7 @@ theorem pipeLog_ignition_measure {W : Type*} (R : RefEstimator W) (p : PipeParam
   rw [hset]
   exact sampler_volume hq.2
 
-/-! ## The rejected 17-step orders are not equivalent (SSOT §8, "not adopted") -/
+/-! ## The rejected 17-step orders are not equivalent (SSOT §10, "not adopted") -/
 
 /-- The logistic propensity is strictly increasing in S for γ_sig > 0. -/
 theorem ignitionProb_strictMono_S {k θ : ℝ} (hk : 0 < k) :

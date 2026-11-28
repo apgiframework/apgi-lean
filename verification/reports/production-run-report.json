@@ -1,6 +1,6 @@
 {
   "schema": "apgi-production-run-report/1",
-  "purpose": "SSOT §23 TC-10 (clamped-step fraction) and TC-14 (operating point, stimulus-free event rate) for the pinned production core; apgi_ref on identical inputs and draws.",
+  "purpose": "SSOT §24 TC-10 (clamped-step fraction) and TC-14 (operating point, stimulus-free event rate) for the pinned production core; apgi_ref on identical inputs and draws.",
   "production_commit": "7ec63136638d9b8ed04c8e61aa530a38e2e4c490",
   "input": {
     "kind": "stimulus-free N(0,1) per channel",

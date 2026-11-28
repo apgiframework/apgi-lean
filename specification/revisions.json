@@ -1,6 +1,6 @@
 {
   "schema": "apgi-revisions/1",
-  "note": "Scientific revisions R1–R18 of APGI v1.2 (SSOT §21). Amendment-required items stay governed by the registered rule until OSF Amendment 2 is filed.",
+  "note": "Scientific revisions R1–R18 of APGI v1.2 (SSOT §22). Amendment-required items stay governed by the registered rule until OSF Amendment 2 is filed.",
   "revisions": [
     {"id": "R1", "title": "Soft-threshold propensity floor", "type": "Derived; reporting rule", "status": "Adopted", "action": "Operating point open (B-13); TC-14 reported by apgi_ref.operating_point", "test": "test_core.py::test_soft_floor_worked_values"},
     {"id": "R2", "title": "Signal-detection signature of the core", "type": "Reporting rule", "status": "Adopted", "action": "Conformance fixture TC-15", "test": "test_core.py::test_tc15_quantitative_signature"},

@@ -3,9 +3,9 @@ module
 public import Apgi.Pipeline
 
 /-!
-# TC-13: numerical stability of the canonical pipeline (SSOT §23)
+# TC-13: numerical stability of the canonical pipeline (SSOT §24)
 
-SSOT §23 TC-13: "dt obeys EQ-STEP-1; overflow, NaN and division-by-zero have defined
+SSOT §24 TC-13: "dt obeys EQ-STEP-1; overflow, NaN and division-by-zero have defined
 handling; NaN/Inf rejected."
 
 What is proved here, over ℝ:

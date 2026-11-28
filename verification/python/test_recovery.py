@@ -1,4 +1,4 @@
-"""TC-08 parameter recovery and identifiability (SSOT §17, §23).
+"""TC-08 parameter recovery and identifiability (SSOT §17, §24).
 
 Two parts.
 

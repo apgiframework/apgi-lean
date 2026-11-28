@@ -29,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # SSOT §28.3: Python 3.11 is the reference environment and 3.12 MUST also be tested.
+        # SSOT §24.2: Python 3.11 is the reference environment and 3.12 MUST also be tested.
         python: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v7

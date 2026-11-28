@@ -7,7 +7,7 @@ REQS = Q["requirements"]
 
 
 def test_every_conformance_test_has_a_requirement():
-    """Each of TC-01 … TC-26 (SSOT §23) has exactly one requirement record with a status."""
+    """Each of TC-01 … TC-26 (SSOT §24) has exactly one requirement record with a status."""
     tcs = sorted(r["conformance_test"] for r in REQS if r["id"].startswith("REQ-TC-"))
     assert tcs == [f"TC-{n:02d}" for n in range(1, 27)]
     for r in REQS:

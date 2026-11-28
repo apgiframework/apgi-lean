@@ -1,6 +1,6 @@
 {
   "schema": "apgi-bridges/1",
-  "note": "Bridge and measurement assumptions (SSOT §3.1, §14, §15; SSOT §29 lists bridges.json and observables.json as 'to add'). Each record quotes the SSOT; extract_sources.py verifies every quote against the sha256-pinned source, and check_consistency.py fails on a record whose quote was not verified. A bridge is an explicit assumption, never a theorem: 'lean' lists only statements about the bridge's rule or units, never a proof that the bridge holds. A null falsifier carries a reason quoted from, or located in, the SSOT; none is invented here.",
+  "note": "Bridge and measurement assumptions (SSOT §4.1, §15, §16; SSOT §28 lists bridges.json and observables.json as 'to add'). Each record quotes the SSOT; extract_sources.py verifies every quote against the sha256-pinned source, and check_consistency.py fails on a record whose quote was not verified. A bridge is an explicit assumption, never a theorem: 'lean' lists only statements about the bridge's rule or units, never a proof that the bridge holds. A null falsifier carries a reason quoted from, or located in, the SSOT; none is invented here.",
   "statuses": [
     "unresolved",
     "inert",
@@ -20,7 +20,7 @@
       "statement": "Tier-3 surprise (AU) maps to Tier-2 broadcast information (bits).",
       "status": "unresolved",
       "falsifier": null,
-      "falsifier_unresolved_reason": "The SSOT states the mapping is unresolved and registers no falsifier for it (SSOT §3.1).",
+      "falsifier_unresolved_reason": "The SSOT states the mapping is unresolved and registers no falsifier for it (SSOT §4.1).",
       "equations": [],
       "lean": [
         "Apgi.au_quantity_tier3_only",
@@ -107,7 +107,7 @@
       "statement": "R_L compares event energy with the Landauer cost of a justified erasure count.",
       "status": "consistency-check-only",
       "falsifier": null,
-      "falsifier_unresolved_reason": "The SSOT states R_L is never a falsifier (SSOT §14.1).",
+      "falsifier_unresolved_reason": "The SSOT states R_L is never a falsifier (SSOT §15.1).",
       "equations": [
         "EQ-BR-3",
         "EQ-LAND-1"
@@ -138,7 +138,7 @@
       "statement": "Registered dependent variables: Πᵉ claims use d′; threshold claims use criterion c or hit and false-alarm rates jointly (R2).",
       "status": "tested",
       "falsifier": null,
-      "falsifier_unresolved_reason": "A dependent-variable assignment is a measurement rule, not a hypothesis; the SSOT attaches no falsifier to it (SSOT §15.1).",
+      "falsifier_unresolved_reason": "A dependent-variable assignment is a measurement rule, not a hypothesis; the SSOT attaches no falsifier to it (SSOT §16.1).",
       "equations": [
         "EQ-OBS-1",
         "EQ-OBS-2"
@@ -167,7 +167,7 @@
       "limitation": "No direct EEG equivalent",
       "validated": false,
       "falsifier": null,
-      "falsifier_unresolved_reason": "SSOT §15 lists a limitation and no falsifier.",
+      "falsifier_unresolved_reason": "SSOT §16 lists a limitation and no falsifier.",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
@@ -186,7 +186,7 @@
       "limitation": "Conditional on gain, noise and criterion",
       "validated": false,
       "falsifier": null,
-      "falsifier_unresolved_reason": "SSOT §15 lists a limitation and no falsifier.",
+      "falsifier_unresolved_reason": "SSOT §16 lists a limitation and no falsifier.",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
@@ -205,7 +205,7 @@
       "limitation": "Report and access can dissociate",
       "validated": false,
       "falsifier": null,
-      "falsifier_unresolved_reason": "SSOT §15 lists a limitation and no falsifier.",
+      "falsifier_unresolved_reason": "SSOT §16 lists a limitation and no falsifier.",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
@@ -224,7 +224,7 @@
       "limitation": "HEP is not a direct precision meter (P0 gate)",
       "validated": false,
       "falsifier": null,
-      "falsifier_unresolved_reason": "HEP validity depends on the Protocol 0 gate (SSOT §30.2); no falsifier is registered in §15.",
+      "falsifier_unresolved_reason": "HEP validity depends on the Protocol 0 gate (SSOT §30.2); no falsifier is registered in SSOT §16.",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",

@@ -1,6 +1,6 @@
 # Reproducing the APGI verification
 
-This file covers SSOT §28.3 deliverables 2, 9 and 10 for this repository: how to rebuild
+This file covers SSOT §24.2 deliverables 2, 9 and 10 for this repository: how to rebuild
 every proof, rerun every test and check every pin from a clean clone. It does not cover the
 empirical deliverables (recovery data, analysis manifests, consent records), which live with
 the protocols, not here.
@@ -76,7 +76,7 @@ committed extraction report and checks that it matches the current registry by h
 A green run means: every Lean theorem elaborates with only `propext`, `Classical.choice` and
 `Quot.sound`; every registry record is complete, typed and traced; every evidence quote was
 found in its pinned source; and the reference and pinned production code satisfy the same
-statements numerically. It does not mean that APGI describes the brain (SSOT §32).
+statements numerically. It does not mean that APGI describes the brain (SSOT §4.3).
 
 ## 4. Bibliography DOIs (needs the network)
 

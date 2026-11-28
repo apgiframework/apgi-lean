@@ -1,4 +1,4 @@
-"""Write verification/reports/release-manifest.json (SSOT §24 deliverables 2 and 10; B-11).
+"""Write verification/reports/release-manifest.json (SSOT §24.2 deliverables 2 and 10; B-11).
 
 Records the three repositories with their pinned commits and licenses, the text/record license,
 and SHA-256 of every registry file, Lean module and golden-vector file in this repository.

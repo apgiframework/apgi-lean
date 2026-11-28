@@ -3,7 +3,7 @@ module
 public import Apgi.Pilot
 
 /-!
-# Epistemic tiers and bridge rules (SSOT §3, §14; EQ-BR-1, EQ-BR-2)
+# Epistemic tiers and bridge rules (SSOT §4, §15; EQ-BR-1, EQ-BR-2)
 
 Tier currencies are encoded over the base dimensions of `Apgi.Dim` (the same base
 dimensions as specification/units.json). Two kinds of statement are proved:
@@ -14,7 +14,7 @@ dimensions as specification/units.json). Two kinds of statement are proved:
   units.json lists none. This is a statement about the unit algebra; it does not decide
   whether the SSOT's Tier-3 → Tier-2 bridge (surprise in AU → broadcast bits) exists, which
   the SSOT records as unresolved (bridges.json, BR-T3-T2).
-* **The registered κ calibration rule** (OSF Table 13 H7, Table 17; SSOT §14.2) as a decision
+* **The registered κ calibration rule** (OSF Table 13 H7, Table 17; SSOT §15.2) as a decision
   procedure: bridge-consistent, retired, or indeterminate. The rule is proved to need two
   independent wholly-outside intervals for retirement, and to return no verdict without data.
 
@@ -27,7 +27,7 @@ namespace Apgi
 
 /-! ## Tiers -/
 
-/-- The three epistemic tiers of SSOT §3. -/
+/-- The three epistemic tiers of SSOT §4. -/
 inductive Tier where
   | T1 | T2 | T3
   deriving DecidableEq, Repr
@@ -80,7 +80,7 @@ theorem calibration_constant_au {c : Dim} (h : Tier.T2.admits (auDim.mul c)) : c
 theorem kappa_dimension : joulePerBit.mul { energy := -1, atp := 1 } = atpPerBit := by
   simp [Dim.mul, joulePerBit, atpPerBit]
 
-/-! ## The registered κ calibration rule (SSOT §14.2) -/
+/-! ## The registered κ calibration rule (SSOT §15.2) -/
 
 /-- A calibrated 95% interval for κ_syn in ATP/bit, from one independent dataset or paradigm. -/
 structure KappaInterval where

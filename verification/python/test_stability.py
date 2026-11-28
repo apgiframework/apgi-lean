@@ -1,4 +1,4 @@
-"""TC-13 stability (SSOT §23): dt obeys EQ-STEP-1; overflow, NaN and division by zero have
+"""TC-13 stability (SSOT §24): dt obeys EQ-STEP-1; overflow, NaN and division by zero have
 defined handling; NaN/Inf are rejected.
 
 Defined handling in apgi_ref.core_step (production core/ssot_core.py implements the same

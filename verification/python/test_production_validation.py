@@ -52,7 +52,7 @@ def divergence(pv_id):
 
 
 def test_declared_variants_are_labelled():
-    """SSOT §9: a module that is not the minimal core carries its model form, so no result from it can
+    """SSOT §11: a module that is not the minimal core carries its model form, so no result from it can
     pass as a minimal-core prediction (SSOT-V1: apgi_core.model is the energy-form variant)."""
     for d in DIV.values():
         if d["status"] == "declared_variant":
@@ -214,7 +214,7 @@ def test_full_model_signal_matches_reference_until_first_event():
 @divergence("SSOT-V3")
 def test_full_model_matches_reference_trajectory():
     """TC-04 for apgi_core.full_model: S, θ, Bₜ and B(t) equal apgi_ref.core_step within
-    tolerance on 600 seeded steps (the SSOT §8 order, EQ-RESET-1, EQ-ALLO-1)."""
+    tolerance on 600 seeded steps (the SSOT §10 order, EQ-RESET-1, EQ-ALLO-1)."""
     for k, r in enumerate(_full_model_pair()):
         assert r["fm_Bt"] == pytest.approx(r["ref_Bt"], rel=1e-9, abs=1e-12), (k, "B_t")
         assert r["fm_B"] == r["ref_B"], (k, "B")
@@ -245,7 +245,7 @@ def test_full_model_matches_reference_trajectory_allostatic():
 
 @divergence("SSOT-V3")
 def test_full_model_decides_from_existing_signal():
-    """SSOT §8 step 8: Bₜ = σ(γ_sig·[S(t) − θ_eff(t)]) uses the existing S. full_model computes the
+    """SSOT §10 step 8: Bₜ = σ(γ_sig·[S(t) − θ_eff(t)]) uses the existing S. full_model computes the
     propensity from the newly accumulated S(t+1) and the updated θ(t+1)."""
     f = F.APGIFullDynamicModel(seed=1)
     f.state.S, f.state.theta_t = 0.0, f.params.theta_t0

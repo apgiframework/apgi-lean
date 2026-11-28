@@ -198,7 +198,7 @@ def detect(spec_dir: Path | None = None) -> list[dict]:
 
 
 RECORD_STATUSES = {"Canonical v1.1", "Canonical v1.2", "Registered", "Proposed", "Extension", "Open",
-                   "Deprecated", "Retired"}  # SSOT §3, record-status axis
+                   "Deprecated", "Retired"}  # SSOT §4, record-status axis
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 

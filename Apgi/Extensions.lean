@@ -33,7 +33,7 @@ theorem pred_contraction {η p : ℝ} (h0 : 0 < η * p) (h2 : η * p < 2) : |1 -
 
 /-! ## EQ-DA-1: the dopamine bias is non-monotonic in salience -/
 
-/-- For β_DA > 0, |zⁱ + β_DA| > |zⁱ| exactly while zⁱ > −β_DA/2 (SSOT §5.4). -/
+/-- For β_DA > 0, |zⁱ + β_DA| > |zⁱ| exactly while zⁱ > −β_DA/2 (SSOT §7.4). -/
 theorem da_salience_iff {z β : ℝ} (hβ : 0 < β) : |z| < |z + β| ↔ -β / 2 < z := by
   rw [← sq_lt_sq]
   constructor <;> intro h <;> nlinarith

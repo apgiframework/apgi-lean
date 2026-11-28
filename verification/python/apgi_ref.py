@@ -209,7 +209,7 @@ def sigmoid(x: float) -> float:
     return ignition_prob(1.0, x, 0.0)
 
 
-# Canonical defaults of the minimal core (SSOT §4; CFG-CORE). Fitted quantities
+# Canonical defaults of the minimal core (SSOT §6; CFG-CORE). Fitted quantities
 # carry placeholders chosen only so the loop runs; they are not adopted values.
 CORE_DEFAULTS = dict(
     dt=0.01, tau_S=0.3, theta0=0.35, tau_theta=20.0, theta_floor=THETA_FLOOR,
@@ -259,7 +259,7 @@ def require_finite(name: str, x: float) -> float:
 
 
 def core_step(state: dict, x_e: float, x_i: float, p: dict | None = None, u: float = 1.0) -> tuple[dict, dict]:
-    """One timestep of the canonical pipeline, SSOT §13 (Math Spec v1.2 draft §13 Table 3).
+    """One timestep of the canonical pipeline, SSOT §10 (Math Spec v1.2 draft §13 Table 3).
     `u` is the uniform draw for the hazard sampler (u = 1 never ignites). Returns (state', log).
 
     TC-13 defined handling. NaN/Inf inputs raise NonFiniteInputError; a step that would overflow
@@ -560,11 +560,11 @@ def erasure_ratio(E_event: float, N_erase: float, T: float = 310.0) -> float:
 
 
 # ------------------------------------------------ Apgi/Epistemic.lean twins ----
-KAPPA_BAND = (10.0, 1.0e4)  # ATP/bit, registered retirement band for κ_syn (SSOT §14.2)
+KAPPA_BAND = (10.0, 1.0e4)  # ATP/bit, registered retirement band for κ_syn (SSOT §15.2)
 
 
 def kappa_verdict(intervals) -> str:
-    """Registered κ calibration rule (OSF Table 13 H7, Table 17; SSOT §14.2) over 95% intervals
+    """Registered κ calibration rule (OSF Table 13 H7, Table 17; SSOT §15.2) over 95% intervals
     (lo, hi) from independent datasets. Lean: Apgi.kappaRetires, Apgi.kappaConsistent,
     Apgi.kappa_single_never_retires, Apgi.kappa_inert, Apgi.kappa_consistent_not_retires."""
     lo_b, hi_b = KAPPA_BAND

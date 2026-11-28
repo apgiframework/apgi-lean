@@ -15,7 +15,7 @@ def s(x):
     return mp.nstr(x, 30)
 
 
-# ---- 50-digit replica of apgi_ref.core_step (SSOT §8 order), for seeded trajectories ----
+# ---- 50-digit replica of apgi_ref.core_step (SSOT §10 order), for seeded trajectories ----
 TRAJ_BASE = dict(dt="0.01", tau_S="0.3", theta0="0.35", tau_theta="20", eta_theta="0", delta_reset="0",
                  rho_retain="0.3", gamma_sig="5", r_max="100", c1="0", c2="0", v1="0", v2="0", tau_ref="0.3",
                  delta_ref="0", pi_min="0.1", pi_max="10", T_e="5", T_i="10", eps_stab="1e-8")

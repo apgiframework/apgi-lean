@@ -1,6 +1,6 @@
 """TC-10 and TC-14 run report for the pinned production core (task 61b).
 
-SSOT §23 TC-10 requires that "the fraction of clamped steps is reported", and TC-14 that
+SSOT §24 TC-10 requires that "the fraction of clamped steps is reported", and TC-14 that
 γ_sig·θ₀, σ(−γ_sig·θ₀) and the stimulus-free event rate are reported for every configuration.
 apgi_ref.clamp_report does this for the reference. This module does it for the production
 package (apgiframework/apgi-implementation at the commit pinned in known-conflicts.json): it
@@ -28,7 +28,7 @@ from registry import ROOT, load
 REPORT = ROOT / "verification" / "reports" / "production-run-report.json"
 SEED = 20261127          # protocol seed of this report (numpy SeedSequence)
 STEPS = 6000             # 60 s at the production default dt = 0.01 s
-CONFIGS = {              # SSOT §9 reserved configuration names; overrides on production CONFIG
+CONFIGS = {              # SSOT §11.1 reserved configuration names; overrides on production CONFIG
     "CFG-CORE": {},
     "CFG-CORE-R": {"delta_ref": 0.3, "delta": 0.05},
 }
@@ -160,7 +160,7 @@ def build() -> dict:
     xe, xi, us = stimulus_free_inputs()
     return {
         "schema": "apgi-production-run-report/1",
-        "purpose": "SSOT §23 TC-10 (clamped-step fraction) and TC-14 (operating point, stimulus-free "
+        "purpose": "SSOT §24 TC-10 (clamped-step fraction) and TC-14 (operating point, stimulus-free "
                    "event rate) for the pinned production core; apgi_ref on identical inputs and draws.",
         "production_commit": kc["commit"],
         "input": {"kind": "stimulus-free N(0,1) per channel", "seed": SEED, "steps": STEPS,

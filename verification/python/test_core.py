@@ -45,7 +45,7 @@ def test_m0_is_mean_abs_standard_normal():
 
 
 def test_null_operating_point_drive_mean_zero():
-    """TC-07: under stimulus-free Gaussian input and Π_rel = 1 the mean of S_inst is 0 (SSOT §5.5).
+    """TC-07: under stimulus-free Gaussian input and Π_rel = 1 the mean of S_inst is 0 (SSOT §7.5).
     Without the excess correction it would be 2·m₀ ≈ 1.60 AU, above the whole θ₀ band."""
     rng = np.random.default_rng(20202)
     ze, zi = rng.standard_normal(1_000_000), rng.standard_normal(1_000_000)
@@ -120,7 +120,7 @@ def test_step_rule_at_defaults():
 @pytest.mark.parametrize("g, th, floor", [(2.0, 0.85, None), (7.5, 0.85, 0.0017), (2.0, 0.25, 0.378),
                                           (2.0, 0.35, 0.332), (5.0, 0.35, 0.148), (7.5, 0.35, 0.068)])
 def test_soft_floor_worked_values(g, th, floor):
-    """R1 / TC-14 (SSOT §7.3): σ(−γ_sig·θ_eff) at the band corners and at θ₀ = 0.35."""
+    """R1 / TC-14 (SSOT §9.3): σ(−γ_sig·θ_eff) at the band corners and at θ₀ = 0.35."""
     op = R.operating_point(g, th, 100.0)
     if floor is not None:
         assert op["propensity_floor"] == pytest.approx(floor, abs=6e-4)

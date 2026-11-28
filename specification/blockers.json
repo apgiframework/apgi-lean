@@ -177,7 +177,7 @@
       "gate": {
         "decision_owner": "machine check",
         "date": "2026-11-27",
-        "commit": null,
+        "commit": "351cad2",
         "decision": "53 of 53 SSOT equation IDs and every SSOT parameter row registered; no row flagged 'add to registry'",
         "independent_reviewer": null
       },
@@ -358,7 +358,7 @@
       "gate": {
         "decision_owner": "machine check",
         "date": "2026-11-27",
-        "commit": null,
+        "commit": "351cad2",
         "decision": "Naccache et al. (2025) added to APGI-References.bib (with four other works the v1.2 drafts cite); every DOI of the bibliography (504) and of the v1.2 drafts resolves at Crossref or DataCite: 490 verified, 6 accepted with stated reasons, 3 draft-only archive or work-level DOIs",
         "independent_reviewer": null
       },

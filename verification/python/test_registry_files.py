@@ -9,7 +9,7 @@ HERE = Path(__file__).parent
 P = registry.params()
 E = {e["id"] for e in registry.load("equations.json")["equations"]}
 
-# Every equation ID the SSOT v1.2 text defines (SSOT §6–§15).
+# Every equation ID the SSOT v1.2 text defines (SSOT §7–§15).
 SSOT_EQ = """EQ-ERR-1 EQ-PRED-1 EQ-STD-1 EQ-EMA-1 EQ-EMA-2 EQ-PREC-2 EQ-PREC-REL-1 EQ-PREC-ACH-1 EQ-PREC-SM-1
 EQ-SM-1 EQ-DA-1 EQ-NE-1 EQ-DRIVE-1 EQ-EXCESS-1 EQ-LEAK-1 EQ-STEP-1 EQ-ALLO-C1 EQ-ALLO-1 EQ-ALLO-R1 EQ-ANT-1
 EQ-COST-1 EQ-VAL-1 EQ-THEFF-1 EQ-URG-1 EQ-IGN-2 EQ-HAZARD-1 EQ-IGN-1 EQ-FLOOR-1 EQ-RESET-1 EQ-REF-1 EQ-OBS-1

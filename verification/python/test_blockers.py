@@ -41,7 +41,8 @@ def test_closed_blockers_have_evidence_and_a_gate_record():
             assert artifact_exists(a), f"{b['id']}: artifact {a!r} not found"
         g = b["gate"]
         assert g["decision_owner"] and re.fullmatch(r"\d{4}-\d{2}-\d{2}", g["date"] or "") and g["decision"], b["id"]
-        assert g["commit"] is None or re.fullmatch(r"[0-9a-f]{7,40}", g["commit"]), b["id"]
+        # a closed blocker names the commit that closed it (round 79: B-09 and B-18 filled with 351cad2)
+        assert g["commit"] and re.fullmatch(r"[0-9a-f]{7,40}", g["commit"]), b["id"]
 
 
 def test_open_blockers_say_who_owns_the_next_step():
@@ -58,3 +59,19 @@ def test_no_independent_reviewer_is_invented():
 
 def test_closed_count_matches_the_record():
     assert sum(b["status"].startswith("Closed") for b in B) == 12
+
+
+def test_gate_commits_exist_in_history():
+    """Every gate commit is a real commit of this repository (skipped in a shallow CI checkout)."""
+    import subprocess
+    import pytest
+    root = registry.ROOT
+    shallow = subprocess.run(["git", "-C", str(root), "rev-parse", "--is-shallow-repository"],
+                             capture_output=True, text=True)
+    if shallow.returncode != 0 or shallow.stdout.strip() != "false":
+        pytest.skip("not a full git checkout")
+    for b in B:
+        c = b["gate"]["commit"]
+        if c:
+            r = subprocess.run(["git", "-C", str(root), "cat-file", "-e", c + "^{commit}"], capture_output=True)
+            assert r.returncode == 0, f"{b['id']}: gate commit {c} is not in this repository"

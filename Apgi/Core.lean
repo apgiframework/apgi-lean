@@ -7,7 +7,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 /-!
 # APGI minimal core: excess drive, hard-threshold limit, m₀, read-out discipline, cusp folds
 
-Task 55 (SSOT §24 "next targets" and SSOT-R2). Each theorem is linked to an
+Task 55 (SSOT §25.4 "next targets" and SSOT-R2). Each theorem is linked to an
 equation ID in `specification/equations.json` and has a float64 twin in
 `verification/python/test_twins.py`.
 
@@ -159,7 +159,7 @@ theorem ignitionProb_tendsto_zero {S θ : ℝ} (h : S < θ) :
 
 /-! ## Read-out discipline and exactly-once reset (EQ-PIPE-1, EQ-THEFF-1, EQ-RESET-1, EQ-REF-1) -/
 
-/-- Parameters of the deterministic part of one canonical step (SSOT §8 steps 10–13). -/
+/-- Parameters of the deterministic part of one canonical step (SSOT §10 steps 10–13). -/
 structure CoreParams where
   θ₀ : ℝ
   η : ℝ

@@ -7,6 +7,7 @@ $log = "C:\Claude\Projects\apgi-lake\.verify.log"
 function Run($name, $block) { "=== $name ===" | Out-File -Encoding utf8 -Append $log; (& $block 2>&1 | Out-String -Width 300) | Out-File -Encoding utf8 -Append $log; "--- exit $LASTEXITCODE" | Out-File -Encoding utf8 -Append $log }
 "START $(Get-Date -Format o) impl=$Impl ($(git -C $Impl rev-parse --short HEAD))" | Out-File -Encoding utf8 $log
 Run "ssot-tables" { python verification\python\make_ssot_tables.py }   # D10: registry-derived SSOT parts; re-pins SRC-SSOT-V12D
+Run "ssot-index" { python verification\python\ssot_locators.py --write }   # F26: section index for CI; fails on any unresolved SSOT locator
 Run "extract" { python verification\python\extract_sources.py --corpus C:\Claude\Projects\Neuro-Brain\Neuro-Input --corpus C:\Claude\Projects\apgi-lake\docs\apgi-v-1-2 --write }
 Run "generate_lean" { python verification\python\generate_lean.py }
 Run "lake" { lake build --wfail }
@@ -14,6 +15,7 @@ $leanOk = ($LASTEXITCODE -eq 0)
 Run "consistency" { python verification\python\check_consistency.py }
 Run "manifest" { python verification\python\make_release_manifest.py }
 Run "traceability" { python verification\python\make_traceability.py }
+Run "approval-list" { python verification\python\make_approval_list.py }   # 61a review list; test_record_approval_list_is_current needs it (round 79)
 Run "recovery" { python verification\python\make_recovery_report.py }   # TC-08d-g study, about 3 min (task 62b)
 $env:APGI_IMPL_PATH = $Impl
 Run "production-report" { python verification\python\production_report.py }   # TC-10/TC-14 report for the pinned core (task 61b)
