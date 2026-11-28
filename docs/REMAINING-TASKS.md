@@ -1,19 +1,19 @@
 # APGI verification: remaining tasks
 
-State as of 2026-11-28 14:45 ET (round 80). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, now sha256 5f11f6fd…, pinned as SRC-SSOT-V12D; only its registry-generated registers changed). Registry **spec 0.6.0**, thirteen files, registry hash in Apgi/Spec.lean.
+State as of 2026-11-28 17:00 ET (round 80, closed after the author's approval of D14 at 16:00). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, now sha256 a2293b40…, pinned as SRC-SSOT-V12D; D14 applied). Registry **spec 0.6.0**, thirteen files, registry hash in Apgi/Spec.lean.
 
-- Repositories, all `main` only, **all pushed** (author, 2026-11-28):
-  - apgi-lean: origin/main 265f6ff; CI **green** (run 46187153676; round 79's 6c51961 green in run 46172676921).
+- Repositories, all `main` only (pushed by the author on 2026-11-28 up to the commits named):
+  - apgi-lean: origin/main 265f6ff; CI **green** (run 46187153676; round 79's 6c51961 green in run 46172676921). Local, **not pushed**: 12a6279 (update plan), b9ef232 (D14, F34, F35) and the docs commit after it.
   - apgi-implementation: origin/main **1078826** (B-13 pin 7ec6313 plus the lint fix); CI **green** (run 46172623145), including the mypy gate.
   - apgi-validation: pin 604a3d9, unchanged.
-- Round 80 checks (this PC, Windows, Python 3.12.9; `verify_all.ps1 -Impl C:\Claude\Projects\apgi-implementation` at 1078826): SSOT tables current; section index **239 registry locators, 0 problems**; release corpus **20 deposit files, 8 with a v1.2 draft, 1 uncited corpus-pattern hit, 0 pin problems**; extraction **162 verified, 0 failed**; `lake build --wfail`: **Build completed successfully (7248 jobs)**; consistency **3 open (acknowledged), 0 unacknowledged, 0 stale**; pytest with production **432 passed, 1 skipped** (start of round: 409 passed, 1 skipped); test_production_validation.py at 604a3d9 **15 passed, 2 skipped**; make_report: 198 theorems axiom-audited. apgi-implementation at 1078826 in a fresh venv at the CI pins (mypy 1.19.0, numpy 1.26.4): `mypy .` **Success: no issues found in 105 source files**.
+- Round 80 final checks (this PC, Windows, Python 3.12.9; `verify_all.ps1 -Impl C:\Claude\Projects\apgi-implementation` at 1078826, after D14): SSOT tables current; section index **239 registry locators, 0 problems**; release corpus **20 deposit files, 8 with a v1.2 draft, 0 uncited hits in the drafts, 0 pin problems** (exit 0); extraction **162 verified, 0 failed**; `lake build --wfail`: **Build completed successfully (7248 jobs)**; consistency **3 open (acknowledged), 0 unacknowledged, 0 stale**; pytest with production **434 passed, 1 skipped** (start of round: 409 passed, 1 skipped); test_production_validation.py at 604a3d9 **15 passed, 2 skipped**; make_report: 198 theorems axiom-audited. SSOT PDF rendered from a2293b40… passes `release_corpus.py --export`; the earlier rendering in the ZENODO folder fails it (no draft hash; it predates D14). apgi-implementation `mypy .` clean at the CI pins (also green in its CI).
 - Rating against the SSOT (1–100, nine dimensions): **overall 94 (round 79, as recorded) → 93 (re-rated after this round's audit findings) → 94**. Reasons at the end of this file.
 
 ## Completion against the SSOT (numerator / denominator)
 
 - Release blockers closed (SSOT §30.1, generated from specification/blockers.json): **12 of 18** (unchanged). Open: B-07 (external: second reader), B-11 (author: v1.2 tag and Zenodo DOI), B-13 (declared OP-V12; r_max fit pending data), B-14 (author: Amendment 2), B-16 (author: tasks 23 and 25; task 22 see F31), B-17 (external: reviewers).
 - v1.1 → v1.2 documents (new, docs/v1.2-release-corpus.md): **8 of 20** v1.1 deposit files have a v1.2 working draft (Dynamical Formulation, Mathematical Specifications, Notation Appendix, OSF Pre-registration, Papers 1–4); the SSOT and the Specifications draft have no v1.1 deposit file. No draft yet: Advances, Competing-Theories, Figures, Glossary, Protocols, Protocols-JSON, Theoretical-Positioning, Thermodynamic-Grounding, Supplementary-Materials, References.bib, README, CHANGELOG.
-- Corpus-pattern hits in the v1.2 drafts (TC-21 wants 0 in the release corpus): **1 uncited** (KC-KAPPA-OVERHEAD in the SSOT; D14 proposed), 5 cited (the SSOT names the retired form to forbid it). Start of round: 3 uncited by the same rule (two in the Notation Appendix draft, fixed).
+- Corpus-pattern hits in the v1.2 drafts (TC-21 wants 0 in the release corpus): **0 uncited** (after D14), 6 cited (the SSOT names the retired forms to forbid them). Start of round: 3 uncited by the same rule (two in the Notation Appendix draft, F32; one in the SSOT, D14). In the v1.1 files still without a draft: 3 uncited (Competing-Theories 2 × KC-LAMBDA-THETA; Supplementary Materials 1 × KC-LOOPGAIN-NO-TAU).
 - SSOT locators: **239 of 239** registry locators resolve and pass their anchor checks.
 - Conformance tests TC-01…TC-26: **22 pass, 3 partial (TC-01 approvals, TC-21 release corpus, TC-26 Tables 17 and 19), 1 not implemented (TC-25, application layer)** (TC-21 pass → partial: see below).
 - Lean: **198 theorems in 10 modules**, all axiom-pinned; no sorry, admit or axiom declaration. Unchanged (round 80 touched no Lean source).
@@ -23,7 +23,7 @@ State as of 2026-11-28 14:45 ET (round 80). Measured against **APGI Single Sourc
 
 **Release corpus (new).** `verification/python/release_corpus.py` defines the v1.2 release corpus as the v1.1 Zenodo deposit (DOI 10.5281/zenodo.23551315; its SHA256SUMS file committed verbatim as `verification/data/zenodo-v1.1-SHA256SUMS.txt`, 20 files) plus the v1.2 working drafts. Per deposit file it reports the v1.2 draft (if any) and its sha256, the source-manifest record that pins the v1.1 file, and corpus-pattern hits in the draft and, with `--zenodo DIR`, in the v1.1 file. A hit is *cited* when the pattern's own ID is written within 160 characters of the match (the text names the retired form to forbid it); every other hit is a defect. Every PDF source pin must be a deposit file or carry a `deposit` note saying why not. Output: `verification/reports/v12-release-corpus.json`, `docs/v1.2-release-corpus.md`; `verify_all.ps1` runs it after the section index. test_release_corpus.py: 12 tests, including planted faults (another pattern's ID nearby, the ID out of the window, an undeclared foreign pin, a deposit note on a real deposit pin, a defect inside a .zip member).
 
-**SSOT export check (F30).** `release_corpus.py --export FILE.pdf` checks a PDF rendering of the SSOT against the committed section index: it must state the current registry version and carry every numbered section title and every registered equation ID. The `APGI-Single-Source-of-Truth.pdf` found today in `C:\Claude\Projects\ZENODO` (sha256 617384f0…, 60 pages, saved 2026-11-28 12:24) **fails**: it states registry 0.3.1 (current 0.6.0) and lacks §1 Document control and §32 Gate records. A token-level diff against the pinned draft (similarity 0.81) shows an export from before roughly round 40: r_max "100 is a software placeholder", PD-LOOP-GAIN xfailed, 116 pytest, 39 of 39 extractions, open blockers that are now closed, no OP-V12, none of D1–D13. It is not in the v1.1 SHA256SUMS. A fresh rendering of the pinned draft (pandoc → Edge) passes the same check: `Claude outputs/APGI-Single-Source-of-Truth-v1.2-draft-5f11f6fd.pdf` (53 pages, sha256 14046cf2…).
+**SSOT export check (F30).** `release_corpus.py --export FILE.pdf` checks a PDF rendering of the SSOT against the committed section index: it must state the current registry version and carry every numbered section title and every registered equation ID. The `APGI-Single-Source-of-Truth.pdf` found today in `C:\Claude\Projects\ZENODO` (sha256 617384f0…, 60 pages, saved 2026-11-28 12:24) **fails**: it states registry 0.3.1 (current 0.6.0) and lacks §1 Document control and §32 Gate records. A token-level diff against the pinned draft (similarity 0.81) shows an export from before roughly round 40: r_max "100 is a software placeholder", PD-LOOP-GAIN xfailed, 116 pytest, 39 of 39 extractions, open blockers that are now closed, no OP-V12, none of D1–D13. It is not in the v1.1 SHA256SUMS. A fresh rendering of the pinned draft (pandoc → Edge) passes the same check: `Claude outputs/APGI-Single-Source-of-Truth-v1.2-draft-5f11f6fd.pdf` (53 pages, sha256 14046cf2…); superseded after D14 by the a2293b40 rendering below).
 
 **Notation Appendix v1.2 draft (F32, fixed; approved class of draft edit, backup in .scratch/r80).** The γ_NE row said "Sign estimated (default > 0; …)" and "ℝ; default > 0", against SSOT R6 and the v1.2 Math Spec draft (no default sign, prior symmetric about 0). Now "Sign estimated (Mathematical Specification §4.4); no default sign, prior symmetric about 0 (SSOT R6)" and "ℝ; no default sign". One line; the draft is not pinned.
 
@@ -31,7 +31,7 @@ State as of 2026-11-28 14:45 ET (round 80). Measured against **APGI Single Sourc
 
 **Task 22 (F31).** The sentence task 22 removes ("Biological overhead ≈ 1.7 × 10³ … κ = 100 ÷ 0.06", p. 13) is in the v1.0 Advances only. The v1.1 deposit's APGI-Advances.pdf has no match for "overhead" or "1.7 × 10" on any of its 46 pages and no KC-KAPPA-OVERHEAD hit. The B-16 decision text is the author's and is unchanged; the evidence is added to B-16's artifacts. Author: confirm task 22 is satisfied by the v1.1 file.
 
-**TC-21 re-rated pass → partial.** Its earlier "pass" scanned only the folders configured for extraction. Against the release corpus defined above it is partial: 1 uncited hit in the v1.2 drafts (the SSOT sentence "The dimensionless “overhead ≈ 1.7 × 10³” is R_L under a deprecated meaning of κ (task 22)" names no pattern ID), 12 deposit files without a draft, and 2 KC-LAMBDA-THETA hits in the v1.1 Competing-Theories file.
+**TC-21 re-rated pass → partial.** Its earlier "pass" scanned only the folders configured for extraction. Against the release corpus defined above it is partial: at that point 1 uncited hit in the v1.2 drafts (removed by D14, below) (the SSOT sentence "The dimensionless “overhead ≈ 1.7 × 10³” is R_L under a deprecated meaning of κ (task 22)" names no pattern ID), 12 deposit files without a draft, and 2 KC-LAMBDA-THETA hits in the v1.1 Competing-Theories file.
 
 **TC-26, third slice: OSF Table 16 registered.** The framework-level falsifiers F1, F2 and F_res (pp. 58–59 of the pinned SRC-OSF PDF; the F_res row is split by the page break and registered as head and tail cells) are in `hypotheses.json` `registers` as OSF-T16, cells verbatim, with the same private-use glyph map as Tables 12, 13 and 15. Extraction verified all three rows and the table on the first run (162 verified, 0 failed). test_framework_falsifiers.py: 6 tests (locked record, ID cells, split row, F2's ΔBIC ≤ 0 rule, the v1.2 draft's copy, the SSOT §21.2 condensation).
 
@@ -39,20 +39,30 @@ State as of 2026-11-28 14:45 ET (round 80). Measured against **APGI Single Sourc
 
 **Production mypy gate (environment note of round 79, resolved).** In a fresh venv at the CI pins (mypy 1.19.0, numpy 1.26.4, `pip install -e ".[all]"`), `mypy .` at 1078826 reports no issues in 105 files. The round-79 `no-any-return` at engine/latent_state.py:73 came from the local numpy 2 stubs.
 
+**After the author's approval (16:00).**
+- **D14 applied** (backup .scratch/r80/APGI-SSOT.pre-D14.md): SSOT §15.1 now ends the overhead sentence with "(corpus pattern KC-KAPPA-OVERHEAD)" in place of "(task 22)", in both SSOT copies; SRC-SSOT-V12D re-pinned 5f11f6fd… → a2293b40…; source-manifest revision note records D14. The last uncited hit in the drafts is gone.
+- **Dynamical Formulation v1.2 draft (F34, fixed; backup .scratch/r80/APGI-Dynamical-Formulation.pre-r80b.md):** Eq. 31 now reads P(B(t) = 1) = 1 − exp(−r_max·Bₜ·dt), Bₜ = σ(γ_sig·Δ(t)); Eq. 32 samples Bernoulli(1 − exp(−r_max·Bₜ·dt)); §19 Table 3 step 15 likewise; "the 17-step canonical pipeline (Mathematical Specification §13)" now reads "the canonical pipeline (Mathematical Specification §13, Table 3; 15-step core, SSOT §10)". Bₜ means the propensity everywhere, as in the SSOT, Math Spec and Notation Appendix. Eq. 38 was left as is: the text already names it the trial-window form. The §19 step order is not changed: aligning it or declaring a variant is the author's choice (update plan §3).
+- **Export check strengthened (F35, fixed):** version and headings alone could not tell two drafts apart after a one-sentence edit such as D14, so the ZENODO PDF would still have passed. `--export` now also requires the statement "SSOT draft sha256 <hash>" equal to the SRC-SSOT-V12D pin; the rendering puts it in the subtitle. New rendering: `Claude outputs/APGI-Single-Source-of-Truth-v1.2-draft-a2293b40.pdf` (53 pages, sha256 8078c246…).
+- **.xlsx scanning:** release_corpus.py now scans the sheet XML and shared strings of an .xlsx, so the Supplementary Materials hit (sheet P2-Parameter-Estimation, retired loop-gain form) is reported by machine.
+- `--export` reports a missing file instead of a traceback. Tests: +3 (missing file, .xlsx, the draft-hash cases inside the export test).
+
 ## Findings this round
 
 - **F30 (closed by the author):** stale SSOT PDF in the v1.1 deposit folder, replaced by the v1.2 rendering.
 - **F31 (open, author):** task 22 targets a file that is not the v1.1 deposit.
 - **F32 (fixed):** Notation Appendix v1.2 draft γ_NE default sign.
 - **F33 (fixed):** DOI roles in source-manifest.json.
-- **D14 (proposed SSOT edit, needs approval):** in SSOT §15.1 (Definitions), write "(task 22; corpus pattern KC-KAPPA-OVERHEAD)" after "a deprecated meaning of κ", so the mention is cited like its five neighbours. Closes the last uncited hit in the drafts.
+- **D14 (applied, author-approved 2026-11-28 16:00):** see above.
+- **F34 (fixed):** Dynamical Formulation draft used Bₜ for the per-step probability.
+- **F35 (fixed):** the export check could not tell drafts with identical headings apart.
 - Unchanged: F2 → B-13 declared; F3, F7, F8, F10; F23.
 
 ## Independent audit (end to end)
 
 - **Baseline.** verify_all.ps1 on round 79's tip (6c51961) before any change: 409 passed, 1 skipped; validation 15 passed, 2 skipped; build, extraction (158/0), consistency (3/0/0) and locators (236/0) as round 79. Only extraction.json's timestamp changed.
 - **Final tree, full routine,** run twice (the second after the crosswalk and B-16 edits); numbers at the top of this file.
-- **Clean clone of dbc3296** (no v1.2 drafts, no corpus, no deposit folder: the CI path), production at 1078826: `generate_lean.py --check` in sync; consistency 3 open (acknowledged) / 0 / 0; `make_traceability.py --check` in sync; `ssot_locators.py` 239 registry locators, 0 problems against the committed index; `release_corpus.py` keeps the committed report; pytest **417 passed, 16 skipped** (433 in all, as locally: 432 + 1; the skips are the draft-, corpus- and validation-dependent checks). `lake build` was not repeated in the clone (it needs the Mathlib build cache); the local `--wfail` build covers the same sources, and CI repeats it.
+- **Clean clone of dbc3296** (first pass) (no v1.2 drafts, no corpus, no deposit folder: the CI path), production at 1078826: `generate_lean.py --check` in sync; consistency 3 open (acknowledged) / 0 / 0; `make_traceability.py --check` in sync; `ssot_locators.py` 239 registry locators, 0 problems against the committed index; `release_corpus.py` keeps the committed report; pytest **417 passed, 16 skipped** (433 in all, as locally: 432 + 1; the skips are the draft-, corpus- and validation-dependent checks). `lake build` was not repeated in the clone (it needs the Mathlib build cache); the local `--wfail` build covers the same sources, and CI repeats it.
+- **Clean clone after D14:** clean clone of b9ef232 (no drafts, no corpus, no deposit folder: the CI path), production at 1078826: `generate_lean.py --check` in sync; consistency 3 open (acknowledged) / 0 / 0; `make_traceability.py --check` in sync; `ssot_locators.py` 239 registry locators, 0 problems; pytest **419 passed, 16 skipped** (435 in all, as locally: 434 + 1). `lake build` not repeated in the clone; the local `--wfail` build covers the same sources, and CI repeats it on push.
 - **Defects the tools caught this round:** the release scan found the Notation default sign (F32) and the SSOT's uncited mention; the pin check found SRC-ADVANCES; the export check found F30; a hand check of the DOI roles prompted by the deposit README found F33; the first routine run with release_corpus.py crashed on a cp1252 console when printing a hit (fixed: UTF-8 stdout).
 - **Limits.** The same agent did the work and the audit, on one PC (CI has since run green on 265f6ff); the second reader and the four reviewers are human steps this audit does not replace. The cited-mention rule trusts that a pattern ID near a match means the text forbids the form; a sentence that cites the ID while endorsing the form would pass.
 
@@ -64,11 +74,18 @@ Round 79 (2026-11-28): F26 closed (every SSOT locator resolves; 201 registry and
 
 ### Next step (one at a time)
 
-**Decide the author line and D14**, then work through `docs/v1.2-update-plan.md` (what each of the 20 deposit files needs for v1.2). Pushes are done and both CIs are green.
+**Decide the author line**, copy the new SSOT rendering into the deposit folder, then work through `docs/v1.2-update-plan.md` (what each of the 20 deposit files needs for v1.2). Then push apgi-lean (`git -C C:\Claude\Projects\apgi-lake push origin main`) and check its CI.
 
 ### Author (Owner: Uxod)
-**F30 (done by the author, 2026-11-28).** The stale PDF is replaced by `ZENODO\APGI-Single-Source-of-Truth-v1.2.pdf` (sha256 14046cf2…, the rendering of draft 5f11f6fd…); `release_corpus.py --export` passes. Re-render after any SSOT edit. If the SSOT is also kept in Google Docs, that copy predates rounds 40–80.
-**D14.** Approve or reject the one-line SSOT wording edit above.
+**Author line.** Every v1.1 file and every v1.2 draft except the SSOT say "Dimitry Pesochin · dimitry@apgiframework.com"; the SSOT (D1) says "Dmitry Pesochin · info@apgiframework.com". Pick one; Claude then applies it to the drafts.
+**SSOT PDF.** `ZENODO\APGI-Single-Source-of-Truth-v1.2.pdf` (14046cf2…) renders draft 5f11f6fd…, before D14, and now fails `--export`. Replace it with the new rendering:
+
+```powershell
+Copy-Item "C:\Claude\Projects\apgi-lake\Claude outputs\APGI-Single-Source-of-Truth-v1.2-draft-a2293b40.pdf" C:\Claude\Projects\ZENODO\APGI-Single-Source-of-Truth-v1.2.pdf
+```
+
+Re-render after any SSOT edit (pandoc → Edge, with "SSOT draft sha256 <hash>" in the subtitle). If the SSOT is also kept in Google Docs, that copy predates rounds 40–80.
+**Dynamical Formulation §19 step order.** Align Table 3 with Math Spec Table 3 / SSOT §10 (Π before the Σ update, reservoir advanced last, add the r(t) step, reference windows exclude εₜ) or declare the 19-step table a variant.
 **F31 / B-16.** Confirm task 22 is satisfied by the v1.1 APGI-Advances (or name the passage to remove); then tasks 23 and 25 at the release.
 **v1.2 documents.** Decide, per deposit file without a v1.2 draft, whether v1.2 carries it forward unchanged (re-versioned) or revises it. Competing-Theories must change: it writes λ_θ twice (KC-LAMBDA-THETA; use γ_θ or η_θ). Then `release_corpus.py --zenodo … --write` shows the release corpus.
 **B-14.** Set the four open values in the Amendment 2 draft, confirm no Protocol 0, 1 or 4 data exist, and file on OSF; then give Claude the DOI and date.
@@ -81,7 +98,6 @@ Round 79 (2026-11-28): F26 closed (every SSOT locator resolves; 201 registry and
 **TC-26 remainder.** Tables 17 and 19, the H↔Pred crosswalk (p. 148), the admissibility rules and the methods. Table 17 (pp. 59–61, six columns, cells split across lines) and Table 19 need their own page ranges and row splitting; Table 16 showed the glyph map carries over.
 **TC-21 remainder.** Rerun `release_corpus.py` as v1.2 drafts arrive; 0 uncited hits over all 20 deposit files closes it.
 **62b remainder, 70 remainder, 61b, TC-25** as in round 77 (TC-25 belongs to the application layer).
-**Proposed fixes in v1.2 drafts** (docs/v1.2-update-plan.md §3), on approval: Dynamical Formulation Bₜ notation (Eq. 31, §19 step 15) and its §19 step order.
 
 ## Rating (1–100) against the SSOT
 
@@ -94,7 +110,7 @@ Three columns: round 79 as recorded → initial (round 79's tree re-rated with t
 - Testing 98 → 98 → 98: 22 new tests, with planted faults for the cited-mention rule, the pin check, the export check and zip members.
 - Reproducibility 94 → 94 → 95: the v1.1 deposit hashes are committed and every published pin is checked against them; mypy reproduced at the CI pins. Rounds 78–80 are pushed and CI is green (run 46187153676).
 - Documentation 96 → 95 → 96: the manifest's DOI roles were swapped (F33) and SRC-ADVANCES did not say it was not the deposit; both fixed, and the release corpus is documented per file.
-- Publication readiness 80 → 78 → 79: a stale SSOT PDF sat in the deposit folder and 12 of 20 deposit files have no v1.2 draft; neither was tracked. Both are now tracked and the export check guards the PDF, but the release is not closer: blockers stay 12 of 18.
+- Publication readiness 80 → 78 → 80: a stale SSOT PDF sat in the deposit folder and 12 of 20 deposit files have no v1.2 draft; neither was tracked. Now both are tracked, the v1.2 drafts scan with 0 uncited hits, the export check names the exact draft, and one notation conflict in a draft is fixed. Blockers stay 12 of 18.
 - **Overall 94 → 93 → 94.** A perfect specification score would still not be a claim of scientific truth (SSOT §31); the §32 gate records record decisions, not truth.
 
 ---

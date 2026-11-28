@@ -2,8 +2,8 @@
 
 Scope: the apgi-lean repository (Lean 4 proofs, the machine-readable registry, the Python
 reference implementation and its tests) measured against the APGI Single Source of Truth
-(SSOT), framework v1.2, sha256 5f11f6fd… (round 79's draft with its registry-generated registers
-regenerated). Production code is checked through pinned cross-tests: apgi-implementation at
+(SSOT), framework v1.2, sha256 a2293b40… (round 79's draft with its registry-generated registers
+regenerated and the author-approved wording edit D14). Production code is checked through pinned cross-tests: apgi-implementation at
 **7ec6313** (run here at 1078826, which adds only a lint fix) and apgi-validation at 604a3d9. The
 locked OSF pre-registration (v1.1, Amendment 1) is checked through its sha256-pinned PDF. New this
 round: the published v1.1 corpus is checked through the Zenodo deposit manifest
@@ -13,8 +13,10 @@ Round 80 delta (details in docs/REMAINING-TASKS.md): the v1.1 → v1.2 release c
 scanned (release_corpus.py, docs/v1.2-release-corpus.md); a stale SSOT PDF (registry 0.3.1) in the
 deposit folder is detected and a fresh rendering of the pinned draft passes the same check (F30);
 OSF Table 16 is registered and verified (TC-26, third slice); the 17-row execution table of the
-Math Spec and the 15-step SSOT pipeline are mapped and checked; one v1.2 draft defect (F32) and
-one registry defect (F33) are fixed; TC-21 is re-rated pass → partial. No theorem, equation value
+Math Spec and the 15-step SSOT pipeline are mapped and checked; two v1.2 draft defects (F32 Notation,
+F34 Dynamical Formulation Bₜ) and one registry defect (F33) are fixed; D14 is applied, so the v1.2
+drafts scan with 0 uncited hits; the export check now names the exact draft (F35); TC-21 is re-rated
+pass → partial. No theorem, equation value
 or parameter value changed.
 
 A Lean proof establishes a consequence of a definition. It is never evidence that APGI
@@ -28,25 +30,27 @@ below has a numerator and a denominator. The previous round's report is in git h
 preprint; the framework release is not publication-ready.** Every proof builds with
 `lake build --wfail` and every theorem's axioms are pinned. 12 of the 18 SSOT release blockers
 are closed. Of the 6 open, 4 wait on the author (B-11, B-13, B-14, B-16) and 2 on external people
-(B-07, B-17). Only 8 of the 20 v1.1 deposit files have a v1.2 draft, one uncited corpus-pattern hit
-remains in the drafts, the SSOT PDF in the deposit folder is stale, TC-25 is not implemented,
+(B-07, B-17). Only 8 of the 20 v1.1 deposit files have a v1.2 draft, two v1.1 files without a draft carry
+uncited hits (Competing-Theories, Supplementary Materials), the SSOT PDF in the deposit folder predates D14, TC-25 is not implemented,
 TC-01 waits on approvals, and TC-21 and TC-26 are partial.
 
 ## 2. Evidence
 
 This PC (Windows, Python 3.12.9, numpy 2.1.3, Lean 4.36.0, Mathlib v4.36.0),
 `verification/verify_all.ps1` with apgi-implementation at 1078826, on the final tree:
-- `make_ssot_tables.py`: both SSOT copies current; SRC-SSOT-V12D re-pinned 68697dd1… → 5f11f6fd….
+- `make_ssot_tables.py`: both SSOT copies current; SRC-SSOT-V12D re-pinned 68697dd1… → 5f11f6fd… → a2293b40… (D14).
 - `ssot_locators.py --write`: **239 registry locators, 0 problems**.
-- `release_corpus.py --zenodo … --write`: **20 deposit files, 8 with a v1.2 draft; 1 uncited hit; 0 pin problems** (exit 1 by design while the hit remains).
-- `release_corpus.py --export`: the deposit folder's SSOT PDF **STALE** (registry 0.3.1; 2 of 105 section titles missing); the fresh rendering **OK**.
+- `release_corpus.py --zenodo … --write`: **20 deposit files, 8 with a v1.2 draft; 0 uncited hits in the drafts; 0 pin problems** (exit 0). v1.1 files without a draft: 3 uncited hits (Competing-Theories 2, Supplementary Materials 1).
+- `release_corpus.py --export`: the original deposit-folder SSOT PDF **STALE** (registry 0.3.1; 2 of 105 section titles missing); the first v1.2 rendering (5f11f6fd…) **STALE** after D14 (no draft hash); the rendering of a2293b40… **OK**.
 - Extraction: **162 verified, 0 failed** (start of round: 158).
 - **`lake build --wfail`: Build completed successfully (7248 jobs)**; 198 theorems.
 - `check_consistency.py`: **3 open (acknowledged), 0 unacknowledged, 0 stale**.
-- apgi-lean pytest with production: **432 passed, 1 skipped** (start of round: 409 passed, 1 skipped).
+- apgi-lean pytest with production: **434 passed, 1 skipped** (start of round: 409 passed, 1 skipped).
 - test_production_validation.py at 604a3d9: **15 passed, 2 skipped**.
 - apgi-implementation at 1078826 at the CI pins (fresh venv, mypy 1.19.0, numpy 1.26.4): `mypy .` no issues in 105 source files.
-- Clean clone of dbc3296 (no v1.2 drafts, no corpus, no deposit folder: the CI path), production at 1078826: `generate_lean.py --check` in sync; consistency 3 open (acknowledged) / 0 / 0; `make_traceability.py --check` in sync; `ssot_locators.py` 239 registry locators, 0 problems against the committed index; `release_corpus.py` keeps the committed report; pytest **417 passed, 16 skipped** (433 in all, as locally: 432 + 1; the skips are the draft-, corpus- and validation-dependent checks). `lake build` was not repeated in the clone (it needs the Mathlib build cache); the local `--wfail` build covers the same sources, and CI repeats it.
+- First clean clone, dbc3296 (no v1.2 drafts, no corpus, no deposit folder: the CI path), production at 1078826: `generate_lean.py --check` in sync; consistency 3 open (acknowledged) / 0 / 0; `make_traceability.py --check` in sync; `ssot_locators.py` 239 registry locators, 0 problems against the committed index; `release_corpus.py` keeps the committed report; pytest **417 passed, 16 skipped** (433 in all, as locally: 432 + 1; the skips are the draft-, corpus- and validation-dependent checks). `lake build` was not repeated in the clone (it needs the Mathlib build cache); the local `--wfail` build covers the same sources, and CI repeats it.
+
+- Clean clone after D14: clean clone of b9ef232 (no drafts, no corpus, no deposit folder: the CI path), production at 1078826: `generate_lean.py --check` in sync; consistency 3 open (acknowledged) / 0 / 0; `make_traceability.py --check` in sync; `ssot_locators.py` 239 registry locators, 0 problems; pytest **419 passed, 16 skipped** (435 in all, as locally: 434 + 1). `lake build` not repeated in the clone; the local `--wfail` build covers the same sources, and CI repeats it on push.
 
 CI: all three repositories pushed by the author on 2026-11-28; apgi-lean 265f6ff green (run 46187153676),
 apgi-implementation 1078826 green (run 46172623145, mypy gate included).
@@ -80,7 +84,9 @@ apgi-implementation 1078826 green (run 46172623145, mypy gate included).
    so "17 steps" (Math Spec Table 3 with its two optional steps) and "15 steps" (SSOT §10) name
    the same causal order; the proposed-SSOT 17-step order stays rejected.
 6. **The production type-check passes at its pins.** The round-79 mypy report was a numpy 2 stub
-   artifact.
+   artifact; production CI is green at 1078826.
+7. **The v1.2 drafts scan clean.** After D14 and the F32 and F34 fixes, no corpus pattern fires
+   uncited in any draft, and Bₜ means the propensity in every draft.
 
 ## 5. What is conditional, assumed or open
 
@@ -89,11 +95,11 @@ The full list is generated in docs/assumption-inventory.md. The main items:
 - Tables 12, 13, 15 and 16 are registered. Tables 17 and 19, the H↔Pred crosswalk (p. 148), the
   exclusion and data-admissibility rules and the methods are not, and no analysis code is
   compared against the record (TC-26 remainder, application layer).
-- TC-21 is partial: 12 of 20 deposit files lack a v1.2 draft, the SSOT draft carries one uncited
-  hit (D14 proposed), and the v1.1 Competing-Theories file writes λ_θ twice.
+- TC-21 is partial: 12 of 20 deposit files lack a v1.2 draft; the v1.1 Competing-Theories file
+  writes λ_θ twice and the Supplementary Materials state the retired loop-gain form.
 - The cited-mention rule accepts any match within 160 characters of its own pattern ID; a text
   that cites the ID while endorsing the form would pass. The scan covers PDF, Markdown, text,
-  .docx, .bib and the text members of a .zip; the .xlsx is not scanned.
+  .docx, .bib, the text members of a .zip and the sheet text of an .xlsx.
 - The locked record contradicts itself on three severity tiers (1.F; 3.C and 3.D under H5);
   decided by the author, open until OSF Amendment 2 is filed.
 - OP-V12 is a declared design operating point; r_max is not fitted (B-13).
@@ -130,14 +136,14 @@ reader and the four reviewers are human steps this audit does not replace.
 - Testing 98 → 98 → 98
 - Reproducibility 94 → 94 → 95
 - Documentation 96 → 95 → 96
-- Publication readiness 80 → 78 → 79
+- Publication readiness 80 → 78 → 80
 - **Overall 94 → 93 → 94**
 
 Reasons for each score are in docs/REMAINING-TASKS.md ("Rating").
 
 ## 8. Genuine blockers
 
-- Author: approve D14; decide the author line; work through docs/v1.2-update-plan.md; confirm task 22 against the v1.1 Advances
+- Author: copy the a2293b40 rendering into the deposit folder; decide the author line; align or declare the Dynamical Formulation §19 step order; work through docs/v1.2-update-plan.md; confirm task 22 against the v1.1 Advances
   (F31); decide carry-forward or revision for the 12 deposit files without a v1.2 draft (Competing-
   Theories must change); file Amendment 2 (B-14); approve records (61a); release steps (B-11, B-16);
   fit r_max when data exist (B-13).
