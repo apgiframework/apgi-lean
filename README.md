@@ -27,14 +27,14 @@ that APGI describes the brain. See `specification/epistemic-claims.json` and
   resolves against the numbered SSOT, and anchored locators (an equation's own locator, a
   requirement's conformance test, the claim register) must cite the section that holds the record
   (`verification/python/ssot_locators.py`; CI uses the committed `verification/reports/ssot-index.json`).
-- **Registered (OSF):** five tables of the locked pre-registration are in
+- **Registered (OSF):** six tables of the locked pre-registration are in
   `specification/hypotheses.json`, cell for cell: the Master Prediction Register (Table 15), the
   falsifiable hypothesis register (Table 12), the non-falsifiable, conditional or asymmetric
-  commitments (Table 13) the framework-level falsifiers F1, F2 and F_res (Table 16) and the falsification criteria by epistemic tier and severity (Table 17). Source extraction checks every row against the sha256-pinned PDF and
+  commitments (Table 13) the framework-level falsifiers F1, F2 and F_res (Table 16) the falsification criteria by epistemic tier and severity (Table 17) and the prediction protocols, Pred 0.A to 7.G (Table 19). Source extraction checks every row against the sha256-pinned PDF and
   that the rows reproduce each table with nothing dropped or added; a cross-table check finds
   where the record disagrees with itself (two open tier conflicts, KC-OSF-TIER-1F and
-  KC-OSF-TIER-H5; Table 17 against Table 15 adds F38). TC-26 is partial: Table 19 and the admissibility
-  rules are not yet registered.
+  KC-OSF-TIER-H5; Table 17 against Table 15 adds F38; Table 19 against Table 15 adds F39). TC-26 is partial: the H↔Pred
+  crosswalk (Appendix E) and the admissibility rules are not yet registered.
 - **Release corpus (v1.1 → v1.2):** the v1.1 Zenodo deposit manifest is committed
   (`verification/data/zenodo-v1.1-SHA256SUMS.txt`); `verification/python/release_corpus.py` matches
   each deposit file to its v1.2 draft and source pin, scans both for the corpus defect patterns
