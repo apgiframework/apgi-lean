@@ -4,7 +4,8 @@ The published v1.1 corpus is the Zenodo deposit 10.5281/zenodo.23551315, whose f
 committed verbatim in verification/data/zenodo-v1.1-SHA256SUMS.txt (public; OpenTimestamped on Zenodo). The v1.2
 working drafts live in docs/apgi-v-1-2/ (git-ignored). This tool reports, per deposit file:
 
-  * whether a v1.2 working draft exists (same base name, .md), and its sha256;
+  * whether a v1.2 working draft exists (same base name, .md; for a deposit file that is not a PDF, the same
+    file name is also accepted, e.g. an edited .xlsx, round 81), and its sha256;
   * which source-manifest record pins the v1.1 file (a published-source pin that is not a deposit file must say
     so in its 'deposit' field);
   * corpus-pattern hits (known-conflicts.json) in the v1.2 draft, split into uncited hits (defects: TC-21 wants
@@ -157,6 +158,17 @@ def check_export(pdf: Path, index: dict, spec_version: str) -> list[str]:
 
 
 # ------------------------------------------------------------------- report --
+def draft_for(name: str) -> Path:
+    """The v1.2 working draft of deposit file `name`: <stem>.md, or (round 81) a file of the deposit's own name
+    when the deposit file is not a PDF and has no .md draft (the Supplementary Materials ship as .xlsx). A PDF
+    never stands in as a draft: the drafts are the editable sources, the PDFs are their renderings."""
+    md = DRAFTS / f"{Path(name).stem}.md"
+    same = DRAFTS / name
+    if not md.exists() and Path(name).suffix.lower() not in (".pdf", ".md") and same.exists():
+        return same
+    return md
+
+
 def build(zenodo: Path | None) -> dict:
     sums = deposit()
     manifest = registry.load("source-manifest.json")
@@ -164,7 +176,7 @@ def build(zenodo: Path | None) -> dict:
     for name, sha in sums.items():
         stem, suf = Path(name).stem, Path(name).suffix.lower()
         row = {"file": name, "v11_sha256": sha, "pinned_by": pinned_by(manifest, sha)}
-        draft = DRAFTS / f"{stem}.md"
+        draft = draft_for(name)
         row["v12_draft"] = draft.name if draft.exists() else None
         if draft.exists():
             row["v12_sha256"] = sha256(draft)

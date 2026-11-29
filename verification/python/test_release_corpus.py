@@ -122,3 +122,16 @@ def test_xlsx_cells_are_scanned(tmp_path):
                    '<c t="inlineStr"><is><t>stability condition (γ_ψ² &lt; 1/(C_down·C_up))</t></is></c>')
         z.writestr("xl/styles.xml", "<x>λ_θ</x>")   # not a text part
     assert R.summarise(R.scan_file(f))["uncited_by_pattern"] == {"KC-LOOPGAIN-NO-TAU": 1}
+
+
+def test_same_format_draft_of_a_non_pdf_deposit_file(tmp_path, monkeypatch):
+    """Round 81: an edited .xlsx counts as the v1.2 draft of the .xlsx deposit file; a PDF never does, and a .md
+    draft takes precedence."""
+    monkeypatch.setattr(R, "DRAFTS", tmp_path)
+    assert R.draft_for("APGI-Supplementary-Materials.xlsx").name == "APGI-Supplementary-Materials.md"
+    (tmp_path / "APGI-Supplementary-Materials.xlsx").write_bytes(b"x")
+    assert R.draft_for("APGI-Supplementary-Materials.xlsx").name == "APGI-Supplementary-Materials.xlsx"
+    (tmp_path / "APGI-Supplementary-Materials.md").write_text("x", encoding="utf-8")
+    assert R.draft_for("APGI-Supplementary-Materials.xlsx").suffix == ".md"
+    (tmp_path / "APGI-Glossary.pdf").write_bytes(b"%PDF")
+    assert not R.draft_for("APGI-Glossary.pdf").exists()
