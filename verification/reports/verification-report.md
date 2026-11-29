@@ -1,6 +1,6 @@
 # APGI Verification Report
 
-- Generated: 2026-11-29T05:56:33+00:00
+- Generated: 2026-11-29T06:22:24+00:00
 - Spec version: 0.6.0 · registry hash `7aa7788326fed81f…`
 - Lean build (`lake build --wfail`): **passed**
 - Python test functions: **367 passed, 0 failed** of 368 (parametrised cases collapsed)

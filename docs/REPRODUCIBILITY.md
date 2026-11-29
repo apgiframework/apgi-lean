@@ -18,6 +18,10 @@ the protocols, not here.
   `structlog`, `pydantic` and `scipy` (see the CI workflow).
 - Production repositories, checked out at the commits recorded in
   `specification/known-conflicts.json` (`production.commit`, `production_secondary.commit`).
+- Memory: on a 7.5 GB Windows PC the parallel `lake build` can fail with "failed to read file …
+  .olean" (no elaboration error) when several Mathlib-heavy modules compile at once. Build one
+  module at a time (`lake build --wfail Apgi.Dynamics`, …, then `lake build --wfail`);
+  `verification/verify_all.ps1` does this automatically (round 83).
 
 ## 2. From a clean clone
 
@@ -61,7 +65,7 @@ The v1.1 PDFs and the v1.2 drafts are not in this public repository. `source-man
 pins each by sha256; `extract_sources.py --corpus DIR --write` locates the files by hash and
 re-verifies every evidence quote of `parameters.json` and `bridges.json` and every row of
 the registered tables (`hypotheses.json`: OSF Table 15, pp. 53–58, Tables 12 and 13,
-pp. 43–50, Table 16, pp. 58–59, Table 17, pp. 59–64, and Table 19, pp. 72–84, of the locked pre-registration), writing `verification/reports/extraction.json`. The
+pp. 43–50, Table 16, pp. 58–59, Table 17, pp. 59–64, Table 19, pp. 72–84, and the Appendix E concordance, pp. 147–148, of the locked pre-registration), writing `verification/reports/extraction.json`. The
 locked PDF's table font emits private-use code points for some punctuation; the glyph map that
 undoes this is stored with each table record and applied to that one source only, because other PDFs in the corpus
 use the same code points for other glyphs. `check_consistency.py` then fails on any registry
