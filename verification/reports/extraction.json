@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T02:20:04+00:00",
+  "generated": "2026-11-29T05:45:55+00:00",
   "tool": "extract_sources.py --corpus",
   "source_pins": {
     "SRC-NOTATION": {
@@ -3408,6 +3408,140 @@
             "pages": [
               83,
               84
+            ],
+            "detail": null
+          }
+        }
+      },
+      "OSF-AE": {
+        "table": {
+          "id": "OSF-AE",
+          "status": "verified",
+          "problems": [],
+          "rows": 15,
+          "pages": [
+            147,
+            148
+          ]
+        },
+        "rows": {
+          "AE-H1": {
+            "status": "verified",
+            "record_hash": "9c8ef778cb2d44d275f1362a4f2d7c5ff28856a089cd9b9b2a4b452285d4a54b",
+            "pages": [
+              147
+            ],
+            "detail": null
+          },
+          "AE-H2": {
+            "status": "verified",
+            "record_hash": "855be29099e01418b1073b9c54bf3fdc45d23141309ddd52cc69a93222945273",
+            "pages": [
+              147
+            ],
+            "detail": null
+          },
+          "AE-H3": {
+            "status": "verified",
+            "record_hash": "36eebd2f0eb9576aea71a3a1195d3d407d4d39eb837fc624fc486fc4a8ab56c8",
+            "pages": [
+              148
+            ],
+            "detail": null
+          },
+          "AE-H4": {
+            "status": "verified",
+            "record_hash": "bcb730fc435827df8be0ae00a34e4cc9786bbfa1677ae7b5b802f8c6561d1d5d",
+            "pages": [
+              148
+            ],
+            "detail": null
+          },
+          "AE-H5": {
+            "status": "verified",
+            "record_hash": "81154e37af6891e65b99f817a52b050962c789426fde4936fd1d498136f0ea6f",
+            "pages": [
+              148
+            ],
+            "detail": null
+          },
+          "AE-H6": {
+            "status": "verified",
+            "record_hash": "90ad5f8bc29cab4789a3270dde4a231e8418617c0f5311e5d2f840417f4240ee",
+            "pages": [
+              148
+            ],
+            "detail": null
+          },
+          "AE-H7": {
+            "status": "verified",
+            "record_hash": "d2dc3265946b9b68887da35e116de60cb042b79cba88a962aef4777232f50234",
+            "pages": [
+              148
+            ],
+            "detail": null
+          },
+          "AE-H8": {
+            "status": "verified",
+            "record_hash": "f999b325053bf35bf66e9660c8bfaef5e7c598b880cc9d05d79badac01c2a5ea",
+            "pages": [
+              148
+            ],
+            "detail": null
+          },
+          "AE-H9": {
+            "status": "verified",
+            "record_hash": "a75dacf77660566fe2ea32172cd9139ae2a3a51c136e01a4590e8356bebce38e",
+            "pages": [
+              148
+            ],
+            "detail": null
+          },
+          "AE-H10": {
+            "status": "verified",
+            "record_hash": "1d1243320f163074c5ac405191566652407ecc232da7b41374c716143989ff04",
+            "pages": [
+              148
+            ],
+            "detail": null
+          },
+          "AE-H11": {
+            "status": "verified",
+            "record_hash": "e902d3f5c76adea20be48f3055f26e5ecd1f60e69e9f6872d4942c3ffc5b55c1",
+            "pages": [
+              148
+            ],
+            "detail": null
+          },
+          "AE-H12": {
+            "status": "verified",
+            "record_hash": "4ecf8239440519eb1b282e776965018b82678b1e38455fed1b97ff5b7e18d54b",
+            "pages": [
+              148
+            ],
+            "detail": null
+          },
+          "AE-H13": {
+            "status": "verified",
+            "record_hash": "b1c126526ff2a802bf01147cf4014dde25cb6e7d1708721bcb12bf5726f8f89f",
+            "pages": [
+              148
+            ],
+            "detail": null
+          },
+          "AE-H14": {
+            "status": "verified",
+            "record_hash": "1abc778bcbf7140bbdedd01d71094fe4ebebad0471791802588f584fde6cf194",
+            "pages": [
+              148
+            ],
+            "detail": null
+          },
+          "AE-H15": {
+            "status": "verified",
+            "record_hash": "5b5a2d4b6ca5b46ba4cf9831a06063743fb235a2644446b20d71e9df0f444cc1",
+            "pages": [
+              148
             ],
             "detail": null
           }

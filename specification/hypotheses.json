@@ -1,6 +1,6 @@
 {
   "schema": "apgi-hypotheses/1",
-  "note": "Master Prediction Register (OSF Table 15) of the locked pre-registration SRC-OSF (v1.1, Amendment 1, osf.io/yk29g), one record per table row, cells verbatim. extract_sources.py --corpus verifies every row cell for cell on its stated page of the sha256-pinned PDF and that the rows reproduce the table with nothing dropped or added (TC-26, first slice). severity_tier and label are read literally from the Severity cell (tier A/B; label Exploratory, CE or Speculative when the cell states one); no other classification is derived. registers holds OSF Tables 12 (falsifiable hypothesis register, H1–H14 without H7 and H10) and 13 (non-falsifiable, conditional or asymmetric commitments: H7, H10, H15), verified the same way (TC-26, second slice); codes are read from the Pred-ID cell only, severity_tier is the first letter of the Severity cell. registers also holds OSF Table 16 (framework-level falsifiers F1, F2, F_res; TC-26, third slice, round 80; the F_res row is split across pages 58-59 and registered as head and tail cells). Not yet registered: Tables 17, 19, the exclusion and data-admissibility rules and the methods. Round 81 (TC-26, fourth slice): OSF Table 17, falsification criteria by epistemic tier and severity (pp. 59-64; 11 rows, four split by page breaks and registered as head and tail cells).",
+  "note": "Master Prediction Register (OSF Table 15) of the locked pre-registration SRC-OSF (v1.1, Amendment 1, osf.io/yk29g), one record per table row, cells verbatim. extract_sources.py --corpus verifies every row cell for cell on its stated page of the sha256-pinned PDF and that the rows reproduce the table with nothing dropped or added (TC-26, first slice). severity_tier and label are read literally from the Severity cell (tier A/B; label Exploratory, CE or Speculative when the cell states one); no other classification is derived. registers holds OSF Tables 12 (falsifiable hypothesis register, H1–H14 without H7 and H10) and 13 (non-falsifiable, conditional or asymmetric commitments: H7, H10, H15), verified the same way (TC-26, second slice); codes are read from the Pred-ID cell only, severity_tier is the first letter of the Severity cell. registers also holds OSF Table 16 (framework-level falsifiers F1, F2, F_res; TC-26, third slice, round 80; the F_res row is split across pages 58-59 and registered as head and tail cells). Round 81 (TC-26, fourth slice): OSF Table 17, falsification criteria by epistemic tier and severity (pp. 59-64; 11 rows, four split by page breaks and registered as head and tail cells). Round 82 (TC-26, fifth slice): OSF Table 19, prediction protocols (pp. 72-84; 40 rows, nine split by page breaks). Round 83 (TC-26, sixth slice): OSF Appendix E, the hypothesis-to-prediction-code concordance (pp. 147-148; a bulleted list of 15 items, registered with row_prefixes '●' and '↔' and the lead-in sentence as a first-page header); codes are read from the item's target text only. Not yet registered: the exclusion and data-admissibility rules and the methods.",
   "table": {
     "id": "OSF-T15",
     "title": "Master Prediction Register",
@@ -2824,6 +2824,311 @@
                 " floor and requires independent replication.",
                 ""
               ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        }
+      ]
+    },
+    {
+      "table": {
+        "id": "OSF-AE",
+        "title": "Hypothesis ↔ prediction-code concordance (Appendix E)",
+        "source": "SRC-OSF",
+        "first_page": 147,
+        "last_page": 148,
+        "start_after": "Appendix E: Hypothesis ↔ Prediction-Code Concordance",
+        "header": "The H1–H15 Falsifiability-Register identifiers map onto the authoritative Pred [Protocol].[Code] scheme as follows:",
+        "header_repeats": false,
+        "end_before": "References",
+        "row_prefixes": [
+          "●",
+          "↔"
+        ],
+        "text_layer_map": {
+          "E081": "(",
+          "E082": ")",
+          "E083": "[",
+          "E084": "]",
+          "E088": "-",
+          "E089": "–"
+        },
+        "text_layer_map_note": "Same private-use assignments as OSF-T12 to OSF-T19 in this pinned SRC-OSF PDF; on pages 147-148 six occur in the list: E089 in 'H1–H15' and 'Pred 0.A–0.C', E083/E084 in 'Pred [Protocol].[Code]', E081/E082 in '(HEP proxy-validity gate)', 'Protocol 1)', '(Table 13)' and '(1/f', E088 in 'MS-H1', 'MS-H2' and 'CRS-R'; the v1.2 draft, exported from the same Google Doc, writes these characters at these places. All six stand for characters that squash() deletes, and squash() also deletes the whole private-use range, so here the map documents the reading and cannot change a verification result (a planted removal of E089 still verifies, round 83). No glyph that squash() keeps (':', '+', '<', '↔') is private-use in this list. Applied to this source only.",
+        "columns": [
+          "h",
+          "target"
+        ],
+        "draft": {
+          "file": "docs/apgi-v-1-2/APGI-OSF-Preregistration.md",
+          "list_heading": "## **Appendix E: Hypothesis ↔ Prediction-Code Concordance**"
+        }
+      },
+      "rows": [
+        {
+          "id": "AE-H1",
+          "h": "H1",
+          "target": "Pred 1.C (interoceptive-accuracy moderation).",
+          "codes": [
+            "1.C"
+          ],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 147
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H2",
+          "h": "H2",
+          "target": "Pred 0.A–0.C (HEP proxy-validity gate).",
+          "codes": [
+            "0.A",
+            "0.B",
+            "0.C"
+          ],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 147
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H3",
+          "h": "H3",
+          "target": "Pred 1.E (near-threshold psychometric steepness α_psy ≥ 10; Weibull shape parameter on linear contrast: estimation and model-comparison test, no α, exempt from Protocol 1 early stopping).",
+          "codes": [
+            "1.E"
+          ],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 148
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H4",
+          "h": "H4",
+          "target": "Pred 1.F (interoceptive precision predicts detection; Protocol 1).",
+          "codes": [
+            "1.F"
+          ],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 148
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H5",
+          "h": "H5",
+          "target": "Pred 3.A, 3.B, 3.D (somatic-marker causal priority).",
+          "codes": [
+            "3.A",
+            "3.B",
+            "3.D"
+          ],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 148
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H6",
+          "h": "H6",
+          "target": "Pred 4.A (metabolic-state threshold modulation).",
+          "codes": [
+            "4.A"
+          ],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 148
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H7",
+          "h": "H7",
+          "target": "Bridge-T1 (κ thermodynamic bridge; conditional, Table 13).",
+          "codes": [],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 148
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H8",
+          "h": "H8",
+          "target": "MS-H1 (1/f threshold dynamics).",
+          "codes": [
+            "MS-H1"
+          ],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 148
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H9",
+          "h": "H9",
+          "target": "MS-H2 (discrete spectral shoulders).",
+          "codes": [
+            "MS-H2"
+          ],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 148
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H10",
+          "h": "H10",
+          "target": "τ-ordering at levels ℓ ≥ 2 (conditional, Table 13).",
+          "codes": [],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 148
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H11",
+          "h": "H11",
+          "target": "Pred 5.B (aINS vs. dlPFC TMS double dissociation).",
+          "codes": [
+            "5.B"
+          ],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 148
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H12",
+          "h": "H12",
+          "target": "Pred 6.A + 6.B + 6.C (saddle-node ignition triad; Table 12; CE status: upgraded to Confirmatory only after independent replication in ≥ 12 additional iEEG participants, by amendment).",
+          "codes": [
+            "6.A",
+            "6.B",
+            "6.C"
+          ],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 148
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H13",
+          "h": "H13",
+          "target": "Math Spec §3 (valence asymmetry α⁺/α⁻ ≠ 1).",
+          "codes": [],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 148
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H14",
+          "h": "H14",
+          "target": "Pred 7.A (joint-biomarker ΔR² ≥ 0.05; C-index secondary; theoretical primary, estimation-first) and Pred 7.G (baseline HEP prognosis of 3-month CRS-R; confirmatory primary by Amendment 1).",
+          "codes": [
+            "7.A",
+            "7.G"
+          ],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 148
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "AE-H15",
+          "h": "H15",
+          "target": "no prediction code: the Tier-1 evolutionary/metabolic-selection claim is a theoretical commitment with no quantitative falsifier (Table 13).",
+          "codes": [],
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 148
             }
           ],
           "verification": "extracted",

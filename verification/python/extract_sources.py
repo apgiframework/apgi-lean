@@ -190,8 +190,11 @@ def hypothesis_hash(r: dict) -> str:
 
 def table_segments(table: dict, pages: list[str]) -> tuple[dict[int, str], list[str]]:
     """Squashed text of the registered table on each of its pages: from the table title (first page)
-    or the repeated column header (later pages) to the end of the page or to end_before (last page)."""
+    or the repeated column header (later pages) to the end of the page or to end_before (last page).
+    A list-shaped register (header_repeats false: OSF Appendix E) has its lead-in sentence as `header` on
+    the first page only; later pages start directly with the next item."""
     first, last = table["first_page"], table["last_page"]
+    repeats = table.get("header_repeats", True)
     start, hdr, end = squash(table["start_after"]), squash(table["header"]), squash(table["end_before"])
     seg, problems = {}, []
     for n in range(first, last + 1):
@@ -205,7 +208,9 @@ def table_segments(table: dict, pages: list[str]) -> tuple[dict[int, str], list[
                 problems.append(f"table title not on page {n}")
                 continue
             s = s[k + len(start):]
-        if not s.startswith(hdr):
+        if n != first and not repeats:
+            pass
+        elif not s.startswith(hdr):
             problems.append(f"column header not at the start of the table on page {n}")
         else:
             s = s[len(hdr):]
@@ -225,6 +230,12 @@ def verify_table(table: dict, rows: list[dict], pages: list[str] | None, raw: li
     the next, which must join to the full cells; and the rows reproduce the table on each page exactly,
     so no row of the source is missing from the register and none is invented."""
     cols = tuple(table["columns"])
+    # A list-shaped register states each item as literal text around its cells (Appendix E: "● H1 ↔ Pred 1.C
+    # (…)."): `row_prefixes` gives the text before each cell, matched in the source like the cells.
+    pre = table.get("row_prefixes") or [""] * len(cols)
+    if len(pre) != len(cols):
+        return {"table": {"id": table["id"], "status": "failed", "problems": ["row_prefixes needs one entry per column"]},
+                "rows": {}}
     if raw is not None and table.get("text_layer_map"):
         # The source's table font emits private-use code points for some punctuation, which squash() would
         # delete. The map is specific to that pinned file (other PDFs use the same code points for other
@@ -243,10 +254,12 @@ def verify_table(table: dict, rows: list[dict], pages: list[str] | None, raw: li
     for r in rows:
         ev, why = r.get("evidence") or [], []
         if len(ev) == 1:
-            n, part = ev[0]["page"], squash("".join(r[c] for c in cols))
+            n, part = ev[0]["page"], squash("".join(p + r[c] for p, c in zip(pre, cols)))
             expected[n] = expected.get(n, "") + part
             if part not in seg.get(n, ""):
                 why.append(f"row not on page {n}")
+        elif len(ev) == 2 and table.get("row_prefixes"):
+            why.append("a split row is not supported in a register with row_prefixes")
         elif len(ev) == 2 and ev[1]["page"] == ev[0]["page"] + 1:
             heads, tails = ev[0].get("cells") or [], ev[1].get("cells") or []
             if len(heads) != len(cols) or len(tails) != len(cols):

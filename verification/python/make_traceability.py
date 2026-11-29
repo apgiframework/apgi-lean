@@ -113,13 +113,19 @@ def build() -> dict[str, str]:
             T, RS = g["table"], g["rows"]
             kind, part = {"OSF-T16": ("framework-level falsifiers", "third"),
                           "OSF-T17": ("falsification criteria", "fourth"),
-                          "OSF-T19": ("prediction protocols", "fifth")}.get(T["id"], ("hypotheses", "second"))
+                          "OSF-T19": ("prediction protocols", "fifth"),
+                          "OSF-AE": ("hypothesis-code concordance", "sixth")}.get(T["id"], ("hypotheses", "second"))
             L += [f"## Registered {kind} ({T['id']}, {T['title']}; TC-26 {part} slice)", "",
                   f"{len(RS)} rows, cells verbatim from {T['source']} pp. {T['first_page']}–{T['last_page']} and "
                   "verified against the pinned PDF by `extract_sources.py`."
-                  + ("" if T["id"] in ("OSF-T16", "OSF-T17", "OSF-T19") else " Codes are read from the Pred-ID cell only."), ""]
+                  + ("" if T["id"] in ("OSF-T16", "OSF-T17", "OSF-T19")
+                     else " Codes are read from the item's target text only." if T["id"] == "OSF-AE"
+                     else " Codes are read from the Pred-ID cell only."), ""]
             protocol = None
             for r in RS:
+                if "target" in r:   # OSF Appendix E (round 83): H number and its target, codes read from the target
+                    L.append(f"- **{r['h']}** ({', '.join(r['codes']) or 'no prediction code'}): {r['target']}")
+                    continue
                 if "code" in r and "confirming" in r:   # OSF Table 19 (round 82): protocol (first row only), code, criteria
                     protocol = r["protocol"] or protocol
                     L.append(f"- **{r['code']}** ({protocol}): {r['claim']} Confirming: {r['confirming']} "
