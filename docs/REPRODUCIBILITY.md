@@ -50,7 +50,10 @@ regeneration (`make_ssot_tables.py`, which re-pins SRC-SSOT-V12D), the release-c
 uncited corpus-pattern hit remains in the v1.2 drafts) and source extraction, and writes
 `.verify.log`. To check a PDF export of the SSOT before depositing it:
 `python verification/python/release_corpus.py --export FILE.pdf` (it must state the current
-registry version and carry every section title and equation ID of the committed section index).
+registry version, carry every section title and equation ID of the committed section index and state
+"SSOT draft sha256 <hash>" equal to the SRC-SSOT-V12D pin). The v1.2 draft of a deposit file is
+`docs/apgi-v-1-2/<stem>.md`, or, for a deposit file that is not a PDF (the Supplementary Materials .xlsx),
+a file of the same name there (round 81).
 
 ## 3. Source pins (needs the corpus)
 
@@ -58,7 +61,7 @@ The v1.1 PDFs and the v1.2 drafts are not in this public repository. `source-man
 pins each by sha256; `extract_sources.py --corpus DIR --write` locates the files by hash and
 re-verifies every evidence quote of `parameters.json` and `bridges.json` and every row of
 the registered tables (`hypotheses.json`: OSF Table 15, pp. 53–58, Tables 12 and 13,
-pp. 43–50, and Table 16, pp. 58–59, of the locked pre-registration), writing `verification/reports/extraction.json`. The
+pp. 43–50, Table 16, pp. 58–59, and Table 17, pp. 59–64, of the locked pre-registration), writing `verification/reports/extraction.json`. The
 locked PDF's table font emits private-use code points for some punctuation; the glyph map that
 undoes this is stored with each table record and applied to that one source only, because other PDFs in the corpus
 use the same code points for other glyphs. `check_consistency.py` then fails on any registry
