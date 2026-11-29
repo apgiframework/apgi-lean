@@ -21,8 +21,9 @@ registers in document order, and consecutive registers meet without a gap (the f
 A third family, OSF-G3a ... OSF-GCa (21 registers, same columns), holds the prose of §3 (sampling plan, sequential
 analysis, hypothesis-to-protocol mapping, open science and ethics, the discordance protocol, the analysis classes), §4
 (acquisition, pre-processing, APGI-specific steps, the multiple-comparisons plan) and Appendices A-C, cut at every table:
-registered tables (3, 12, 13, 15, 16, 17) and the round-84 passages in §4 sit between them; Tables 4-11, 14 and 20-22
-are not registered and are named in `sections` (OSF-S3-4, OSF-S-APX-AC).
+registered tables (3, 12, 13, 15, 16, 17; since round 86 also 4-11, 14 and 20-22, test_tables.py) and the round-84
+passages in §4 sit between them (`sections` OSF-S3-4, OSF-S-APX-AC). Round 86 adds OSF-G5a, OSF-G6a and OSF-GDa (the §5,
+§6 and Appendix D headings), tested in test_tables.py.
 
 These tests check the committed extraction report; ids, shapes, anchors and page order; that every register ends where
 an excluded item begins; that the methods' sample sizes are the Table 3 / Table 12 figures; that every count, total
@@ -196,11 +197,13 @@ def test_body_prediction_titles_are_the_table19_codes():
 
 
 def test_general_family_ids_and_counts():
-    assert GIDS == [f"OSF-G3{c}" for c in "abcdefghijklmno"] + ["OSF-G4a", "OSF-G4b", "OSF-GAa", "OSF-GAb", "OSF-GBa", "OSF-GCa"]
+    assert GIDS == [f"OSF-G3{c}" for c in "abcdefghijklmno"] + ["OSF-G4a", "OSF-G4b", "OSF-GAa", "OSF-GAb", "OSF-GBa",
+                                                                 "OSF-GCa", "OSF-G5a", "OSF-G6a", "OSF-GDa",
+                                                                 "OSF-G0a", "OSF-G1a", "OSF-G2a"]
     for tid in GIDS:
         t = REG[tid]["table"]
         assert t["shape"] == "prose" and t["columns"] == COLS and t["source"] == "SRC-OSF"
-    assert sum(len(REG[t]["rows"]) for t in GIDS) == 447
+    assert sum(len(REG[t]["rows"]) for t in GIDS) == 447 + 3 + 1 + 1 + 123 + 15 + 117   # round 86: G5a, G6a, GDa; G0a-G2a
 
 
 def _last_row_anchor(g: dict) -> str:
@@ -214,10 +217,12 @@ def _last_row_anchor(g: dict) -> str:
 def test_sections_3_4_and_appendices_are_registered_between_their_tables(sid):
     """Consecutive entries meet without a gap. A prose register ends at the caption of the table that follows; a
     registered table's start anchor is that caption, its end anchor opens the next prose register and the next
-    register's start anchor is the table's last row; an unregistered table ('Table N') is a named gap."""
+    register's start anchor is the table's last row. Since round 86 no table of §3, §4 or Appendices A-C is a gap."""
     order = SEC[sid]["registers"]
     unreg = [e for e in order if e.startswith("Table ")]
-    assert unreg == ([f"Table {k}" for k in (4, 5, 6, 7, 8, 9, 10, 11, 14)] if sid == "OSF-S3-4" else ["Table 20", "Table 21", "Table 22"])
+    assert unreg == []
+    assert [e for e in order if e.startswith("OSF-T")] == ([f"OSF-T{k}" for k in range(3, 18)] if sid == "OSF-S3-4"
+                                                           else ["OSF-T20", "OSF-T21", "OSF-T22"])
     get = lambda e: T15 if e == "OSF-T15" else REG[e]
     for a, b in zip(order, order[1:]):
         if b.startswith("Table "):
@@ -231,7 +236,7 @@ def test_sections_3_4_and_appendices_are_registered_between_their_tables(sid):
             assert joined(b).startswith(squash(ta["end_before"])), (a, b)
             assert tb["start_after"] == _last_row_anchor(get(a)), (a, b)
         elif tb["start_after"].startswith(ta["end_before"]):      # both anchored on the caption or heading of b
-            assert b in ("OSF-T3", "OSF-T12", "OSF-T13", "OSF-T15", "OSF-T16", "OSF-T17", "OSF-R432"), (a, b)
+            assert b == "OSF-R432" or b.startswith("OSF-T"), (a, b)
         else:
             assert joined(b).startswith(squash(ta["end_before"])) and joined(a).endswith(squash(tb["start_after"])), (a, b)
     first, last = get(order[0])["table"], get(order[-1])["table"]

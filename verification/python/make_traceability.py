@@ -110,6 +110,7 @@ def build() -> dict[str, str]:
                      f"Standard: {p['classification_standard']}. HEP-dependent: {p['hep_dependent']}.")
         L.append("")
         prose85 = [g for g in H.get("registers", []) if g["table"].get("columns") == ["heading", "marker", "label", "text"]]
+        ROUND86 = {f"OSF-T{n}" for n in (1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 14, 18, 20, 21, 22, 23)}
         for g in H.get("registers", []):
             if g in prose85:
                 continue
@@ -120,15 +121,20 @@ def build() -> dict[str, str]:
                           "OSF-AE": ("hypothesis-code concordance", "sixth"),
                           "OSF-T3": ("sample sizes and exclusion criteria", "seventh")}.get(
                 T["id"], ("exclusion and admissibility rules", "seventh") if T.get("shape") == "prose"
-                else ("hypotheses", "second"))
+                else ("table", "ninth") if T["id"] in ROUND86 else ("hypotheses", "second"))
             L += [f"## Registered {kind} ({T['id']}, {T['title']}; TC-26 {part} slice)", "",
                   f"{len(RS)} rows, cells verbatim from {T['source']} pp. {T['first_page']}–{T['last_page']} and "
                   "verified against the pinned PDF by `extract_sources.py`."
-                  + ("" if T["id"] in ("OSF-T16", "OSF-T17", "OSF-T19", "OSF-T3") or T.get("shape") == "prose"
+                  + ("" if T["id"] in ("OSF-T16", "OSF-T17", "OSF-T19", "OSF-T3") or T["id"] in ROUND86
+                     or T.get("shape") == "prose"
                      else " Codes are read from the item's target text only." if T["id"] == "OSF-AE"
                      else " Codes are read from the Pred-ID cell only."), ""]
             protocol = None
             for r in RS:
+                if T["id"] in ROUND86:   # round 86: Tables 1, 2, 4-11, 14, 18, 20-23, one line per row, cells in column order
+                    first, rest = r[T["columns"][0]], [r[c] for c in T["columns"][1:] if r[c]]
+                    L.append(f"- **{first or '(row label)'}**: {' · '.join(rest)}")
+                    continue
                 if T.get("shape") == "prose":   # round 84: one rule per sentence, bullet or lettered clause
                     lead = " ".join(r[c] for c in T["columns"][:-1] if r[c])
                     L.append(f"- **{r['id']}** (p. {r['evidence'][0]['page']}): {(lead + ' ') if lead else ''}{r['rule']}")
@@ -160,11 +166,11 @@ def build() -> dict[str, str]:
                              f"{r['status_reason']}")
             L.append("")
         if prose85:   # round 85: the prose of §3, §4, §7 and Appendices A-C, one record per heading, sentence or bullet
-            L += ["## Registered OSF prose (§3, §4, §7, Appendices A–C; TC-26 eighth slice)", "",
+            L += ["## Registered OSF prose (§3–§7, Appendices A–D; TC-26 eighth and ninth slices)", "",
                   f"{len(prose85)} prose registers, {sum(len(g['rows']) for g in prose85)} records (one per heading, sentence "
                   "or bullet), verbatim from SRC-OSF and verified against the pinned PDF by `extract_sources.py`; each "
                   "register reproduces its passage between two anchors. The records are in specification/hypotheses.json; "
-                  "this list gives each register's pages, size and headings. Document order and the unregistered tables: "
+                  "this list gives each register's pages, size and headings. Document order: "
                   "hypotheses.json `sections`.", ""]
             for g in prose85:
                 T, RS = g["table"], g["rows"]

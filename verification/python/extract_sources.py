@@ -235,8 +235,18 @@ def table_segments(table: dict, pages: list[str]) -> tuple[dict[int, str], list[
                 problems.append(f"table title not on page {n}")
                 continue
             s = s[k + len(start):]
+            if s == "" and n < last:
+                # The caption closes the page and the table starts on the next one (OSF Table 14, p. 51,
+                # round 86): the first page holds no cell, so its segment is empty and no row may name it.
+                seg[n] = s
+                continue
         if n != first and not repeats:
             pass
+        elif n == last and n != first and s.startswith(end):
+            # The table ends at the foot of the page before and the next text opens this page (OSF Table 5,
+            # p. 28, round 86): the last page holds no cell, so its segment is empty and no row may name it.
+            seg[n] = ""
+            continue
         elif not s.startswith(hdr):
             problems.append(f"column header not at the start of the table on page {n}")
         else:
