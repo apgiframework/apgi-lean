@@ -228,6 +228,66 @@ theorem precOdeRate_pure_decay (p eps τ cd cu γ : ℝ) :
     precOdeRate p eps p 0 τ 0 cd cu γ = -p / τ := by
   simp [precOdeRate, psiSmall]
 
+/-! ## OSF Table 1 reduced precision equation (F52; Amendment 2 note A2-E35)
+
+The locked pre-registration writes dΠⁱ/dt = η_Π·(|εⁱ| − Πⁱ) + ρ_Π·(Πⁱ_opt − Πⁱ).
+It is a named single-level variant of EQ-PREC-ODE-1 with an allostatic restoring
+target: EQ-PREC-ODE-1 with the couplings off, α_Π = η_Π and 1/τ_Π = η_Π + ρ_Π,
+plus the constant drive ρ_Π·Πⁱ_opt. -/
+
+/-- The OSF Table 1 rate (η_Π, ρ_Π in s⁻¹; Πⁱ_opt the Table 23 restoring target). -/
+noncomputable def osfPrecRate (p eps η ρ popt : ℝ) : ℝ := η * (|eps| - p) + ρ * (popt - p)
+
+/-- Exact decomposition: the OSF rate is EQ-PREC-ODE-1 at one level (neighbour equal,
+lower-level input 0) with α_Π = η_Π and τ_Π = 1/(η_Π + ρ_Π), plus ρ_Π·Πⁱ_opt. -/
+theorem osfPrecRate_decompose {η ρ : ℝ} (h : 0 < η + ρ) (p eps popt cd cu γ : ℝ) :
+    osfPrecRate p eps η ρ popt = precOdeRate p eps p 0 (1 / (η + ρ)) η cd cu γ + ρ * popt := by
+  have hne : η + ρ ≠ 0 := h.ne'
+  simp only [osfPrecRate, precOdeRate, psiSmall, mul_zero, Real.tanh_zero, sub_self, add_zero]
+  field_simp
+  ring
+
+/-- The two forms agree at every Π and ε exactly when ρ_Π·Πⁱ_opt = 0. -/
+theorem osfPrecRate_eq_precOdeRate_iff {η ρ popt : ℝ} (h : 0 < η + ρ) (cd cu γ : ℝ) :
+    (∀ p eps : ℝ, osfPrecRate p eps η ρ popt = precOdeRate p eps p 0 (1 / (η + ρ)) η cd cu γ) ↔
+      ρ * popt = 0 := by
+  constructor
+  · intro hall
+    have h1 := osfPrecRate_decompose h 0 0 popt cd cu γ
+    rw [hall 0 0] at h1
+    linarith
+  · intro h0 p eps
+    rw [osfPrecRate_decompose h p eps popt cd cu γ, h0, add_zero]
+
+/-- For η_Π + ρ_Π > 0 the OSF rate is strictly decreasing in Πⁱ: one equilibrium per input. -/
+theorem osfPrecRate_strictAnti {eps η ρ popt : ℝ} (h : 0 < η + ρ) :
+    StrictAnti (fun p => osfPrecRate p eps η ρ popt) := by
+  intro a b hab
+  have k := mul_lt_mul_of_pos_left hab h
+  simp only [osfPrecRate]
+  nlinarith [k]
+
+/-- The equilibrium Πⁱ* = (η_Π·|εⁱ| + ρ_Π·Πⁱ_opt)/(η_Π + ρ_Π). -/
+noncomputable def osfPrecEq (eps η ρ popt : ℝ) : ℝ := (η * |eps| + ρ * popt) / (η + ρ)
+
+theorem osfPrecRate_equilibrium {eps η ρ popt p : ℝ} (h : 0 < η + ρ) :
+    osfPrecRate p eps η ρ popt = 0 ↔ p = osfPrecEq eps η ρ popt := by
+  unfold osfPrecRate osfPrecEq
+  rw [eq_div_iff h.ne']
+  constructor <;> intro hh <;> linear_combination -hh
+
+/-- With η_Π, ρ_Π ≥ 0 the equilibrium lies between |εⁱ| and Πⁱ_opt (a weighted mean of the two). -/
+theorem osfPrecEq_between {eps η ρ popt : ℝ} (hη : 0 ≤ η) (hρ : 0 ≤ ρ) (h : 0 < η + ρ) :
+    min |eps| popt ≤ osfPrecEq eps η ρ popt ∧ osfPrecEq eps η ρ popt ≤ max |eps| popt := by
+  unfold osfPrecEq
+  constructor
+  · rw [le_div_iff₀ h]
+    nlinarith [mul_le_mul_of_nonneg_left (min_le_left |eps| popt) hη,
+      mul_le_mul_of_nonneg_left (min_le_right |eps| popt) hρ]
+  · rw [div_le_iff₀ h]
+    nlinarith [mul_le_mul_of_nonneg_left (le_max_left |eps| popt) hη,
+      mul_le_mul_of_nonneg_left (le_max_right |eps| popt) hρ]
+
 /-! ## EQ-MS-1 (EQ-MS-3 shares the convex bounds msGlobal_le / msGlobal_ge) -/
 
 /-- S_inst,ℓ = Π_rel,ℓ·|Ψ(z_ℓ)|_ex·Γ_ℓ. -/
@@ -424,6 +484,26 @@ end
 /-- info: 'Apgi.precOdeRate_pure_decay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Apgi.precOdeRate_pure_decay
+
+/-- info: 'Apgi.osfPrecRate_decompose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osfPrecRate_decompose
+
+/-- info: 'Apgi.osfPrecRate_eq_precOdeRate_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osfPrecRate_eq_precOdeRate_iff
+
+/-- info: 'Apgi.osfPrecRate_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osfPrecRate_strictAnti
+
+/-- info: 'Apgi.osfPrecRate_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osfPrecRate_equilibrium
+
+/-- info: 'Apgi.osfPrecEq_between' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osfPrecEq_between
 
 /-- info: 'Apgi.msDrive_sign_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

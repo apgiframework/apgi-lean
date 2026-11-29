@@ -1,9 +1,9 @@
 # APGI Verification Report
 
-- Generated: 2026-11-29T15:06:14+00:00
-- Spec version: 0.6.0 · registry hash `40f38ce9da2b3f7b…`
+- Generated: 2026-11-29T17:53:43+00:00
+- Spec version: 0.6.0 · registry hash `5b7abbe03bd04978…`
 - Lean build (`lake build --wfail`): **passed**
-- Python test functions: **457 passed, 0 failed** of 458 (parametrised cases collapsed)
+- Python test functions: **471 passed, 0 failed** of 472 (parametrised cases collapsed)
 - Pilot criteria met: **6 of 7**
 
 > A Lean proof establishes a consequence of a definition. It is not evidence that APGI describes the brain.
@@ -12,8 +12,8 @@
 
 - ✅ **Every canonical parameter has a source identifier, unit, version, and documented range** — all parameters complete
 - ✅ **Known discrepancies produce explicit failures** — 3 open conflicts tracked; seeded suite passed
-- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 198/198 theorems axiom-audited via #guard_msgs
-- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry 40f38ce9da2b
+- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 203/203 theorems axiom-audited via #guard_msgs
+- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry 5b7abbe03bd0
 - ✅ **Python tests pass the APGI numerical tolerances (1e-9)** — 15/15 golden-vector tests passed
 - ❌ **Continuous integration produces a reproducible verification report** — generated locally (CI run required)
 - ✅ **No mathematical proof is described as empirical confirmation of APGI** — no claim cites a Lean theorem as empirical evidence
@@ -197,6 +197,11 @@
 - `Apgi.operatingRange_invariant_of_target` — EQ-THR-1 — axiom audit: pinned
 - `Apgi.operatingRange_not_invariant` — EQ-THR-1 — axiom audit: pinned
 - `Apgi.orders_differ` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.osfPrecEq_between` — EQ-PREC-ODE-1 — axiom audit: pinned
+- `Apgi.osfPrecRate_decompose` — EQ-PREC-ODE-1 — axiom audit: pinned
+- `Apgi.osfPrecRate_eq_precOdeRate_iff` — EQ-PREC-ODE-1 — axiom audit: pinned
+- `Apgi.osfPrecRate_equilibrium` — EQ-PREC-ODE-1 — axiom audit: pinned
+- `Apgi.osfPrecRate_strictAnti` — EQ-PREC-ODE-1 — axiom audit: pinned
 - `Apgi.pReport_mem_Icc` — EQ-OBS-2 — axiom audit: pinned
 - `Apgi.pReport_monotone` — EQ-OBS-2 — axiom audit: pinned
 - `Apgi.pipeInv_step` — EQ-PIPE-1 — axiom audit: pinned

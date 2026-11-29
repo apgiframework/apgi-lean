@@ -15,7 +15,8 @@ Cross-checks (read literally from the locked record; a disagreement is reported,
 - Tables 5-11 hold, protocol by protocol, exactly the Table 19 codes in Table 19's order and exactly the Table 15 codes.
 - Each code's numeric criteria in Tables 5-11 are compared with Table 19's; every number Table 19 does not state is
   pinned below, with the code, as either
-  a difference of detail (same rule) or a finding for the author (F46-F50). A new difference fails the test.
+  a difference of detail (same rule) or a finding (F46-F50; answered by the Amendment 2 errata A2-E9 to A2-E29,
+  checked in test_errata_f46_f52.py). A new difference fails the test.
 - Table 14 partitions the (p, BF₁₀) plane and assigns the scenario the §3.5.2 prose assigns (test_methods.py).
 - Tables 3, 4, 18 and 19 name the same eight protocols; Table 4 stages each protocol once.
 - Table 23 states the registry's θ₀ band and default, θ_floor, γ_sig and τ_θ ranges and the α_psy floor; its typical
@@ -35,7 +36,7 @@ from fractions import Fraction
 import pytest
 
 import registry
-from extract_sources import draft_table_rows, register_hash, squash, table_segments, verify_table
+from extract_sources import apply_errata, draft_table_rows, register_hash, squash, table_segments, verify_table
 
 H = registry.load("hypotheses.json")
 REG = {g["table"]["id"]: g for g in H["registers"]}
@@ -174,7 +175,7 @@ NUM = re.compile(r"(?<![\w.])[−-]?\d+(?:\.\d+)?")
 CRIT = ("threshold", "falsified_if", "confirming", "falsifying")
 # Every code whose Table 5-11 row states a number its Table 19 row does not, with the reading (numbers compared as
 # exact fractions, so 0.20 and 0.2 are one number; Table 19 restating fewer particulars is the common case). 'detail': the same
-# rule, stated with more or fewer particulars; F46-F50: the rules differ (author items, docs/REMAINING-TASKS.md).
+# rule, stated with more or fewer particulars; F46-F50: the rules differ in the locked text (answered in test_errata_f46_f52.py).
 DIFF = {"1.F": "detail", "1.B": "F46", "2.C": "F49", "2.D": "detail", "2.G": "detail", "3.C": "detail", "3.D": "detail", "5.A": "F48", "5.B": "F48", "5.E": "detail", "6.C": "F50",
         "7.B": "F47", "7.C": "F50", "7.E": "detail"}
 
@@ -306,7 +307,7 @@ def test_table2_poses_one_question_per_protocol_and_table1_lists_the_eight_reduc
 def test_f52_osf_reduced_precision_equation_differs_from_ssot_eq_prec_ode_1_by_the_restoring_target():
     """OSF Table 1: dΠⁱ/dt = η_Π·(|εⁱ| − Πⁱ) + ρ_Π·(Πⁱ_opt − Πⁱ). SSOT EQ-PREC-ODE-1 (one level, no coupling):
     dΠ/dt = −Π/τ_Π + α_Π·|ε|. With α_Π = η_Π and 1/τ_Π = η_Π + ρ_Π the two agree for every Π and |ε| only if
-    ρ_Π·Πⁱ_opt = 0: the OSF form carries a constant restoring drive the SSOT form lacks (F52, author item)."""
+    ρ_Π·Πⁱ_opt = 0: the OSF form carries a constant restoring drive the SSOT form lacks (F52; answered by the note A2-E35)."""
     t1 = rows("OSF-T1")["T1-2"]["equations"]
     assert t1 == "η_Π in dΠⁱ/dt = η_Π·(|εⁱ| − Πⁱ) + ρ_Π·(Πⁱ_opt − Πⁱ)"
     osf = lambda P, e, eta, rho, opt: eta * (e - P) + rho * (opt - P)
@@ -345,7 +346,7 @@ def test_table23_states_the_registry_values():
 
 def test_f51_table23_kappa_band_is_the_ssot_kappa_syn_band():
     """The locked record (Tables 13, 17, 23) attaches the [10, 10⁴] ATP/bit band to κ; SSOT v1.2 attaches it to κ_syn
-    (R12) and gives κ the sensitivity span 3 × 10³ to 10⁹. Reported for the author (F51), not resolved here."""
+    (R12) and gives κ the sensitivity span 3 × 10³ to 10⁹. F51; answered by the clarifications A2-E30 to A2-E34."""
     k = next(r for r in REG["OSF-T23"]["rows"] if r["symbol"] == "κ")
     assert k["units_range"] == "ATP·bit⁻¹; conditional consistency band [10, 10⁴]"
     assert (PARAM["kappa_syn"]["range"]["lo"], PARAM["kappa_syn"]["range"]["hi"]) == ("10", "1e4")
@@ -445,7 +446,8 @@ def test_v12_draft_tables_equal_the_registered_cells(n):
     if not f.exists():
         pytest.skip("v1.2 draft not present (untracked; local check)")
     got = draft_table_rows(f, g["table"]["draft"]["table_heading"])[1:]
-    assert got == [[r[c] for c in g["table"]["columns"]] for r in g["rows"]]   # no erratum touches these tables
+    fixed = [r for r in apply_errata(f"OSF-T{n}", g["rows"]) if "note" not in r]   # Amendment 2 errata applied (round 87)
+    assert got == [[r[c] for c in g["table"]["columns"]] for r in fixed]
 
 
 def test_v12_draft_front_matter_and_sections_1_2_hold_every_front_register_in_order():

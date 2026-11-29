@@ -312,7 +312,8 @@ FIXED = {tid: {r["id"]: r for r in apply_errata(tid, REG[tid]["rows"])} for tid 
 
 
 def test_every_finding_f40_to_f45_has_an_answer_bound_to_the_locked_text():
-    assert sorted({e["finding"] for e in ERR.values()}) == ["F40", "F41", "F42", "F43", "F44", "F45"]
+    r85 = {f"A2-E{i}" for i in range(1, 9)}                 # round 87 adds A2-E9 onward (F46-F52, test_errata_f46_f52.py)
+    assert sorted({e["finding"] for k, e in ERR.items() if k in r85}) == ["F40", "F41", "F42", "F43", "F44", "F45"]
     assert CC.erratum_check() == []
     for e in ERR.values():
         assert e["decision_owner"] == "Uxod" and e["decision_date"] == "2026-11-29" and "§A2.6" in e["amendment"]

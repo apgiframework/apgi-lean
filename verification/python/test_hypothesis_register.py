@@ -19,7 +19,7 @@ import pytest
 
 import check_consistency as CC
 import registry
-from extract_sources import draft_table_rows, register_hash
+from extract_sources import apply_errata, draft_table_rows, register_hash
 
 H = registry.load("hypotheses.json")
 T15 = H["predictions"]
@@ -152,8 +152,9 @@ def test_v12_draft_table_equals_the_locked_record(tid):
     if not draft.exists():
         pytest.skip("v1.2 draft not present (untracked; local check)")
     got = draft_table_rows(draft, g["table"]["draft"]["table_heading"])
-    assert [r[0] for r in got] == [r["h"] for r in g["rows"]]
-    for d, r in zip(got, g["rows"]):
+    fixed = apply_errata(tid, g["rows"])                     # Amendment 2 errata applied (round 87: A2-E17, A2-E31/32)
+    assert [r[0] for r in got] == [r["h"] for r in fixed]
+    for d, r in zip(got, fixed):
         assert d == [r[c] for c in g["table"]["columns"]], r["id"]
 
 

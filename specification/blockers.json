@@ -274,13 +274,13 @@
         "specification/revisions.json#R4",
         "specification/revisions.json#R8",
         "specification/revisions.json#R10",
-        "specification/hypotheses.json#errata (A2-E1 to A2-E8, F40-F45)"
+        "specification/hypotheses.json#errata (A2-E1 to A2-E35, F40-F52)"
       ],
       "gate": {
         "decision_owner": "Uxod",
         "date": "2026-11-27",
         "commit": null,
-        "decision": "R4, R8, R10, the F24 errata and the §17 gate and dispositions decided 2026-11-27 and drafted; A2.6 errata for F40-F45 proposed by Claude and adopted at the author's instruction 2026-11-29 (A2-E3, the Protocol 4 rule, for the author to confirm); four values left for the author before filing on OSF",
+        "decision": "R4, R8, R10, the F24 errata and the §17 gate and dispositions decided 2026-11-27 and drafted; A2.6 errata for F40-F52 (A2-E1 to A2-E35) proposed by Claude and adopted at the author's instruction 2026-11-29 (A2-E3, the Protocol 4 rule, for the author to confirm); four values left for the author before filing on OSF",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
