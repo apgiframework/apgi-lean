@@ -1,13 +1,13 @@
 # APGI verification: remaining tasks
 
-State as of 2026-11-29 10:30 ET (round 86, closed). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, sha256 **7f96da0b…**, pinned as SRC-SSOT-V12D; was 221a5f91…: `make_ssot_tables.py` rewrote its registry-derived parts (conformance and blocker tables) from this round's registry; no hand edit). Registry **spec 0.6.0**, thirteen files, registry hash **40f38ce9…** (Apgi/Spec.lean; was 5cd91929…).
+State as of 2026-11-29 12:55 ET (round 87, closed). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, sha256 **91128209…**, pinned as SRC-SSOT-V12D; was 7f96da0b…: `make_ssot_tables.py` rewrote its registry-derived parts from this round's registry; no hand edit). Registry **spec 0.6.0**, thirteen files, registry hash **5b7abbe0…** (Apgi/Spec.lean; was 40f38ce9…).
 
 - Repositories, all `main` only:
-  - apgi-lean: origin/main **05952a6** (round 85, pushed by the author). **CI green on 05952a6**: all five check runs succeeded (Lean `lake build --wfail` with the axiom audit, Python tests 3.11 and 3.12, the apgi-validation cross-check, the verification report; GitHub check-runs API, read 29 Nov 14:11 UTC). Local, **not pushed**: f1c0d48 (TC-26 ninth slice) and the round-86 docs commit.
+  - apgi-lean: origin/main **2a065bb** (round 86, pushed by the author). Local, **not pushed**: the round-87 commits. CI has not run on them.
   - apgi-implementation: origin/main 1078826, CI green (run 46172623145). Unchanged.
   - apgi-validation: pin 604a3d9, unchanged.
-- Round 86 final checks (this PC, Windows, Python 3.12.9, Lean 4.36.0; `verify_all.ps1 -Impl C:\Claude\Projects\apgi-implementation` at 1078826, 09:38–10:01, then traceability, approval list, pytest and make_report rerun 10:03–10:06 after a fix to make_traceability.py): SSOT tables rewritten and re-pinned (7f96da0b…); section index **240 registry locators, 0 problems**; release corpus **20 deposit files, 10 with a v1.2 draft, 0 uncited hits, 0 pin problems**; extraction **2,138 verified, 0 failed** (start of round 1,687); `lake build --wfail` **Build completed successfully (7248 jobs)**, parallel build, no fallback; consistency **3 open (acknowledged), 0 unacknowledged, 0 stale**; pytest with production **638 passed, 1 skipped** (start of round 589 passed, 1 skipped); test_production_validation.py at 604a3d9 **15 passed, 2 skipped**; make_report (`--lean-ok`): 198 theorems axiom-audited, 457 of 458 test functions passed (one skipped).
-- Rating against the SSOT (1–100, nine dimensions): **overall 94 (round 85) → 94 (re-rated) → 94**. Reasons at the end of this file.
+- Round 87 final checks (this PC, Windows, Python 3.12.9, Lean 4.36.0; `verify_all.ps1 -Impl C:\Claude\Projects\apgi-implementation` at 1078826, 12:28–12:53): SSOT tables rewritten and re-pinned (91128209…); section index **240 registry locators, 0 problems**; release corpus exit 0 (**0 uncited hits**; the OSF draft re-hashed); extraction **2,138 verified, 0 failed**; `lake build --wfail` **Build completed successfully (7248 jobs)**, parallel build, no fallback; consistency **3 open (acknowledged), 0 unacknowledged, 0 stale** (no `erratum_unbound`, no `orphan_theorem`); pytest with production **656 passed, 1 skipped** (start of round 638 passed, 1 skipped); test_production_validation.py at 604a3d9 **15 passed, 2 skipped**; make_report (`--lean-ok`): **203 theorems** axiom-audited (198 + 5), 471 of 472 test functions passed (one skipped).
+- Rating against the SSOT (1–100, nine dimensions): **overall 94 (round 86) → 94 (re-rated) → 95**. Reasons at the end of this file.
 
 ## Completion against the SSOT (numerator / denominator)
 
@@ -17,66 +17,59 @@ State as of 2026-11-29 10:30 ET (round 86, closed). Measured against **APGI Sing
 - SSOT locators: **240 of 240** resolve and pass their anchor checks.
 - Conformance tests TC-01…TC-26: **23 pass, 2 partial (TC-01 approvals; TC-21: 10 deposit files without a draft), 1 not implemented (TC-25, application layer)**. TC-26 passes this round.
 - OSF record registered and PDF-verified: **every table (1–23)** and **every prose passage from p. 1 to the end of Appendix E**, in six sections without a gap (`sections`: OSF-S0-2, S3-4, S5-6, S7, S-APX-AC, S-APX-DE). Not registered: the References.
-- Lean: **198 theorems in 10 modules**, all axiom-pinned; no sorry, admit or axiom declaration. Unchanged (no Lean source change; Spec.lean carries the new registry hash).
-- Equations: 59 of 59 with a Lean-backed statement. Claims: 46 (41 proved, 2 assumed, 3 unresolved). Requirements: 44 (**38 pass**, 2 partial, 3 open, 1 not implemented). Parameters: 99. Known conflicts: 2 open entries, 3 detections. Records: **2,202** (1,773 + 169 table rows + 260 prose records), 0 approved (61a). Errata: 8 (A2-E1 … A2-E8), Proposed.
+- Lean: **203 theorems in 10 modules** (198 + 5 in Apgi/Coverage.lean: the OSF precision variant, F52), all axiom-pinned; no sorry, admit or axiom declaration.
+- Equations: 59 of 59 with a Lean-backed statement. Claims: 46 (41 proved, 2 assumed, 3 unresolved). Requirements: 44 (**38 pass**, 2 partial, 3 open, 1 not implemented). Parameters: 99. Known conflicts: 2 open entries, 3 detections. Records: **2,202**, 0 approved (61a). Errata: **35** (A2-E1 … A2-E35; F40–F52), Proposed; every finding of rounds 84–86 has an answer bound to the locked words.
 
-## Done this round (2026-11-29, round 86)
+## Done this round (2026-11-29, round 87)
 
-The author pushed round 85 (origin/main 05952a6; CI green, five of five check runs) and asked for the remaining tasks, implemented. The machine task was the TC-26 remainder.
+The author pushed round 86 and asked for the best answers to F46–F52, implemented. Each is an Amendment 2 erratum, clarification or note in `hypotheses.json` `errata` (A2-E9 … A2-E35), bound to the locked words it corrects (`check_consistency.py` erratum_unbound: 0). The records stay the locked text; the v1.2 OSF draft (untracked) carries the corrections (.scratch/r87/apply_draft.py: 27 corrections on 22 lines). Proposed by Claude and adopted at the author's instruction; open to revision until Amendment 2 is filed.
 
-**TC-26, ninth slice: the rest of the locked record (built by .scratch/r86/build_tables.py and build_front.py, merged by merge.py, merge12.py and merge_front.py).**
-- **Cell registers, 16 tables, 169 rows** (13 split by page breaks), each verified against the pinned text layer with `verify_table` on the first full pass: OSF-T1 (8-parameter reduced model, pp. 8–9), T2 (research questions and differential predictions, pp. 9–11), T4 (stage alignment, pp. 23–24), T5–T11 (the per-protocol prediction tables, pp. 25–38), T14 (discordance decision matrix, pp. 51–52), T18 (protocol summary, pp. 71–72), T20–T22 (Appendices A–C, pp. 136–139), T23 (notation glossary, 72 symbols, pp. 143–147).
-- **Prose registers, 6, 260 records:** OSF-G0a (title, OSF lock, participants, registration metadata, open science, blinding and §1 to Table 1; 123), G1a (§1.5.1 after Table 1 and §1.6; 15), G2a (§2; 117), G5a (§5 heading and lead-in; 3), G6a (§6 heading; 1), GDa (Appendix D heading; 1).
-- **No gap left.** Every table of the record (1–23) is registered, and `sections` runs OSF-S0-2, S3-4, S5-6, S7, S-APX-AC, S-APX-DE from p. 1 to the end of Appendix E; consecutive registers meet without a gap (a table's start anchor is its caption, its end anchor opens the next prose register, whose start anchor is the table's last row). The twelve prose registers that follow a new table were re-anchored on that table's last row and re-verified. Only the References are not registered.
-- **Extraction change** (extract_sources.table_segments, two cases, each with a synthetic test): a caption alone at the foot of a page whose table begins on the next (Table 14, p. 51), and an end anchor that opens the last page (Table 5, p. 28). Each such page holds no cell, and a cell planted on it fails.
-- **Text-layer maps** are now computed from each register's span between its anchors, not from whole pages; no new private-use assignment was needed. The cell match confirms every assignment squash() keeps (≥, +, −, ±, *, ↔, :).
-- **Tests.** test_tables.py (24 functions, 49 test cases): every new register verified and hashed in the report; ids, shapes, pages, split counts; every table registered; the section chain from p. 1 to Appendix E; Tables 5–11 hold exactly the Table 19 codes in Table 19's order and exactly the Table 15 codes; every number in Tables 5–11 that Table 19 does not state is pinned (14 codes, compared as exact fractions); Table 14 partitions the (p, BF₁₀) plane and gives the §3.5.2 scenarios; Tables 2, 3, 4, 18 and 19 name the same eight protocols and Table 4 stages each once; Table 23 states the registry's θ₀ band [0.25, 0.85] and default 0.35, θ_floor 0, γ_sig [2, 7.5], τ_θ 10–30 s and the α_psy floor 10, and its typical Πᵉ, Πⁱ and β_SM bands lie inside the registry ranges; Table 20's composite band is Table 10's Pred 6.D band; Table 21's θ₀ prior is Table 23's; the findings F46–F52 below, each pinned to the words that state it; planted faults on a synthetic layer for Tables 5, 14 and 23; where the draft exists, the v1.2 draft's tables equal the records and its prose contains every new prose register in order. test_methods.py updated (no named gaps; the G family grows by six). Planted faults on the **real** text layer (.scratch/r86/faults.py): **17 of 17 caught** (a changed threshold, scenario, version, band, prior, bound or deadline; a dropped row; an invented sentence; a planted cell on the caption-only page; text before the end anchor on Table 5's empty last page; a split row moved one word; '≥' removed from a map; an end anchor moved inside a table; a heading edited).
-- **REQ-TC-26 → pass** (record side complete); limitation rewritten; make_traceability renders the new tables (one line per row) and the prose list; README and REPRODUCIBILITY name the slice.
+- **F46 Pred 1.B (A2-E9, A2-E10).** Table 5 and the Protocol 1 body falsify only on positive evidence: the registered interaction meets Scenario E (§3.5.2: p ≥ α and BF₀₁ ≥ 6); a nonsignificant interaction alone is indeterminate. Basis: Table 19, Table 5's own Pred 1.A rule, G3m-2.
+- **F47 Pred 7.B (A2-E11 … A2-E13).** One estimand: the DMN↔PCI vs. DMN↔HEP dissociation, as Tables 11 and 15 and §7 define it. Table 19's claim, confirming and falsifying cells drop the HEP group contrast as a criterion; its falsifier becomes Table 11's (r_PCI ≤ 0.30 or r_HEP > 0.35; indeterminate between). The HEP group contrast and four-group gradient are reported descriptively with the Pred 7.A four-group analysis. Basis: §3.3 naming convention (G3c-6).
+- **F48 Pred 5.A/5.B (A2-E14 … A2-E20).** Pred 5.B has one falsifier in Tables 9, 12, 17 and 19: the §7 union (no dissociation; an aINS HEP or PCI reduction < 10% read by the interval rule; or positive evidence of a HEP-suppressing dlPFC effect; BF₀₁ < 3 alone indeterminate); §7 B5b-12 gains the interval reading. Pred 5.A (Tables 9 and 19) reads "< 5%" by the interval rule and "HEP reduced" as positive evidence under the Pred 5.E rule; Table 19's vertex check (c) stays.
+- **F49 Pred 2.C (A2-E21, A2-E22).** Table 19 and the Protocol 2 body confirm on the median within-seed Kendall τ > 0.3 over 1,000 seeds (Tables 6 and 15); the ≥ 75% event fraction is a separate within-seed summary.
+- **F50 Pred 6.C (A2-E23 … A2-E27).** AC1 decides Pred 6.C; the quadratic RT fit is the behavioral tier, reported without discriminating weight (§7 B6c-15, B6c-17; Table 19). Table 10's threshold and falsifier and §7 B6c-13 and B6c-42 now say so. **Pred 7.C (A2-E28, A2-E29):** Tables 11 and 19 state one falsifier: the group interaction or the auditory-control contrast meets Scenario E; η² < 0.06 or nonsignificance without BF₀₁ ≥ 6 is indeterminate.
+- **F51 κ band (A2-E30 … A2-E34, clarifications).** Every statement of the [10, 10⁴] ATP/bit band in Tables 13 (H7), 17 and 23 names κ_syn (synaptic estimator level, declared before calibration), as SSOT v1.2 R12 does. No number changes; the SSOT is not edited.
+- **F52 reduced precision equation (A2-E35, note after Table 1).** The OSF form is a named single-level variant of EQ-PREC-ODE-1 with an allostatic restoring target, kept as written: EQ-PREC-ODE-1 with C_down = C_up = 0, α_Π = η_Π, 1/τ_Π = η_Π + ρ_Π, plus ρ_Π·Πⁱ_opt. Mapping with Πⁱ_opt = 0 was rejected because Table 23 defines Πⁱ_opt as a positive target. **Lean (Apgi/Coverage.lean, 5 theorems, axiom-pinned, linked to EQ-PREC-ODE-1 in equations.json):** `osfPrecRate_decompose` (exact decomposition), `osfPrecRate_eq_precOdeRate_iff` (equal for every Π and ε iff ρ_Π·Πⁱ_opt = 0), `osfPrecRate_strictAnti`, `osfPrecRate_equilibrium` (Πⁱ* = (η_Π|εⁱ| + ρ_Π Πⁱ_opt)/(η_Π + ρ_Π)), `osfPrecEq_between` (Πⁱ* lies between |εⁱ| and Πⁱ_opt).
+- **Tests.** New test_errata_f46_f52.py (14 functions, 18 cases): every answer bound and owned; with the errata applied each disagreement is gone and the corrected statements agree (Pred 5.B one string in four tables, Pred 7.C one string in two, every κ band names κ_syn, Table 19's 7.B falsifier is Table 11's); the numeric cross-check of Tables 5–11 against Table 19 rerun on the corrected text (1.B's 0.15, 7.B's 0.30 and 7.C's 0.06 leave; the remainder is pinned as detail); Table 15's 2.C numbers now appear in Table 19; the F52 identities as exact-fraction twins of the Lean theorems; the draft carries the Table 1 note and every corrected §7 sentence. The v1.2-draft fidelity tests for Tables 5–11, 12, 13, 17 and 19 now compare with the errata applied; test_tables.py still pins each finding on the locked text.
+- **Amendment 2 working draft** (https://claude.ai/artifact/KoqCqBjwHTPNSG5Swghgqn) §A2.6: 23 rows added (A2-E9 … A2-E35; F51's five clarifications in one row); basis and timing lines updated. blockers.json B-14 names A2-E1 … A2-E35.
 
-## Findings this round (author items; reported, not resolved)
+## Findings this round
 
-- **F46 (Pred 1.B, HIGH).** Table 5 (p. 26) and the §7 body (B1c-18, p. 92) falsify on "interaction p > 0.15"; Table 19 says "A nonsignificant interaction alone is indeterminate" and requires positive evidence of a negligible effect. Table 5's own Pred 1.A cell states the general rule that nonsignificant tests alone do not establish falsification. Suggested reading: Table 19's (the record's stated falsification standard, §3.5.2 Scenario E); an erratum to Table 5 and B1c-18.
-- **F47 (Pred 7.B, HIGH).** Tables 11 and 15 and §7 (B7b-23–25) define 7.B as the DMN↔PCI vs DMN↔HEP dissociation (r_PCI > 0.50 AND r_HEP < 0.20; indeterminate between bounds). Table 19's 7.B also requires HEP MCS > VS/UWS (p < 0.05, d > 0.5) and a four-group gradient, and names "No significant HEP difference" its primary falsifier. Two estimands under one code break the naming convention (G3c-6: one estimand, one decision rule). Suggested reading: Tables 11/15 and §7; Table 19's group-discrimination criterion cited as context or moved to the code that owns it.
-- **F48 (Pred 5.A/5.B, MEDIUM).** The falsifiers differ by table: Table 9 "Either reduction < 10%" (5.B) and "PCI change < 5%" (5.A); Table 12 H11 "No dissociation … or positive evidence of a HEP-suppressing dlPFC effect; BF₀₁ < 3 alone is indeterminate"; Table 19 "Uniform suppression of both P3b streams; or HEP equally reduced by dlPFC". §7 (B5b-12) states their union. Suggested reading: the §7 union, with point cutoffs read under the registered equivalence rule.
-- **F49 (Pred 2.C, MEDIUM).** Table 6 and Table 15 make the median within-seed Kendall τ > 0.3 the confirmatory statistic and the fraction of events with M̂ leading a separate summary; Table 19 confirms on "M̂ leads by ≥ 1 trial in ≥ 75% of events"; §7 (B2b-14) states both. Suggested reading: Tables 6/15.
-- **F50 (Pred 6.C and 7.C, LOW).** Table 10 lists the quadratic RT fit as a threshold and an RT falsification route; §7 (B6c-15) says RT "carries no discriminating weight" and AC1 governs, which Table 19 follows. Table 11 falsifies 7.C on "No differential effect (η² < 0.06)", Table 19 on "No significant PCI change post-stimulation in MCS". Suggested reading: AC1 governs 6.C; 7.C's Scenario E clause (in both tables) governs falsification.
-- **F51 (κ band, MEDIUM; record vs SSOT).** The record attaches the [10, 10⁴] ATP/bit band to κ (Tables 13 H7, 17 and 23); SSOT v1.2 attaches it to κ_syn (R12) and gives κ the sensitivity span 3 × 10³ to 10⁹. Options: an Amendment 2 clarification that the record's κ band is κ_syn's, or an SSOT change.
-- **F52 (reduced-model precision equation, MEDIUM; record vs SSOT).** OSF Table 1: dΠⁱ/dt = η_Π·(|εⁱ| − Πⁱ) + ρ_Π·(Πⁱ_opt − Πⁱ). SSOT EQ-PREC-ODE-1 at one level without coupling: dΠ/dt = −Π/τ_Π + α_Π·|ε|. With α_Π = η_Π and 1/τ_Π = η_Π + ρ_Π they agree only if ρ_Π·Πⁱ_opt = 0 (checked exactly in test_tables.py); η_Π, ρ_Π and Πⁱ_opt have no registry symbol. Options: declare the OSF reduced model a named variant, or map it to EQ-PREC-ODE-1 with Πⁱ_opt = 0.
-- **Consistent, checked:** Tables 5–11 and Table 19 list the same codes in the same order (Pred 1.F after 1.A in both); Table 14 agrees with the §3.5.2 scenarios; Table 23's θ₀, θ_floor, γ_sig, τ_θ and α_psy entries equal the registry; Table 21 and Table 23 state the same θ₀ prior.
-- Unchanged: F36, F37, F38, F39, O1, F31, F2 → B-13 declared, F3, F7, F8, F10, F23; A2-E3 awaits confirmation.
+- None new. Unchanged author items: F36, F37, F38, F39, O1, F31, F2 → B-13 declared, F3, F7, F8, F10, F23; A2-E3 awaits confirmation.
+- **Readings to confirm (author).** F47 drops the HEP MCS vs. VS/UWS contrast as a Pred 7.B criterion (still reported; no code adjudicates it). F50 makes RT non-deciding for Pred 6.C. F48 and F50 read point cutoffs by the interval rule. These change which results count as falsification; each applies a rule the record already states, not a new assumption.
 
 ## Independent end-to-end audit
 
-- **Baseline.** origin/main 05952a6 equalled local main at the start; working tree clean; CI green on 05952a6 (five of five).
+- **Baseline.** origin/main 2a065bb equalled local main at the start; working tree clean.
 - **Final tree, full routine:** numbers at the top of this file.
-- **Clean clone:** Clean clone of f1c0d48 (no v1.2 drafts, no corpus, no deposit folder: the CI path), production at 1078826: `generate_lean.py --check` in sync; consistency 3 open (acknowledged) / 0 / 0; `make_traceability.py --check` in sync; `ssot_locators.py` 240 registry locators, 0 problems; `release_corpus.py` keeps the committed report; no content change after the checks (conflicts.json line endings only); pytest **587 passed, 52 skipped** (639 in all, as locally: 638 + 1; 20 more skips than round 85, exactly the round-86 draft comparisons: 16 tables, 3 headings, 1 front-matter chain).
-- **Defects the tools caught this round:** two in my own work, none in the existing code, proofs or tests. make_traceability.py had no rendering branch for Tables 1 and 2 (the routine's traceability step failed, so pytest's traceability-current test failed; fixed and rerun: 638 passed). Before merge the builders' own verification rejected four first-pass registers (a Table 1 end anchor that recurs in three of its cells, an Appendix D start anchor that recurs earlier on p. 142, and the two page-boundary shapes of Tables 5 and 14, which led to the table_segments change); each was fixed at the builder or in the segmenter, not in a record.
-- **Limits.** The same agent did the work and the audit, on one PC. The round-86 commits are not pushed, so CI has not run on them. Records are compared with the PDF after squashing whitespace, brackets and dashes, so a dash or bracket difference would not be seen. The numeric cross-check of Tables 5–11 against Table 19 compares numbers, not wording; the readings of F46–F52 are mine and the author decides them. The figure images are not compared.
+- **Clean clone:** Clean clone of e5f0603 (no v1.2 drafts, no corpus, no deposit folder: the CI path), production at 1078826: `generate_lean.py --check` in sync; consistency 3 open (acknowledged) / 0 / 0; `make_traceability.py --check` in sync; `ssot_locators.py` 240 registry locators, 0 problems; `release_corpus.py` keeps the committed report; no content change after the checks (conflicts.json line endings only); pytest **599 passed, 58 skipped** (657 in all, as locally: 656 + 1; 6 more skips than round 86, exactly the new draft checks).
+- **Defects the tools caught this round:** three, all in my own work; none in existing code, proofs or tests. The first Lean build failed `--wfail` on three doc-comment lines over 100 characters (wrapped; rebuilt green). My pinned post-errata numeric map was wrong on its first run (it missed 2.C's lag 0, 1.B's BF₀₁ ≥ 6 and the '6' of the code '6.C'); the pin now holds the measured set, each entry explained. The new theorems were first unlinked in equations.json (`orphan_theorem`); linked before the full routine.
+- **Limits.** The same agent did the work and the audit, on one PC. The round-87 commits are not pushed, so CI has not run on them. The answers are readings of the record's own rules (Scenario E, the interval-hypothesis rule, one estimand per code, R12); the author confirms or revises them before filing. The OSF draft that carries them is untracked, so its checks run locally only.
 
 ## Previous rounds
 
-Round 85 (2026-11-29): F40–F45 answered as Amendment 2 errata A2-E1…A2-E8; 68 prose registers (1,351 records). Round 84: OSF Table 3 and the seven exclusion and admissibility passages; F40–F45. Round 83: OSF Appendix E; twin-test float defect fixed; verify_all Lean fallback. Round 82: draft-table separator defect fixed; OSF Table 19; F39. Round 81: D16; Dynamical Formulation §19 aligned to SSOT §10; v1.2 drafts of Competing-Theories and Supplementary Materials; OSF Table 17; F36–F38, O1. Details in git history (05952a6, c545dcd, 4e04359, b64da20, de80056, b520dcf, 77bc571).
+Round 86 (2026-11-29): the rest of the OSF record registered (TC-26 ninth slice; 2,202 records); F46–F52 found. Round 85 (2026-11-29): F40–F45 answered as Amendment 2 errata A2-E1…A2-E8; 68 prose registers (1,351 records). Round 84: OSF Table 3 and the seven exclusion and admissibility passages; F40–F45. Round 83: OSF Appendix E; twin-test float defect fixed; verify_all Lean fallback. Round 82: draft-table separator defect fixed; OSF Table 19; F39. Round 81: D16; Dynamical Formulation §19 aligned to SSOT §10; v1.2 drafts of Competing-Theories and Supplementary Materials; OSF Table 17; F36–F38, O1. Details in git history (2a065bb, f1c0d48, 05952a6, c545dcd, 4e04359, b64da20, de80056, b520dcf, 77bc571).
 
 ## Remaining tasks
 
 ### Next step (one at a time)
 
-**Push apgi-lean** (the round-86 commits) and check its CI:
+**Push apgi-lean** (the round-87 commits) and check its CI:
 
 ```powershell
 git -C C:\Claude\Projects\apgi-lake push origin main
 ```
 
-Then one decision: **F46–F52** (the record's disagreements found this round). Either tell Claude to draft them as Amendment 2 errata A2-E9 onward with the suggested readings above (as for F40–F45), or give your own reading per item. A2-E3 still waits for your confirmation.
+Then read §A2.6 of the Amendment 2 draft (A2-E9 … A2-E35) and confirm or revise the three readings under "Findings this round"; A2-E3 still waits for your confirmation.
 
 ### Author (Owner: Uxod)
-**F46–F52.** Decide each (suggested readings in "Findings this round"); F51 and F52 may instead be SSOT decisions.
-**A2.6.** Confirm A2-E3; review A2-E1, A2-E2 and A2-E4 to A2-E8 with the rest of Amendment 2.
+**A2.6.** Confirm A2-E3; review A2-E1 … A2-E35 with the rest of Amendment 2 (the F47, F48 and F50 readings first).
 **F36.** Dynamical Formulation Eq. 22 (leak after aggregation) or Math Spec Eqs. 52–53 (per-level integration, no second leak): pick one or declare a variant.
 **F38.** Table 17 severity vs Table 15 for Pred 6.A–6.C and 1.F: claim-level grade or erratum, in Amendment 2; then acknowledge it in known-conflicts.json.
 **F39.** Table 15 thresholds missing from Table 19 (six rows): state that Table 15 governs, or add them to the v1.2 Table 19.
 **F37.** Competing-Theories uₜ (drive) vs SSOT u(t) (urgency); and whether its Eq. 3 should use θ_eff.
-**Supplementary symbols.** Map ρ_S, η_B and λ_allo (sheet P2-Model-Parameters) to registry symbols and ranges, or register them (F52's η_Π, ρ_Π and Πⁱ_opt are the same kind of question).
+**Supplementary symbols.** Map ρ_S, η_B and λ_allo (sheet P2-Model-Parameters) to registry symbols and ranges, or register them (F52's η_Π, ρ_Π and Πⁱ_opt are the same kind of question; A2-E35 keeps them record-only until then).
 **O1.** Label or remove the stale SSOT copies in APGI-MD-1-1 and APGI-November-2026.
 **F31 / B-16.** Confirm task 22 is satisfied by the v1.1 APGI-Advances; tasks 23 and 25 at the release.
 **v1.2 documents.** Ten deposit files still have no draft: decide carry-forward (re-versioned) or revision per file.
@@ -87,7 +80,6 @@ Then one decision: **F46–F52** (the record's disagreements found this round). 
 **B-13.** Fit r_max when data exist.
 
 ### Machine (next rounds)
-**F46–F52 as errata** (on the author's instruction): bind each to the locked words (check `erratum_unbound`), apply to the v1.2 OSF draft, write them into Amendment 2 §A2.6.
 **Cross-check Tables 5–11 and 19 against Tables 12 and 17** the way this round checked them against Table 19 (numbers per code, pinned and read).
 **References.** Register the record's reference list and compare it with APGI-References.bib (check_dois.py); the only part of the record not yet registered.
 **TC-21 remainder.** Rerun `release_corpus.py` as v1.2 drafts arrive; 0 uncited hits over all 20 deposit files closes it.
@@ -95,17 +87,17 @@ Then one decision: **F46–F52** (the record's disagreements found this round). 
 
 ## Rating (1–100) against the SSOT
 
-Three columns: round 85 as recorded → initial (round 85's tree re-rated: CI green on 05952a6; no new defect found in it) → final (this round, verified as stated above):
-- Architecture 96 → 96 → 96: the cell-register and prose-register shapes now cover the whole record; two page-boundary cases handled in one segmenter, not per table.
-- Mathematical correctness 94 → 94 → 94: no mathematical change; F52 is a form difference between the record and the SSOT, stated exactly, not a defect of either's arithmetic.
-- Specification coverage 99 → 99 → 99: TC-26 passes; TC-01 and TC-21 partial, TC-25 not implemented.
+Three columns: round 86 as recorded → initial (round 86's tree re-rated: pushed; no new defect found in it) → final (this round, verified as stated above):
+- Architecture 96 → 96 → 96: the errata mechanism carried 27 more corrections without a schema change.
+- Mathematical correctness 94 → 94 → 95: the OSF/SSOT precision-form difference (F52) is now a proved decomposition, equivalence condition, monotonicity and bounded equilibrium.
+- Specification coverage 99 → 99 → 99: TC-01 and TC-21 partial, TC-25 not implemented.
 - Implementation 95 → 95 → 95: no production change.
-- Proof completeness 89 → 89 → 89: open claims unchanged.
-- Testing 98 → 98 → 98: cross-table checks, 17 real-layer faults caught, segmenter cases tested.
-- Reproducibility 96 → 96 → 96: CI green on round 85; round 86 itself is local.
-- Documentation 96 → 96 → 96: report, README, REPRODUCIBILITY and this file current.
-- Publication readiness 82 → 82 → 82: the record is mirrored in full, but the mirror shows seven disagreements (F46–F52, two of them HIGH) that the author must settle before Amendment 2 is filed. Blockers stay 12 of 18; nothing is filed.
-- **Overall 94 → 94 → 94.** A perfect specification score would still not be a claim of scientific truth (SSOT §31); the §32 gate records record decisions, not truth.
+- Proof completeness 89 → 89 → 90: 203 theorems; open claims unchanged.
+- Testing 98 → 98 → 98: 18 new cases; the cross-table checks rerun on the corrected text.
+- Reproducibility 96 → 96 → 96: round 87 is local until pushed.
+- Documentation 96 → 96 → 97: Amendment 2 §A2.6 lists every correction with its basis.
+- Publication readiness 82 → 82 → 86: every disagreement the record mirror found (F40–F52) has a bound, tested answer, so Amendment 2 can be reviewed whole. Still not filed; blockers 12 of 18.
+- **Overall 94 → 94 → 95.** A perfect specification score would still not be a claim of scientific truth (SSOT §31); the §32 gate records record decisions, not truth.
 
 ---
 
