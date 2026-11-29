@@ -288,3 +288,11 @@ REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_falsification_criteria.py::t
 REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_falsification_criteria.py::test_crossref_codes_are_table15_codes
 REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_falsification_criteria.py::test_severity_discordance_with_table15_is_the_recorded_set
 REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_falsification_criteria.py::test_v12_draft_table17_equals_the_locked_record
+REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_prediction_protocols.py::test_table19_is_verified_against_the_locked_record
+REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_prediction_protocols.py::test_split_rows_join_to_the_full_cells
+REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_prediction_protocols.py::test_ids_follow_from_the_code_cell
+REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_prediction_protocols.py::test_codes_are_exactly_the_table15_protocol_codes
+REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_prediction_protocols.py::test_protocol_cell_names_the_protocol_of_the_code
+REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_prediction_protocols.py::test_pred_1f_is_listed_between_1a_and_1b
+REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_prediction_protocols.py::test_table15_numbers_missing_from_table19_are_the_recorded_set
+REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_prediction_protocols.py::test_v12_draft_table19_equals_the_locked_record

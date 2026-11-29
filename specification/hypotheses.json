@@ -1909,6 +1909,929 @@
           "approval_date": null
         }
       ]
+    },
+    {
+      "table": {
+        "id": "OSF-T19",
+        "title": "Prediction protocols",
+        "source": "SRC-OSF",
+        "first_page": 72,
+        "last_page": 84,
+        "start_after": "Table 19. Prediction Protocols",
+        "header": "Protocol Code Claim / Prediction Confirming Evidence Falsifying Evidence",
+        "end_before": "7. Protocols 0–7 (Full Specifications)",
+        "text_layer_map": {
+          "E081": "(",
+          "E082": ")",
+          "E083": "[",
+          "E084": "]",
+          "E088": "-",
+          "E089": "–",
+          "E092": ":",
+          "E09D": "+",
+          "E09E": "−",
+          "E0A1": "±",
+          "E0A3": "~",
+          "E097": "<",
+          "E1DC": "↔"
+        },
+        "text_layer_map_note": "Same private-use assignments as OSF-T12, OSF-T15, OSF-T16 and OSF-T17 in this pinned SRC-OSF PDF, plus two fixed by context on pages 74 and 82: E097 = '<' ('(binomial p < 0.01) <60% of ignition events interoceptive', Pred 2.G, its only occurrence in the document) and E1DC = '↔' ('PAC↔CRS-R r ≥ 0.30', Pred 7.E; the v1.2 draft, exported from the same Google Doc, writes '<' and '↔' at these places; E1DC also occurs in Table 15, p. 57, as 'DMN↔PCI', 'DMN↔HEP'). Applied to this source only.",
+        "columns": [
+          "protocol",
+          "code",
+          "claim",
+          "confirming",
+          "falsifying"
+        ],
+        "draft": {
+          "file": "docs/apgi-v-1-2/APGI-OSF-Preregistration.md",
+          "table_heading": "**Table 19\\. Prediction Protocols**"
+        }
+      },
+      "rows": [
+        {
+          "id": "T19-0.A",
+          "protocol": "Protocol 0 (HEP Proxy Validation)",
+          "code": "Pred 0.A",
+          "claim": "HEP amplitude correlates with orthogonal Πⁱ index",
+          "confirming": "r(HEP, interoceptive d′) > 0.35, p < 0.01",
+          "falsifying": "r < 0.20 across two independent samples",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 72
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-0.B",
+          "protocol": "",
+          "code": "Pred 0.B",
+          "claim": "Physostigmine (ACh) increases HEP amplitude",
+          "confirming": "HEP increases ≥ 15% vs. placebo (d ≥ 0.50, BF₁₀ ≥ 100)",
+          "falsifying": "No HEP change despite verified ACh elevation (pupil constriction)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 72
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-0.C",
+          "protocol": "",
+          "code": "Pred 0.C",
+          "claim": "Anterior insula BOLD tracks HEP trial-by-trial",
+          "confirming": "r(HEP amplitude, aINS BOLD) > 0.30 within participants",
+          "falsifying": "aINS BOLD and HEP statistically independent after arousal covariate",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 73
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-1.A",
+          "protocol": "Protocol 1 (Cardiac-EEG)",
+          "code": "Pred 1.A",
+          "claim": "Interoceptive focus produces greater P3b for near-threshold stimuli",
+          "confirming": "Ordered condition effect on P3b: interoceptive > exteroceptive > dual-task (omnibus and ordered pairwise contrasts p < 0.0125; ηₚ² ≥ 0.06 and interoceptive − exteroceptive |Δ| ≥ 0.3 µV; 250–500 ms, Pz/P3/P4)",
+          "falsifying": "ηₚ² < 0.02, or |Δ| < 0.3 µV with BF₀₁ ≥ 6",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 73
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-1.F",
+          "protocol": "",
+          "code": "Pred 1.F",
+          "claim": "Trait-level: interoceptive accuracy (heartbeat-discrimination d′, continuous) moderates detection sensitivity d′ in the interoceptive condition",
+          "confirming": "IA_z × Condition standardized slope β_std ≥ 0.36 (α = 0.05), interoceptive-specific",
+          "falsifying": "β_std < 0.10 with BF₀₁ ≥ 6, or equivalent exteroceptive effect",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 73
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-1.B",
+          "protocol": "",
+          "code": "Pred 1.B",
+          "claim": "Cardiac-phase-locked detection advantage at diastole",
+          "confirming": "Diastole vs. systole hit-rate advantage ≥ 5% (interaction p < 0.0125); d′ higher at diastole.",
+          "falsifying": "Positive evidence of a negligible cardiac-phase effect under the registered equivalence/null-support criterion, or positive evidence against the direct condition-specificity contrast. A nonsignificant interaction alone is indeterminate.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 73
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-1.C",
+          "protocol": "",
+          "code": "Pred 1.C",
+          "claim": "Interoceptive accuracy (continuous) moderates the Pred 1.A / 1.B effects",
+          "confirming": "IA_z × condition on P3b, β_std ≥ 0.30, p < 0.0125",
+          "falsifying": "β_std < 0.10 with BF₀₁ ≥ 6",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 73
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-1.D",
+          "protocol": "",
+          "code": "Pred 1.D",
+          "claim": "HEP predicts P3b independently of arousal (partial r > 0.40 after pupil/HRV control)",
+          "confirming": "Partial r(HEP, P3b | pupil, HRV) > 0.40, p < 0.0125.",
+          "falsifying": "Partial r < 0.20 after arousal control",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 73,
+              "cells": [
+                "",
+                "Pred 1.D",
+                "HEP predicts P3b independently of",
+                "Partial r(HEP, P3b | pupil, HRV) > 0.40, p < 0.0125.",
+                "Partial r < 0.20 after arousal control"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 74,
+              "cells": [
+                "",
+                "",
+                " arousal (partial r > 0.40 after pupil/HRV control)",
+                "",
+                ""
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-1.E",
+          "protocol": "",
+          "code": "Pred 1.E",
+          "claim": "Near-threshold psychometric steepness: Weibull shape k (≡ α_psy) on linear contrast ≥ 10 (discrete-transition signature; estimation test, no α)",
+          "confirming": "Lower bound of the 95% interval on group α_psy ≥ 10; graded-accumulation model loses by ΔAIC > 10 on identical choice data",
+          "falsifying": "95% interval upper bound < 5, or graded model wins by ΔAIC > 10",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 74
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-2.A",
+          "protocol": "Protocol 2 (Somatic-AgentSim)",
+          "code": "Pred 2.A",
+          "claim": "Full APGI agents converge within 50–80 trials (matching human IGT)",
+          "confirming": "APGI convergence within 50–80 trials (necessary) and reward ratio APGI/β_SM-lesion > 1.15 (permutation p < 0.01)",
+          "falsifying": "Convergence outside 50–80 trials, or not significantly faster than GNWT-only (Mann–Whitney p ≥ 0.01)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 74
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-2.B",
+          "protocol": "",
+          "code": "Pred 2.B",
+          "claim": "70–85% of ignition events show interoceptive dominance (Πⁱ·|zⁱ| > Πᵉ·|zᵉ|)",
+          "confirming": "70–85% of ignition events satisfy Πⁱ·|zⁱ| > Πᵉ·|zᵉ| (interoceptive dominance); proportion exceeds the pre-registered 60% floor (binomial p < 0.01)",
+          "falsifying": "<60% of ignition events interoceptively dominant",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 74
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-2.C",
+          "protocol": "",
+          "code": "Pred 2.C",
+          "claim": "Somatic marker retrieval (M̂) temporally precedes threshold crossing (θₜ)",
+          "confirming": "Cross-correlation peak at negative lag (M̂ leads by ≥ 1 trial in ≥ 75% of events)",
+          "falsifying": "M̂ activation simultaneous with or lagging threshold crossing",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 74
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-2.D",
+          "protocol": "",
+          "code": "Pred 2.D",
+          "claim": "β_SM lesion specifically degrades performance more than other lesions",
+          "confirming": "β_SM agent reward significantly lower than Πⁱ and α_M-lesion agents under matched volatility",
+          "falsifying": "β_SM produces equivalent or lesser deficit compared to Πⁱ",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 74
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-2.E",
+          "protocol": "",
+          "code": "Pred 2.E",
+          "claim": "APGI model BIC lower than Standard PP and GNWT-only on human IGT data",
+          "confirming": "ΔBIC ≥ 10 vs. each alternative; cross-validation log-likelihood improvement p < 0.01",
+          "falsifying": "APGI BIC ≥ any alternative's BIC on pre-registered dataset",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 74
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-2.F",
+          "protocol": "",
+          "code": "Pred 2.F",
+          "claim": "Exploratory: ignition predicts deliberate strategy change beyond |ε|",
+          "confirming": "Ignition coefficient p < 0.01 in P(strategy_change) ~ ignition + |ε| + controls",
+          "falsifying": "None registered (exploratory; no falsifying weight) (blank)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 74
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-2.G",
+          "protocol": "",
+          "code": "Pred 2.G",
+          "claim": "Exploratory computational critical-slowing proxy for Pred 6.C",
+          "confirming": "Across-seed median τ reported descriptively",
+          "falsifying": "None registered (cannot adjudicate Pred 6.C)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 75
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-3.A",
+          "protocol": "Protocol 3 (Anticipation-fMRI)",
+          "code": "Pred 3.A",
+          "claim": "vmPFC BOLD modulated by EV during anticipation but does not correlate with outcome-locked SCR",
+          "confirming": "vmPFC anticipation-period BOLD modulated by EV (p < 0.05 FWE); vmPFC–SCR outcome correlation r < 0.2",
+          "falsifying": "vmPFC BOLD is NOT modulated by EV during anticipation (effect p > 0.10, fails the positive conjunct); OR vmPFC BOLD correlates significantly with outcome-locked SCR (r > 0.35, fails the null conjunct)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 75
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-3.B",
+          "protocol": "",
+          "code": "Pred 3.B",
+          "claim": "vmPFC→aINS connectivity peaks during emotional anticipation (precision-gain pathway M̂ → β_SM → Πⁱ_eff) while vmPFC→pIC connectivity remains statistically flat (sensory-intensity pathway, unmodulated by M̂). This within-study dissociation is the operational test that M̂ acts on precision gain, not error magnitude.",
+          "confirming": "PPI coefficient vmPFC→aINS: anticipation foreperiod > outcome window, p < 0.05 FWE, Δr ≥ 0.30; PPI coefficient vmPFC→pIC: anticipation vs. outcome not significant (BF₀₁ ≥ 6)",
+          "falsifying": "vmPFC→pIC coupling increases during anticipation; or the aINS/pIC dissociation is not significant",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 75
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-3.C",
+          "protocol": "",
+          "code": "Pred 3.C",
+          "claim": "vmPFC anticipation effect is context-specific (valence, not sensory contrast)",
+          "confirming": "vmPFC activation modulated by EV (p < 0.05 FWE); absence of sensory contrast effect",
+          "falsifying": "vmPFC is NOT modulated by EV during anticipation (fails the positive conjunct); OR vmPFC activation scales with sensory contrast across valence conditions (fails the null conjunct; indicates early sensory encoding rather than somatic prior representation)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 75,
+              "cells": [
+                "",
+                "Pred 3.C",
+                "vmPFC anticipation effect is context-specific (valence, not sensory contrast",
+                "vmPFC activation modulated by EV (p < 0.05 FWE); absence of sensory contrast effect",
+                "vmPFC is NOT modulated by EV during anticipation (fails the positive conjunct); OR vmPFC activation scales with sensory contrast across valence conditions (fails"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 76,
+              "cells": [
+                "",
+                "",
+                ")",
+                "",
+                " the null conjunct; indicates early sensory encoding rather than somatic prior representation)"
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-3.D",
+          "protocol": "",
+          "code": "Pred 3.D",
+          "claim": "Removing anticipation (0 ms foreperiod) collapses vmPFC→aINS anticipation-period coupling (precision-gain pathway); vmPFC→pIC coupling remains flat under both foreperiods (Pred 3.B)",
+          "confirming": "vmPFC→aINS PPI: long foreperiod > 0 ms (p < 0.05, d > 0.4)",
+          "falsifying": "vmPFC→aINS anticipation-period coupling persists at equivalent magnitude under no-anticipation control (0 ms foreperiod PPI coefficient statistically indistinguishable from long-foreperiod condition)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 76
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-4.A",
+          "protocol": "Protocol 4 (Metabolic-State Crossover)",
+          "code": "Pred 4.A",
+          "claim": "Metabolic depletion selectively elevates θₜ for high-interoceptive-load stimuli, reducing d′ disproportionately compared to neutral exteroceptive stimuli.",
+          "confirming": "Significant Metabolic State × Interoceptive Load interaction on d′ (trial-level probit GLMM, p < 0.0167, ηₚ² ≥ 0.06); simple effects show d′ reduction for interoceptive load > 15% greater than for exteroceptive load under depletion.",
+          "falsifying": "(a) No significant Metabolic State × Interoceptive Load interaction classified as Scenario E (p ≥ 0.05 AND BF₀₁ ≥ 6) on d′ or P3b amplitude; OR (b) metabolic depletion produces a uniform, global suppression of ignition proxies across all stimulus types, indicating generalized cognitive fatigue rather than selective θₜ elevation.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 76
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-4.B",
+          "protocol": "",
+          "code": "Pred 4.B",
+          "claim": "The neural ignition proxy (P3b amplitude) reflects selective θₜ elevation: P3b is disproportionately suppressed for detected high-interoceptive-load stimuli under metabolic depletion.",
+          "confirming": "Significant Metabolic State × Interoceptive Load interaction on P3b amplitude (p < 0.0167); P3b reduction for interoceptive targets exceeds exteroceptive targets by ≥ 1.5 µV after arousal covariation.",
+          "falsifying": "Uniform P3b suppression across all stimulus types; or P3b interaction disappears after covarying for pupil diameter / HRV (indicating an arousal confound rather than allostatic triage).",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 76,
+              "cells": [
+                "",
+                "Pred 4.B",
+                "The neural ignition proxy (P3b amplitude",
+                "Significant Metabolic State × Interoceptive",
+                "Uniform P3b suppression"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 77,
+              "cells": [
+                "",
+                "",
+                ") reflects selective θₜ elevation: P3b is disproportionately suppressed for detected high-interoceptive-load stimuli under metabolic depletion.",
+                " Load interaction on P3b amplitude (p < 0.0167); P3b reduction for interoceptive targets exceeds exteroceptive targets by ≥ 1.5 µV after arousal covariation.",
+                " across all stimulus types; or P3b interaction disappears after covarying for pupil diameter / HRV (indicating an arousal confound rather than allostatic triage)."
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-4.C",
+          "protocol": "",
+          "code": "Pred 4.C",
+          "claim": "The predicted State × Load interaction survives strict covariation for general arousal; this is consistent with selective allostatic modulation and does not by itself establish mediation by metabolic cost.",
+          "confirming": "The Metabolic State × Interoceptive Load interaction on d′ and P3b remains significant (p < 0.0167) when trial-level baseline pupil diameter and RMSSD are included as nuisance covariates in the mixed-effects model.",
+          "falsifying": "The interaction is absorbed by arousal covariates (reduction Δηₚ² ≥ 0.02, or Scenario E: p ≥ 0.05 and BF₀₁ ≥ 6; after covariate entry), indicating LC-NE arousal rather than metabolic allostatic triage.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 77
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-5.A",
+          "protocol": "Protocol 5 (Insula-TMS)",
+          "code": "Pred 5.A",
+          "claim": "Anterior insula (aINS) and frontoparietal TMS reduce PCI via dissociable mechanisms",
+          "confirming": "PCI reduced by aINS (~20%) and dlPFC/PPC (15–25%), each vs. its modality-matched reference; HEP–PCI correlation abolished under aINS TMS; HEP–PCI correlation preserved under dlPFC/PPC TMS (dissociation confirmed by the differential pattern across sites)",
+          "falsifying": "(a) No PCI change at aINS or dlPFC/PPC vs. its modality-matched reference; or (b) HEP–PCI correlation is equally abolished under dlPFC/PPC TMS as under insula TMS (dissociation fails: both sites disrupt the interoceptive gating link indiscriminately); or (c) PCI reduction at vertex sham matches insula effect (non-specific)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 77
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-5.B",
+          "protocol": "",
+          "code": "Pred 5.B",
+          "claim": "Anterior insula (aINS) TMS selectively disrupts interoceptive gating (HEP–P3b coupling)",
+          "confirming": "aINS TMS: HEP–P3b coupling reduced from pre-registered baseline estimate (partial r ~ 0.40–0.50) to < 0.15 (near-zero; operationalizing 'abolished'); exteroceptive P3b spared (< 10% amplitude change). dlPFC TMS: standardized paired active-minus-matched-sham HEP effect within d = [−0.15, +0.15], established by the registered interval-equivalence rule",
+          "falsifying": "Uniform suppression of both P3b streams; or HEP equally reduced by dlPFC",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 78
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-5.C",
+          "protocol": "",
+          "code": "Pred 5.C",
+          "claim": "Baseline IA (continuous) × TMS site interaction on PCI: aINS TMS effects are largest for high-Πⁱ participants, producing a significant interaction on PCI that is absent for dlPFC and PPC sites",
+          "confirming": "Accuracy × TMS site interaction on PCI (p < 0.05, η² > 0.10); simple effects confirm high-Πⁱ show larger PCI decreases following aINS TMS than low-Πⁱ (permutation-tested; p < 0.05); interaction absent for dlPFC TMS (Accuracy × dlPFC interaction p > 0.10)",
+          "falsifying": "No Accuracy × TMS site interaction (p > 0.10, η² < 0.04); or equivalent PCI response across IA tertiles at aINS site; or interaction pattern replicates at dlPFC (non-specific accuracy effect)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 78
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-5.D",
+          "protocol": "",
+          "code": "Pred 5.D",
+          "claim": "Directional simple effect (pre-specified): within aINS, high-Πⁱ individuals show larger PCI decreases than low-Πⁱ; absent at dlPFC/PPC",
+          "confirming": "Positive interaction at aINS only (p < 0.05; η² > 0.10)",
+          "falsifying": "η² < 0.04, or interaction replicates at dlPFC/PPC",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 78
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-5.E",
+          "protocol": "",
+          "code": "Pred 5.E",
+          "claim": "dlPFC null-on-HEP equivalence: dlPFC TMS leaves HEP amplitude unchanged (Bayesian equivalence)",
+          "confirming": "ROPE d = [−0.15, +0.15], BF₀₁ ≥ 6",
+          "falsifying": "Positive evidence for a HEP-suppressing paired effect outside d = [−0.15, +0.15] contradicts the equivalence prediction. Failure to establish equivalence, including BF₀₁ < 3 alone, is indeterminate.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 78,
+              "cells": [
+                "",
+                "Pred 5.E",
+                "dlPFC null-on-HEP equivalence: dlPFC TMS leaves HEP amplitude unchanged (Bayesian equivalence",
+                "ROPE d = [−0.15, +0.15], BF₀₁ ≥ 6",
+                "Positive evidence for a HEP-suppressing paired effect outside d = [−0.15, +0.15] contradicts"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 79,
+              "cells": [
+                "",
+                "",
+                ")",
+                "",
+                " the equivalence prediction. Failure to establish equivalence, including BF₀₁ < 3 alone, is indeterminate."
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-6.A",
+          "protocol": "Protocol 6 (Ignition-iEEG)",
+          "code": "Pred 6.A",
+          "claim": "Frontoparietal cortex shows bimodal (not graded) high-gamma power at near-threshold",
+          "confirming": "Hartigan's dip test p < 0.05; 2-component Gaussian BIC substantially lower than 1-component (ΔBIC > 10)",
+          "falsifying": "Unimodal continuous distribution, established two-sided: Hartigan's dip test p > 0.20 and two-component-vs-one-component Gaussian mixture ΔBIC < 2 in favor of one component. A non-significant dip test alone does not establish unimodality. Outcomes in the intermediate band (dip p > 0.20 with 2 ≤ ΔBIC ≤ 10) are classified indeterminate and reported as such; they neither confirm nor falsify Pred 6.A.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 79
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-6.B",
+          "protocol": "",
+          "code": "Pred 6.B",
+          "claim": "Minimal dwell in intermediate states: the fraction of the 0–400 ms post-stimulus window spent between 25% and 75% of the separation between the two mixture-component means (episodes ≥ 100 ms) remains < 15%; bimodality absent in occipital control electrodes (Hartigan p > 0.20)",
+          "confirming": "< 15% intermediate-state dwell; Hartigan p > 0.20 in occipital electrodes",
+          "falsifying": "> 30% intermediate-state dwell; or bimodality replicates in occipital control",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 79,
+              "cells": [
+                "",
+                "Pred 6.B",
+                "Minimal dwell in intermediate states: the fraction of the 0–400 ms post-stimulus window spent between 25% and 75% of the separation between the two mixture-component means (episodes ≥ 100 ms) remains < 15%; bimodality absent in",
+                "< 15% intermediate-state dwell; Hartigan p > 0.20 in occipital electrodes",
+                "> 30% intermediate-state dwell; or bimodality replicates in occipital control"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 80,
+              "cells": [
+                "",
+                "",
+                " occipital control electrodes (Hartigan p > 0.20)",
+                "",
+                ""
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-6.C",
+          "protocol": "",
+          "code": "Pred 6.C",
+          "claim": "AC1 of the pre-stimulus high-gamma envelope increases monotonically across the −500 to 0 ms pre-stimulus epoch on subsequently detected trials",
+          "confirming": "AC1 Kendall τ ≥ 0.40 in detected trials; absent or reversed in non-detected trials",
+          "falsifying": "AC1 flat or decreasing before detected stimuli (Kendall τ < 0.20, BF₀₁ ≥ 3); values 0.20 ≤ τ < 0.40 inconclusive.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 80
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-6.D",
+          "protocol": "",
+          "code": "Pred 6.D",
+          "claim": "Beta/gamma coherence (15–80 Hz) between frontoparietal sites predicts seen vs. unseen trials",
+          "confirming": "Point-biserial r > 0.40 between frontoparietal coherence and detection; coherence increase peaks 200–400 ms post-stimulus; absent or reversed for frontoparietal–occipital control coherence",
+          "falsifying": "Point-biserial r < 0.20; or coherence peak occurs outside 200–400 ms window; or equivalent coherence increase found at occipital control electrode pair",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 80
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-6.E",
+          "protocol": "",
+          "code": "Pred 6.E",
+          "claim": "Interoceptive-precision (Πⁱ) modulation predicts multi-timescale temporal clustering of ignition events: ≥ 3 dissociable clustering timescales, versus a single ignition timescale under GNWT",
+          "confirming": "Multi-timescale model recovers ≥ 3 dissociable clustering timescales and beats the single-timescale alternative (BF₁₀ ≥ 100)",
+          "falsifying": "Only a single timescale is identifiable, or the single-timescale model is favored (BF₀₁ ≥ 6)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 80
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-7.A",
+          "protocol": "Protocol 7 (DoC-Biomarker)",
+          "code": "Pred 7.A",
+          "claim": "Joint HEP + PCI model predicts baseline consciousness level better than either univariate predictor (prognosis at 3 and 6 months is Pred 7.D)",
+          "confirming": "Cross-validated ΔR² ≥ 0.05, 95% BCa CI lower bound > 0 (metric of record); joint C-index ≈ 0.80 secondary",
+          "falsifying": "Joint model R² ≤ max(univariate HEP R², univariate PCI R²) (cross-validated) with BF₀₁ ≥ 6; or joint C-index 95% CI upper bound < 0.75",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 80
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-7.B",
+          "protocol": "",
+          "code": "Pred 7.B",
+          "claim": "HEP amplitude discriminates MCS from VS/UWS at group level; and HEP–PCI double dissociation from DMN connectivity confirms that the dual biomarker captures mechanisms (interoceptive precision, global ignition) beyond standard DMN-based consciousness markers",
+          "confirming": "HEP amplitude MCS > VS/UWS (p < 0.05, d > 0.5); four-group gradient confirmed (EMCS ≥ MCS ≥ VS/UWS, monotonic); DMN–PCI connectivity r > 0.50 AND DMN–HEP amplitude r < 0.20 (double dissociation confirming that PCI tracks global ignition networks including DMN, while HEP is specific to the aINS interoceptive precision channel and is not a DMN proxy)",
+          "falsifying": "No significant HEP difference between MCS and VS/UWS (primary falsifier); OR DMN–HEP r > 0.35 (HEP is a DMN proxy, not a specific interoceptive precision index; falsifies the APGI theoretical interpretation even if the group discrimination holds)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 80,
+              "cells": [
+                "",
+                "Pred 7.B",
+                "HEP amplitude discriminates MCS from VS/UWS at group level; and HEP–PCI double dissociation from DMN",
+                "HEP amplitude MCS > VS/UWS (p < 0.05, d > 0.5); four-group gradient confirmed (EMCS ≥ MCS ≥",
+                "No significant HEP difference between MCS and VS/UWS (primary falsifier); OR"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 81,
+              "cells": [
+                "",
+                "",
+                " connectivity confirms that the dual biomarker captures mechanisms (interoceptive precision, global ignition) beyond standard DMN-based consciousness markers",
+                " VS/UWS, monotonic); DMN–PCI connectivity r > 0.50 AND DMN–HEP amplitude r < 0.20 (double dissociation confirming that PCI tracks global ignition networks including DMN, while HEP is specific to the aINS interoceptive precision channel and is not a DMN proxy)",
+                " DMN–HEP r > 0.35 (HEP is a DMN proxy, not a specific interoceptive precision index; falsifies the APGI theoretical interpretation even if the group discrimination holds)"
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-7.C",
+          "protocol": "",
+          "code": "Pred 7.C",
+          "claim": "Interoceptive perturbation (CCRC) increases PCI in MCS, not VS/UWS, and exceeds the arousal-matched auditory control",
+          "confirming": "PCI increase ≥ 10% in MCS post-stimulation; VS/UWS no change; PCI change correlates with HEP change (r > 0.4); ΔPCI_CCRC exceeds both ΔPCI_auditory and ΔPCI_carrier by ≥ 5% of baseline PCI (planned contrasts, one-sided α = 0.025 each); all criteria required",
+          "falsifying": "No significant PCI change post-stimulation in MCS; or equivalent change in VS/UWS; or ΔPCI_CCRC statistically equivalent to ΔPCI_auditory (Scenario E: p ≥ 0.05 AND BF₀₁ ≥ 6)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 81
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-7.D",
+          "protocol": "",
+          "code": "Pred 7.D",
+          "claim": "Baseline HEP amplitude correlates with CRS-R score at the 3- and 6-month follow-ups; joint PCI + HEP model adds prognostic value",
+          "confirming": "(i) Baseline HEP amplitude correlates with CRS-R total score at the 3- and 6-month follow-ups (between-participant Spearman r > 0.40 at each time point; 6 months is the primary prognostic endpoint); (ii) joint baseline PCI+HEP model achieves ΔR² ≥ 0.05 over the clinical-baseline model augmented with the better single biomarker (primary threshold); ΔR² > 0.10 is the theoretically expected value (secondary benchmark)",
+          "falsifying": "Sub-claim (i) is falsified if Spearman r < 0.20 at either time point; sub-claim (ii) if ΔR² < 0.04 with a 95% CI upper bound < 0.05; Pred 7.D as a whole is falsified only if both sub-claims fail",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 81,
+              "cells": [
+                "",
+                "Pred 7.D",
+                "Baseline HEP amplitude correlates with CRS-R score at the 3- and 6-month follow-ups; joint PCI + HEP model adds prognostic value",
+                "(i) Baseline HEP amplitude correlates with CRS-R total score at the 3- and 6-month follow-ups (between-participant Spearman r > 0.40 at each time point; 6 months is the primary prognostic endpoint); (ii) joint baseline PCI+HEP model achieves ΔR² ≥ 0.05 over the clinical-baseline model augmented with the better single biomarker (primary threshold);",
+                "Sub-claim (i) is falsified if Spearman r < 0.20 at either time point; sub-claim (ii) if ΔR² < 0.04 with a 95% CI upper bound < 0.05; Pred 7.D as a whole is falsified only if both sub-claims fail"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 82,
+              "cells": [
+                "",
+                "",
+                "",
+                " ΔR² > 0.10 is the theoretically expected value (secondary benchmark)",
+                ""
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-7.E",
+          "protocol": "",
+          "code": "Pred 7.E",
+          "claim": "Hierarchical-nesting biomarker (exploratory): infraslow-phase (< 0.1 Hz) to theta-amplitude (4–8 Hz) PAC on ≥ 30-min bedside EEG increases across VS/UWS < MCS < EMCS < controls and tracks CRS-R",
+          "confirming": "Jonckheere–Terpstra trend p < 0.05; PAC↔CRS-R r ≥ 0.30 (N ≥ 80 pooled)",
+          "falsifying": "Trend p > 0.10 AND r < 0.20",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 82
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-7.F",
+          "protocol": "",
+          "code": "Pred 7.F",
+          "claim": "Randomized body-focus attention is predicted to change the effective interoceptive gain and thereby shift reportable content weighting; β_SM is a model coefficient rather than a directly randomized trait: body-focus attentional manipulation shifts subjective self-report toward bodily/visceral dimensions (Tier 3 access proxy; claims about phenomenal experience are excluded by scope). Population scope: EMCS participants with confirmed behavioral command-following and MCS+ patients with reproducible command-following, intelligible verbalization or intentional communication on the CRS-R who pass the preregistered binary-response reliability check (a 40-trial yes/no command-following task, 20 yes and 20 no, with ≥ 30 correct responses, 75%, one-sided binomial p = 0.001, in each of two sessions ≥ 24 h apart); VS/UWS participants are excluded from this prediction on ethical and methodological grounds. The self-report instrument must be pre-specified and OSF-locked: a binary-response adaptation of selected PhCI items (Phenomenology of Consciousness Inventory; Pekala, 1991); MAIA (Mehling et al., 2012) is a trait questionnaire and serves only as a baseline covariate",
+          "confirming": "Body-focus condition yields elevated 'bodily/visceral' subscale ratings (d > 0.45) and reduced 'detached/cognitive' ratings; effect survives arousal covariation (pupil diameter, HRV as nuisance covariates)",
+          "falsifying": "No effect of the manipulation on reportable embodiment dimensions (d < 0.20), or an effect fully absorbed by arousal covariates, falsifies the β_SM → workspace-content link at the access level only and does not bear on the core ignition account",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 82,
+              "cells": [
+                "",
+                "Pred 7.F",
+                "Randomized body-focus attention is predicted to change the effective interoceptive gain and thereby shift reportable content weighting; β_SM is a model coefficient rather than a directly randomized trait: body-focus attentional manipulation shifts subjective self-report toward bodily/visceral dimensions (Tier 3 access proxy; claims about phenomenal experience are excluded by scope). Population scope: EMCS participants with confirmed behavioral command-following and MCS+ patients with reproducible command-following, intelligible verbalization or intentional communication on the CRS-R who pass the preregistered",
+                "Body-focus condition yields elevated 'bodily/visceral' subscale ratings (d > 0.45) and reduced 'detached/cognitive' ratings; effect survives arousal covariation (pupil diameter, HRV as nuisance covariates",
+                "No effect of the manipulation on reportable embodiment dimensions (d < 0.20), or an effect fully absorbed by arousal covariates, falsifies the β_SM → workspace-content link at the access level only and does not bear on the core ignition account"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 83,
+              "cells": [
+                "",
+                "",
+                " binary-response reliability check (a 40-trial yes/no command-following task, 20 yes and 20 no, with ≥ 30 correct responses, 75%, one-sided binomial p = 0.001, in each of two sessions ≥ 24 h apart); VS/UWS participants are excluded from this prediction on ethical and methodological grounds. The self-report instrument must be pre-specified and OSF-locked: a binary-response adaptation of selected PhCI items (Phenomenology of Consciousness Inventory; Pekala, 1991); MAIA (Mehling et al., 2012) is a trait questionnaire and serves only as a baseline covariate",
+                ")",
+                ""
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T19-7.G",
+          "protocol": "",
+          "code": "Pred 7.G",
+          "claim": "Baseline HEP amplitude alone predicts 3-month CRS-R total in patients (VS/UWS, MCS, EMCS; N = 80) beyond age and etiology. Single primary metric: LRT for HEP in CRS-R_3mo ~ HEP + age + etiology + (1 ∣ site); ΔR² is the marginal R² (Nakagawa and Schielzeth, 2013). Controls are excluded (no recovery outcome). Distinct from Pred 7.D (between-participant correlations at 3 and 6 months; 6-month primary).",
+          "confirming": "LRT p < 0.048 (registered final α) with a positive HEP coefficient; a significant negative coefficient is disconfirming. ΔR² and its bootstrap 95% CI are reported against the smallest effect of interest (ΔR² = 0.05); a significant result whose CI lies wholly below 0.05 is classified as reliable but below the clinically meaningful floor and requires independent replication.",
+          "falsifying": "The 90% CI for ΔR² lies wholly below 0.05 and BF₀₁ ≥ 6 (Statistical Discordance Resolution Protocol, Scenario E). Any other non-significant result is inconclusive, not disconfirming.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 83,
+              "cells": [
+                "",
+                "Pred 7.G",
+                "Baseline HEP amplitude alone predicts 3-month CRS-R total in patients (VS/UWS, MCS, EMCS; N = 80) beyond age and etiology. Single primary metric: LRT for HEP in CRS-R_3mo ~ HEP + age + etiology + (1 ∣ site); ΔR² is the marginal R² (Nakagawa and Schielzeth, 2013). Controls are excluded (no recovery outcome). Distinct from Pred 7.D (between-participant",
+                "LRT p < 0.048 (registered final α) with a positive HEP coefficient; a significant negative coefficient is disconfirming. ΔR² and its bootstrap 95% CI are reported against the smallest effect of interest (ΔR² = 0.05); a significant result whose CI lies wholly below 0.05 is classified as reliable but below the clinically meaningful",
+                "The 90% CI for ΔR² lies wholly below 0.05 and BF₀₁ ≥ 6 (Statistical Discordance Resolution Protocol, Scenario E). Any other non-significant result is inconclusive, not disconfirming."
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 84,
+              "cells": [
+                "",
+                "",
+                " correlations at 3 and 6 months; 6-month primary).",
+                " floor and requires independent replication.",
+                ""
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        }
+      ]
     }
   ]
 }

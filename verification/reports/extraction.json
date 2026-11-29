@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T01:29:28+00:00",
+  "generated": "2026-11-29T02:20:04+00:00",
   "tool": "extract_sources.py --corpus",
   "source_pins": {
     "SRC-NOTATION": {
@@ -3065,6 +3065,349 @@
             "pages": [
               63,
               64
+            ],
+            "detail": null
+          }
+        }
+      },
+      "OSF-T19": {
+        "table": {
+          "id": "OSF-T19",
+          "status": "verified",
+          "problems": [],
+          "rows": 40,
+          "pages": [
+            72,
+            84
+          ]
+        },
+        "rows": {
+          "T19-0.A": {
+            "status": "verified",
+            "record_hash": "ff2fb045ed2f422b53cd1dd996f7c7869eacdab703520b2bbcda17f0c22e024e",
+            "pages": [
+              72
+            ],
+            "detail": null
+          },
+          "T19-0.B": {
+            "status": "verified",
+            "record_hash": "3a13b5cabc10115048eb28c8ba400e1407b0e33192340955f05e6c5399e1badb",
+            "pages": [
+              72
+            ],
+            "detail": null
+          },
+          "T19-0.C": {
+            "status": "verified",
+            "record_hash": "b3468a325a10d9c6608dd8d3ff2bbcb06829fbc55d4d5ba8931c5e9a7e7b78ce",
+            "pages": [
+              73
+            ],
+            "detail": null
+          },
+          "T19-1.A": {
+            "status": "verified",
+            "record_hash": "93d25a285bf8e26e5e80fdc36535554253efa315630fcf4e0c676299552e92fb",
+            "pages": [
+              73
+            ],
+            "detail": null
+          },
+          "T19-1.F": {
+            "status": "verified",
+            "record_hash": "f39c1dd29216645a5a5d10ae5b14e7ec0ba4c2dbfa130b1d406d20d2ddd4e0df",
+            "pages": [
+              73
+            ],
+            "detail": null
+          },
+          "T19-1.B": {
+            "status": "verified",
+            "record_hash": "0083f9bb6b5f6142e1387008465c248561fa60d03b09b9739d318b8877dd8066",
+            "pages": [
+              73
+            ],
+            "detail": null
+          },
+          "T19-1.C": {
+            "status": "verified",
+            "record_hash": "1cb7976e7de70b5ba6f7fc2170184a65936ef8f814fc787f9f840b369e7c5f79",
+            "pages": [
+              73
+            ],
+            "detail": null
+          },
+          "T19-1.D": {
+            "status": "verified",
+            "record_hash": "fe79bc781017c06cab8bad5dacbaa549044b2e77bf9b20c094ff96ace068d9c8",
+            "pages": [
+              73,
+              74
+            ],
+            "detail": null
+          },
+          "T19-1.E": {
+            "status": "verified",
+            "record_hash": "6b3fcfc90f30d6ff764f6e7dade75a6d0043a660994f0bca1d5bae44fd3a5929",
+            "pages": [
+              74
+            ],
+            "detail": null
+          },
+          "T19-2.A": {
+            "status": "verified",
+            "record_hash": "8ff9aa499be8ba58ca2e024323aafb159626d2ea08635f9406b9cee465c72fef",
+            "pages": [
+              74
+            ],
+            "detail": null
+          },
+          "T19-2.B": {
+            "status": "verified",
+            "record_hash": "0ec0d4ad7f917615fb30cdd9ad5227291170e65cbe9b69697f4cca8b61de5185",
+            "pages": [
+              74
+            ],
+            "detail": null
+          },
+          "T19-2.C": {
+            "status": "verified",
+            "record_hash": "a8b60d76dc2172e68a590de303fc2b48ebc22a26f5228f2fc2cda0bd0216ad53",
+            "pages": [
+              74
+            ],
+            "detail": null
+          },
+          "T19-2.D": {
+            "status": "verified",
+            "record_hash": "92392f6e2118bebd7cc25b3ae35ef642d179992e9a7af6882a7551e612311a0b",
+            "pages": [
+              74
+            ],
+            "detail": null
+          },
+          "T19-2.E": {
+            "status": "verified",
+            "record_hash": "e31d7228253fc3fa2b048195b3200e86c71e0edfa40f8535a495592ac0390ffd",
+            "pages": [
+              74
+            ],
+            "detail": null
+          },
+          "T19-2.F": {
+            "status": "verified",
+            "record_hash": "07f04e93d7d024a69c3c0bd5bb7c1a27eb6431fd372c179d185948bc1f8bc5ae",
+            "pages": [
+              74
+            ],
+            "detail": null
+          },
+          "T19-2.G": {
+            "status": "verified",
+            "record_hash": "ebcd8df572ca747e43a348527dfae9fba4a12ded7b2653fb1b3deec369873622",
+            "pages": [
+              75
+            ],
+            "detail": null
+          },
+          "T19-3.A": {
+            "status": "verified",
+            "record_hash": "914a06345cba681e765a5d2bdd742d2da6a1c16a2ebab25545178b5a80b80288",
+            "pages": [
+              75
+            ],
+            "detail": null
+          },
+          "T19-3.B": {
+            "status": "verified",
+            "record_hash": "7b8e9ac461941b1fd68163e7df1daa4347b86ad9a2f2fb88f9a8be699fd8dd80",
+            "pages": [
+              75
+            ],
+            "detail": null
+          },
+          "T19-3.C": {
+            "status": "verified",
+            "record_hash": "28bbacac29856b074ce04ea67b72c9d241fa768e560e30ca59c3ee9ba770bbc5",
+            "pages": [
+              75,
+              76
+            ],
+            "detail": null
+          },
+          "T19-3.D": {
+            "status": "verified",
+            "record_hash": "d64ea59675fa57691eb523a8f1250f2346a63dc86debf548306b4f9a6d9d9d02",
+            "pages": [
+              76
+            ],
+            "detail": null
+          },
+          "T19-4.A": {
+            "status": "verified",
+            "record_hash": "49c0d2f3591562640d6d0213e7a2f9102ba1852c14ed42eeaebcbf1e87184e32",
+            "pages": [
+              76
+            ],
+            "detail": null
+          },
+          "T19-4.B": {
+            "status": "verified",
+            "record_hash": "00686471ca0d549a341ab517c3f3b8806cd3e5e20bd22b5716d74543f7d569a8",
+            "pages": [
+              76,
+              77
+            ],
+            "detail": null
+          },
+          "T19-4.C": {
+            "status": "verified",
+            "record_hash": "c5981105452f9920bbc0114dfdbfb419e7a9479eb176dda772560e379198e421",
+            "pages": [
+              77
+            ],
+            "detail": null
+          },
+          "T19-5.A": {
+            "status": "verified",
+            "record_hash": "bf22ac9af62a8a1a91a6f0d92d22ace523d6543be18abd01e624673cdf0e183c",
+            "pages": [
+              77
+            ],
+            "detail": null
+          },
+          "T19-5.B": {
+            "status": "verified",
+            "record_hash": "fefb22096c66ca7845d84d3a079e28c557de01b6b5a879ffb1a1d066949244ee",
+            "pages": [
+              78
+            ],
+            "detail": null
+          },
+          "T19-5.C": {
+            "status": "verified",
+            "record_hash": "b5550774f94ced2d80fc59fa6fe26024bb00621cd984a776dd40a7c4c8b27cea",
+            "pages": [
+              78
+            ],
+            "detail": null
+          },
+          "T19-5.D": {
+            "status": "verified",
+            "record_hash": "60044e0d7a49e5567e21688cc31b98b5c8f14132e2d48dd1eadfb4ca2dd845ef",
+            "pages": [
+              78
+            ],
+            "detail": null
+          },
+          "T19-5.E": {
+            "status": "verified",
+            "record_hash": "8ec723f719212bba330cf48442f8764f472e80fcc79fcac54346945240387040",
+            "pages": [
+              78,
+              79
+            ],
+            "detail": null
+          },
+          "T19-6.A": {
+            "status": "verified",
+            "record_hash": "c6d509653e641ffe6d2f5ea0122bee874b6adbe097411581a900fc914ae26928",
+            "pages": [
+              79
+            ],
+            "detail": null
+          },
+          "T19-6.B": {
+            "status": "verified",
+            "record_hash": "36e3f3c3443239fd66a11570741337f0b6dcdfae965b7478780e44a8b0781c50",
+            "pages": [
+              79,
+              80
+            ],
+            "detail": null
+          },
+          "T19-6.C": {
+            "status": "verified",
+            "record_hash": "b027927ee47983b83562ce44279ce4e8851b01c20966920272eed4181ae12c5f",
+            "pages": [
+              80
+            ],
+            "detail": null
+          },
+          "T19-6.D": {
+            "status": "verified",
+            "record_hash": "64ce54003478a142338c624ddf3543739951e7706dc759d67f6747031bc35ed9",
+            "pages": [
+              80
+            ],
+            "detail": null
+          },
+          "T19-6.E": {
+            "status": "verified",
+            "record_hash": "4b7f9c65fcaf592ee0fd898b16d96dc737e50d22468da6a05f2e47557bf16774",
+            "pages": [
+              80
+            ],
+            "detail": null
+          },
+          "T19-7.A": {
+            "status": "verified",
+            "record_hash": "c4d162ab7382a76541767fd3090981ca9326324b1a607724c08b73a857a7b982",
+            "pages": [
+              80
+            ],
+            "detail": null
+          },
+          "T19-7.B": {
+            "status": "verified",
+            "record_hash": "e5cebcc46ae14d17637c03dd04e1788614f8f9650749f5728b5b1118cba5cf5f",
+            "pages": [
+              80,
+              81
+            ],
+            "detail": null
+          },
+          "T19-7.C": {
+            "status": "verified",
+            "record_hash": "22137d934940effeb0649226406af7422a89907f590791c22f61989a8b407a3e",
+            "pages": [
+              81
+            ],
+            "detail": null
+          },
+          "T19-7.D": {
+            "status": "verified",
+            "record_hash": "a1383fec29c6a5e2ee47f4f45c9514a987fa0eb251ad044f7654cde10623fa99",
+            "pages": [
+              81,
+              82
+            ],
+            "detail": null
+          },
+          "T19-7.E": {
+            "status": "verified",
+            "record_hash": "0d3ac1f3f8bc675f8f522940e7a56a4c0722fc8b06aa41a879648fe874dbf876",
+            "pages": [
+              82
+            ],
+            "detail": null
+          },
+          "T19-7.F": {
+            "status": "verified",
+            "record_hash": "967a3f2dd9d3128a58a76d15e0fb76995c530a2128c94a36149941e22226cace",
+            "pages": [
+              82,
+              83
+            ],
+            "detail": null
+          },
+          "T19-7.G": {
+            "status": "verified",
+            "record_hash": "75ba74bdd6268e96620ecba83e4817c54a9ef2524e6f8ef91adf19e0d3e1a35a",
+            "pages": [
+              83,
+              84
             ],
             "detail": null
           }

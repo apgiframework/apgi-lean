@@ -112,12 +112,19 @@ def build() -> dict[str, str]:
         for g in H.get("registers", []):
             T, RS = g["table"], g["rows"]
             kind, part = {"OSF-T16": ("framework-level falsifiers", "third"),
-                          "OSF-T17": ("falsification criteria", "fourth")}.get(T["id"], ("hypotheses", "second"))
+                          "OSF-T17": ("falsification criteria", "fourth"),
+                          "OSF-T19": ("prediction protocols", "fifth")}.get(T["id"], ("hypotheses", "second"))
             L += [f"## Registered {kind} ({T['id']}, {T['title']}; TC-26 {part} slice)", "",
                   f"{len(RS)} rows, cells verbatim from {T['source']} pp. {T['first_page']}–{T['last_page']} and "
                   "verified against the pinned PDF by `extract_sources.py`."
-                  + ("" if T["id"] in ("OSF-T16", "OSF-T17") else " Codes are read from the Pred-ID cell only."), ""]
+                  + ("" if T["id"] in ("OSF-T16", "OSF-T17", "OSF-T19") else " Codes are read from the Pred-ID cell only."), ""]
+            protocol = None
             for r in RS:
+                if "code" in r and "confirming" in r:   # OSF Table 19 (round 82): protocol (first row only), code, criteria
+                    protocol = r["protocol"] or protocol
+                    L.append(f"- **{r['code']}** ({protocol}): {r['claim']} Confirming: {r['confirming']} "
+                             f"Falsifying: {r['falsifying']}")
+                    continue
                 if "tier_severity" in r:   # OSF Table 17 (round 81): claim, tier/severity, criteria, cross-ref, horizon
                     L.append(f"- **{r['claim']}** ({r['tier_severity']}; {r['osf_crossref']}): "
                              f"falsifying result: {r['falsifying']} Horizon: {r['horizon']}.")
