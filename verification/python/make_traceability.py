@@ -114,15 +114,25 @@ def build() -> dict[str, str]:
             kind, part = {"OSF-T16": ("framework-level falsifiers", "third"),
                           "OSF-T17": ("falsification criteria", "fourth"),
                           "OSF-T19": ("prediction protocols", "fifth"),
-                          "OSF-AE": ("hypothesis-code concordance", "sixth")}.get(T["id"], ("hypotheses", "second"))
+                          "OSF-AE": ("hypothesis-code concordance", "sixth"),
+                          "OSF-T3": ("sample sizes and exclusion criteria", "seventh")}.get(
+                T["id"], ("exclusion and admissibility rules", "seventh") if T.get("shape") == "prose"
+                else ("hypotheses", "second"))
             L += [f"## Registered {kind} ({T['id']}, {T['title']}; TC-26 {part} slice)", "",
                   f"{len(RS)} rows, cells verbatim from {T['source']} pp. {T['first_page']}–{T['last_page']} and "
                   "verified against the pinned PDF by `extract_sources.py`."
-                  + ("" if T["id"] in ("OSF-T16", "OSF-T17", "OSF-T19")
+                  + ("" if T["id"] in ("OSF-T16", "OSF-T17", "OSF-T19", "OSF-T3") or T.get("shape") == "prose"
                      else " Codes are read from the item's target text only." if T["id"] == "OSF-AE"
                      else " Codes are read from the Pred-ID cell only."), ""]
             protocol = None
             for r in RS:
+                if T.get("shape") == "prose":   # round 84: one rule per sentence, bullet or lettered clause
+                    lead = " ".join(r[c] for c in T["columns"][:-1] if r[c])
+                    L.append(f"- **{r['id']}** (p. {r['evidence'][0]['page']}): {(lead + ' ') if lead else ''}{r['rule']}")
+                    continue
+                if "exclusion_criteria" in r:   # OSF Table 3 (round 84): protocol, N, exclusion criteria
+                    L.append(f"- **{r['protocol']}**: {r['n_target']} Exclusion criteria: {r['exclusion_criteria']}")
+                    continue
                 if "target" in r:   # OSF Appendix E (round 83): H number and its target, codes read from the target
                     L.append(f"- **{r['h']}** ({', '.join(r['codes']) or 'no prediction code'}): {r['target']}")
                     continue

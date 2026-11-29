@@ -1,6 +1,6 @@
 {
   "schema": "apgi-hypotheses/1",
-  "note": "Master Prediction Register (OSF Table 15) of the locked pre-registration SRC-OSF (v1.1, Amendment 1, osf.io/yk29g), one record per table row, cells verbatim. extract_sources.py --corpus verifies every row cell for cell on its stated page of the sha256-pinned PDF and that the rows reproduce the table with nothing dropped or added (TC-26, first slice). severity_tier and label are read literally from the Severity cell (tier A/B; label Exploratory, CE or Speculative when the cell states one); no other classification is derived. registers holds OSF Tables 12 (falsifiable hypothesis register, H1–H14 without H7 and H10) and 13 (non-falsifiable, conditional or asymmetric commitments: H7, H10, H15), verified the same way (TC-26, second slice); codes are read from the Pred-ID cell only, severity_tier is the first letter of the Severity cell. registers also holds OSF Table 16 (framework-level falsifiers F1, F2, F_res; TC-26, third slice, round 80; the F_res row is split across pages 58-59 and registered as head and tail cells). Round 81 (TC-26, fourth slice): OSF Table 17, falsification criteria by epistemic tier and severity (pp. 59-64; 11 rows, four split by page breaks and registered as head and tail cells). Round 82 (TC-26, fifth slice): OSF Table 19, prediction protocols (pp. 72-84; 40 rows, nine split by page breaks). Round 83 (TC-26, sixth slice): OSF Appendix E, the hypothesis-to-prediction-code concordance (pp. 147-148; a bulleted list of 15 items, registered with row_prefixes '●' and '↔' and the lead-in sentence as a first-page header); codes are read from the item's target text only. Not yet registered: the exclusion and data-admissibility rules and the methods.",
+  "note": "Master Prediction Register (OSF Table 15) of the locked pre-registration SRC-OSF (v1.1, Amendment 1, osf.io/yk29g), one record per table row, cells verbatim. extract_sources.py --corpus verifies every row cell for cell on its stated page of the sha256-pinned PDF and that the rows reproduce the table with nothing dropped or added (TC-26, first slice). severity_tier and label are read literally from the Severity cell (tier A/B; label Exploratory, CE or Speculative when the cell states one); no other classification is derived. registers holds OSF Tables 12 (falsifiable hypothesis register, H1–H14 without H7 and H10) and 13 (non-falsifiable, conditional or asymmetric commitments: H7, H10, H15), verified the same way (TC-26, second slice); codes are read from the Pred-ID cell only, severity_tier is the first letter of the Severity cell. registers also holds OSF Table 16 (framework-level falsifiers F1, F2, F_res; TC-26, third slice, round 80; the F_res row is split across pages 58-59 and registered as head and tail cells). Round 81 (TC-26, fourth slice): OSF Table 17, falsification criteria by epistemic tier and severity (pp. 59-64; 11 rows, four split by page breaks and registered as head and tail cells). Round 82 (TC-26, fifth slice): OSF Table 19, prediction protocols (pp. 72-84; 40 rows, nine split by page breaks). Round 83 (TC-26, sixth slice): OSF Appendix E, the hypothesis-to-prediction-code concordance (pp. 147-148; a bulleted list of 15 items, registered with row_prefixes '●' and '↔' and the lead-in sentence as a first-page header); codes are read from the item's target text only. Round 84 (TC-26, seventh slice): the exclusion and data-admissibility rules. OSF Table 3, protocol-specific sample sizes with its Exclusion criteria column (pp. 18-22; 8 rows, two split by page breaks), and seven prose-rule registers (table shape 'prose', empty header): §4.2.1 artifact rejection and participant admissibility (the list's last two bullets, row_prefixes '●'), §4.3.2 outlier and influential-observation policy (lead-in sentence and clauses (a)-(e)), the Protocol 1 and Protocol 6 Data-Admissibility Gate subsections, the Protocol 1 trial rejection threshold, the Protocol 4 artifact gating and the Protocol 6 exclusion thresholds, one record per sentence; the records reproduce each passage from its start anchor to its end anchor, so no rule is dropped or added. Not yet registered: the methods.",
   "table": {
     "id": "OSF-T15",
     "title": "Master Prediction Register",
@@ -3129,6 +3129,814 @@
             {
               "source": "SRC-OSF",
               "page": 148
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        }
+      ]
+    },
+    {
+      "table": {
+        "id": "OSF-T3",
+        "title": "Protocol-specific sample sizes and exclusion criteria (Table 3)",
+        "source": "SRC-OSF",
+        "first_page": 18,
+        "last_page": 22,
+        "start_after": "Table 3. Protocol-Specific Sample Sizes",
+        "header": "Protocol Population N (target) Power basis Exclusion criteria",
+        "end_before": "3.1.3 Sequential Analysis and Early Stopping",
+        "text_layer_map": {
+          "E081": "(",
+          "E082": ")",
+          "E088": "-",
+          "E089": "–",
+          "E092": ":",
+          "E097": "<",
+          "E098": ">",
+          "E0A2": "≈",
+          "E0A3": "~"
+        },
+        "text_layer_map_note": "Private-use code points in the text layer of the pinned SRC-OSF PDF on pages 18-22. Seven carry the assignments of OSF-T12 to OSF-T19 (E081 '(', E082 ')', E088 '-', E089 '–', E092 ':', E097 '<', E0A3 '~'). Two are new in this table and fixed by context: E098 = '>' in '>30% trial rejection' (Protocol 1), '(>25% error)' (Protocol 2), '>10% fMRI volumes' (Protocol 3), '>30% EEG trial rejection' (Protocol 4) and '>30% trials with interictal discharges' (Protocol 6), each the strict reading of a rejection threshold, matching the v1.2 draft and the prose rules (OSF-R-ADM1, OSF-R-DH); E0A2 = '≈' in 'at ≈21/tertile' (Protocol 1, 62/3 = 20.7). Applied to this source only.",
+        "columns": [
+          "protocol",
+          "population",
+          "n_target",
+          "power_basis",
+          "exclusion_criteria"
+        ],
+        "draft": {
+          "file": "docs/apgi-v-1-2/APGI-OSF-Preregistration.md",
+          "table_heading": "**Table 3\\. Protocol-Specific Sample Sizes**"
+        }
+      },
+      "rows": [
+        {
+          "id": "T3-P0",
+          "protocol": "Protocol 0 (HEP Proxy Validation)",
+          "population": "Healthy adults, 18–45 y, no MRI or IV physostigmine contraindications",
+          "n_target": "N = 115 (90% power, r = 0.35, α = 0.01 two-tailed; Fisher-z n_required = 115); plus an independent validation subsample of N ≥ 30 (separate consent arm; not part of the N = 115)",
+          "power_basis": "Binding gate sample. N = 50 interim readout is operational only and carries no gate authority.",
+          "exclusion_criteria": "Resting HRV < 20 ms RMSSD; MRI contraindications; contraindications to IV physostigmine or glycopyrrolate (asthma/COPD, resting HR < 50 bpm, cardiac arrhythmia or conduction block, uncontrolled hypertension, mechanical gastrointestinal or urinary obstruction, narrow-angle glaucoma, concurrent cholinergic or anticholinergic medication); pregnancy or breastfeeding",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 18,
+              "cells": [
+                "Protocol 0 (HEP Proxy Validation)",
+                "Healthy adults, 18–45 y, no MRI or IV physostigmine contraindications",
+                "N = 115 (90% power, r = 0.35, α = 0.01 two-tailed; Fisher-z n_required = 115); plus an independent validation subsample of N ≥ 30 (separate consent arm; not part of the N = 115)",
+                "Binding gate sample. N = 50 interim readout is operational only and carries no gate authority.",
+                "Resting HRV < 20 ms RMSSD; MRI contraindications; contraindications to IV physostigmine or glycopyrrolate (asthma/COPD, resting HR < 50 bpm, cardiac arrhythmia or conduction block, uncontrolled hypertension, mechanical gastrointestinal or urinary obstruction, narrow-angle glaucoma, concurrent cholinergic or anticholinergic medication);"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 19,
+              "cells": [
+                "",
+                "",
+                "",
+                "",
+                "pregnancy or breastfeeding"
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T3-P1",
+          "protocol": "Protocol 1 (Cardiac-EEG)",
+          "population": "Healthy adults, 18–45 y, normal or corrected-to-normal vision, no cardiac arrhythmia",
+          "n_target": "N = 62 target / N = 48 minimum (interoceptive accuracy entered as a continuous moderator; tertile split retained for descriptive reporting only)",
+          "power_basis": "d = 0.45, α = 0.0125 (Bonferroni-corrected across the four primary predictions), power = 0.80, yielding N = 59; enrollment targets N = 62 to absorb ~5% unusable datasets, minimum 48. At N = 48 the design retains power 0.70 for Pred 1.A. Tertile-split analyses are descriptive only and are underpowered by design: at ≈21/tertile, d = 0.45 yields power 0.30 (α = 0.05) and 0.14 (α = 0.0125), and 112/tertile would be required for 0.80. All confirmatory interoceptive-accuracy analyses therefore enter IA as a continuous moderator",
+          "exclusion_criteria": "Cardiac arrhythmia; β-blocker use; >30% trial rejection (series-canonical Data-Admissibility Gate); psychiatric diagnosis (current)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 19
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T3-P2",
+          "protocol": "Protocol 2 (Somatic-AgentSim)",
+          "population": "Healthy adults, 18–55 y; Iowa Gambling Task variants",
+          "n_target": "In silico: N = 1,000 simulation seeds per condition (minimum 500); deterministic seed assignment per §Protocol 2. In vivo: N = 80 human IGT calibration/fitting sample (hierarchical Bayesian; convergence criterion R̂ ≤ 1.01). These are distinct samples and are not pooled",
+          "power_basis": "BF₁₀ ≥ 100 target; MCMC N determined by convergence",
+          "exclusion_criteria": "Failing catch trials (>25% error); task completion < 80%",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 19
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T3-P3",
+          "protocol": "Protocol 3 (Anticipation-fMRI)",
+          "population": "Healthy adults, 18–45 y, no MRI contraindications",
+          "n_target": "N = 40 enrolled / N = 36 analyzable (≈ 10% motion exclusion)",
+          "power_basis": "Primary: PPI d = 0.50 (paired t, power 0.80 → N ≈ 34 analyzable); d ≈ 0.87 literature estimate treated as publication-bias-inflated. Secondary: r = 0.40 correlation, power ≈ 0.68",
+          "exclusion_criteria": "MRI contraindications; pregnancy; >10% fMRI volumes with FD > 0.5 mm",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 20
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T3-P4",
+          "protocol": "Protocol 4 (Metabolic-State Crossover)",
+          "population": "Healthy adults, 18–45 y, no metabolic or psychiatric contraindications",
+          "n_target": "N = 64 enrolled / N = 55 analyzable / N = 48 minimum (two laboratories)",
+          "power_basis": "d = 0.45 for the within-subject interaction contrast, α = 0.0167 (Bonferroni across Pred 4.A–4.C; §4.3.1), power = 0.80 → N = 55 analyzable; N = 64 enrolled to absorb 15% attrition; the N = 48 minimum retains power 0.74",
+          "exclusion_criteria": "Metabolic contraindications (diabetes, eating disorders, history of hypoglycemia/syncope); resting HRV < 20 ms RMSSD; >30% EEG trial rejection (movement/sweat artifacts)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 20
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T3-P5",
+          "protocol": "Protocol 5 (Insula-TMS)",
+          "population": "Healthy adults, 18–50 y, TMS safety screened",
+          "n_target": "N = 52 enrolled / N = 44 analyzable target / N = 36 floor (paired d = 0.5, α = 0.05: power 0.94 / 0.90 / 0.83). Provisional pending the corrected-alpha simulation of the final modality-matched design, including the dlPFC equivalence requirement; these values govern unless that simulation returns different targets.",
+          "power_basis": "d = 0.5, α = 0.05, power = 0.90; within-subject; 4 neuronavigated sites: dlPFC, PPC, aINS (via tFUS/dTMS per decision tree), vertex-sham",
+          "exclusion_criteria": "TMS contraindications; implanted devices; history of seizure; pregnancy",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 20
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T3-P6",
+          "protocol": "Protocol 6 (Ignition-iEEG)",
+          "population": "Epilepsy patients undergoing clinical iEEG monitoring with ≥ 8 frontoparietal contacts (≥ 30 total depth or ≥ 64 subdural contacts); single-unit analyses restricted to patients with Behnke–Fried microwire bundles; surface-EEG healthy controls for qualitative validation only",
+          "n_target": "N = 20 target / N = 12 minimum (clinical feasibility; hierarchical Bayesian single-subject design)",
+          "power_basis": "Hierarchical Bayesian single-subject inference; BF₁₀ ≥ 6 per sub-prediction (evidence for H₁; BF₀₁ is never a confirmatory criterion)",
+          "exclusion_criteria": "iEEG-appropriate criteria (benzodiazepine/phenobarbital within 24 h; >30% trials with interictal discharges)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 20,
+              "cells": [
+                "Protocol 6",
+                "Epilepsy patients",
+                "N = 20 target / N = 12 minimum",
+                "Hierarchical Bayesian single-subject inference;",
+                "iEEG-appropriate criteria"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 21,
+              "cells": [
+                "(Ignition-iEEG)",
+                "undergoing clinical iEEG monitoring with ≥ 8 frontoparietal contacts (≥ 30 total depth or ≥ 64 subdural contacts); single-unit analyses restricted to patients with Behnke–Fried microwire bundles; surface-EEG healthy controls for qualitative validation only",
+                "(clinical feasibility; hierarchical Bayesian single-subject design)",
+                "BF₁₀ ≥ 6 per sub-prediction (evidence for H₁; BF₀₁ is never a confirmatory criterion)",
+                "(benzodiazepine/phenobarbital within 24 h; >30% trials with interictal discharges)"
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T3-P7",
+          "protocol": "Protocol 7 (DoC-Biomarker)",
+          "population": "VS/UWS (n=30), MCS (n=30), EMCS (n=20), healthy controls (n=30)",
+          "n_target": "N = 110 total; longitudinal 3-month and 6-month follow-up (EMCS group added)",
+          "power_basis": "Pred 7.G (primary, Amendment 1): LRT for HEP over age + etiology in the 80 patients; power ≈ 0.68 at α = 0.048 for ΔR² = 0.05 over a covariate R² ≈ 0.30 (f² ≈ 0.077); ≈ 0.63 with 10% loss to 3-month follow-up. Pred 7.A: Cross-validated McFadden ΔR² ≥ 0.05 over the best univariate model in both the four-group and the patient-only analyses (metric of record; each 95% BCa CI lower bound > 0); joint C-index ≈ 0.80 vs. ≈ 0.70 secondary; power pending the archived simulation (§Protocol 7: Sample size rationale); the legacy ≈ 0.70 figure assumed PCI in all 110 participants, whereas Amendment 1 estimates ≈ 0.50 in the expected PCI-eligible subsample of ≈ 50 patients. C-index is a secondary diagnostic and cannot independently falsify the primary incremental-prediction claim. Falsification requires positive evidence against the registered ΔR² criterion: cross-validated joint R² ≤ max(univariate R²) with BF₀₁ ≥ 6. Failure to confirm ΔR², or a C-index interval upper bound below 0.75 without that evidence, is indeterminate.",
+          "exclusion_criteria": "Inability to obtain informed consent from legal surrogate; severe movement artifacts",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 21,
+              "cells": [
+                "Protocol 7 (DoC-Biomarker)",
+                "VS/UWS (n=30), MCS (n=30), EMCS (n=20), healthy controls (n=30)",
+                "N = 110 total; longitudinal 3-month and 6-month follow-up (EMCS group added)",
+                "Pred 7.G (primary, Amendment 1): LRT for HEP over age + etiology in the 80 patients; power ≈ 0.68 at α = 0.048 for ΔR² = 0.05 over a covariate R² ≈ 0.30 (f² ≈ 0.077); ≈ 0.63 with 10% loss to 3-month follow-up. Pred 7.A: Cross-validated McFadden ΔR² ≥ 0.05 over the best univariate model in both the four-group and the patient-only analyses (metric of record; each 95% BCa CI lower bound > 0); joint C-index ≈ 0.80 vs. ≈ 0.70 secondary; power pending the archived simulation (§Protocol 7: Sample size rationale); the legacy ≈",
+                "Inability to obtain informed consent from legal surrogate; severe movement artifacts"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 22,
+              "cells": [
+                "",
+                "",
+                "",
+                "0.70 figure assumed PCI in all 110 participants, whereas Amendment 1 estimates ≈ 0.50 in the expected PCI-eligible subsample of ≈ 50 patients. C-index is a secondary diagnostic and cannot independently falsify the primary incremental-prediction claim. Falsification requires positive evidence against the registered ΔR² criterion: cross-validated joint R² ≤ max(univariate R²) with BF₀₁ ≥ 6. Failure to confirm ΔR², or a C-index interval upper bound below 0.75 without that evidence, is indeterminate.",
+                ""
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        }
+      ]
+    },
+    {
+      "table": {
+        "id": "OSF-R421",
+        "title": "EEG artifact rejection and participant admissibility (§4.2.1, last two bullets)",
+        "source": "SRC-OSF",
+        "shape": "prose",
+        "first_page": 67,
+        "last_page": 67,
+        "start_after": "Epoch extraction: −200 to +1000 ms relative to stimulus onset; baseline correction −200 to 0 ms",
+        "header": "",
+        "end_before": "4.2.2 fMRI Pre-Processing",
+        "text_layer_map": {
+          "E081": "(",
+          "E082": ")",
+          "E088": "-",
+          "E089": "–",
+          "E092": ":",
+          "E097": "<",
+          "E098": ">",
+          "E09D": "+",
+          "E09E": "−",
+          "E0A1": "±",
+          "02BC": "’"
+        },
+        "text_layer_map_note": "Private-use code points of the pinned SRC-OSF PDF with the assignments of OSF-T3 and OSF-T12 to OSF-T19 (E081 '(', E082 ')', E088 '-', E089 '–', E092 ':', E097 '<', E098 '>', E09D '+', E09E '−', E0A1 '±', 02BC '’', a modifier letter rather than a private-use point, as in OSF-T12); E0A1 '±' occurs in '±200 µV' and '±500 ms', E098 '>' in the '> 30%' thresholds, as in the v1.2 draft. Applied to this source only.",
+        "columns": [
+          "rule"
+        ],
+        "draft": {
+          "file": "docs/apgi-v-1-2/APGI-OSF-Preregistration.md",
+          "passage_heading": "### **4.2.1 EEG Pre-Processing**",
+          "occurrence": 1
+        },
+        "row_prefixes": [
+          "●"
+        ]
+      },
+      "rows": [
+        {
+          "id": "R421-1",
+          "rule": "Artifact rejection: trial-level peak-to-peak amplitude threshold of 150 µV (series-canonical): a trial is rejected when max(x) − min(x) > 150 µV within the analysis epoch on any scalp channel; peak-to-peak amplitudes are nonnegative; the ±200 µV online monitor threshold is a technician alert, not a rejection criterion; linear detrending; muscle artifact detection via high-frequency power (> 3 SD from mean)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 67
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R421-2",
+          "rule": "Participants with > 30% rejected trials fail the registered admissibility gate. Report enrolled, excluded and analyzable counts separately. Replacement recruitment is permitted only within the protocol’s preregistered enrollment cap and stopping rules; exceeding that cap requires an amendment before additional recruitment. Excluded participants remain in the recruitment and adverse-event accounting.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 67
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        }
+      ]
+    },
+    {
+      "table": {
+        "id": "OSF-R432",
+        "title": "Outlier and influential-observation policy (§4.3.2)",
+        "source": "SRC-OSF",
+        "shape": "prose",
+        "first_page": 71,
+        "last_page": 71,
+        "start_after": "4.3.2 Outlier and influential-observation policy",
+        "header": "",
+        "end_before": "5. Protocol Summary Table",
+        "text_layer_map": {
+          "E081": "(",
+          "E082": ")",
+          "E088": "-",
+          "E089": "–",
+          "E092": ":",
+          "E097": "<",
+          "E098": ">",
+          "E09D": "+",
+          "E09E": "−",
+          "E0A1": "±",
+          "02BC": "’"
+        },
+        "text_layer_map_note": "Private-use code points of the pinned SRC-OSF PDF with the assignments of OSF-T3 and OSF-T12 to OSF-T19 (E081 '(', E082 ')', E088 '-', E089 '–', E092 ':', E097 '<', E098 '>', E09D '+', E09E '−', E0A1 '±', 02BC '’', a modifier letter rather than a private-use point, as in OSF-T12); E0A1 '±' occurs in '±200 µV' and '±500 ms', E098 '>' in the '> 30%' thresholds, as in the v1.2 draft. Applied to this source only.",
+        "columns": [
+          "clause",
+          "heading",
+          "rule"
+        ],
+        "draft": {
+          "file": "docs/apgi-v-1-2/APGI-OSF-Preregistration.md",
+          "passage_heading": "### **4.3.2 Outlier and influential-observation policy**",
+          "occurrence": 1
+        }
+      },
+      "rows": [
+        {
+          "id": "R432-1",
+          "clause": "",
+          "heading": "",
+          "rule": "All rules below are fixed pre-collection and apply to every protocol unless a protocol body specifies otherwise; no post-hoc outlier rule may be introduced.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 71
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R432-2",
+          "clause": "(a)",
+          "heading": "Trial level.",
+          "rule": "Scalp-EEG trials exceeding the 150 µV peak-to-peak criterion (§4.2.1) are rejected; iEEG trials follow the interictal-discharge and |z| > 6 rule of §Protocol 6; behavioral trials in speeded detection tasks with RT < 150 ms or > 3 s are rejected as anticipations or lapses (Protocol 2 IGT and Protocol 7 bedside tasks use the rules in their protocol bodies). No further trial-level trimming is permitted.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 71
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R432-3",
+          "clause": "(b)",
+          "heading": "Participant level.",
+          "rule": "A participant is excluded only for a pre-registered admissibility failure (> 30% trial rejection, Data-Admissibility Gate; failed manipulation check; protocol violation). Statistical outlyingness is never itself an exclusion ground.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 71
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R432-4",
+          "clause": "(c)",
+          "heading": "Observation level in models.",
+          "rule": "Continuous predictors and outcomes are winsorized at ±3 SD within participant before entry into any confirmatory model; the untrimmed analysis is reported alongside as a mandatory sensitivity analysis, and a discrepancy in the confirmatory decision between the two is reported as an instability flag.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 71
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R432-5",
+          "clause": "(d)",
+          "heading": "Influence.",
+          "rule": "For every confirmatory regression or mixed model, Cook's distance is computed and observations with D > 4/n are reported; the model is refit without them as a sensitivity analysis. The trimmed refit is never the confirmatory result.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 71
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R432-6",
+          "clause": "(e)",
+          "heading": "Model diagnostics and fallback.",
+          "rule": "Gaussian models use the registered residual diagnostics; binary/ordinal generalized models use distribution-appropriate simulation or predictive diagnostics, not a Shapiro–Wilk residual gate. Appendix C must identify the exact estimator, tuning constants, inferential test and Bayesian evidence computation for each permitted fallback before lock. A fallback not so specified is a sensitivity analysis and cannot replace the primary confirmatory estimator.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 71
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        }
+      ]
+    },
+    {
+      "table": {
+        "id": "OSF-R-ADM1",
+        "title": "Protocol 1 Data-Admissibility Gate (EEG trial rejection threshold)",
+        "source": "SRC-OSF",
+        "shape": "prose",
+        "first_page": 91,
+        "last_page": 92,
+        "start_after": "Data-Admissibility Gate (EEG Trial Rejection Threshold)",
+        "header": "",
+        "end_before": "Predictions",
+        "text_layer_map": {
+          "E081": "(",
+          "E082": ")",
+          "E088": "-",
+          "E089": "–",
+          "E092": ":",
+          "E097": "<",
+          "E098": ">",
+          "E09D": "+",
+          "E09E": "−",
+          "E0A1": "±",
+          "02BC": "’"
+        },
+        "text_layer_map_note": "Private-use code points of the pinned SRC-OSF PDF with the assignments of OSF-T3 and OSF-T12 to OSF-T19 (E081 '(', E082 ')', E088 '-', E089 '–', E092 ':', E097 '<', E098 '>', E09D '+', E09E '−', E0A1 '±', 02BC '’', a modifier letter rather than a private-use point, as in OSF-T12); E0A1 '±' occurs in '±200 µV' and '±500 ms', E098 '>' in the '> 30%' thresholds, as in the v1.2 draft. Applied to this source only.",
+        "columns": [
+          "rule"
+        ],
+        "draft": {
+          "file": "docs/apgi-v-1-2/APGI-OSF-Preregistration.md",
+          "passage_heading": "### **Data-Admissibility Gate (EEG Trial Rejection Threshold)**",
+          "occurrence": 1
+        }
+      },
+      "rows": [
+        {
+          "id": "R-ADM1-1",
+          "rule": "Trials exceeding the 150 µV peak-to-peak criterion, or containing muscle components (ICLabel muscle probability > 0.80), in the MNE-Python pipeline (§4.2.1) are excluded; the ±200 µV online value is a technician alert only.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 91
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R-ADM1-2",
+          "rule": "Participants with > 30% of trials rejected fail the Data-Admissibility Gate; this 30% participant-level threshold is applied uniformly across all EEG-dependent protocols and is pre-specified here to prevent analyst degrees of freedom during preprocessing.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 91
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R-ADM1-3",
+          "rule": "Trials rejected at the artifact-detection stage are not reconstructed and do not contribute to trial counts or statistical analysis.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 91
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        }
+      ]
+    },
+    {
+      "table": {
+        "id": "OSF-R-TRT1",
+        "title": "Protocol 1 trial rejection threshold",
+        "source": "SRC-OSF",
+        "shape": "prose",
+        "first_page": 97,
+        "last_page": 97,
+        "start_after": "Trial rejection threshold",
+        "header": "",
+        "end_before": "Protocol 2 (Somatic-AgentSim): Active Inference Agent Simulations",
+        "text_layer_map": {
+          "E081": "(",
+          "E082": ")",
+          "E088": "-",
+          "E089": "–",
+          "E092": ":",
+          "E097": "<",
+          "E098": ">",
+          "E09D": "+",
+          "E09E": "−",
+          "E0A1": "±",
+          "02BC": "’"
+        },
+        "text_layer_map_note": "Private-use code points of the pinned SRC-OSF PDF with the assignments of OSF-T3 and OSF-T12 to OSF-T19 (E081 '(', E082 ')', E088 '-', E089 '–', E092 ':', E097 '<', E098 '>', E09D '+', E09E '−', E0A1 '±', 02BC '’', a modifier letter rather than a private-use point, as in OSF-T12); E0A1 '±' occurs in '±200 µV' and '±500 ms', E098 '>' in the '> 30%' thresholds, as in the v1.2 draft. Applied to this source only.",
+        "columns": [
+          "rule"
+        ],
+        "draft": {
+          "file": "docs/apgi-v-1-2/APGI-OSF-Preregistration.md",
+          "passage_heading": "**Trial rejection threshold**",
+          "occurrence": 1
+        }
+      },
+      "rows": [
+        {
+          "id": "R-TRT1-1",
+          "rule": "Epochs exceeding 150 µV peak-to-peak or containing muscle artifacts detected by automated ICA classification (ICLabel probability > 0.8) will be rejected.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 97
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R-TRT1-2",
+          "rule": "Participants with more than 30% trial rejection will be excluded from primary analyses; their data will be retained for sensitivity analyses.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 97
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R-TRT1-3",
+          "rule": "This 30% value is the series-canonical threshold defined by the Data-Admissibility Gate (§3.5.2) and is applied identically across all EEG protocols.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 97
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        }
+      ]
+    },
+    {
+      "table": {
+        "id": "OSF-R-AG4",
+        "title": "Protocol 4 artifact gating",
+        "source": "SRC-OSF",
+        "shape": "prose",
+        "first_page": 110,
+        "last_page": 110,
+        "start_after": "Methodological Rigor and Safety Protocols",
+        "header": "",
+        "end_before": "Physiological Monitoring:",
+        "text_layer_map": {
+          "E081": "(",
+          "E082": ")",
+          "E088": "-",
+          "E089": "–",
+          "E092": ":",
+          "E097": "<",
+          "E098": ">",
+          "E09D": "+",
+          "E09E": "−",
+          "E0A1": "±",
+          "02BC": "’"
+        },
+        "text_layer_map_note": "Private-use code points of the pinned SRC-OSF PDF with the assignments of OSF-T3 and OSF-T12 to OSF-T19 (E081 '(', E082 ')', E088 '-', E089 '–', E092 ':', E097 '<', E098 '>', E09D '+', E09E '−', E0A1 '±', 02BC '’', a modifier letter rather than a private-use point, as in OSF-T12); E0A1 '±' occurs in '±200 µV' and '±500 ms', E098 '>' in the '> 30%' thresholds, as in the v1.2 draft. Applied to this source only.",
+        "columns": [
+          "label",
+          "rule"
+        ],
+        "draft": {
+          "file": "docs/apgi-v-1-2/APGI-OSF-Preregistration.md",
+          "passage_heading": "### **Methodological Rigor and Safety Protocols**",
+          "occurrence": 1
+        }
+      },
+      "rows": [
+        {
+          "id": "R-AG4-1",
+          "label": "Artifact Gating:",
+          "rule": "Continuous online monitoring (technician alert at ±200 µV); offline rejection at 150 µV peak-to-peak (§4.2.1).",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 110
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R-AG4-2",
+          "label": "",
+          "rule": "A session with > 30% trial rejection fails the Data-Admissibility Gate.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 110
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        }
+      ]
+    },
+    {
+      "table": {
+        "id": "OSF-R-ADM6",
+        "title": "Protocol 6 Data-Admissibility Gate (iEEG trial rejection threshold)",
+        "source": "SRC-OSF",
+        "shape": "prose",
+        "first_page": 122,
+        "last_page": 122,
+        "start_after": "Data-Admissibility Gate (EEG Trial Rejection Threshold)",
+        "header": "",
+        "end_before": "Predictions",
+        "text_layer_map": {
+          "E081": "(",
+          "E082": ")",
+          "E088": "-",
+          "E089": "–",
+          "E092": ":",
+          "E097": "<",
+          "E098": ">",
+          "E09D": "+",
+          "E09E": "−",
+          "E0A1": "±",
+          "02BC": "’"
+        },
+        "text_layer_map_note": "Private-use code points of the pinned SRC-OSF PDF with the assignments of OSF-T3 and OSF-T12 to OSF-T19 (E081 '(', E082 ')', E088 '-', E089 '–', E092 ':', E097 '<', E098 '>', E09D '+', E09E '−', E0A1 '±', 02BC '’', a modifier letter rather than a private-use point, as in OSF-T12); E0A1 '±' occurs in '±200 µV' and '±500 ms', E098 '>' in the '> 30%' thresholds, as in the v1.2 draft. Applied to this source only.",
+        "columns": [
+          "rule"
+        ],
+        "draft": {
+          "file": "docs/apgi-v-1-2/APGI-OSF-Preregistration.md",
+          "passage_heading": "### **Data-Admissibility Gate (EEG Trial Rejection Threshold)**",
+          "occurrence": 2
+        }
+      },
+      "rows": [
+        {
+          "id": "R-ADM6-1",
+          "rule": "Trials containing an interictal epileptiform discharge within ±500 ms of stimulus onset, or a channel amplitude |z| > 6 relative to the channel's session distribution (automated detection in the MNE-Python pipeline, confirmed by the iEEG technician), are excluded from analysis.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 122
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R-ADM6-2",
+          "rule": "The 30% participant-level Data-Admissibility Gate is applied uniformly across all EEG-dependent protocols and is pre-specified here to prevent analyst degrees of freedom during preprocessing.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 122
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R-ADM6-3",
+          "rule": "Trials rejected at the artifact-detection stage are not reconstructed and do not contribute to trial counts or statistical analysis.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 122
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        }
+      ]
+    },
+    {
+      "table": {
+        "id": "OSF-R-EXC6",
+        "title": "Protocol 6 exclusion thresholds",
+        "source": "SRC-OSF",
+        "shape": "prose",
+        "first_page": 125,
+        "last_page": 125,
+        "start_after": "Exclusion thresholds",
+        "header": "",
+        "end_before": "Statistical Analysis",
+        "text_layer_map": {
+          "E081": "(",
+          "E082": ")",
+          "E088": "-",
+          "E089": "–",
+          "E092": ":",
+          "E097": "<",
+          "E098": ">",
+          "E09D": "+",
+          "E09E": "−",
+          "E0A1": "±",
+          "02BC": "’"
+        },
+        "text_layer_map_note": "Private-use code points of the pinned SRC-OSF PDF with the assignments of OSF-T3 and OSF-T12 to OSF-T19 (E081 '(', E082 ')', E088 '-', E089 '–', E092 ':', E097 '<', E098 '>', E09D '+', E09E '−', E0A1 '±', 02BC '’', a modifier letter rather than a private-use point, as in OSF-T12); E0A1 '±' occurs in '±200 µV' and '±500 ms', E098 '>' in the '> 30%' thresholds, as in the v1.2 draft. Applied to this source only.",
+        "columns": [
+          "rule"
+        ],
+        "draft": {
+          "file": "docs/apgi-v-1-2/APGI-OSF-Preregistration.md",
+          "passage_heading": "### **Exclusion thresholds**",
+          "occurrence": 1
+        }
+      },
+      "rows": [
+        {
+          "id": "R-EXC6-1",
+          "rule": "Trials contaminated by interictal epileptiform discharges within ±500 ms of stimulus onset will be excluded; participants for whom more than 30% of trials are excluded will be withdrawn from primary analyses and reported separately.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 125
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "R-EXC6-2",
+          "rule": "These thresholds are set a priori and will not be adjusted post-hoc.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 125
             }
           ],
           "verification": "extracted",

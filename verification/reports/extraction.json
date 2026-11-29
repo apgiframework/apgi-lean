@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T06:13:52+00:00",
+  "generated": "2026-11-29T06:59:04+00:00",
   "tool": "extract_sources.py --corpus",
   "source_pins": {
     "SRC-NOTATION": {
@@ -3542,6 +3542,353 @@
             "record_hash": "5b5a2d4b6ca5b46ba4cf9831a06063743fb235a2644446b20d71e9df0f444cc1",
             "pages": [
               148
+            ],
+            "detail": null
+          }
+        }
+      },
+      "OSF-T3": {
+        "table": {
+          "id": "OSF-T3",
+          "status": "verified",
+          "problems": [],
+          "rows": 8,
+          "pages": [
+            18,
+            22
+          ]
+        },
+        "rows": {
+          "T3-P0": {
+            "status": "verified",
+            "record_hash": "7bb78fdf9380457721d131b9a56384e8fb7f6eba5f122326ac1dc14b141ee194",
+            "pages": [
+              18,
+              19
+            ],
+            "detail": null
+          },
+          "T3-P1": {
+            "status": "verified",
+            "record_hash": "ad8204f465db04151582abed2961cd44e2603f2bb6a09a4463a954d2e5e53c09",
+            "pages": [
+              19
+            ],
+            "detail": null
+          },
+          "T3-P2": {
+            "status": "verified",
+            "record_hash": "255910fbf110b7bf55e3bd2b21f40b6c3b948759b560a3af42fae8196846e0c2",
+            "pages": [
+              19
+            ],
+            "detail": null
+          },
+          "T3-P3": {
+            "status": "verified",
+            "record_hash": "ded53237cbf2980a273a0bec81cc141b008d73747840671e8d990df6d0cb6e42",
+            "pages": [
+              20
+            ],
+            "detail": null
+          },
+          "T3-P4": {
+            "status": "verified",
+            "record_hash": "e0d7a2bf5cc4dc3b50c3ff8f1a686777785b9ea42645bfbf7bf496883bfb6b47",
+            "pages": [
+              20
+            ],
+            "detail": null
+          },
+          "T3-P5": {
+            "status": "verified",
+            "record_hash": "ae3be1d8fff00ca0a13556ee85b0f9676acccd349335b1595314f54cd554e68e",
+            "pages": [
+              20
+            ],
+            "detail": null
+          },
+          "T3-P6": {
+            "status": "verified",
+            "record_hash": "b069c6bf03229ed990dfba211be597f3672a239229c49f26ee92efb2fffc4970",
+            "pages": [
+              20,
+              21
+            ],
+            "detail": null
+          },
+          "T3-P7": {
+            "status": "verified",
+            "record_hash": "3842f095e2221af621972b370c18296e872774f7b55fc170c698664eeeaef8a5",
+            "pages": [
+              21,
+              22
+            ],
+            "detail": null
+          }
+        }
+      },
+      "OSF-R421": {
+        "table": {
+          "id": "OSF-R421",
+          "status": "verified",
+          "problems": [],
+          "rows": 2,
+          "pages": [
+            67,
+            67
+          ]
+        },
+        "rows": {
+          "R421-1": {
+            "status": "verified",
+            "record_hash": "58a365eaf8b5c4944bbbff287d9e8ad3a0f1c10dec7edd365859c430b13d1cec",
+            "pages": [
+              67
+            ],
+            "detail": null
+          },
+          "R421-2": {
+            "status": "verified",
+            "record_hash": "71ca6434b9b5ba6889cc51a887bbe78787406857a3eacffc019a2f2e3944a741",
+            "pages": [
+              67
+            ],
+            "detail": null
+          }
+        }
+      },
+      "OSF-R432": {
+        "table": {
+          "id": "OSF-R432",
+          "status": "verified",
+          "problems": [],
+          "rows": 6,
+          "pages": [
+            71,
+            71
+          ]
+        },
+        "rows": {
+          "R432-1": {
+            "status": "verified",
+            "record_hash": "4cbb80675567251991c40c32cc5e7d9cadf073b7c4f6076bef88cc1e4dbc5c94",
+            "pages": [
+              71
+            ],
+            "detail": null
+          },
+          "R432-2": {
+            "status": "verified",
+            "record_hash": "c0979152a3960040614e551f800e1344a4e66556ba70a8a3b1bc7b49bfa0a4f9",
+            "pages": [
+              71
+            ],
+            "detail": null
+          },
+          "R432-3": {
+            "status": "verified",
+            "record_hash": "58f39610e08de9a9d799c4a6712ab2c55f8b6591d8aa6a8d52d9e1effb476322",
+            "pages": [
+              71
+            ],
+            "detail": null
+          },
+          "R432-4": {
+            "status": "verified",
+            "record_hash": "a3c2f775ff6522ca038938ab38c43a3681b9787a100a3aca4ed39a987f8aa509",
+            "pages": [
+              71
+            ],
+            "detail": null
+          },
+          "R432-5": {
+            "status": "verified",
+            "record_hash": "a8044c2cd3adf5da1101113dd9608c05e90bd33eb47c7cafaf87d55a1afae474",
+            "pages": [
+              71
+            ],
+            "detail": null
+          },
+          "R432-6": {
+            "status": "verified",
+            "record_hash": "e66072c40948b01bf6cf11fdd8951631ab6ec33974b3088ee5277131ce1dc4aa",
+            "pages": [
+              71
+            ],
+            "detail": null
+          }
+        }
+      },
+      "OSF-R-ADM1": {
+        "table": {
+          "id": "OSF-R-ADM1",
+          "status": "verified",
+          "problems": [],
+          "rows": 3,
+          "pages": [
+            91,
+            92
+          ]
+        },
+        "rows": {
+          "R-ADM1-1": {
+            "status": "verified",
+            "record_hash": "55cb2151b84b132ef05be99dc7c6433eb5c0734611a978785fc5d1bed27fa0c7",
+            "pages": [
+              91
+            ],
+            "detail": null
+          },
+          "R-ADM1-2": {
+            "status": "verified",
+            "record_hash": "cf55f6c46662a52d9b19debfb2935ab45b243552ddca887abf47216c21a4faf8",
+            "pages": [
+              91
+            ],
+            "detail": null
+          },
+          "R-ADM1-3": {
+            "status": "verified",
+            "record_hash": "3c24b7c9626659b3d94f517918cb3ccce797b9eb731361815080d2e51b89dc00",
+            "pages": [
+              91
+            ],
+            "detail": null
+          }
+        }
+      },
+      "OSF-R-TRT1": {
+        "table": {
+          "id": "OSF-R-TRT1",
+          "status": "verified",
+          "problems": [],
+          "rows": 3,
+          "pages": [
+            97,
+            97
+          ]
+        },
+        "rows": {
+          "R-TRT1-1": {
+            "status": "verified",
+            "record_hash": "33c9198a1c359b3088bc2e314598d06a50abd564d0549c92fb35335ce46e12e0",
+            "pages": [
+              97
+            ],
+            "detail": null
+          },
+          "R-TRT1-2": {
+            "status": "verified",
+            "record_hash": "be4529897d0819c94f9058ee67da68df9153a95f8e31c79f70e8a7de750f8e80",
+            "pages": [
+              97
+            ],
+            "detail": null
+          },
+          "R-TRT1-3": {
+            "status": "verified",
+            "record_hash": "4dec97a407d91cc3b8454de6e24eae7760d4e7cbd038932321d6d14793ad671f",
+            "pages": [
+              97
+            ],
+            "detail": null
+          }
+        }
+      },
+      "OSF-R-AG4": {
+        "table": {
+          "id": "OSF-R-AG4",
+          "status": "verified",
+          "problems": [],
+          "rows": 2,
+          "pages": [
+            110,
+            110
+          ]
+        },
+        "rows": {
+          "R-AG4-1": {
+            "status": "verified",
+            "record_hash": "31f5b8afec67513d1ce9fef44ea8486613b50fc46eadb824ef88473e63bfabbb",
+            "pages": [
+              110
+            ],
+            "detail": null
+          },
+          "R-AG4-2": {
+            "status": "verified",
+            "record_hash": "56d688f45afeaf26e183dc92df4a0cfebdb50e2a5778e746effcfa1479ef3fe3",
+            "pages": [
+              110
+            ],
+            "detail": null
+          }
+        }
+      },
+      "OSF-R-ADM6": {
+        "table": {
+          "id": "OSF-R-ADM6",
+          "status": "verified",
+          "problems": [],
+          "rows": 3,
+          "pages": [
+            122,
+            122
+          ]
+        },
+        "rows": {
+          "R-ADM6-1": {
+            "status": "verified",
+            "record_hash": "c70ed11ffab20b4c7e9502c2dc98e973da3b7efcfab8cb72186ee1e39aefa732",
+            "pages": [
+              122
+            ],
+            "detail": null
+          },
+          "R-ADM6-2": {
+            "status": "verified",
+            "record_hash": "ffc1b04a30bbea5f4b3ae79b18a5cfe2a6fba012e53a2b0d7848881f163c03d8",
+            "pages": [
+              122
+            ],
+            "detail": null
+          },
+          "R-ADM6-3": {
+            "status": "verified",
+            "record_hash": "296417421a732df526815b231a7941be24b9d69895e7c4ae208733088a48cd99",
+            "pages": [
+              122
+            ],
+            "detail": null
+          }
+        }
+      },
+      "OSF-R-EXC6": {
+        "table": {
+          "id": "OSF-R-EXC6",
+          "status": "verified",
+          "problems": [],
+          "rows": 2,
+          "pages": [
+            125,
+            125
+          ]
+        },
+        "rows": {
+          "R-EXC6-1": {
+            "status": "verified",
+            "record_hash": "99b42d3d4cd18e39f4380b0ce2af6e18c19da9528a0f5a9a10fedc347f581daa",
+            "pages": [
+              125
+            ],
+            "detail": null
+          },
+          "R-EXC6-2": {
+            "status": "verified",
+            "record_hash": "c651722f4bfbc57185f4b56e0363359e29918cc4e5a8616c5630e7ef8f1c19d9",
+            "pages": [
+              125
             ],
             "detail": null
           }
