@@ -307,7 +307,9 @@ def draft_table_rows(path: Path, heading: str) -> list[list[str]]:
                 break
             continue
         cells = [MD_ESCAPE.sub(r"\1", c.strip()).replace("**", "") for c in re.split(r"(?<!\\)\|", line)[1:-1]]
-        if set(cells[0]) <= set(":-") or not rows and cells[0] in ("Pred-ID", "#"):
+        # A separator row has a non-empty run of ':' and '-' in every cell; an empty first cell is a body
+        # row (Table 19 leaves the Protocol cell blank after a protocol's first row), not a separator.
+        if all(c and set(c) <= set(":-") for c in cells) or not rows and cells[0] in ("Pred-ID", "#"):
             continue
         rows.append(cells)
     return rows
