@@ -27,14 +27,14 @@ that APGI describes the brain. See `specification/epistemic-claims.json` and
   resolves against the numbered SSOT, and anchored locators (an equation's own locator, a
   requirement's conformance test, the claim register) must cite the section that holds the record
   (`verification/python/ssot_locators.py`; CI uses the committed `verification/reports/ssot-index.json`).
-- **Registered (OSF):** six tables and the hypothesis ↔ prediction-code concordance (Appendix E) of the locked pre-registration are in
+- **Registered (OSF):** seven tables, the hypothesis ↔ prediction-code concordance (Appendix E) and seven exclusion and data-admissibility passages of the locked pre-registration are in
   `specification/hypotheses.json`, cell for cell: the Master Prediction Register (Table 15), the
   falsifiable hypothesis register (Table 12), the non-falsifiable, conditional or asymmetric
-  commitments (Table 13) the framework-level falsifiers F1, F2 and F_res (Table 16) the falsification criteria by epistemic tier and severity (Table 17) and the prediction protocols, Pred 0.A to 7.G (Table 19), plus Appendix E's 15 H ↔ Pred items. Source extraction checks every row against the sha256-pinned PDF and
+  commitments (Table 13) the framework-level falsifiers F1, F2 and F_res (Table 16) the falsification criteria by epistemic tier and severity (Table 17) and the prediction protocols, Pred 0.A to 7.G (Table 19), plus Appendix E's 15 H ↔ Pred items, the protocol-specific sample sizes and exclusion criteria (Table 3) and the exclusion and admissibility rules (§4.2.1, §4.3.2, the Protocol 1, 4 and 6 gates and thresholds), one record per sentence. Source extraction checks every row against the sha256-pinned PDF and
   that the rows reproduce each table with nothing dropped or added; a cross-table check finds
   where the record disagrees with itself (two open tier conflicts, KC-OSF-TIER-1F and
   KC-OSF-TIER-H5; Table 17 against Table 15 adds F38; Table 19 against Table 15 adds F39; Appendix E against Table 12 omits 3.C under H5, already named in
-  KC-OSF-TIER-H5). TC-26 is partial: the exclusion and admissibility rules and the methods are not yet registered.
+  KC-OSF-TIER-H5; the admissibility rules add F40–F45). Every power statement of Table 3 is recomputed (`verification/python/osf_power.py`). TC-26 is partial: the methods are not yet registered.
 - **Release corpus (v1.1 → v1.2):** the v1.1 Zenodo deposit manifest is committed
   (`verification/data/zenodo-v1.1-SHA256SUMS.txt`); `verification/python/release_corpus.py` matches
   each deposit file to its v1.2 draft and source pin, scans both for the corpus defect patterns
