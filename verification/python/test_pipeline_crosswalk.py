@@ -65,3 +65,50 @@ def test_titles_are_the_drafts_row_titles(which, file, heading, n):
     rows = [r for r in draft_table_rows(path, heading) if r[0] != "Step"]
     assert len(rows) == n
     assert [(int(r[0]), r[1]) for r in rows] == [(r["step"], r["title"]) for r in X[which]]
+
+
+# --- Round 81: Dynamical Formulation §19 Table 3 (multi-scale), aligned to SSOT §10 by author decision -----------
+DF = X["dynform_table3"]
+DF_FILE = ROOT / "docs" / "apgi-v-1-2" / "APGI-Dynamical-Formulation.md"
+CITE = __import__("re").compile(r"SSOT (?:§10, )?Steps? (\d+)(?:–(\d+))?")
+
+
+def test_dynform_crosswalk_is_total_and_ordered():
+    """19 rows; the core rows cover SSOT steps 1-14 in order; extensions map to no SSOT step; only logging is absent."""
+    assert [r["step"] for r in DF] == list(range(1, 20))
+    core = [r for r in DF if r["ssot_steps"]]
+    assert all(not r.get("extension") for r in core) and all(r.get("extension") for r in DF if not r["ssot_steps"])
+    for a, b in zip(core, core[1:]):
+        assert max(a["ssot_steps"]) <= min(b["ssot_steps"]), (a["step"], b["step"])
+    hit = {t for r in core for t in r["ssot_steps"]}
+    assert hit | set(X["dynform_not_represented"]) == set(range(1, 16)) and not hit & set(X["dynform_not_represented"])
+
+
+def test_dynform_statistics_and_predictions_follow_the_decision():
+    """The three ordering defects of the round-80 update plan, in the crosswalk: Π before the statistics update,
+    the ignition decision before the threshold step, reset, leak and statistics, and the reservoir advanced last."""
+    pos = {r["starts"].split()[0]: r["step"] for r in DF}
+    s = {r["step"]: r for r in DF}
+    prec, stats = pos["Precision"], pos["Running"]
+    ign, leak, reset = pos["Sample"], pos["Leaky"], s[14]["step"]
+    assert prec < ign < reset < leak < stats < pos["Top-down"] < pos["Reservoir"] == 19
+    assert s[13]["starts"] == "Refractory update" and s[13]["ssot_steps"] == [11]
+
+
+def _df_rows():
+    if not DF_FILE.exists():
+        pytest.skip("v1.2 draft not present (untracked; local check)")
+    rows = [r for r in draft_table_rows(DF_FILE, "**Table 3\\. Steps**") if r[0] != "Step"]
+    assert len(rows) == 19
+    return rows
+
+
+def test_dynform_rows_cite_their_ssot_steps():
+    """Each draft row starts with the crosswalk's text and cites exactly the SSOT steps the crosswalk maps it to."""
+    for (num, op), r in zip(_df_rows(), DF):
+        assert int(num) == r["step"] and op.startswith(r["starts"]), (num, op[:60])
+        cited = set()
+        for m in CITE.finditer(op):
+            a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+            cited |= set(range(a, b + 1))
+        assert cited == set(r["ssot_steps"]), (r["step"], sorted(cited), r["ssot_steps"])
