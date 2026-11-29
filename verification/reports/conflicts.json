@@ -1,5 +1,5 @@
 {
-  "registry_hash": "5b7abbe03bd04978f222c9f5e72631ceabbde83a926c4b6fc6504e0a15a93701",
+  "registry_hash": "3298c4f292793c3a602db1aaab5ae4fa5451db1bcc8f15c008f776ca6036372f",
   "acknowledged": [
     {
       "check": "register_tier_conflict",
@@ -27,6 +27,42 @@
       "detail": "3.D: tier A in OSF Table 12 (H5, Severity 'A') but B in OSF Table 15 (T15-3-D, Severity 'B')",
       "severity": "P1",
       "known": "KC-OSF-TIER-H5"
+    },
+    {
+      "check": "t17_severity_conflict",
+      "params": [
+        "6.A"
+      ],
+      "detail": "T17-ignition: Severity A in OSF Table 17 but 6.A is tier B in OSF Table 15",
+      "severity": "P1",
+      "known": "KC-OSF-T17-SEVERITY"
+    },
+    {
+      "check": "t17_severity_conflict",
+      "params": [
+        "6.B"
+      ],
+      "detail": "T17-ignition: Severity A in OSF Table 17 but 6.B is tier B in OSF Table 15",
+      "severity": "P1",
+      "known": "KC-OSF-T17-SEVERITY"
+    },
+    {
+      "check": "t17_severity_conflict",
+      "params": [
+        "6.C"
+      ],
+      "detail": "T17-ignition: Severity A in OSF Table 17 but 6.C is tier B in OSF Table 15",
+      "severity": "P1",
+      "known": "KC-OSF-T17-SEVERITY"
+    },
+    {
+      "check": "t17_severity_conflict",
+      "params": [
+        "1.F"
+      ],
+      "detail": "T17-intero-precision: Severity A in OSF Table 17 but 1.F is tier B in OSF Table 15",
+      "severity": "P1",
+      "known": "KC-OSF-T17-SEVERITY"
     }
   ],
   "unacknowledged": [],

@@ -192,6 +192,7 @@ def detect(spec_dir: Path | None = None) -> list[dict]:
     found += bridge_check()
     found += hypothesis_check()
     found += register_tier_check()
+    found += t17_severity_check()
     found += erratum_check()
     found += record_status_check(P, E, C)
     found += axiom_check()
@@ -344,6 +345,34 @@ def register_tier_check() -> list[dict]:
                                 "detail": f"{c}: tier {r['severity_tier']} in OSF Table 12 ({r['h']}, Severity "
                                           f"'{r['severity']}') but {p['severity_tier']} in OSF Table 15 "
                                           f"({p['id']}, Severity '{p['severity']}')", "severity": "P1"})
+    return out
+
+
+T17_CODE = re.compile(r"(\d)\.([A-G])(?:–\d\.([A-G]))?")
+
+
+def t17_severity_check() -> list[dict]:
+    """F38 (round 81; acknowledged in round 88): a severity letter in an OSF Table 17 row must equal the Table 15
+    tier of every Pred code the row cross-references. Read literally from the locked record; a disagreement is
+    reported per code and resolved only by the author (Amendment 2 errata A2-E37 to A2-E39), never here."""
+    from extract_sources import further_registers, hypothesis_register
+    _, preds = hypothesis_register()
+    tier = {c: p["severity_tier"] for p in preds for c in p["codes"]}
+    out = []
+    for t, rows in further_registers():
+        if t["id"] != "OSF-T17":
+            continue
+        for r in rows:
+            m = re.search(r"Severity ([AB])", r["tier_severity"])
+            if not m:
+                continue
+            for g in T17_CODE.finditer(r["osf_crossref"]):
+                for k in range(ord(g.group(2)), ord(g.group(3) or g.group(2)) + 1):
+                    c = f"{g.group(1)}.{chr(k)}"
+                    if c in tier and tier[c] != m.group(1):
+                        out.append({"check": "t17_severity_conflict", "params": [c],
+                                    "detail": f"{r['id']}: Severity {m.group(1)} in OSF Table 17 but {c} is tier "
+                                              f"{tier[c]} in OSF Table 15", "severity": "P1"})
     return out
 
 

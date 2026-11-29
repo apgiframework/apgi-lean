@@ -72,7 +72,7 @@ def test_v12_draft_table17_equals_the_locked_record():
     if not draft.exists():
         pytest.skip("v1.2 draft not present (untracked; local check)")
     got = [r for r in draft_table_rows(draft, g["table_heading"]) if r[0] != "Claim"]
-    assert got == [[r[c] for c in COLS] for r in apply_errata("OSF-T17", T17["rows"])]   # A2-E18, A2-E33/34
+    assert got == [[r[c] for c in COLS] for r in apply_errata("OSF-T17", T17["rows"]) if "note" not in r]   # A2-E18, A2-E33/34
 
 
 PRED = re.compile(r"Pred (\d)\.([A-Z])(?:[–-]\d?\.?([A-Z]))?|(MS-H\d)")

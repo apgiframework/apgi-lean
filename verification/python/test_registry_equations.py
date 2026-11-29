@@ -281,6 +281,24 @@ def test_twin_ms_drive(prel, a, g, z):
     assert R.ms_drive(prel, 0.4, 0.3) <= R.ms_drive(prel, 0.4, 0.9) + 1e-15
 
 
+def test_twin_ms_level_step_vs_single_leak():
+    """EQ-MS-3, F36 (round 88). Lean: Apgi.msLevelStep_agg_of_common_rate, Apgi.msLevelStep_ne_singleLeak.
+    Per-level integration then weighting equals one leak on the aggregate at a common rate, and differs from a
+    single leak at every rate when two levels have different rates."""
+    w, prec, gam = [0.5, 0.3, 0.2], [1.2, 0.8, 1.0], [1.0, 0.7, 0.9]
+    G, x = [0.4, -0.1, 0.25], [1.3, 0.2, -0.6]
+    c = [a * b * d for a, b, d in zip(w, prec, gam)]
+    lam = 0.03
+    stepped = [R.leak_step(g, xi, lam) for g, xi in zip(G, x)]
+    agg = lambda v: sum(ci * vi for ci, vi in zip(c, v))
+    assert R.ms_integrated(w, prec, gam, stepped) == pytest.approx(R.leak_step(agg(G), agg(x), lam))
+    lams = [0.03, 0.002]                                    # the Lean witness: G = 0, x = (1, −1), unit gains
+    per_level = R.leak_step(0.0, 1.0, lams[0]) + R.leak_step(0.0, -1.0, lams[1])
+    for l in (0.0, 0.002, 0.03, 0.5, 1.0):
+        assert per_level != pytest.approx(R.leak_step(0.0, 0.0, l))
+    assert per_level == pytest.approx(lams[0] - lams[1])
+
+
 def test_twin_kuramoto_reservoir_bridges():
     """EQ-KUR-2, EQ-RES-1/2, EQ-LAND-1, EQ-BR-1…3. Lean: Apgi.kurRate_synchronized, Apgi.resStep_abs_lt,
     Apgi.resReadout_nonneg, Apgi.landauer_310K_within_tolerance, Apgi.landauer_300K_below,

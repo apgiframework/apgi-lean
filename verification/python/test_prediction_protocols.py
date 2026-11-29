@@ -114,4 +114,4 @@ def test_v12_draft_table19_equals_the_locked_record():
     if not draft.exists():
         pytest.skip("v1.2 draft not present (untracked; local check)")
     got = [r for r in draft_table_rows(draft, g["table_heading"]) if r[1] != "Code"]
-    assert got == [[r[c] for c in COLS] for r in apply_errata("OSF-T19", ROWS)]   # Amendment 2 errata (round 87)
+    assert got == [[r[c] for c in COLS] for r in apply_errata("OSF-T19", ROWS) if "note" not in r]   # Amendment 2 errata (round 87)

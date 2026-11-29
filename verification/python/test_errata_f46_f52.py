@@ -25,7 +25,7 @@ from extract_sources import MD_ESCAPE, apply_errata, draft_table_rows, errata
 H = registry.load("hypotheses.json")
 REG = {g["table"]["id"]: g for g in H["registers"]}
 ERR = {e["id"]: e for e in errata()}
-NEW = {k: e for k, e in ERR.items() if int(k.split("E")[1]) >= 9}
+NEW = {k: e for k, e in ERR.items() if 9 <= int(k.split("E")[1]) <= 35}  # round 88 adds A2-E36 on (test_errata_r88.py)
 FIX = {tid: {r["id"]: r for r in apply_errata(tid, g["rows"])} for tid, g in REG.items()}
 PARAM = {p["id"]: p for p in registry.load("parameters.json")["parameters"]}
 CODE = re.compile(r"^Pred (\d)\.([A-H])\b")

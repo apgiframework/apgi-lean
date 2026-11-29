@@ -24,7 +24,7 @@
   "drafts_not_in_deposit": [
     {
       "v12_draft": "APGI-Single-Source-of-Truth.md",
-      "v12_sha256": "91128209a933da1098f196c0b4689e66475bd25e171e8cb4a67f38a4171a8cd7",
+      "v12_sha256": "036b4daea4a8b0bc15b3571657b793a123d2a5aa7ab661dfbdc62649ab35f15b",
       "v12_scan": {
         "uncited": 0,
         "cited": 6,
@@ -62,7 +62,7 @@
       "v11_sha256": "583c861938f019fb0847e116c2afa4550f670cba90dd75bf56502c9cae886034",
       "pinned_by": [],
       "v12_draft": "APGI-Competing-Theories.md",
-      "v12_sha256": "a1b8b2f532b09cd0061083053a25349a7476a5ddeb75fe3e170da835e84b839a",
+      "v12_sha256": "92514e7cfcd80c5b3b0f35b14bc793914747a0a7c6b208bfbef53438d71f5c7e",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -84,7 +84,7 @@
         "SRC-DYN"
       ],
       "v12_draft": "APGI-Dynamical-Formulation.md",
-      "v12_sha256": "208d73638212748c28b49bfc926974351774a0cee559cacc141e1da828b5bfc5",
+      "v12_sha256": "398b76f25fe9b95f4764a805daea9fb0d98dc30c0ff26375b68fd3f5b855c6d8",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -172,7 +172,7 @@
         "SRC-OSF"
       ],
       "v12_draft": "APGI-OSF-Preregistration.md",
-      "v12_sha256": "0ac6db805d558535aedb11eb5532652224ac66dee87538c74a294666784eea3a",
+      "v12_sha256": "daacddc73938c065fd61d77d0fcbe71cc619b52abe00a342d97db67412567be5",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -302,7 +302,7 @@
       "v11_sha256": "e1c117f050e8846853bf3a04075cd9e4b9f3d6f578723879e6cc2b8032a2da7c",
       "pinned_by": [],
       "v12_draft": "APGI-Supplementary-Materials.xlsx",
-      "v12_sha256": "d0bafdba265ca03d21e9922527da126adc2cda0b0be757812ccd36d760febfbf",
+      "v12_sha256": "348d6addd0a8e800a76a072b61a2c6c1cdae074ef138f7862d451921e2d88961",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,

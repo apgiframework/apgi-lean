@@ -308,6 +308,39 @@ theorem msDrive_gate_monotone {prel x g₁ g₂ : ℝ} (hp : 0 ≤ prel) (hx : 0
   unfold msDrive
   exact mul_le_mul_of_nonneg_left h (mul_nonneg hp hx)
 
+/-! ## EQ-MS-3: per-level integration versus one leak on the aggregate (F36) -/
+
+/-- One exact-exponential step of every level integrator, G_ℓ ← (1 − λ_ℓ)·G_ℓ + λ_ℓ·x_ℓ with
+    λ_ℓ = 1 − e^{−dt/τ_ℓ} (Math Spec v1.2 Eq. 52; `leakStep` per level). -/
+noncomputable def msLevelStep {n : ℕ} (lam G x : Fin n → ℝ) : Fin n → ℝ :=
+  fun i => leakStep (G i) (x i) (lam i)
+
+/-- The integrate-then-weight aggregate Σ_ℓ c_ℓ·G_ℓ with c_ℓ = w_ℓ·Π_rel,ℓ^eff·Γ_ℓ (EQ-MS-3,
+    reservoir term omitted). -/
+noncomputable def msAgg {n : ℕ} (c G : Fin n → ℝ) : ℝ := ∑ i, c i * G i
+
+/-- With one rate for every level and gains held over the step, integrating per level and then
+    weighting equals one leak on the weighted aggregate: the two forms of F36 coincide. -/
+theorem msLevelStep_agg_of_common_rate {n : ℕ} (c G x lam : Fin n → ℝ) (l : ℝ)
+    (h : ∀ i, lam i = l) :
+    msAgg c (msLevelStep lam G x) = leakStep (msAgg c G) (msAgg c x) l := by
+  unfold msAgg msLevelStep leakStep
+  simp only [h]
+  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl (fun i _ => by ring)
+
+/-- With two levels at different rates no single leak, at any rate, reproduces the per-level
+    form: Dynamical Formulation Eq. 22 (one leak on S_global) and Math Spec Eqs. 52-53 are
+    different models whenever τ_1 ≠ τ_2. -/
+theorem msLevelStep_ne_singleLeak (lam : Fin 2 → ℝ) (h : lam 0 ≠ lam 1) :
+    ∃ G x : Fin 2 → ℝ, ∀ l : ℝ,
+      msAgg (fun _ => 1) (msLevelStep lam G x) ≠
+        leakStep (msAgg (fun _ => 1) G) (msAgg (fun _ => 1) x) l := by
+  refine ⟨fun _ => 0, ![1, -1], fun l hh => h ?_⟩
+  simp only [msAgg, msLevelStep, leakStep, Fin.sum_univ_two, Matrix.cons_val_zero,
+    Matrix.cons_val_one] at hh
+  linarith
+
 /-! ## EQ-KUR-2 -/
 
 /-- Within-level Kuramoto rate ω + (K/N)·Σ_j sin(φ_j − φ_i). -/
@@ -552,3 +585,11 @@ end
 /-- info: 'Apgi.erasureRatio_ge_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Apgi.erasureRatio_ge_one_iff
+
+/-- info: 'Apgi.msLevelStep_agg_of_common_rate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.msLevelStep_agg_of_common_rate
+
+/-- info: 'Apgi.msLevelStep_ne_singleLeak' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.msLevelStep_ne_singleLeak
