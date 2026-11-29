@@ -13,6 +13,15 @@ Run "extract" { python verification\python\extract_sources.py --corpus C:\Claude
 Run "generate_lean" { python verification\python\generate_lean.py }
 Run "lake" { lake build --wfail }
 $leanOk = ($LASTEXITCODE -eq 0)
+if (-not $leanOk) {
+  # Round 83: on this 7.5 GB PC the parallel build can fail with "failed to read file ... .olean" (no elaboration
+  # error; several Mathlib-heavy modules map Mathlib at once). Rebuild one module at a time, then the library.
+  foreach ($m in "Apgi.Basic","Apgi.Spec","Apgi.Pilot","Apgi.Dynamics","Apgi.Core","Apgi.Extensions","Apgi.Coverage","Apgi.Pipeline","Apgi.Strata","Apgi.Epistemic","Apgi.Stability","Apgi.Identifiability") {
+    Run "lake-sequential $m" { lake build --wfail $m }
+  }
+  Run "lake-retry" { lake build --wfail }
+  $leanOk = ($LASTEXITCODE -eq 0)
+}
 Run "consistency" { python verification\python\check_consistency.py }
 Run "manifest" { python verification\python\make_release_manifest.py }
 Run "traceability" { python verification\python\make_traceability.py }
