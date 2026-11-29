@@ -5,9 +5,10 @@ establishes the mathematics over ℝ; these tests check that the Python
 reference code obeys the same statement, within float64 tolerance.
 """
 import math
+from fractions import Fraction
 
 import pytest
-from hypothesis import HealthCheck, assume, given, settings
+from hypothesis import HealthCheck, assume, example, given, settings
 from hypothesis import strategies as st
 
 import apgi_ref as R
@@ -322,14 +323,23 @@ pp = st.floats(min_value=0.0, max_value=10.0, allow_nan=False)
 
 
 @given(zz, pp, pp)
+@example(z=0.5, p1=0.0, p2=5e-324)   # round 83, clean clone: both products underflow to -0.0
 def test_drive_term_monotone_iff(z, p1, p2):
-    """Lean: Apgi.driveTerm_monotone_iff, Apgi.driveTerm_strictAnti_of_lt."""
+    """Lean: Apgi.driveTerm_monotone_iff, Apgi.driveTerm_strictAnti_of_lt.
+
+    The theorems are over the reals. The float twin is the correctly rounded product, so it is monotone in
+    Π_rel but can tie where the exact products differ by less than the float spacing (p2 = 5e-324: both
+    round to -0.0). The strict claim is therefore checked exactly, on the twin's own float inputs."""
     p1, p2 = min(p1, p2), max(p1, p2)
     lo, hi = R.drive_term(p1, z), R.drive_term(p2, z)
+    e = Fraction(R.excess(z))
+    for p, v in ((p1, lo), (p2, hi)):
+        assert v == float(Fraction(p) * e)   # IEEE 754: the twin is the exact product, rounded once
     if abs(z) >= R.M0:
         assert lo <= hi + EPS
     elif p1 < p2:
-        assert hi < lo
+        assert hi <= lo                       # rounding is monotone
+        assert Fraction(p2) * e < Fraction(p1) * e
 
 
 @given(zz, pp, pp, zz, zz, fin)
