@@ -253,6 +253,7 @@ REQ-TC-21,§24 TC-21,tested,partial,TC-21,test,test_release_corpus.py::test_repo
 REQ-TC-21,§24 TC-21,tested,partial,TC-21,test,test_release_corpus.py::test_uncited_defect_is_reported
 REQ-TC-21,§24 TC-21,tested,partial,TC-21,test,test_release_corpus.py::test_published_source_pins_are_deposit_files
 REQ-TC-21,§24 TC-21,tested,partial,TC-21,test,test_release_corpus.py::test_export_check_flags_a_stale_rendering
+REQ-TC-21,§24 TC-21,tested,partial,TC-21,test,test_release_corpus.py::test_same_format_draft_of_a_non_pdf_deposit_file
 REQ-TC-22,§24 TC-22,tested,pass,TC-22,test,test_equations.py::test_every_lean_theorem_traced_and_audited
 REQ-TC-23,§24 TC-23,tested,pass,TC-23,test,test_conflicts.py::test_euler_precondition_violation
 REQ-TC-24,§24 TC-24,tested,pass,TC-24,test,test_conflicts.py::test_ci_checks_out_the_pinned_production_commits
@@ -282,3 +283,8 @@ REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_framework_falsifiers.py::tes
 REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_framework_falsifiers.py::test_f2_states_the_registered_bic_rule
 REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_framework_falsifiers.py::test_v12_draft_table16_equals_the_locked_record
 REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_framework_falsifiers.py::test_ssot_condensed_table16_agrees_with_the_locked_record
+REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_falsification_criteria.py::test_table17_is_verified_against_the_locked_record
+REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_falsification_criteria.py::test_split_rows_join_to_the_full_cells
+REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_falsification_criteria.py::test_crossref_codes_are_table15_codes
+REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_falsification_criteria.py::test_severity_discordance_with_table15_is_the_recorded_set
+REQ-TC-26,§24 TC-26,tested,partial,TC-26,test,test_falsification_criteria.py::test_v12_draft_table17_equals_the_locked_record

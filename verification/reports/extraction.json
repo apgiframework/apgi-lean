@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T21:48:11+00:00",
+  "generated": "2026-11-29T01:29:28+00:00",
   "tool": "extract_sources.py --corpus",
   "source_pins": {
     "SRC-NOTATION": {
@@ -43,7 +43,7 @@
       "file": "APGI-Mathematical-Specifications.md"
     },
     "SRC-SSOT-V12D": {
-      "sha256": "d701dfe0f8e59bcc657152aeb1a9f78b300de2e77f09c6351f6a4257f86206d5",
+      "sha256": "bb7dbab2f4f24122fd58499eb8319913d5943c4bb905ce59afa852108c376f8f",
       "found": true,
       "file": "APGI-Single-Source-of-Truth.md"
     }
@@ -2959,6 +2959,112 @@
             "pages": [
               58,
               59
+            ],
+            "detail": null
+          }
+        }
+      },
+      "OSF-T17": {
+        "table": {
+          "id": "OSF-T17",
+          "status": "verified",
+          "problems": [],
+          "rows": 11,
+          "pages": [
+            59,
+            64
+          ]
+        },
+        "rows": {
+          "T17-ignition": {
+            "status": "verified",
+            "record_hash": "a60211e8679bc135bccfd930e281049a96f237e2bd4cb632381d40ec872555f8",
+            "pages": [
+              59
+            ],
+            "detail": null
+          },
+          "T17-intero-precision": {
+            "status": "verified",
+            "record_hash": "d0347f9ac8c1af866de410442c2ff3883936927cf92868d17156b5e7753e700d",
+            "pages": [
+              59,
+              60
+            ],
+            "detail": null
+          },
+          "T17-somatic": {
+            "status": "verified",
+            "record_hash": "5f18e9a1a1ec5dcb2e0da3d3a54a51a378f6b7fbb076e75da03488ee2994c68c",
+            "pages": [
+              60,
+              61
+            ],
+            "detail": null
+          },
+          "T17-allostatic": {
+            "status": "verified",
+            "record_hash": "710a5abce8fe64fb9123eb2b24cd326ba05b6b10158e53da5e1d3ba13b83980b",
+            "pages": [
+              61
+            ],
+            "detail": null
+          },
+          "T17-F2": {
+            "status": "verified",
+            "record_hash": "3cd8d0382a292d8aaa62695af45216582cff8ac3194ea38a2cb0937b7d0749e1",
+            "pages": [
+              61
+            ],
+            "detail": null
+          },
+          "T17-reservoir-substrate": {
+            "status": "verified",
+            "record_hash": "7f012ceab409a21274f3da1a7fda6d6c8dd0d925d0218911c003cbf18f0c9dda",
+            "pages": [
+              61,
+              62
+            ],
+            "detail": null
+          },
+          "T17-tms": {
+            "status": "verified",
+            "record_hash": "f8d52e9f1400003d10cc318d7d7dba2d8a13a94c72217113d22954d942a9ad76",
+            "pages": [
+              62
+            ],
+            "detail": null
+          },
+          "T17-w-res": {
+            "status": "verified",
+            "record_hash": "99dbeba14c64f0249519ba68eb3e443a26eb6737c1c20fe5e10e2095e6c2b0ee",
+            "pages": [
+              62
+            ],
+            "detail": null
+          },
+          "T17-1f": {
+            "status": "verified",
+            "record_hash": "7b233f97144aec3cd2838cb7bf2e451a741874acb96f6dfc4e46c30f4dda2b75",
+            "pages": [
+              62
+            ],
+            "detail": null
+          },
+          "T17-hep-gate": {
+            "status": "verified",
+            "record_hash": "fb2e390c5d4654ecfc11917ff939a3603e4a44bfcb8c9f76514ec03f104bce0e",
+            "pages": [
+              63
+            ],
+            "detail": null
+          },
+          "T17-kappa": {
+            "status": "verified",
+            "record_hash": "b4ee48281c04c40160fedf4c51befc5bc9bd3fb2bfa2f88e2c0d1b6bba9ec780",
+            "pages": [
+              63,
+              64
             ],
             "detail": null
           }

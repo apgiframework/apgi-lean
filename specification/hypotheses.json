@@ -1,6 +1,6 @@
 {
   "schema": "apgi-hypotheses/1",
-  "note": "Master Prediction Register (OSF Table 15) of the locked pre-registration SRC-OSF (v1.1, Amendment 1, osf.io/yk29g), one record per table row, cells verbatim. extract_sources.py --corpus verifies every row cell for cell on its stated page of the sha256-pinned PDF and that the rows reproduce the table with nothing dropped or added (TC-26, first slice). severity_tier and label are read literally from the Severity cell (tier A/B; label Exploratory, CE or Speculative when the cell states one); no other classification is derived. registers holds OSF Tables 12 (falsifiable hypothesis register, H1–H14 without H7 and H10) and 13 (non-falsifiable, conditional or asymmetric commitments: H7, H10, H15), verified the same way (TC-26, second slice); codes are read from the Pred-ID cell only, severity_tier is the first letter of the Severity cell. registers also holds OSF Table 16 (framework-level falsifiers F1, F2, F_res; TC-26, third slice, round 80; the F_res row is split across pages 58-59 and registered as head and tail cells). Not yet registered: Tables 17, 19, the exclusion and data-admissibility rules and the methods.",
+  "note": "Master Prediction Register (OSF Table 15) of the locked pre-registration SRC-OSF (v1.1, Amendment 1, osf.io/yk29g), one record per table row, cells verbatim. extract_sources.py --corpus verifies every row cell for cell on its stated page of the sha256-pinned PDF and that the rows reproduce the table with nothing dropped or added (TC-26, first slice). severity_tier and label are read literally from the Severity cell (tier A/B; label Exploratory, CE or Speculative when the cell states one); no other classification is derived. registers holds OSF Tables 12 (falsifiable hypothesis register, H1–H14 without H7 and H10) and 13 (non-falsifiable, conditional or asymmetric commitments: H7, H10, H15), verified the same way (TC-26, second slice); codes are read from the Pred-ID cell only, severity_tier is the first letter of the Severity cell. registers also holds OSF Table 16 (framework-level falsifiers F1, F2, F_res; TC-26, third slice, round 80; the F_res row is split across pages 58-59 and registered as head and tail cells). Not yet registered: Tables 17, 19, the exclusion and data-admissibility rules and the methods. Round 81 (TC-26, fourth slice): OSF Table 17, falsification criteria by epistemic tier and severity (pp. 59-64; 11 rows, four split by page breaks and registered as head and tail cells).",
   "table": {
     "id": "OSF-T15",
     "title": "Master Prediction Register",
@@ -1570,6 +1570,336 @@
                 "",
                 "",
                 "adjudicated only after its dataset, model and comparison criterion are registered by amendment (Table 13 status until then)."
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        }
+      ]
+    },
+    {
+      "table": {
+        "id": "OSF-T17",
+        "title": "Falsification criteria by epistemic tier and severity",
+        "source": "SRC-OSF",
+        "first_page": 59,
+        "last_page": 64,
+        "start_after": "Table 17. Falsification Criteria by Epistemic Tier and Severity",
+        "header": "Claim Epistemic tier / severity Confirming evidence (pre-registered) Pre-registered falsifying result OSF cross-ref Methodological horizon / status",
+        "end_before": "4. Data Acquisition & Analysis Details",
+        "text_layer_map": {
+          "E081": "(",
+          "E082": ")",
+          "E083": "[",
+          "E084": "]",
+          "E088": "-",
+          "E089": "–",
+          "E092": ":",
+          "E09D": "+",
+          "E09E": "−",
+          "E0A1": "±",
+          "E0A3": "~",
+          "02BC": "’"
+        },
+        "text_layer_map_note": "Same private-use assignments as OSF-T12, OSF-T15 and OSF-T16 in this pinned SRC-OSF PDF, plus two fixed by context on pages 61-63: E0A3 = '~' ('(minimum N = 48 total, ~24 per site)', '~3.2 Hz aperiodic crossover'; the v1.2 draft, exported from the same Google Doc, writes '~' in both), and U+02BC = '’' ('alternative’s BIC', p. 61; the Google Docs PDF renderer emits U+02BC for the right single quotation mark, as the v1.1 APGI-Competing-Theories PDF does for 'series’' against its .docx source). Applied to this source only.",
+        "columns": [
+          "claim",
+          "tier_severity",
+          "confirming",
+          "falsifying",
+          "osf_crossref",
+          "horizon"
+        ],
+        "draft": {
+          "file": "docs/apgi-v-1-2/APGI-OSF-Preregistration.md",
+          "table_heading": "**Table 17\\. Falsification Criteria by Epistemic Tier and Severity**"
+        }
+      },
+      "rows": [
+        {
+          "id": "T17-ignition",
+          "claim": "Discrete (all-or-none) ignition (bistable signature)",
+          "tier_severity": "T3 / Severity A: operational",
+          "confirming": "α_psy ≥ 10 in near-threshold psychometric fits (Protocol 1); bistability + minimal intermediate dwell + critical slowing co-occur (Protocol 6, Pred 6.A–6.C)",
+          "falsifying": "95% interval upper bound for group Weibull α_psy on linear contrast < 5 across all paradigms, or a graded-accumulation model wins by formal comparison (ΔAIC > 10). Indeterminate zone: 5 ≤ α_psy < 10 → replication trigger, not confirmation",
+          "osf_crossref": "Protocol 1 (α_psy); Pred 6.A–6.C, Protocol 6 (triad)",
+          "horizon": "Current capacity (EEG/psychophysics; iEEG for the triad)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 59
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T17-intero-precision",
+          "claim": "Interoceptive precision gates access",
+          "tier_severity": "T2 / Severity A: operational",
+          "confirming": "Interoceptive d′ (heartbeat discrimination; HEP as secondary index) predicts near-threshold visual d′ independently of exteroceptive precision across two independent samples (Protocol 1 plus the pre-registered replication) (HRV/RMSSD serves as the arousal nuisance covariate and is never used as a Πⁱ index)",
+          "falsifying": "Πⁱ explains < 2% of detection-threshold variance (R² < 0.02, i.e., |r| < 0.14) after arousal control, established under Scenario E (p ≥ 0.05 and BF₀₁ ≥ 6) on the Fisher-z pooling of two independent samples whose combined precision satisfies Σ(nᵢ − 3) ≥ 190: equivalently two samples of N ≥ 98, or any pair summing to that precision (e.g., N = 62 + N = 134). At Σ(nᵢ − 3) = 190 and a pooled point estimate of r = 0, the 95% interval upper bound is R² = 0.0199, which just excludes the 0.02 threshold. Negligible association requires the pooled two-sided 95% interval on the registered correlation estimand to lie entirely inside [−√0.02, +√0.02], with the applicable prespecified null/interval-model evidence. Fisher-z precision Σ(n_i − 3) ≥ 190 is an illustrative near-zero requirement, not a guarantee; nonzero estimates of either sign may require greater precision. The covariate-adjusted association and the conditional interaction are distinct estimands and are adjudicated separately. Intervals crossing either bound are indeterminate.",
+          "osf_crossref": "Pred 1.F; Protocol 1",
+          "horizon": "Current capacity (Protocol 1)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 59,
+              "cells": [
+                "Interoceptive precision gates access",
+                "T2 / Severity A: operational",
+                "Interoceptive d′ (heartbeat discrimination; HEP as secondary index) predicts near-threshold visual d′ independently of exteroceptive precision across two independent samples (Protocol 1 plus the pre-registered replication) (HRV/RMSSD serves as the arousal nuisance covariate and is",
+                "Πⁱ explains < 2% of detection-threshold variance (R² < 0.02, i.e., |r| < 0.14) after arousal control, established under Scenario E (p ≥ 0.05 and BF₀₁ ≥ 6) on the Fisher-z pooling of two independent samples whose combined precision satisfies Σ(nᵢ − 3) ≥ 190: equivalently two samples of N ≥ 98, or any pair summing to that precision (e.g., N = 62 + N = 134). At Σ(nᵢ − 3) = 190 and a pooled point estimate of r = 0, the 95% interval upper bound is R² = 0.0199,",
+                "Pred 1.F; Protocol 1",
+                "Current capacity (Protocol 1"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 60,
+              "cells": [
+                "",
+                "",
+                " never used as a Πⁱ index)",
+                " which just excludes the 0.02 threshold. Negligible association requires the pooled two-sided 95% interval on the registered correlation estimand to lie entirely inside [−√0.02, +√0.02], with the applicable prespecified null/interval-model evidence. Fisher-z precision Σ(n_i − 3) ≥ 190 is an illustrative near-zero requirement, not a guarantee; nonzero estimates of either sign may require greater precision. The covariate-adjusted association and the conditional interaction are distinct estimands and are adjudicated separately. Intervals crossing either bound are indeterminate.",
+                "",
+                ")"
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T17-somatic",
+          "claim": "Somatic-marker causal priority",
+          "tier_severity": "T3 / Severity A: operational",
+          "confirming": "M(c,a) precedes threshold crossing and adds incremental variance to the anticipatory ignition proxy (vmPFC→aINS PPI coupling; value-parametric vmPFC BOLD) over εⁱ after arousal control (Protocol 3). The P3b-based version of this test is carried by Protocol 1, Pred 1.D",
+          "falsifying": "M(c,a) adds no incremental variance (incremental R² < 0.02) over εⁱ after arousal control (Scenario E)",
+          "osf_crossref": "Pred 3.A, 3.B; Protocol 3",
+          "horizon": "Current capacity (Protocol 3)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 60,
+              "cells": [
+                "Somatic-marker causal priority",
+                "T3 / Severity A: operational",
+                "M(c,a) precedes threshold crossing and adds incremental variance to the anticipatory ignition proxy (vmPFC→aINS PPI coupling; value-parametric vmPFC BOLD) over εⁱ after arousal control (Protocol 3). The P3b-based version of this test",
+                "M(c,a) adds no incremental variance (incremental R² < 0.02) over εⁱ after arousal control (Scenario E",
+                "Pred 3.A, 3.B; Protocol 3",
+                "Current capacity (Protocol 3"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 61,
+              "cells": [
+                "",
+                "",
+                " is carried by Protocol 1, Pred 1.D",
+                ")",
+                "",
+                ")"
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T17-allostatic",
+          "claim": "Allostatic (metabolic) threshold",
+          "tier_severity": "T1 claim / T3 measurement; Severity A: operational",
+          "confirming": "Metabolic State × Interoceptive Load interaction on d′ / P3b (ηₚ² ≥ 0.06, BF₁₀ ≥ 100)",
+          "falsifying": "Threshold invariant to fasting-induced metabolic depletion and prolonged vigilance after arousal control: no interaction, uniform global suppression, or interaction fully absorbed by arousal covariates (reduction Δηₚ² ≥ 0.02 after covariate adjustment), established under Scenario E. Design: N = 64 enrolled / N = 55 analyzable across two independent laboratories (minimum N = 48 total, ~24 per site), powered at 0.80 for the interaction contrast d = 0.45 at α = 0.0167 (Table 3).",
+          "osf_crossref": "Pred 4.A, Pred 4.C; Protocol 4",
+          "horizon": "Current capacity (Protocol 4)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 61
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T17-F2",
+          "claim": "Computational benefit (model comparison): framework-falsifier F2",
+          "tier_severity": "T3 / Severity A: framework-level",
+          "confirming": "APGI-full achieves ΔBIC ≥ 10 vs. Standard PP and GNWT-only when fit to human IGT trial-by-trial choice",
+          "falsifying": "APGI BIC ≥ any alternative’s BIC across all pre-registered Protocol 2 datasets (ΔBIC ≤ 0) → framework-level falsifier F2",
+          "osf_crossref": "Pred 2.E; Protocol 2",
+          "horizon": "Current capacity (simulation + human IGT fit)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 61
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T17-reservoir-substrate",
+          "claim": "Liquid (reservoir) substrate",
+          "tier_severity": "T3 / Exploratory pending an operational definition and registered prediction code; pharmacology exploratory",
+          "confirming": "iEEG dynamics exhibit echo-state + separation properties (N ≥ 20)",
+          "falsifying": "iEEG dynamics lack echo-state + separation properties (N ≥ 20). ACh/NE pharmacological dissociation reclassified exploratory pending separate registration",
+          "osf_crossref": "Protocol 6 (iEEG); exploratory: no prediction code or operational definition is registered, so this row is not adjudicated under §3.5.3",
+          "horizon": "Current capacity (iEEG; Protocol 6)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 61,
+              "cells": [
+                "Liquid (reservoir) substrate",
+                "T3 / Exploratory pending an operational definition and registere",
+                "iEEG dynamics exhibit echo-state + separation properties (N ≥ 20",
+                "iEEG dynamics lack echo-state + separation properties (N ≥ 20). ACh/NE pharmacological dissociation reclassified exploratory pending separate registration",
+                "Protocol 6 (iEEG); exploratory: no prediction code or operational",
+                "Current capacity (iEEG; Protocol 6"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 62,
+              "cells": [
+                "",
+                "d prediction code; pharmacology exploratory",
+                ")",
+                "",
+                " definition is registered, so this row is not adjudicated under §3.5.3",
+                ")"
+              ]
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T17-tms",
+          "claim": "Interoceptive precision causally gates ignition (aINS vs. dlPFC TMS double dissociation)",
+          "tier_severity": "T3 / Severity A: operational",
+          "confirming": "aINS TMS ↓ PCI & HEP; dlPFC TMS ↓ PCI only (15–25% PCI reduction)",
+          "falsifying": "No dissociation (uniform site effects), or positive evidence of a HEP-suppressing dlPFC effect (95% HDI of d wholly outside [−0.15, +0.15]); BF₀₁ < 3 alone is indeterminate",
+          "osf_crossref": "Pred 5.B; Protocol 5 (Insula-TMS)",
+          "horizon": "Current capacity (Protocol 5)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 62
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T17-w-res",
+          "claim": "Reservoir term is load-bearing (w_res)",
+          "tier_severity": "T3 / Severity B",
+          "confirming": "w_res significantly > 0 in pre-registered model comparison",
+          "falsifying": "w_res ≈ 0 → reservoir term dropped from the ignition equation (substrate model retained)",
+          "osf_crossref": "Not yet assigned (conditional; Table 16, F_res)",
+          "horizon": "Simulation + iEEG (Protocol 6)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 62
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T17-1f",
+          "claim": "1/f hierarchical multi-scale coupling",
+          "tier_severity": "T2 / Severity A: operational (high-frequency crossover only)",
+          "confirming": "H = α_DFA ≈ 0.85–0.95 (fGn convention); ~3.2 Hz aperiodic crossover present (±0.5 octave)",
+          "falsifying": "α_DFA < 0.70 (broadband, healthy adults) across two independent resting-state datasets (≥ 400 s of continuous eyes-closed EEG per participant; Appendix C), or ~3.2 Hz crossover absent",
+          "osf_crossref": "MS-H1 (level-specific spectral signatures)",
+          "horizon": "Current capacity for ~3.2 Hz; longitudinal acquisition for lower crossovers",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 62
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T17-hep-gate",
+          "claim": "HEP proxy validity (hard gate)",
+          "tier_severity": "T2 / Severity A: prerequisite gate",
+          "confirming": "Protocol 0: all three validation predictions (Pred 0.A–0.C) pass",
+          "falsifying": "≥ 2 of 3 (Pred 0.A–0.C) fail → all HEP-dependent confirmatory claims (HEP as Πⁱ proxy) in Protocols 1, 5 and 7 reclassified exploratory, together with the Pred 0.C-dependent insula interpretations in Protocols 3 and 5 and the secondary HEP analyses in Protocol 4",
+          "osf_crossref": "Pred 0.A–0.C; Protocol 0",
+          "horizon": "Current capacity (Protocol 0)",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 63
+            }
+          ],
+          "verification": "extracted",
+          "record_status": "Registered",
+          "owner": "Uxod",
+          "approval_date": null
+        },
+        {
+          "id": "T17-kappa",
+          "claim": "κ energy–information bridge",
+          "tier_severity": "T1 claim / T1 + T2 measurement; Severity B: conditional calibration target",
+          "confirming": "None before calibration; κ has no registered point estimate. Calibration requires event energy and event information obtained under one pre-specified event definition, with matched spatiotemporal scope, a registered information estimator and a registered coding convention. A replicated calibrated estimate falling wholly inside [10, 10⁴] ATP/bit is recorded as bridge-consistent; it confirms no APGI claim, because no framework prediction depends on the value of κ.",
+          "falsifying": "Calibrated estimates whose pre-registered 95% uncertainty intervals lie wholly outside [10, 10⁴] ATP/bit in ≥ 2 independent datasets or paradigms → the per-bit bridge is retired and C_metabolic is re-specified without a per-bit interpretation. Intervals straddling either boundary, single-dataset results, and any estimate whose energy and information legs differ in event definition, spatiotemporal scope or convention are indeterminate, not falsifying. Energy measurement alone (PET, ³¹P-MRS, calorimetry) cannot trigger retirement.",
+          "osf_crossref": "Bridge-T1 (no standalone protocol). Framework paper §4.6; Notation Appendix, κ block; Paper 4 §3.3 and Table 2. Protocol 4 remains the operational Tier-1 metabolic test and is unaffected.",
+          "horizon": "Uncalibrated. Energy leg: ³¹P-MRS or calorimetry at ≤ 300 ms resolution: beyond current capacity. Information leg: event-information estimate from large-scale multi-electrode recording: beyond current capacity. The retirement rule is inert until both legs exist.",
+          "evidence": [
+            {
+              "source": "SRC-OSF",
+              "page": 63,
+              "cells": [
+                "κ energy–information bridge",
+                "T1 claim / T1 + T2 measurement; Severity B: conditional calibration target",
+                "None before calibration; κ has no registered point estimate. Calibration requires event energy and event information obtained under one pre-specified event definition, with matched spatiotemporal scope, a registered information estimator and a registered coding convention. A replicated calibrated estimate falling wholly inside [10, 10⁴] ATP/bit is recorded as bridge-consistent; it confirms no APGI claim, because no framework prediction depends on the value of κ.",
+                "Calibrated estimates whose pre-registered 95% uncertainty intervals lie wholly outside [10, 10⁴] ATP/bit in ≥ 2 independent datasets or paradigms → the per-bit bridge is retired and C_metabolic is re-specified without a per-bit interpretation. Intervals straddling either boundary, single-dataset results, and any estimate whose energy and information legs differ in event definition, spatiotemporal scope or convention are indeterminate, not falsifying. Energy measurement alone (PET, ³¹P-MRS, calorimetry) cannot trigger retirement.",
+                "Bridge-T1 (no standalone protocol). Framework paper §4.6; Notation Appendix, κ block; Paper 4 §3.3 and Table 2. Protocol 4 remains the operational Tier-1 metabolic test and is unaffected.",
+                "Uncalibrated. Energy leg: ³¹P-MRS or calorimetry at ≤ 300 ms resolution: beyond current capacity. Information leg: event-information estimate from large-scale multi-electrode recording: beyond current capacity. The retireme"
+              ]
+            },
+            {
+              "source": "SRC-OSF",
+              "page": 64,
+              "cells": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "nt rule is inert until both legs exist."
               ]
             }
           ],
