@@ -177,6 +177,33 @@ def further_registers() -> list[tuple[dict, list[dict]]]:
     return [(g["table"], g["rows"]) for g in load("hypotheses.json").get("registers", [])]
 
 
+def errata() -> list[dict]:
+    """The author's corrections of the locked record for Amendment 2 (hypotheses.json `errata`, round 85). Each
+    names a register record, a column, the registered words and the corrected words (kind erratum or
+    clarification), or a note placed after a row (kind note). The records stay the locked text; the v1.2 draft
+    carries the corrections."""
+    import registry
+    if not (registry.SPEC / "hypotheses.json").exists():
+        return []
+    return load("hypotheses.json").get("errata", [])
+
+
+def apply_errata(table_id: str, rows: list[dict]) -> list[dict]:
+    """The register's records as the v1.2 draft must read them: each erratum's registered words replaced by its
+    corrected words (once), and each note appended as a row of its own after the row it follows."""
+    out = [dict(r) for r in rows]
+    for e in errata():
+        if e["register"] != table_id:
+            continue
+        if e["kind"] == "note":
+            k = next(i for i, r in enumerate(out) if r["id"] == e["after_row"])
+            out.insert(k + 1, {"id": e["id"], "note": e["corrected"]})
+            continue
+        r = next(r for r in out if r["id"] == e["row"])
+        r[e["column"]] = r[e["column"]].replace(e["registered"], e["corrected"], 1)
+    return out
+
+
 def register_hash(r: dict, columns: tuple | list) -> str:
     """Hash of a register record's verified fields: its cells, literal readings and evidence."""
     keep = {k: r.get(k) for k in ("id", *columns, "codes", "severity_tier", "label", "evidence")}

@@ -20,8 +20,9 @@ These tests check the committed report; the shapes and split rows; that Table 3'
 with Tables 12 and 19; that every power statement of Table 3 recomputes under the textbook design named beside it
 (osf_power.py); that the trial- and participant-level thresholds agree across all eight registers; that the rules'
 cross-references resolve; the divergences the round found in the locked record (F40-F45, author items, pinned here
-so that a change in the record is noticed); planted faults on a synthetic text layer; and, where the untracked v1.2
-draft exists, that its passages equal the records.
+so that a change in the record is noticed) and the author's answers to them (round 85: hypotheses.json `errata`,
+Amendment 2 §A2.6); planted faults on a synthetic text layer; and, where the untracked v1.2 draft exists, that its
+passages equal the records with those errata applied.
 """
 from __future__ import annotations
 
@@ -34,7 +35,7 @@ import pytest
 import check_consistency as CC
 import osf_power as P
 import registry
-from extract_sources import MD_ESCAPE, draft_table_rows, register_hash, squash, verify_table
+from extract_sources import MD_ESCAPE, apply_errata, draft_table_rows, errata, register_hash, squash, verify_table
 
 H = registry.load("hypotheses.json")
 REG = {g["table"]["id"]: g for g in H["registers"]}
@@ -282,7 +283,7 @@ def test_f42_trial_rejection_threshold_cites_the_discordance_section():
     if draft.exists():
         d = draft.read_text(encoding="utf-8")
         assert "### **3.5.2 Statistical Discordance Resolution Protocol**" in d
-        assert "Data-Admissibility Gate (§3.5.2)" in d
+        assert "Data-Admissibility Gate (§4.2.1)" in d and "Data-Admissibility Gate (§3.5.2)" not in d   # A2-E4
 
 
 def test_f43_no_further_trimming_against_the_section_421_rejections():
@@ -303,6 +304,63 @@ def test_f45_table3_names_the_gate_for_protocols_1_4_and_6_only():
     named = [rid for rid, r in T3R.items() if "30%" in r["exclusion_criteria"]]
     assert named == ["T3-P1", "T3-P4", "T3-P6"]
     assert "severe movement artifacts" in T3R["T3-P7"]["exclusion_criteria"]
+
+
+# ------------------------------------------- the author's answers (round 85) --
+ERR = {e["id"]: e for e in errata()}
+FIXED = {tid: {r["id"]: r for r in apply_errata(tid, REG[tid]["rows"])} for tid in ROUND84 + ["OSF-M4b"]}
+
+
+def test_every_finding_f40_to_f45_has_an_answer_bound_to_the_locked_text():
+    assert sorted({e["finding"] for e in ERR.values()}) == ["F40", "F41", "F42", "F43", "F44", "F45"]
+    assert CC.erratum_check() == []
+    for e in ERR.values():
+        assert e["decision_owner"] == "Uxod" and e["decision_date"] == "2026-11-29" and "§A2.6" in e["amendment"]
+        assert e["record_status"] == "Proposed" and e["approval_date"] is None
+
+
+def test_f40_answer_counts_every_rejected_trial_in_protocol_6():
+    """After A2-E1 and A2-E2, the three Protocol 6 statements of the gate name both rejection criteria."""
+    for rid, tid, col in (("T3-P6", "OSF-T3", "exclusion_criteria"), ("R-EXC6-1", "OSF-R-EXC6", "rule")):
+        t = FIXED[tid][rid][col]
+        assert "±500 ms" in t and "|z| > 6" in t, rid
+    assert "|z| > 6" in TXT["R-ADM6-1"]
+    ied, z = 0.20, 0.15                                   # the F40 participant: now excluded under every statement
+    assert ied + z > 0.30
+
+
+def test_f41_answer_makes_the_protocol4_gate_participant_level():
+    t = FIXED["OSF-R-AG4"]["R-AG4-2"]["rule"]
+    assert "each of the four sessions" in t and "a participant" in t and "all Protocol 4 confirmatory analyses" in t
+    assert "retained for sensitivity analyses" in t and "retained for sensitivity analyses" in TXT["R-TRT1-2"]
+
+
+def test_f42_answer_cites_the_section_that_defines_the_gate():
+    t = FIXED["OSF-R-TRT1"]["R-TRT1-3"]["rule"]
+    assert "Data-Admissibility Gate (§4.2.1)" in t and "§3.5.2" not in t
+    assert "fail the registered admissibility gate" in TXT["R421-2"]
+
+
+def test_f43_answer_names_the_421_pipeline_as_the_only_scalp_eeg_trial_rule():
+    t = FIXED["OSF-R432"]["R432-2"]["rule"]
+    assert "rejected only by the pre-processing rules of §4.2.1" in t and t.endswith("No further trial-level trimming is permitted.")
+    assert "muscle artifact detection" in TXT["R421-1"]
+
+
+def test_f44_answer_keeps_the_sample_sizes_and_states_the_attrition_they_absorb():
+    t3 = FIXED["OSF-T3"]["T3-P4"]["power_basis"]
+    m4 = FIXED["OSF-M4b"]["M4b-8"]["text"]
+    assert "N = 64 enrolled to absorb ≈ 14% attrition" in t3 and "≈ 14% attrition" in m4
+    assert "15%" not in t3 + m4
+    assert T3R["T3-P4"]["n_target"] == FIXED["OSF-T3"]["T3-P4"]["n_target"]          # 64 / 55 / 48 unchanged
+    assert 64 * (1 - 0.14) >= 55 > 64 * (1 - 0.15)
+
+
+def test_f45_answer_is_a_note_after_table3_naming_every_eeg_protocol():
+    n = ERR["A2-E8"]
+    assert n["kind"] == "note" and n["after_row"] == "T3-P7"
+    assert "Protocols 0, 1, 4, 5, 6 and 7" in n["corrected"] and "> 30% rejected trials; §4.2.1" in n["corrected"]
+    assert all(FIXED["OSF-T3"][r]["exclusion_criteria"] == T3R[r]["exclusion_criteria"] for r in ("T3-P0", "T3-P5", "T3-P7"))
 
 
 # ----------------------------------------------------------- planted faults --
@@ -383,17 +441,23 @@ def _draft():
     return f
 
 
-def test_v12_draft_table3_equals_the_locked_record():
+def test_v12_draft_table3_equals_the_locked_record_with_the_errata():
+    """The v1.2 draft's Table 3 is the locked table with A2-E1 and A2-E6 applied, followed by the A2-E8 note."""
     f = _draft()
     rows = draft_table_rows(f, T3["table"]["draft"]["table_heading"])
+    fixed = apply_errata("OSF-T3", T3["rows"])
     assert rows[0] == ["Protocol", "Population", "N (target)", "Power basis", "Exclusion criteria"]
-    assert rows[1:] == [[r[c] for c in T3["table"]["columns"]] for r in T3["rows"]]
+    assert rows[1:] == [[r[c] for c in T3["table"]["columns"]] for r in fixed if "note" not in r]
+    lines = f.read_text(encoding="utf-8").split("\n")
+    k = max(i for i, line in enumerate(lines) if line.startswith("| **Protocol 7 (DoC-Biomarker)** | VS/UWS"))
+    note = next(r["note"] for r in fixed if "note" in r)
+    assert lines[k + 1] == "" and MD_ESCAPE.sub(r"\1", lines[k + 2]) == note
 
 
 @pytest.mark.parametrize("tid", PROSE)
-def test_v12_draft_passages_equal_the_locked_record(tid):
+def test_v12_draft_passages_equal_the_locked_record_with_the_errata(tid):
     lines = _draft().read_text(encoding="utf-8").split("\n")
-    t, rows = REG[tid]["table"], REG[tid]["rows"]
+    t, rows = REG[tid]["table"], apply_errata(tid, REG[tid]["rows"])
     d = t["draft"]
     i = [k for k, line in enumerate(lines) if line == d["passage_heading"]][d["occurrence"] - 1]
     window = squash(MD_ESCAPE.sub(r"\1", "\n".join(lines[i + 1:i + 60])).replace("**", ""))

@@ -109,7 +109,10 @@ def build() -> dict[str, str]:
             L.append(f"- **{p['pred_id']}** ({p['protocol']}; {tag}): {p['construct']}. "
                      f"Standard: {p['classification_standard']}. HEP-dependent: {p['hep_dependent']}.")
         L.append("")
+        prose85 = [g for g in H.get("registers", []) if g["table"].get("columns") == ["heading", "marker", "label", "text"]]
         for g in H.get("registers", []):
+            if g in prose85:
+                continue
             T, RS = g["table"], g["rows"]
             kind, part = {"OSF-T16": ("framework-level falsifiers", "third"),
                           "OSF-T17": ("falsification criteria", "fourth"),
@@ -155,6 +158,29 @@ def build() -> dict[str, str]:
                 else:
                     L.append(f"- **{r['h']}** ({r['pred_id']}; {r['evidence_tier']}): {r['hypothesis']}. "
                              f"{r['status_reason']}")
+            L.append("")
+        if prose85:   # round 85: the prose of §3, §4, §7 and Appendices A-C, one record per heading, sentence or bullet
+            L += ["## Registered OSF prose (§3, §4, §7, Appendices A–C; TC-26 eighth slice)", "",
+                  f"{len(prose85)} prose registers, {sum(len(g['rows']) for g in prose85)} records (one per heading, sentence "
+                  "or bullet), verbatim from SRC-OSF and verified against the pinned PDF by `extract_sources.py`; each "
+                  "register reproduces its passage between two anchors. The records are in specification/hypotheses.json; "
+                  "this list gives each register's pages, size and headings. Document order and the unregistered tables: "
+                  "hypotheses.json `sections`.", ""]
+            for g in prose85:
+                T, RS = g["table"], g["rows"]
+                heads = [r["heading"] for r in RS if r["heading"]]
+                L.append(f"- **{T['id']}** (pp. {T['first_page']}–{T['last_page']}, {len(RS)} records)"
+                         + (": " + "; ".join(heads) if heads else f": {T['title']}"))
+            L.append("")
+        if H.get("errata"):   # round 85: the author's corrections of the locked text (Amendment 2 §A2.6)
+            L += ["## Errata of the locked record (Amendment 2 §A2.6; TC-26 / B-14)", "",
+                  "Each erratum names a locked record and the words it corrects; the record stays the locked text, and the "
+                  "v1.2 OSF draft carries the correction. `check_consistency.py` (erratum_unbound) keeps each bound to its words.", ""]
+            for e in H["errata"]:
+                where = f"{e['register']} {e.get('row') or 'after ' + e['after_row']}"
+                was = f"“{e['registered']}” → " if e["registered"] else "new: "
+                L.append(f"- **{e['id']}** ({e['finding']}, {e['kind']}; {where}): {was}“{e['corrected']}” "
+                         f"Decided {e['decision_date']} ({e['decision_owner']}); {e['status']}.")
             L.append("")
     matrix = "\n".join(L).rstrip() + "\n"
 

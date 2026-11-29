@@ -24,7 +24,7 @@
   "drafts_not_in_deposit": [
     {
       "v12_draft": "APGI-Single-Source-of-Truth.md",
-      "v12_sha256": "bb7dbab2f4f24122fd58499eb8319913d5943c4bb905ce59afa852108c376f8f",
+      "v12_sha256": "221a5f9127195b2e055dd8c747c6736389af65680b17e99536ebe2947b5e257c",
       "v12_scan": {
         "uncited": 0,
         "cited": 6,
@@ -172,7 +172,7 @@
         "SRC-OSF"
       ],
       "v12_draft": "APGI-OSF-Preregistration.md",
-      "v12_sha256": "39f01b56c8191e9b576dca2e63be07b6ab56f9375561ddb16e0209fab1e59e10",
+      "v12_sha256": "42d60920867bee1ea45821e9ee368def7fa0eafbe0281ff282ae8f5d7275cd80",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,

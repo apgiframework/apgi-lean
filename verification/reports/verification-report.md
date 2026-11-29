@@ -1,9 +1,9 @@
 # APGI Verification Report
 
-- Generated: 2026-11-29T07:16:32+00:00
-- Spec version: 0.6.0 · registry hash `c87a4d6c4c1d2316…`
+- Generated: 2026-11-29T13:21:17+00:00
+- Spec version: 0.6.0 · registry hash `5cd91929a346280b…`
 - Lean build (`lake build --wfail`): **passed**
-- Python test functions: **392 passed, 0 failed** of 393 (parametrised cases collapsed)
+- Python test functions: **433 passed, 0 failed** of 434 (parametrised cases collapsed)
 - Pilot criteria met: **6 of 7**
 
 > A Lean proof establishes a consequence of a definition. It is not evidence that APGI describes the brain.
@@ -13,7 +13,7 @@
 - ✅ **Every canonical parameter has a source identifier, unit, version, and documented range** — all parameters complete
 - ✅ **Known discrepancies produce explicit failures** — 3 open conflicts tracked; seeded suite passed
 - ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 198/198 theorems axiom-audited via #guard_msgs
-- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry c87a4d6c4c1d
+- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry 5cd91929a346
 - ✅ **Python tests pass the APGI numerical tolerances (1e-9)** — 15/15 golden-vector tests passed
 - ❌ **Continuous integration produces a reproducible verification report** — generated locally (CI run required)
 - ✅ **No mathematical proof is described as empirical confirmation of APGI** — no claim cites a Lean theorem as empirical evidence

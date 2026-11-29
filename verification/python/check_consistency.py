@@ -192,6 +192,7 @@ def detect(spec_dir: Path | None = None) -> list[dict]:
     found += bridge_check()
     found += hypothesis_check()
     found += register_tier_check()
+    found += erratum_check()
     found += record_status_check(P, E, C)
     found += axiom_check()
     return found
@@ -280,6 +281,41 @@ def hypothesis_check() -> list[dict]:
                    if e["record_hash"] != register_hash(r, cols) else None)
             if why:
                 out.append({"check": "prediction_unverified", "params": [], "detail": f"{r['id']}: {why}", "severity": "P1"})
+    return out
+
+
+def erratum_check() -> list[dict]:
+    """TC-26 / B-14 (round 85): every erratum of hypotheses.json names an existing register record and column, and
+    its registered words occur exactly once in that locked cell, so a correction cannot drift from the text it
+    corrects; a note names an existing row; each carries its finding, decision owner, date and amendment."""
+    from extract_sources import errata, further_registers
+    regs = {t["id"]: {r["id"]: r for r in rows} for t, rows in further_registers()}
+    cols = {t["id"]: t["columns"] for t, _ in further_registers()}
+    out, seen = [], set()
+    for e in errata():
+        why = None
+        if e["id"] in seen:
+            why = "duplicate id"
+        seen.add(e["id"])
+        rows = regs.get(e.get("register"))
+        if why is None and rows is None:
+            why = f"no register {e.get('register')}"
+        elif why is None and e.get("kind") == "note":
+            why = None if e.get("after_row") in rows and e.get("corrected") else "note needs after_row and text"
+        elif why is None and e.get("kind") in ("erratum", "clarification"):
+            r = rows.get(e.get("row"))
+            if r is None or e.get("column") not in cols[e["register"]]:
+                why = "no such row or column"
+            elif r[e["column"]].count(e.get("registered") or "\0") != 1:
+                why = "registered words do not occur exactly once in the locked cell"
+            elif e["registered"] == e.get("corrected"):
+                why = "correction is empty"
+        elif why is None:
+            why = f"unknown kind {e.get('kind')}"
+        if why is None and not all(e.get(k) for k in ("finding", "decision_owner", "decision_date", "amendment")):
+            why = "finding, decision_owner, decision_date and amendment are required"
+        if why:
+            out.append({"check": "erratum_unbound", "params": [], "detail": f"{e.get('id')}: {why}", "severity": "P1"})
     return out
 
 

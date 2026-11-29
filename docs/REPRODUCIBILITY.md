@@ -65,10 +65,10 @@ The v1.1 PDFs and the v1.2 drafts are not in this public repository. `source-man
 pins each by sha256; `extract_sources.py --corpus DIR --write` locates the files by hash and
 re-verifies every evidence quote of `parameters.json` and `bridges.json` and every row of
 the registered tables (`hypotheses.json`: OSF Table 15, pp. 53–58, Tables 12 and 13,
-pp. 43–50, Table 16, pp. 58–59, Table 17, pp. 59–64, Table 19, pp. 72–84, the Appendix E concordance, pp. 147–148, Table 3, pp. 18–22, and the seven exclusion and admissibility passages, pp. 67, 71, 91–92, 97, 110, 122 and 125, of the locked pre-registration), writing `verification/reports/extraction.json`. The
+pp. 43–50, Table 16, pp. 58–59, Table 17, pp. 59–64, Table 19, pp. 72–84, the Appendix E concordance, pp. 147–148, Table 3, pp. 18–22, the seven exclusion and admissibility passages, pp. 67, 71, 91–92, 97, 110, 122 and 125, and the 68 prose registers of round 85: §7 pp. 84–135, §3–§4 pp. 17–71 and Appendices A–C pp. 135–143, of the locked pre-registration), writing `verification/reports/extraction.json`. The
 locked PDF's table font emits private-use code points for some punctuation; the glyph map that
 undoes this is stored with each table record and applied to that one source only, because other PDFs in the corpus
-use the same code points for other glyphs. `check_consistency.py` then fails on any registry
+use the same code points for other glyphs. The round-85 prose registers were built by `.scratch/r85/build_methods.py` and `build_general.py` (local, untracked) from the v1.2 draft as it stood before the A2.6 errata, then verified against the PDF; the errata in `hypotheses.json` are applied only when the tests compare the draft, never to a record. `check_consistency.py` then fails on any registry
 record that changed after its last verified extraction. Without the corpus, CI trusts the
 committed extraction report and checks that it matches the current registry by hash.
 
