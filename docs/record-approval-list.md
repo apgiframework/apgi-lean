@@ -2279,10 +2279,11 @@ Flagged ⚑: Proposed, Extension, Deprecated, Open or Retired records: the ones 
 
 ## Extension membership (61a, second part)
 
-30 parameters are counted in the CFG-CORE manifest and are core by construction. Of the other 71, 67 carry the membership the author approved on 2026-11-29 (docs/extension-membership-proposal.md) and 4 still need an assignment.
+30 parameters are counted in the CFG-CORE manifest and are core by construction. Of the other 71, 69 carry the membership the author approved on 2026-11-29 (docs/extension-membership-proposal.md) and 2 still need an assignment.
 
 - **Canonical v1.2 analysis form: Cusp attractor** (2): `a_cusp`, `u_0`
 - **Core** (11): `alpha_EMA`, `beta_DA`, `beta_Sigma`, `c_3`, `gamma_NE`, `gamma_theta`, `lambda`, `ne_subdominance_bound`, `tau_sigma`, `theta_operating_lower`, `theta_operating_upper`
+- **Declared reduced form of the core threshold update (EQ-ALLO-R1)** (2): `gamma_A_theta`, `gamma_M_theta`
 - **Extension: Fast refractory** (1): `tau_ref`
 - **Extension: Oscillatory gate** (2): `K_ell`, `K_ell_m`
 - **Extension: Reservoir** (5): `N_res`, `dt_reservoir`, `rho_crit`, `rho_res`, `tau_res`
@@ -2296,4 +2297,4 @@ Flagged ⚑: Proposed, Extension, Deprecated, Open or Retired records: the ones 
 - **Proposed: Anticipatory cost** (1): `T_ant`
 - **Proposed: Biphasic refractory** (1): `tau_fac`
 
-⚑ **Unassigned** (author decision): `gamma_A_theta`, `gamma_M_theta`, `lambda_allo`, `tau_allo`
+⚑ **Unassigned** (author decision): `lambda_allo`, `tau_allo`

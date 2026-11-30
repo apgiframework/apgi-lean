@@ -27,6 +27,9 @@ Run "manifest" { python verification\python\make_release_manifest.py }
 Run "traceability" { python verification\python\make_traceability.py }
 Run "approval-list" { python verification\python\make_approval_list.py }   # 61a review list; test_record_approval_list_is_current needs it (round 79)
 Run "recovery" { python verification\python\make_recovery_report.py }   # TC-08d-g study, about 3 min (task 62b)
+Run "ms-event-rate" { python verification\python\ms_event_rate.py }   # SSOT 9.5 / TC-14: multi-scale stimulus-free event rate at OP-V12, about 30 s (round 91)
+Run "osf-crosscheck" { python verification\python\osf_crosscheck.py }   # round 91: OSF Tables 5-11, 19 vs 12, 17, numbers per code
+Run "references" { python verification\python\references_check.py --corpus C:\Claude\Projects\Neuro-Brain\Neuro-Input --bib C:\Claude\Projects\Neuro-Brain\APGI-References.bib }   # round 91: OSF record references vs the bib
 $env:APGI_IMPL_PATH = $Impl
 Run "production-report" { python verification\python\production_report.py }   # TC-10/TC-14 report for the pinned core (task 61b)
 Remove-Item Env:APGI_IMPL_PATH

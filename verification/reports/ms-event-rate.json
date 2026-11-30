@@ -1,0 +1,161 @@
+{
+  "schema": "apgi-ms-event-rate/1",
+  "purpose": "SSOT §9.5 (EQ-RESET-2, F53 follow-up): stimulus-free event rate in multi-scale mode at the declared operating point OP-V12, with the single-level core and two reset contrasts.",
+  "design": {
+    "seed": 20261130,
+    "runs": 8,
+    "duration_s": 1000.0,
+    "burn_in_s": 60.0,
+    "cluster_window_s": 0.5,
+    "dt": 0.01,
+    "tau_S": 0.3,
+    "rho_retain": 0.3,
+    "gamma_sig": 7.5,
+    "theta0": 0.62,
+    "r_max": 10.0,
+    "levels": 4,
+    "tau0": 0.05,
+    "k": 133.0
+  },
+  "design_sha256": "7e61621e8e66832aac23fa75d4b90cf83a2699e16f6cb38bd3b7fca819255ee1",
+  "source_sha256": "b82f503a998fd2500335ca0b89ea751ed1a7e8969f2d2271f4c19a87b382ba57",
+  "level_taus_s": [
+    6.65,
+    884.45,
+    117631.85,
+    15645036.05
+  ],
+  "operating_point": {
+    "gamma_sig_theta0": 4.65,
+    "propensity_floor": 0.009471044,
+    "baseline_rate": 0.094710436
+  },
+  "modes": {
+    "single_level": {
+      "rule": "minimal core: two channels, one leaky S, S ← ρ·S on an event (EQ-RESET-1)",
+      "events": 981,
+      "exposure_s": 7520.0,
+      "rate_per_s": 0.130452128,
+      "rate_ci95_normal": [
+        0.122288697,
+        0.138615559
+      ],
+      "rate_over_floor_hazard": 1.377378602,
+      "S_sd_mean_over_runs": 0.107072962,
+      "S_mean_mean_over_runs": -0.003744135,
+      "fraction_of_intervals_within_window": 0.063720452,
+      "poisson_expectation_within_window": 0.06314435,
+      "per_run_events": [
+        116,
+        115,
+        124,
+        121,
+        111,
+        140,
+        126,
+        128
+      ]
+    },
+    "multi_scale_L1_reset": {
+      "rule": "SSOT v1.2 rule (EQ-RESET-2): only G₁ is scaled on an event",
+      "events": 694,
+      "exposure_s": 7520.0,
+      "rate_per_s": 0.092287234,
+      "rate_ci95_normal": [
+        0.08542101,
+        0.099153458
+      ],
+      "rate_over_floor_hazard": 0.974414628,
+      "S_sd_mean_over_runs": 0.00356229,
+      "S_mean_mean_over_runs": -8.455e-05,
+      "fraction_of_intervals_within_window": 0.043731778,
+      "poisson_expectation_within_window": 0.045095188,
+      "level_rms_of_weighted_G": [
+        0.003566883,
+        0.000227531,
+        2.121e-06,
+        1.5e-08
+      ],
+      "per_run_events": [
+        87,
+        82,
+        86,
+        83,
+        95,
+        100,
+        80,
+        81
+      ]
+    },
+    "multi_scale_all_reset": {
+      "rule": "rejected F53 alternative, for contrast: every G_ℓ scaled on an event",
+      "events": 695,
+      "exposure_s": 7520.0,
+      "rate_per_s": 0.092420213,
+      "rate_ci95_normal": [
+        0.085549044,
+        0.099291382
+      ],
+      "rate_over_floor_hazard": 0.975818683,
+      "S_sd_mean_over_runs": 0.0035634,
+      "S_mean_mean_over_runs": 1.1446e-05,
+      "fraction_of_intervals_within_window": 0.043668122,
+      "poisson_expectation_within_window": 0.045158677,
+      "level_rms_of_weighted_G": [
+        0.003570415,
+        5.6851e-05,
+        3.87e-07,
+        3e-09
+      ],
+      "per_run_events": [
+        87,
+        83,
+        86,
+        83,
+        95,
+        100,
+        80,
+        81
+      ]
+    },
+    "multi_scale_no_reset": {
+      "rule": "contrast: no reset at all, to isolate what the Level-1 reset does",
+      "events": 695,
+      "exposure_s": 7520.0,
+      "rate_per_s": 0.092420213,
+      "rate_ci95_normal": [
+        0.085549044,
+        0.099291382
+      ],
+      "rate_over_floor_hazard": 0.975818683,
+      "S_sd_mean_over_runs": 0.003996068,
+      "S_mean_mean_over_runs": -7.8707e-05,
+      "fraction_of_intervals_within_window": 0.045123726,
+      "poisson_expectation_within_window": 0.045158677,
+      "level_rms_of_weighted_G": [
+        0.004003086,
+        0.000227531,
+        2.121e-06,
+        1.5e-08
+      ],
+      "per_run_events": [
+        87,
+        82,
+        85,
+        83,
+        95,
+        101,
+        81,
+        81
+      ]
+    }
+  },
+  "assumptions": [
+    "stimulus-free standardized errors are independent N(0,1) draws (one per channel, one per level); standardization taken as exact",
+    "Π_rel = Π_ℓ = 1, Γ_ℓ = 1, reservoir off (w_res = 0), w_ℓ = 1/4 (uniform at init), Ψ off",
+    "θ_eff = θ₀ = 0.62 AU: η_θ = δ_reset = 0, no refractory, neuromodulatory or urgency term",
+    "G_ℓ start at their stationary mean 0; G₃, G₄ (τ ≈ 32.7 h, 181 d) barely move in a 1000 s run",
+    "rate CI is the normal approximation ±1.96·√n/T over pooled runs"
+  ],
+  "limitation": "A study of the reference equations at one declared point, not a fit and not a prediction about data. r_max is a design value until fitted (B-13). The multi-scale weights, precisions and gates are at their initial values; a fitted model can differ."
+}

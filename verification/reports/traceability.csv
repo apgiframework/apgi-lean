@@ -234,6 +234,9 @@ REQ-TC-13,§24 TC-13,tested,pass,TC-13,claim,CL-42
 REQ-TC-14,§24 TC-14,tested,pass,TC-14,test,test_core.py::test_soft_floor_worked_values
 REQ-TC-14,§24 TC-14,tested,pass,TC-14,test,test_production.py::test_manifest_reports_operating_point
 REQ-TC-14,§24 TC-14,tested,pass,TC-14,test,test_production.py::test_production_run_report_is_current
+REQ-TC-14,§24 TC-14,tested,pass,TC-14,test,test_ms_event_rate.py::test_reported_at_op_v12
+REQ-TC-14,§24 TC-14,tested,pass,TC-14,test,test_ms_event_rate.py::test_rate_matches_gaussian_approximation
+REQ-TC-14,§24 TC-14,tested,pass,TC-14,test,test_ms_event_rate.py::test_report_is_current
 REQ-TC-15,§24 TC-15,tested,pass,TC-15,test,test_core.py::test_tc15_quantitative_signature
 REQ-TC-16,§24 TC-16,tested,pass,TC-16,test,test_registry_files.py::test_configurations_counted_and_consistent
 REQ-TC-17,§24 TC-17,tested,pass,TC-17,test,test_core.py::test_pipeline_estimator_ordering

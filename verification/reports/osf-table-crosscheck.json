@@ -1,0 +1,1893 @@
+{
+  "schema": "apgi-osf-table-crosscheck/1",
+  "purpose": "Round 91 machine task: OSF Tables 5–11 and 19 against Tables 12 and 17, numbers per code, read from the pinned register records with the Amendment 2 errata applied.",
+  "errata_applied": [
+    "A2-E1",
+    "A2-E2",
+    "A2-E3",
+    "A2-E4",
+    "A2-E5",
+    "A2-E6",
+    "A2-E7",
+    "A2-E9",
+    "A2-E10",
+    "A2-E11",
+    "A2-E12",
+    "A2-E13",
+    "A2-E14",
+    "A2-E15",
+    "A2-E16",
+    "A2-E17",
+    "A2-E18",
+    "A2-E19",
+    "A2-E20",
+    "A2-E21",
+    "A2-E22",
+    "A2-E23",
+    "A2-E24",
+    "A2-E25",
+    "A2-E26",
+    "A2-E27",
+    "A2-E28",
+    "A2-E29",
+    "A2-E30",
+    "A2-E31",
+    "A2-E32",
+    "A2-E33",
+    "A2-E34",
+    "A2-E36",
+    "A2-E37",
+    "A2-E38",
+    "A2-E41"
+  ],
+  "codes": 42,
+  "codes_in_T12_or_T17": 21,
+  "coverage": {
+    "0.A": {
+      "tables": [
+        "OSF-T12",
+        "OSF-T17",
+        "OSF-T19"
+      ],
+      "in_T12": true,
+      "in_T17": true
+    },
+    "0.B": {
+      "tables": [
+        "OSF-T12",
+        "OSF-T17",
+        "OSF-T19"
+      ],
+      "in_T12": true,
+      "in_T17": true
+    },
+    "0.C": {
+      "tables": [
+        "OSF-T12",
+        "OSF-T17",
+        "OSF-T19"
+      ],
+      "in_T12": true,
+      "in_T17": true
+    },
+    "1.A": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T5"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "1.B": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T5"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "1.C": {
+      "tables": [
+        "OSF-T12",
+        "OSF-T19",
+        "OSF-T5"
+      ],
+      "in_T12": true,
+      "in_T17": false
+    },
+    "1.D": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T5"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "1.E": {
+      "tables": [
+        "OSF-T12",
+        "OSF-T19",
+        "OSF-T5"
+      ],
+      "in_T12": true,
+      "in_T17": false
+    },
+    "1.F": {
+      "tables": [
+        "OSF-T12",
+        "OSF-T17",
+        "OSF-T19",
+        "OSF-T5"
+      ],
+      "in_T12": true,
+      "in_T17": true
+    },
+    "2.A": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T6"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "2.B": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T6"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "2.C": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T6"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "2.D": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T6"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "2.E": {
+      "tables": [
+        "OSF-T17",
+        "OSF-T19",
+        "OSF-T6"
+      ],
+      "in_T12": false,
+      "in_T17": true
+    },
+    "2.F": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T6"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "2.G": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T6"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "3.A": {
+      "tables": [
+        "OSF-T12",
+        "OSF-T17",
+        "OSF-T19",
+        "OSF-T7"
+      ],
+      "in_T12": true,
+      "in_T17": true
+    },
+    "3.B": {
+      "tables": [
+        "OSF-T12",
+        "OSF-T17",
+        "OSF-T19",
+        "OSF-T7"
+      ],
+      "in_T12": true,
+      "in_T17": true
+    },
+    "3.C": {
+      "tables": [
+        "OSF-T12",
+        "OSF-T19",
+        "OSF-T7"
+      ],
+      "in_T12": true,
+      "in_T17": false
+    },
+    "3.D": {
+      "tables": [
+        "OSF-T12",
+        "OSF-T19",
+        "OSF-T7"
+      ],
+      "in_T12": true,
+      "in_T17": false
+    },
+    "4.A": {
+      "tables": [
+        "OSF-T12",
+        "OSF-T17",
+        "OSF-T19",
+        "OSF-T8"
+      ],
+      "in_T12": true,
+      "in_T17": true
+    },
+    "4.B": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T8"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "4.C": {
+      "tables": [
+        "OSF-T17",
+        "OSF-T19",
+        "OSF-T8"
+      ],
+      "in_T12": false,
+      "in_T17": true
+    },
+    "5.A": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T9"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "5.B": {
+      "tables": [
+        "OSF-T12",
+        "OSF-T17",
+        "OSF-T19",
+        "OSF-T9"
+      ],
+      "in_T12": true,
+      "in_T17": true
+    },
+    "5.C": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T9"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "5.D": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T9"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "5.E": {
+      "tables": [
+        "OSF-T19",
+        "OSF-T9"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "6.A": {
+      "tables": [
+        "OSF-T10",
+        "OSF-T12",
+        "OSF-T17",
+        "OSF-T19"
+      ],
+      "in_T12": true,
+      "in_T17": true
+    },
+    "6.B": {
+      "tables": [
+        "OSF-T10",
+        "OSF-T12",
+        "OSF-T17",
+        "OSF-T19"
+      ],
+      "in_T12": true,
+      "in_T17": true
+    },
+    "6.C": {
+      "tables": [
+        "OSF-T10",
+        "OSF-T12",
+        "OSF-T17",
+        "OSF-T19"
+      ],
+      "in_T12": true,
+      "in_T17": true
+    },
+    "6.D": {
+      "tables": [
+        "OSF-T10",
+        "OSF-T19"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "6.E": {
+      "tables": [
+        "OSF-T10",
+        "OSF-T19"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "7.A": {
+      "tables": [
+        "OSF-T11",
+        "OSF-T12",
+        "OSF-T19"
+      ],
+      "in_T12": true,
+      "in_T17": false
+    },
+    "7.B": {
+      "tables": [
+        "OSF-T11",
+        "OSF-T19"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "7.C": {
+      "tables": [
+        "OSF-T11",
+        "OSF-T19"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "7.D": {
+      "tables": [
+        "OSF-T11",
+        "OSF-T19"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "7.E": {
+      "tables": [
+        "OSF-T11",
+        "OSF-T19"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "7.F": {
+      "tables": [
+        "OSF-T11",
+        "OSF-T19"
+      ],
+      "in_T12": false,
+      "in_T17": false
+    },
+    "7.G": {
+      "tables": [
+        "OSF-T11",
+        "OSF-T12",
+        "OSF-T19"
+      ],
+      "in_T12": true,
+      "in_T17": false
+    },
+    "MS-H1": {
+      "tables": [
+        "OSF-T12"
+      ],
+      "in_T12": true,
+      "in_T17": false
+    },
+    "MS-H2": {
+      "tables": [
+        "OSF-T12"
+      ],
+      "in_T12": true,
+      "in_T17": false
+    }
+  },
+  "flags": [
+    {
+      "key": "0.A|confirm|r",
+      "code": "0.A",
+      "role": "confirm",
+      "quantity": "r",
+      "values": {
+        "OSF-T19": [
+          [
+            ">",
+            0.35,
+            ""
+          ]
+        ],
+        "OSF-T12 H2": [
+          [
+            ">",
+            0.3,
+            ""
+          ],
+          [
+            ">",
+            0.35,
+            ""
+          ]
+        ]
+      },
+      "disposition": {
+        "class": "consistent",
+        "note": "Table 12 H2 states the whole 0.A–0.C gate (r > 0.35 behavioral; aINS r > 0.30); 0.A's r > 0.35 is in both."
+      }
+    },
+    {
+      "key": "0.C|confirm|r",
+      "code": "0.C",
+      "role": "confirm",
+      "quantity": "r",
+      "values": {
+        "OSF-T19": [
+          [
+            ">",
+            0.3,
+            ""
+          ]
+        ],
+        "OSF-T12 H2": [
+          [
+            ">",
+            0.3,
+            ""
+          ],
+          [
+            ">",
+            0.35,
+            ""
+          ]
+        ]
+      },
+      "disposition": {
+        "class": "consistent",
+        "note": "Table 12 H2 states the whole 0.A–0.C gate; 0.C's aINS r > 0.30 is in both."
+      }
+    },
+    {
+      "key": "2.C|confirm|n",
+      "code": "2.C",
+      "role": "confirm",
+      "quantity": "n",
+      "values": {
+        "OSF-T6": [
+          [
+            "=",
+            1.0,
+            ""
+          ],
+          [
+            "=",
+            20.0,
+            ""
+          ]
+        ],
+        "OSF-T19": [
+          [
+            "=",
+            1.0,
+            "s"
+          ]
+        ]
+      },
+      "disposition": {
+        "class": "consistent",
+        "note": "Both state n = 1,000 seeds (the extractor reads the thousands separator as a decimal comma); Table 6's n = 20 is its contrast with the Protocol 6 iEEG sample."
+      }
+    },
+    {
+      "key": "2.C|confirm|τ",
+      "code": "2.C",
+      "role": "confirm",
+      "quantity": "τ",
+      "values": {
+        "OSF-T6": [
+          [
+            "=",
+            0.3,
+            ""
+          ],
+          [
+            ">",
+            0.3,
+            ""
+          ]
+        ],
+        "OSF-T19": [
+          [
+            ">",
+            0.3,
+            ""
+          ]
+        ]
+      },
+      "disposition": {
+        "class": "consistent",
+        "note": "Both confirm on median within-seed Kendall τ > 0.3; Table 6's 'τ = 0.3 is well above the detection floor' restates the bound."
+      }
+    },
+    {
+      "key": "3.C|confirm|p",
+      "code": "3.C",
+      "role": "confirm",
+      "quantity": "p",
+      "values": {
+        "OSF-T7": [
+          [
+            "<",
+            0.05,
+            ""
+          ],
+          [
+            ">",
+            0.2,
+            ""
+          ]
+        ],
+        "OSF-T19": [
+          [
+            "<",
+            0.05,
+            ""
+          ]
+        ]
+      },
+      "disposition": {
+        "class": "consistent",
+        "note": "Table 7 bounds the absent sensory-contrast effect at p > 0.20; Table 19 states the same condition in words ('absence of sensory contrast effect') without the bound. Same criterion, less specific in Table 19."
+      }
+    },
+    {
+      "key": "4.A|falsify|δηₚ²",
+      "code": "4.A",
+      "role": "falsify",
+      "quantity": "δηₚ²",
+      "values": {
+        "OSF-T12 H6": [
+          [
+            "<",
+            0.02,
+            ""
+          ]
+        ],
+        "OSF-T17 T17-allostatic": [
+          [
+            "≥",
+            0.02,
+            ""
+          ]
+        ]
+      },
+      "disposition": {
+        "class": "finding",
+        "finding": "F57",
+        "note": "Table 12 H6 falsifies Pred 4.A on 'no change … (Δηₚ² < 0.02)'; Table 17 (allostatic) counts the interaction as absorbed by arousal when the covariate *reduction* is Δηₚ² ≥ 0.02. The two Δηₚ² are different quantities under one symbol (an effect size against a reduction by covariates), and neither Table 8 nor Table 19 states a Δηₚ² criterion (both use Scenario E). The Pred 4.A re-registration (Amendment 2, R8) is the place to name one estimand."
+      }
+    },
+    {
+      "key": "5.C|confirm|η²",
+      "code": "5.C",
+      "role": "confirm",
+      "quantity": "η²",
+      "values": {
+        "OSF-T9": [
+          [
+            "≥",
+            0.1,
+            ""
+          ]
+        ],
+        "OSF-T19": [
+          [
+            ">",
+            0.1,
+            ""
+          ]
+        ]
+      },
+      "disposition": {
+        "class": "finding",
+        "finding": "F58",
+        "note": "Table 9 confirms Pred 5.C at η² ≥ 0.10; Table 19 at η² > 0.10. A boundary disagreement only (η² = 0.10 exactly); the locked text cannot be edited, so it is an erratum candidate for the author."
+      }
+    },
+    {
+      "key": "5.E|falsify|bf₀₁",
+      "code": "5.E",
+      "role": "falsify",
+      "quantity": "bf₀₁",
+      "values": {
+        "OSF-T9": [
+          [
+            "<",
+            3.0,
+            ""
+          ],
+          [
+            "≥",
+            6.0,
+            ""
+          ]
+        ],
+        "OSF-T19": [
+          [
+            "<",
+            3.0,
+            ""
+          ]
+        ]
+      },
+      "disposition": {
+        "class": "consistent",
+        "note": "Table 9 quotes the equivalence rule (BF₀₁ ≥ 6) in parentheses; both call BF₀₁ < 3 alone indeterminate."
+      }
+    },
+    {
+      "key": "6.A|confirm|p",
+      "code": "6.A",
+      "role": "confirm",
+      "quantity": "p",
+      "values": {
+        "OSF-T10": [
+          [
+            "<",
+            0.05,
+            ""
+          ],
+          [
+            ">",
+            0.2,
+            ""
+          ]
+        ],
+        "OSF-T19": [
+          [
+            "<",
+            0.05,
+            ""
+          ]
+        ]
+      },
+      "disposition": {
+        "class": "finding",
+        "finding": "F60",
+        "note": "Table 10 attaches the occipital control (Hartigan p > 0.20) to Pred 6.A; Table 19 attaches it to Pred 6.B and instead confirms 6.A on the dip test plus a two-component mixture ΔBIC > 10, which Table 10 does not state. The registered 6.A criterion differs between the two tables (placement and the ΔBIC conjunct)."
+      }
+    },
+    {
+      "key": "6.C|falsify|τ",
+      "code": "6.C",
+      "role": "falsify",
+      "quantity": "τ",
+      "values": {
+        "OSF-T10": [
+          [
+            "<",
+            0.2,
+            ""
+          ],
+          [
+            "<",
+            0.4,
+            ""
+          ]
+        ],
+        "OSF-T19": [
+          [
+            "<",
+            0.2,
+            ""
+          ],
+          [
+            "<",
+            0.4,
+            ""
+          ]
+        ],
+        "OSF-T12 H12": [
+          [
+            "<",
+            0.2,
+            ""
+          ]
+        ]
+      },
+      "disposition": {
+        "class": "consistent",
+        "note": "Table 12 H12 states the AC1 falsifier τ < 0.20 (BF₀₁ ≥ 3); Tables 10 and 19 state the same falsifier and add the inconclusive band 0.20 ≤ τ < 0.40, whose upper edge is the τ < 0.40 read here."
+      }
+    },
+    {
+      "key": "7.G|confirm|δr²",
+      "code": "7.G",
+      "role": "confirm",
+      "quantity": "δr²",
+      "values": {
+        "OSF-T11": [
+          [
+            "=",
+            0.05,
+            ""
+          ]
+        ],
+        "OSF-T19": [
+          [
+            "=",
+            0.05,
+            ""
+          ]
+        ],
+        "OSF-T12 H14": [
+          [
+            "≥",
+            0.05,
+            ""
+          ]
+        ]
+      },
+      "disposition": {
+        "class": "finding",
+        "finding": "F59",
+        "note": "Table 12 H14 covers Pred 7.A and 7.G in one row and states only the 7.A criterion (four-group and patient-only cross-validated McFadden ΔR² ≥ 0.05, BCa lower bound > 0). Tables 11 and 19 confirm 7.G (the Amendment 1 confirmatory primary) on LRT p < 0.048, with ΔR² = 0.05 as the smallest effect of interest that is reported, not a confirmation bound. Table 12 therefore does not state the registered decision criterion of its own confirmatory primary."
+      }
+    }
+  ],
+  "unreviewed": [],
+  "stale_dispositions": [],
+  "findings": [
+    "F57",
+    "F58",
+    "F59",
+    "F60"
+  ],
+  "text": {
+    "0.A": {
+      "confirm": {
+        "OSF-T19": {
+          "row": "T19-0.A",
+          "text": "r(HEP, interoceptive d′) > 0.35, p < 0.01"
+        },
+        "OSF-T12 H2": {
+          "row": "T12-H2",
+          "text": "r > 0.35 behavioral; HEP ↑ ≥ 15% under cholinergic challenge; aINS r > 0.30"
+        },
+        "OSF-T17 T17-hep-gate": {
+          "row": "T17-hep-gate",
+          "text": "Protocol 0: all three validation predictions (Pred 0.A–0.C) pass"
+        }
+      },
+      "falsify": {
+        "OSF-T19": {
+          "row": "T19-0.A",
+          "text": "r < 0.20 across two independent samples"
+        },
+        "OSF-T12 H2": {
+          "row": "T12-H2",
+          "text": "Two or more retention criteria not met → proxy insufficiently validated; suspend the specified HEP-dependent confirmatory claims pending revalidation. Single unmet criteria invoke the targeted decision tree. Positive evidence against a criterion is distinguished from insufficient data or inconclusive evidence; neither is labeled proxy disconfirmation solely because a retention threshold was missed."
+        },
+        "OSF-T17 T17-hep-gate": {
+          "row": "T17-hep-gate",
+          "text": "≥ 2 of 3 (Pred 0.A–0.C) fail → all HEP-dependent confirmatory claims (HEP as Πⁱ proxy) in Protocols 1, 5 and 7 reclassified exploratory, together with the Pred 0.C-dependent insula interpretations in Protocols 3 and 5 and the secondary HEP analyses in Protocol 4"
+        }
+      }
+    },
+    "0.B": {
+      "confirm": {
+        "OSF-T19": {
+          "row": "T19-0.B",
+          "text": "HEP increases ≥ 15% vs. placebo (d ≥ 0.50, BF₁₀ ≥ 100)"
+        },
+        "OSF-T12 H2": {
+          "row": "T12-H2",
+          "text": "r > 0.35 behavioral; HEP ↑ ≥ 15% under cholinergic challenge; aINS r > 0.30"
+        },
+        "OSF-T17 T17-hep-gate": {
+          "row": "T17-hep-gate",
+          "text": "Protocol 0: all three validation predictions (Pred 0.A–0.C) pass"
+        }
+      },
+      "falsify": {
+        "OSF-T19": {
+          "row": "T19-0.B",
+          "text": "No HEP change despite verified ACh elevation (pupil constriction)"
+        },
+        "OSF-T12 H2": {
+          "row": "T12-H2",
+          "text": "Two or more retention criteria not met → proxy insufficiently validated; suspend the specified HEP-dependent confirmatory claims pending revalidation. Single unmet criteria invoke the targeted decision tree. Positive evidence against a criterion is distinguished from insufficient data or inconclusive evidence; neither is labeled proxy disconfirmation solely because a retention threshold was missed."
+        },
+        "OSF-T17 T17-hep-gate": {
+          "row": "T17-hep-gate",
+          "text": "≥ 2 of 3 (Pred 0.A–0.C) fail → all HEP-dependent confirmatory claims (HEP as Πⁱ proxy) in Protocols 1, 5 and 7 reclassified exploratory, together with the Pred 0.C-dependent insula interpretations in Protocols 3 and 5 and the secondary HEP analyses in Protocol 4"
+        }
+      }
+    },
+    "0.C": {
+      "confirm": {
+        "OSF-T19": {
+          "row": "T19-0.C",
+          "text": "r(HEP amplitude, aINS BOLD) > 0.30 within participants"
+        },
+        "OSF-T12 H2": {
+          "row": "T12-H2",
+          "text": "r > 0.35 behavioral; HEP ↑ ≥ 15% under cholinergic challenge; aINS r > 0.30"
+        },
+        "OSF-T17 T17-hep-gate": {
+          "row": "T17-hep-gate",
+          "text": "Protocol 0: all three validation predictions (Pred 0.A–0.C) pass"
+        }
+      },
+      "falsify": {
+        "OSF-T19": {
+          "row": "T19-0.C",
+          "text": "aINS BOLD and HEP statistically independent after arousal covariate"
+        },
+        "OSF-T12 H2": {
+          "row": "T12-H2",
+          "text": "Two or more retention criteria not met → proxy insufficiently validated; suspend the specified HEP-dependent confirmatory claims pending revalidation. Single unmet criteria invoke the targeted decision tree. Positive evidence against a criterion is distinguished from insufficient data or inconclusive evidence; neither is labeled proxy disconfirmation solely because a retention threshold was missed."
+        },
+        "OSF-T17 T17-hep-gate": {
+          "row": "T17-hep-gate",
+          "text": "≥ 2 of 3 (Pred 0.A–0.C) fail → all HEP-dependent confirmatory claims (HEP as Πⁱ proxy) in Protocols 1, 5 and 7 reclassified exploratory, together with the Pred 0.C-dependent insula interpretations in Protocols 3 and 5 and the secondary HEP analyses in Protocol 4"
+        }
+      }
+    },
+    "1.A": {
+      "confirm": {
+        "OSF-T5": {
+          "row": "T5-1",
+          "text": "ηₚ² ≥ 0.06; |Δ| ≥ 0.3 µV"
+        },
+        "OSF-T19": {
+          "row": "T19-1.A",
+          "text": "Ordered condition effect on P3b: interoceptive > exteroceptive > dual-task (omnibus and ordered pairwise contrasts p < 0.0125; ηₚ² ≥ 0.06 and interoceptive − exteroceptive |Δ| ≥ 0.3 µV; 250–500 ms, Pz/P3/P4)"
+        }
+      },
+      "falsify": {
+        "OSF-T5": {
+          "row": "T5-1",
+          "text": "ηₚ² < 0.02 or condition effect absent at near-threshold; or P3b equivalent across conditions (|Δ| < 0.3 µV). Effect-size point cutoffs and nonsignificant tests alone do not establish falsification: a negligible-effect conclusion requires the registered equivalence interval or interval-hypothesis rule, an opposite or non-negligible effect requires positive evidence on the same estimand, and failure of a positive conjunct without such evidence is indeterminate. Direct condition contrasts, not significance in one condition and nonsignificance in another, adjudicate specificity."
+        },
+        "OSF-T19": {
+          "row": "T19-1.A",
+          "text": "ηₚ² < 0.02, or |Δ| < 0.3 µV with BF₀₁ ≥ 6"
+        }
+      }
+    },
+    "1.B": {
+      "confirm": {
+        "OSF-T5": {
+          "row": "T5-3",
+          "text": "Diastole–systole hit-rate advantage ≥ 5%; interaction p < 0.0125 (Bonferroni)"
+        },
+        "OSF-T19": {
+          "row": "T19-1.B",
+          "text": "Diastole vs. systole hit-rate advantage ≥ 5% (interaction p < 0.0125); d′ higher at diastole."
+        }
+      },
+      "falsify": {
+        "OSF-T5": {
+          "row": "T5-3",
+          "text": "Positive evidence of uniform detection rates across cardiac phases (the registered interaction meets Scenario E, §3.5.2: p ≥ α and BF₀₁ ≥ 6; a nonsignificant interaction alone is indeterminate); or effect replicates equivalently in exteroceptive focus condition"
+        },
+        "OSF-T19": {
+          "row": "T19-1.B",
+          "text": "Positive evidence of a negligible cardiac-phase effect under the registered equivalence/null-support criterion, or positive evidence against the direct condition-specificity contrast. A nonsignificant interaction alone is indeterminate."
+        }
+      }
+    },
+    "1.C": {
+      "confirm": {
+        "OSF-T5": {
+          "row": "T5-4",
+          "text": "Continuous IA × condition interaction in the mixed-effects model (standardized slope β_std ≥ 0.30, α = 0.0125); the categorical tertile ANOVA is reported descriptively only"
+        },
+        "OSF-T19": {
+          "row": "T19-1.C",
+          "text": "IA_z × condition on P3b, β_std ≥ 0.30, p < 0.0125"
+        },
+        "OSF-T12 H1": {
+          "row": "T12-H1",
+          "text": "Continuous IA × condition interaction on P3b, standardized slope β_std ≥ 0.30, α = 0.0125. The N = 62 target is provisional until an interaction-specific simulation reproducing the registered trial structure, covariates, missingness and decision criterion is archived with code, seeds and estimated power."
+        }
+      },
+      "falsify": {
+        "OSF-T5": {
+          "row": "T5-4",
+          "text": "β_std < 0.10 with BF₀₁ ≥ 6"
+        },
+        "OSF-T19": {
+          "row": "T19-1.C",
+          "text": "β_std < 0.10 with BF₀₁ ≥ 6"
+        },
+        "OSF-T12 H1": {
+          "row": "T12-H1",
+          "text": "β_std < 0.10 with BF₀₁ ≥ 6"
+        }
+      }
+    },
+    "1.D": {
+      "confirm": {
+        "OSF-T5": {
+          "row": "T5-5",
+          "text": "Partial r(HEP, P3b | pupil, HRV) > 0.40 computed within participants across trials and pooled by Fisher z; group test on pooled z, p < 0.0125 (Bonferroni)"
+        },
+        "OSF-T19": {
+          "row": "T19-1.D",
+          "text": "Partial r(HEP, P3b | pupil, HRV) > 0.40, p < 0.0125."
+        }
+      },
+      "falsify": {
+        "OSF-T5": {
+          "row": "T5-5",
+          "text": "Partial r < 0.20 after pupil/HRV control; or indistinguishable from the exteroceptive-focus condition"
+        },
+        "OSF-T19": {
+          "row": "T19-1.D",
+          "text": "Partial r < 0.20 after arousal control"
+        }
+      }
+    },
+    "1.E": {
+      "confirm": {
+        "OSF-T5": {
+          "row": "T5-6",
+          "text": "Lower bound of the 95% interval on group α_psy ≥ 10; graded-accumulation model loses by ΔAIC > 10 on identical choice data"
+        },
+        "OSF-T19": {
+          "row": "T19-1.E",
+          "text": "Lower bound of the 95% interval on group α_psy ≥ 10; graded-accumulation model loses by ΔAIC > 10 on identical choice data"
+        },
+        "OSF-T12 H3": {
+          "row": "T12-H3",
+          "text": "α_psy ≥ 10; sharper than the prespecified graded-accumulation comparator (Weibull k ≈ 2–6 on linear contrast)"
+        }
+      },
+      "falsify": {
+        "OSF-T5": {
+          "row": "T5-6",
+          "text": "95% interval upper bound < 5, or graded model wins by ΔAIC > 10"
+        },
+        "OSF-T19": {
+          "row": "T19-1.E",
+          "text": "95% interval upper bound < 5, or graded model wins by ΔAIC > 10"
+        },
+        "OSF-T12 H3": {
+          "row": "T12-H3",
+          "text": "95% interval upper bound for group Weibull α_psy on linear contrast < 5 across all paradigms, or a graded-accumulation model wins by formal comparison (ΔAIC > 10)"
+        }
+      }
+    },
+    "1.F": {
+      "confirm": {
+        "OSF-T5": {
+          "row": "T5-2",
+          "text": "Standardized slope β_std ≥ 0.36 (α = 0.05, secondary family)"
+        },
+        "OSF-T19": {
+          "row": "T19-1.F",
+          "text": "IA_z × Condition standardized slope β_std ≥ 0.36 (α = 0.05), interoceptive-specific"
+        },
+        "OSF-T12 H4": {
+          "row": "T12-H4",
+          "text": "Interoceptive d′ (heartbeat discrimination; HEP as secondary index) predicts near-threshold visual d′ beyond Πᵉ (HRV/RMSSD as arousal covariate)"
+        },
+        "OSF-T17 T17-intero-precision": {
+          "row": "T17-intero-precision",
+          "text": "Interoceptive d′ (heartbeat discrimination; HEP as secondary index) predicts near-threshold visual d′ independently of exteroceptive precision across two independent samples (Protocol 1 plus the pre-registered replication) (HRV/RMSSD serves as the arousal nuisance covariate and is never used as a Πⁱ index)"
+        }
+      },
+      "falsify": {
+        "OSF-T5": {
+          "row": "T5-2",
+          "text": "β_std < 0.10 (≈ d < 0.20) with BF₀₁ ≥ 6; or an equivalent IA effect in the exteroceptive condition"
+        },
+        "OSF-T19": {
+          "row": "T19-1.F",
+          "text": "β_std < 0.10 with BF₀₁ ≥ 6, or equivalent exteroceptive effect"
+        },
+        "OSF-T12 H4": {
+          "row": "T12-H4",
+          "text": "For the explicitly registered association estimand, the pooled two-sided 95% interval lies entirely within [−√0.02, +√0.02] (≈ [−0.1414, +0.1414]), with the required null/interval-model evidence; the pooling and covariate procedure is fixed before analysis. This correlation criterion does not by itself adjudicate a conditional IA × condition interaction."
+        },
+        "OSF-T17 T17-intero-precision": {
+          "row": "T17-intero-precision",
+          "text": "Πⁱ explains < 2% of detection-threshold variance (R² < 0.02, i.e., |r| < 0.14) after arousal control, established under Scenario E (p ≥ 0.05 and BF₀₁ ≥ 6) on the Fisher-z pooling of two independent samples whose combined precision satisfies Σ(nᵢ − 3) ≥ 190: equivalently two samples of N ≥ 98, or any pair summing to that precision (e.g., N = 62 + N = 134). At Σ(nᵢ − 3) = 190 and a pooled point estimate of r = 0, the 95% interval upper bound is R² = 0.0199, which just excludes the 0.02 threshold. Negligible association requires the pooled two-sided 95% interval on the registered correlation estimand to lie entirely inside [−√0.02, +√0.02], with the applicable prespecified null/interval-model evidence. Fisher-z precision Σ(n_i − 3) ≥ 190 is an illustrative near-zero requirement, not a guarantee; nonzero estimates of either sign may require greater precision. The covariate-adjusted association and the conditional interaction are distinct estimands and are adjudicated separately. Intervals crossing either bound are indeterminate."
+        }
+      }
+    },
+    "2.A": {
+      "confirm": {
+        "OSF-T6": {
+          "row": "T6-1",
+          "text": "50–80 trials; Mann-Whitney U p < 0.01 vs. each alternative"
+        },
+        "OSF-T19": {
+          "row": "T19-2.A",
+          "text": "APGI convergence within 50–80 trials (necessary) and reward ratio APGI/β_SM-lesion > 1.15 (permutation p < 0.01)"
+        }
+      },
+      "falsify": {
+        "OSF-T6": {
+          "row": "T6-1",
+          "text": "APGI convergence > 80 trials or not significantly faster than GNWT-only"
+        },
+        "OSF-T19": {
+          "row": "T19-2.A",
+          "text": "Convergence outside 50–80 trials, or not significantly faster than GNWT-only (Mann–Whitney p ≥ 0.01)"
+        }
+      }
+    },
+    "2.B": {
+      "confirm": {
+        "OSF-T6": {
+          "row": "T6-2",
+          "text": "70–85% of ignition events; binomial test against the 60% floor, p < 0.01"
+        },
+        "OSF-T19": {
+          "row": "T19-2.B",
+          "text": "70–85% of ignition events satisfy Πⁱ·|zⁱ| > Πᵉ·|zᵉ| (interoceptive dominance); proportion exceeds the pre-registered 60% floor (binomial p < 0.01)"
+        }
+      },
+      "falsify": {
+        "OSF-T6": {
+          "row": "T6-2",
+          "text": "< 60% interoceptive dominance"
+        },
+        "OSF-T19": {
+          "row": "T19-2.B",
+          "text": "<60% of ignition events interoceptively dominant"
+        }
+      }
+    },
+    "2.C": {
+      "confirm": {
+        "OSF-T6": {
+          "row": "T6-3",
+          "text": "Cross-correlation peak at negative lag (M̂ leading); Kendall τ > 0.3. Per-seed estimand: the lagged cross-correlation between the per-seed M̂(c,a) series and the ignition signal Bₜ over a ±5-trial window, with the peak taken as the extremum in that window; τ is the within-seed Kendall correlation between M̂ and Bₜ at that peak lag. The confirmatory statistic is the median τ across the n = 1,000 independent seeds with a seed-level bootstrap 95% CI; τ = 0.3 is well above the detection floor at this n, unlike the n = 20 iEEG case in Protocol 6. The fraction of ignition events with M̂ leading by ≥ 1 trial is a separate within-seed summary aggregated across seeds; events are not treated as independent replications."
+        },
+        "OSF-T19": {
+          "row": "T19-2.C",
+          "text": "Cross-correlation peak at negative lag (M̂ leading); median within-seed Kendall τ > 0.3 across the n = 1,000 seeds with a seed-level bootstrap 95% CI (the confirmatory statistic); the fraction of ignition events with M̂ leading by ≥ 1 trial (≥ 75% in the hypothesis) is a separate within-seed summary, not a decision criterion"
+        }
+      },
+      "falsify": {
+        "OSF-T6": {
+          "row": "T6-3",
+          "text": "M̂ activation simultaneous with or lagging threshold crossing; cross-correlation peak at lag 0 or positive"
+        },
+        "OSF-T19": {
+          "row": "T19-2.C",
+          "text": "M̂ activation simultaneous with or lagging threshold crossing"
+        }
+      }
+    },
+    "2.D": {
+      "confirm": {
+        "OSF-T6": {
+          "row": "T6-4",
+          "text": "β_SM agent reward significantly lower than Πⁱ and α_M-lesion agents under matched volatility (permutation p < 0.01, 10,000 permutations)"
+        },
+        "OSF-T19": {
+          "row": "T19-2.D",
+          "text": "β_SM agent reward significantly lower than Πⁱ and α_M-lesion agents under matched volatility"
+        }
+      },
+      "falsify": {
+        "OSF-T6": {
+          "row": "T6-4",
+          "text": "β_SM produces equivalent or lesser deficit compared to Πⁱ under all volatility conditions"
+        },
+        "OSF-T19": {
+          "row": "T19-2.D",
+          "text": "β_SM produces equivalent or lesser deficit compared to Πⁱ"
+        }
+      }
+    },
+    "2.E": {
+      "confirm": {
+        "OSF-T6": {
+          "row": "T6-5",
+          "text": "ΔBIC ≥ 10 vs. each alternative"
+        },
+        "OSF-T19": {
+          "row": "T19-2.E",
+          "text": "ΔBIC ≥ 10 vs. each alternative; cross-validation log-likelihood improvement p < 0.01"
+        },
+        "OSF-T17 T17-F2": {
+          "row": "T17-F2",
+          "text": "APGI-full achieves ΔBIC ≥ 10 vs. Standard PP and GNWT-only when fit to human IGT trial-by-trial choice"
+        }
+      },
+      "falsify": {
+        "OSF-T6": {
+          "row": "T6-5",
+          "text": "APGI BIC ≥ any alternative's BIC"
+        },
+        "OSF-T19": {
+          "row": "T19-2.E",
+          "text": "APGI BIC ≥ any alternative's BIC on pre-registered dataset"
+        },
+        "OSF-T17 T17-F2": {
+          "row": "T17-F2",
+          "text": "APGI BIC ≥ any alternative’s BIC across all pre-registered Protocol 2 datasets (ΔBIC ≤ 0) → framework-level falsifier F2"
+        }
+      }
+    },
+    "2.F": {
+      "confirm": {
+        "OSF-T6": {
+          "row": "T6-6",
+          "text": "Ignition coefficient in P(strategy_change) ~ ignition + |ε| + controls, p < 0.01; post-ignition action-selection entropy above pre-ignition baseline"
+        },
+        "OSF-T19": {
+          "row": "T19-2.F",
+          "text": "Ignition coefficient p < 0.01 in P(strategy_change) ~ ignition + |ε| + controls"
+        }
+      },
+      "falsify": {
+        "OSF-T6": {
+          "row": "T6-6",
+          "text": "Exploratory; no falsifying weight"
+        },
+        "OSF-T19": {
+          "row": "T19-2.F",
+          "text": "None registered (exploratory; no falsifying weight) (blank)"
+        }
+      }
+    },
+    "2.G": {
+      "confirm": {
+        "OSF-T6": {
+          "row": "T6-7",
+          "text": "Across-seed median Kendall τ with seed-bootstrap 95% CI; descriptive, no confirmatory threshold"
+        },
+        "OSF-T19": {
+          "row": "T19-2.G",
+          "text": "Across-seed median τ reported descriptively"
+        }
+      },
+      "falsify": {
+        "OSF-T6": {
+          "row": "T6-7",
+          "text": "Exploratory; cannot adjudicate Pred 6.C"
+        },
+        "OSF-T19": {
+          "row": "T19-2.G",
+          "text": "None registered (cannot adjudicate Pred 6.C)"
+        }
+      }
+    },
+    "3.A": {
+      "confirm": {
+        "OSF-T7": {
+          "row": "T7-1",
+          "text": "EV modulation p < 0.05 FWE; vmPFC–SCR outcome r < 0.20"
+        },
+        "OSF-T19": {
+          "row": "T19-3.A",
+          "text": "vmPFC anticipation-period BOLD modulated by EV (p < 0.05 FWE); vmPFC–SCR outcome correlation r < 0.2"
+        },
+        "OSF-T12 H5": {
+          "row": "T12-H5",
+          "text": "vmPFC–insula PPI in foreperiod; collapses in no-foreperiod control"
+        },
+        "OSF-T17 T17-somatic": {
+          "row": "T17-somatic",
+          "text": "M(c,a) precedes threshold crossing and adds incremental variance to the anticipatory ignition proxy (vmPFC→aINS PPI coupling; value-parametric vmPFC BOLD) over εⁱ after arousal control (Protocol 3). The P3b-based version of this test is carried by Protocol 1, Pred 1.D"
+        }
+      },
+      "falsify": {
+        "OSF-T7": {
+          "row": "T7-1",
+          "text": "vmPFC NOT modulated by EV (p > 0.10, fails positive conjunct); OR vmPFC–SCR r > 0.35 (fails null conjunct)"
+        },
+        "OSF-T19": {
+          "row": "T19-3.A",
+          "text": "vmPFC BOLD is NOT modulated by EV during anticipation (effect p > 0.10, fails the positive conjunct); OR vmPFC BOLD correlates significantly with outcome-locked SCR (r > 0.35, fails the null conjunct)"
+        },
+        "OSF-T12 H5": {
+          "row": "T12-H5",
+          "text": "H5 is adjudicated by its registered EV/PPI and regional-dissociation estimands; incremental R² < 0.02 alone cannot falsify H5 unless the nested models, arousal covariates, cross-validation and interval criterion are specified in the locked analysis plan"
+        },
+        "OSF-T17 T17-somatic": {
+          "row": "T17-somatic",
+          "text": "M(c,a) adds no incremental variance (incremental R² < 0.02) over εⁱ after arousal control (Scenario E)"
+        }
+      }
+    },
+    "3.B": {
+      "confirm": {
+        "OSF-T7": {
+          "row": "T7-2",
+          "text": "PPI vmPFC→aINS: anticipation foreperiod > outcome window (and > neutral baseline), p < 0.05 FWE (small-volume), Δr ≥ 0.30; PPI vmPFC→pIC: not significant, BF₀₁ ≥ 6"
+        },
+        "OSF-T19": {
+          "row": "T19-3.B",
+          "text": "PPI coefficient vmPFC→aINS: anticipation foreperiod > outcome window, p < 0.05 FWE, Δr ≥ 0.30; PPI coefficient vmPFC→pIC: anticipation vs. outcome not significant (BF₀₁ ≥ 6)"
+        },
+        "OSF-T12 H5": {
+          "row": "T12-H5",
+          "text": "vmPFC–insula PPI in foreperiod; collapses in no-foreperiod control"
+        },
+        "OSF-T17 T17-somatic": {
+          "row": "T17-somatic",
+          "text": "M(c,a) precedes threshold crossing and adds incremental variance to the anticipatory ignition proxy (vmPFC→aINS PPI coupling; value-parametric vmPFC BOLD) over εⁱ after arousal control (Protocol 3). The P3b-based version of this test is carried by Protocol 1, Pred 1.D"
+        }
+      },
+      "falsify": {
+        "OSF-T7": {
+          "row": "T7-2",
+          "text": "vmPFC→pIC coupling increases during anticipation; or the aINS/pIC dissociation is not significant"
+        },
+        "OSF-T19": {
+          "row": "T19-3.B",
+          "text": "vmPFC→pIC coupling increases during anticipation; or the aINS/pIC dissociation is not significant"
+        },
+        "OSF-T12 H5": {
+          "row": "T12-H5",
+          "text": "H5 is adjudicated by its registered EV/PPI and regional-dissociation estimands; incremental R² < 0.02 alone cannot falsify H5 unless the nested models, arousal covariates, cross-validation and interval criterion are specified in the locked analysis plan"
+        },
+        "OSF-T17 T17-somatic": {
+          "row": "T17-somatic",
+          "text": "M(c,a) adds no incremental variance (incremental R² < 0.02) over εⁱ after arousal control (Scenario E)"
+        }
+      }
+    },
+    "3.C": {
+      "confirm": {
+        "OSF-T7": {
+          "row": "T7-3",
+          "text": "vmPFC modulated by EV (p < 0.05 FWE); no parametric sensory-contrast effect (p > 0.20)"
+        },
+        "OSF-T19": {
+          "row": "T19-3.C",
+          "text": "vmPFC activation modulated by EV (p < 0.05 FWE); absence of sensory contrast effect"
+        },
+        "OSF-T12 H5": {
+          "row": "T12-H5",
+          "text": "vmPFC–insula PPI in foreperiod; collapses in no-foreperiod control"
+        }
+      },
+      "falsify": {
+        "OSF-T7": {
+          "row": "T7-3",
+          "text": "vmPFC NOT modulated by EV (fails positive conjunct); OR vmPFC scales with sensory contrast across valence conditions (fails null conjunct)"
+        },
+        "OSF-T19": {
+          "row": "T19-3.C",
+          "text": "vmPFC is NOT modulated by EV during anticipation (fails the positive conjunct); OR vmPFC activation scales with sensory contrast across valence conditions (fails the null conjunct; indicates early sensory encoding rather than somatic prior representation)"
+        },
+        "OSF-T12 H5": {
+          "row": "T12-H5",
+          "text": "H5 is adjudicated by its registered EV/PPI and regional-dissociation estimands; incremental R² < 0.02 alone cannot falsify H5 unless the nested models, arousal covariates, cross-validation and interval criterion are specified in the locked analysis plan"
+        }
+      }
+    },
+    "3.D": {
+      "confirm": {
+        "OSF-T7": {
+          "row": "T7-4",
+          "text": "vmPFC→aINS PPI: 2000–4000 ms > 0 ms (p < 0.05, d > 0.4)"
+        },
+        "OSF-T19": {
+          "row": "T19-3.D",
+          "text": "vmPFC→aINS PPI: long foreperiod > 0 ms (p < 0.05, d > 0.4)"
+        },
+        "OSF-T12 H5": {
+          "row": "T12-H5",
+          "text": "vmPFC–insula PPI in foreperiod; collapses in no-foreperiod control"
+        }
+      },
+      "falsify": {
+        "OSF-T7": {
+          "row": "T7-4",
+          "text": "Coupling persists at equivalent magnitude under the 0 ms control"
+        },
+        "OSF-T19": {
+          "row": "T19-3.D",
+          "text": "vmPFC→aINS anticipation-period coupling persists at equivalent magnitude under no-anticipation control (0 ms foreperiod PPI coefficient statistically indistinguishable from long-foreperiod condition)"
+        },
+        "OSF-T12 H5": {
+          "row": "T12-H5",
+          "text": "H5 is adjudicated by its registered EV/PPI and regional-dissociation estimands; incremental R² < 0.02 alone cannot falsify H5 unless the nested models, arousal covariates, cross-validation and interval criterion are specified in the locked analysis plan"
+        }
+      }
+    },
+    "4.A": {
+      "confirm": {
+        "OSF-T8": {
+          "row": "T8-1",
+          "text": "Significant Metabolic State × Interoceptive Load interaction on d′ (trial-level probit GLMM, p < 0.0167, ηₚ² ≥ 0.06); simple effects show d′ reduction for interoceptive load > 15% greater than for exteroceptive load under depletion."
+        },
+        "OSF-T19": {
+          "row": "T19-4.A",
+          "text": "Significant Metabolic State × Interoceptive Load interaction on d′ (trial-level probit GLMM, p < 0.0167, ηₚ² ≥ 0.06); simple effects show d′ reduction for interoceptive load > 15% greater than for exteroceptive load under depletion."
+        },
+        "OSF-T12 H6": {
+          "row": "T12-H6",
+          "text": "16-h fast vs. fed control shifts d′ or P3b threshold (ηₚ² ≥ 0.06, BF₁₀ ≥ 100)"
+        },
+        "OSF-T17 T17-allostatic": {
+          "row": "T17-allostatic",
+          "text": "Metabolic State × Interoceptive Load interaction on d′ / P3b (ηₚ² ≥ 0.06, BF₁₀ ≥ 100)"
+        }
+      },
+      "falsify": {
+        "OSF-T8": {
+          "row": "T8-1",
+          "text": "(a) Scenario E: frequentist p ≥ 0.05 AND BF₀₁ ≥ 6; OR (b) metabolic depletion produces a uniform, global suppression of ignition proxies across all stimulus types, indicating generalized cognitive fatigue rather than selective θₜ elevation."
+        },
+        "OSF-T19": {
+          "row": "T19-4.A",
+          "text": "(a) No significant Metabolic State × Interoceptive Load interaction classified as Scenario E (p ≥ 0.05 AND BF₀₁ ≥ 6) on d′ or P3b amplitude; OR (b) metabolic depletion produces a uniform, global suppression of ignition proxies across all stimulus types, indicating generalized cognitive fatigue rather than selective θₜ elevation."
+        },
+        "OSF-T12 H6": {
+          "row": "T12-H6",
+          "text": "No change, arousal-matched, across two labs (Δηₚ² < 0.02)"
+        },
+        "OSF-T17 T17-allostatic": {
+          "row": "T17-allostatic",
+          "text": "Threshold invariant to fasting-induced metabolic depletion and prolonged vigilance after arousal control: no interaction, uniform global suppression, or interaction fully absorbed by arousal covariates (reduction Δηₚ² ≥ 0.02 after covariate adjustment), established under Scenario E. Design: N = 64 enrolled / N = 55 analyzable across two independent laboratories (minimum N = 48 total, ~24 per site), powered at 0.80 for the interaction contrast d = 0.45 at α = 0.0167 (Table 3)."
+        }
+      }
+    },
+    "4.B": {
+      "confirm": {
+        "OSF-T8": {
+          "row": "T8-2",
+          "text": "Significant Metabolic State × Interoceptive Load interaction on P3b amplitude (p < 0.0167); P3b reduction for interoceptive targets exceeds exteroceptive targets by ≥ 1.5 µV after arousal covariation."
+        },
+        "OSF-T19": {
+          "row": "T19-4.B",
+          "text": "Significant Metabolic State × Interoceptive Load interaction on P3b amplitude (p < 0.0167); P3b reduction for interoceptive targets exceeds exteroceptive targets by ≥ 1.5 µV after arousal covariation."
+        }
+      },
+      "falsify": {
+        "OSF-T8": {
+          "row": "T8-2",
+          "text": "Uniform P3b suppression across all stimulus types; or P3b interaction disappears after covarying for pupil diameter / HRV (indicating an arousal confound rather than allostatic triage)."
+        },
+        "OSF-T19": {
+          "row": "T19-4.B",
+          "text": "Uniform P3b suppression across all stimulus types; or P3b interaction disappears after covarying for pupil diameter / HRV (indicating an arousal confound rather than allostatic triage)."
+        }
+      }
+    },
+    "4.C": {
+      "confirm": {
+        "OSF-T8": {
+          "row": "T8-3",
+          "text": "The Metabolic State × Interoceptive Load interaction on d′ and P3b remains significant (p < 0.0167) when trial-level baseline pupil diameter and RMSSD are included as nuisance covariates in the mixed-effects model."
+        },
+        "OSF-T19": {
+          "row": "T19-4.C",
+          "text": "The Metabolic State × Interoceptive Load interaction on d′ and P3b remains significant (p < 0.0167) when trial-level baseline pupil diameter and RMSSD are included as nuisance covariates in the mixed-effects model."
+        },
+        "OSF-T17 T17-allostatic": {
+          "row": "T17-allostatic",
+          "text": "Metabolic State × Interoceptive Load interaction on d′ / P3b (ηₚ² ≥ 0.06, BF₁₀ ≥ 100)"
+        }
+      },
+      "falsify": {
+        "OSF-T8": {
+          "row": "T8-3",
+          "text": "The interaction effect is fully absorbed by arousal covariates (Δηₚ² ≥ 0.02, or the interaction meets Scenario E, p ≥ 0.05 AND BF₀₁ ≥ 6, after covariation), indicating the effect is driven by LC-NE arousal rather than metabolic allostatic triage."
+        },
+        "OSF-T19": {
+          "row": "T19-4.C",
+          "text": "The interaction is absorbed by arousal covariates (reduction Δηₚ² ≥ 0.02, or Scenario E: p ≥ 0.05 and BF₀₁ ≥ 6; after covariate entry), indicating LC-NE arousal rather than metabolic allostatic triage."
+        },
+        "OSF-T17 T17-allostatic": {
+          "row": "T17-allostatic",
+          "text": "Threshold invariant to fasting-induced metabolic depletion and prolonged vigilance after arousal control: no interaction, uniform global suppression, or interaction fully absorbed by arousal covariates (reduction Δηₚ² ≥ 0.02 after covariate adjustment), established under Scenario E. Design: N = 64 enrolled / N = 55 analyzable across two independent laboratories (minimum N = 48 total, ~24 per site), powered at 0.80 for the interaction contrast d = 0.45 at α = 0.0167 (Table 3)."
+        }
+      }
+    },
+    "5.A": {
+      "confirm": {
+        "OSF-T9": {
+          "row": "T9-1",
+          "text": "PCI 15–25% reduction at dlPFC and PPC vs. vertex; HEP equivalent to the matched reference at these sites (standardized paired d within [−0.15, +0.15]; Pred 5.E rule)"
+        },
+        "OSF-T19": {
+          "row": "T19-5.A",
+          "text": "PCI reduced by aINS (~20%) and dlPFC/PPC (15–25%), each vs. its modality-matched reference; HEP–PCI correlation abolished under aINS TMS; HEP–PCI correlation preserved under dlPFC/PPC TMS (dissociation confirmed by the differential pattern across sites)"
+        }
+      },
+      "falsify": {
+        "OSF-T9": {
+          "row": "T9-1",
+          "text": "PCI change < 5% at dlPFC/PPC (no ignition effect: 95% interval of the reduction vs. the matched reference wholly below 5%); or positive evidence of a HEP-suppressing dlPFC effect (95% HDI of standardized paired d wholly outside [−0.15, +0.15]; Pred 5.E rule), which falsifies the workspace–interoception dissociation. Insufficient evidence for either, including BF₀₁ < 3 alone, is indeterminate."
+        },
+        "OSF-T19": {
+          "row": "T19-5.A",
+          "text": "(a) PCI change < 5% at dlPFC/PPC vs. its modality-matched reference (95% interval of the reduction wholly below 5%); or (b) positive evidence of a HEP-suppressing dlPFC/PPC effect (95% HDI of standardized paired d wholly outside [−0.15, +0.15]; Pred 5.E rule: dissociation fails); or (c) PCI reduction at vertex sham matches insula effect (non-specific)"
+        }
+      }
+    },
+    "5.B": {
+      "confirm": {
+        "OSF-T9": {
+          "row": "T9-2",
+          "text": "HEP ≥30%, PCI ≥20%"
+        },
+        "OSF-T19": {
+          "row": "T19-5.B",
+          "text": "aINS TMS: HEP–P3b coupling reduced from pre-registered baseline estimate (partial r ~ 0.40–0.50) to < 0.15 (near-zero; operationalizing 'abolished'); exteroceptive P3b spared (< 10% amplitude change). dlPFC TMS: standardized paired active-minus-matched-sham HEP effect within d = [−0.15, +0.15], established by the registered interval-equivalence rule"
+        },
+        "OSF-T12 H11": {
+          "row": "T12-H11",
+          "text": "aINS TMS ↓ PCI & HEP; dlPFC TMS ↓ PCI only (15–25% PCI reduction)"
+        },
+        "OSF-T17 T17-tms": {
+          "row": "T17-tms",
+          "text": "aINS TMS ↓ PCI & HEP; dlPFC TMS ↓ PCI only (15–25% PCI reduction)"
+        }
+      },
+      "falsify": {
+        "OSF-T9": {
+          "row": "T9-2",
+          "text": "No dissociation (uniform HEP suppression across aINS and dlPFC sites); or an aINS HEP or PCI reduction < 10% (95% interval of the reduction wholly below 10%); or positive evidence of a HEP-suppressing dlPFC effect (95% HDI of standardized paired d wholly outside [−0.15, +0.15]). Failure to establish equivalence, including BF₀₁ < 3 alone, is indeterminate."
+        },
+        "OSF-T19": {
+          "row": "T19-5.B",
+          "text": "No dissociation (uniform HEP suppression across aINS and dlPFC sites); or an aINS HEP or PCI reduction < 10% (95% interval of the reduction wholly below 10%); or positive evidence of a HEP-suppressing dlPFC effect (95% HDI of standardized paired d wholly outside [−0.15, +0.15]). Failure to establish equivalence, including BF₀₁ < 3 alone, is indeterminate."
+        },
+        "OSF-T12 H11": {
+          "row": "T12-H11",
+          "text": "No dissociation (uniform HEP suppression across aINS and dlPFC sites); or an aINS HEP or PCI reduction < 10% (95% interval of the reduction wholly below 10%); or positive evidence of a HEP-suppressing dlPFC effect (95% HDI of standardized paired d wholly outside [−0.15, +0.15]). Failure to establish equivalence, including BF₀₁ < 3 alone, is indeterminate."
+        },
+        "OSF-T17 T17-tms": {
+          "row": "T17-tms",
+          "text": "No dissociation (uniform HEP suppression across aINS and dlPFC sites); or an aINS HEP or PCI reduction < 10% (95% interval of the reduction wholly below 10%); or positive evidence of a HEP-suppressing dlPFC effect (95% HDI of standardized paired d wholly outside [−0.15, +0.15]). Failure to establish equivalence, including BF₀₁ < 3 alone, is indeterminate."
+        }
+      }
+    },
+    "5.C": {
+      "confirm": {
+        "OSF-T9": {
+          "row": "T9-3",
+          "text": "η² ≥ 0.10"
+        },
+        "OSF-T19": {
+          "row": "T19-5.C",
+          "text": "Accuracy × TMS site interaction on PCI (p < 0.05, η² > 0.10); simple effects confirm high-Πⁱ show larger PCI decreases following aINS TMS than low-Πⁱ (permutation-tested; p < 0.05); interaction absent for dlPFC TMS (Accuracy × dlPFC interaction p > 0.10)"
+        }
+      },
+      "falsify": {
+        "OSF-T9": {
+          "row": "T9-3",
+          "text": "η² < 0.04"
+        },
+        "OSF-T19": {
+          "row": "T19-5.C",
+          "text": "No Accuracy × TMS site interaction (p > 0.10, η² < 0.04); or equivalent PCI response across IA tertiles at aINS site; or interaction pattern replicates at dlPFC (non-specific accuracy effect)"
+        }
+      }
+    },
+    "5.D": {
+      "confirm": {
+        "OSF-T9": {
+          "row": "T9-4",
+          "text": "p < 0.05; η² > 0.10"
+        },
+        "OSF-T19": {
+          "row": "T19-5.D",
+          "text": "Positive interaction at aINS only (p < 0.05; η² > 0.10)"
+        }
+      },
+      "falsify": {
+        "OSF-T9": {
+          "row": "T9-4",
+          "text": "η² < 0.04, or interaction replicates at dlPFC/PPC"
+        },
+        "OSF-T19": {
+          "row": "T19-5.D",
+          "text": "η² < 0.04, or interaction replicates at dlPFC/PPC"
+        }
+      }
+    },
+    "5.E": {
+      "confirm": {
+        "OSF-T9": {
+          "row": "T9-5",
+          "text": "ROPE d = [−0.15, +0.15], BF₀₁ ≥ 6"
+        },
+        "OSF-T19": {
+          "row": "T19-5.E",
+          "text": "ROPE d = [−0.15, +0.15], BF₀₁ ≥ 6"
+        }
+      },
+      "falsify": {
+        "OSF-T9": {
+          "row": "T9-5",
+          "text": "Positive evidence of a HEP-suppressing dlPFC effect: the 95% HDI of standardized paired d lies wholly outside [−0.15, +0.15]. Insufficient equivalence evidence, including BF₀₁ < 3 alone, is indeterminate (equivalence rule: 95% HDI wholly inside [−0.15, +0.15] with BF₀₁ ≥ 6; Pred 5.E)"
+        },
+        "OSF-T19": {
+          "row": "T19-5.E",
+          "text": "Positive evidence for a HEP-suppressing paired effect outside d = [−0.15, +0.15] contradicts the equivalence prediction. Failure to establish equivalence, including BF₀₁ < 3 alone, is indeterminate."
+        }
+      }
+    },
+    "6.A": {
+      "confirm": {
+        "OSF-T10": {
+          "row": "T10-1",
+          "text": "Hartigan p < 0.05 frontoparietal; p > 0.20 occipital"
+        },
+        "OSF-T19": {
+          "row": "T19-6.A",
+          "text": "Hartigan's dip test p < 0.05; 2-component Gaussian BIC substantially lower than 1-component (ΔBIC > 10)"
+        },
+        "OSF-T12 H12": {
+          "row": "T12-H12",
+          "text": "All three signatures co-occur near θ"
+        },
+        "OSF-T17 T17-ignition": {
+          "row": "T17-ignition",
+          "text": "α_psy ≥ 10 in near-threshold psychometric fits (Protocol 1); bistability + minimal intermediate dwell + critical slowing co-occur (Protocol 6, Pred 6.A–6.C)"
+        }
+      },
+      "falsify": {
+        "OSF-T10": {
+          "row": "T10-1",
+          "text": "Positive model evidence favoring the registered one-component model over the bimodal model, or positive evidence against the registered frontoparietal-versus-occipital specificity contrast. Hartigan p > 0.20 alone is indeterminate; significant versus nonsignificant dip tests do not establish a regional difference."
+        },
+        "OSF-T19": {
+          "row": "T19-6.A",
+          "text": "Unimodal continuous distribution, established two-sided: Hartigan's dip test p > 0.20 and two-component-vs-one-component Gaussian mixture ΔBIC < 2 in favor of one component. A non-significant dip test alone does not establish unimodality. Outcomes in the intermediate band (dip p > 0.20 with 2 ≤ ΔBIC ≤ 10) are classified indeterminate and reported as such; they neither confirm nor falsify Pred 6.A."
+        },
+        "OSF-T12 H12": {
+          "row": "T12-H12",
+          "text": "Failure of the registered ignition triad, adjudicated by its component criteria (positive evidence for unimodality; AC1 flat, defined as Kendall τ < 0.20 with the null supported at BF₀₁ ≥ 3)"
+        },
+        "OSF-T17 T17-ignition": {
+          "row": "T17-ignition",
+          "text": "95% interval upper bound for group Weibull α_psy on linear contrast < 5 across all paradigms, or a graded-accumulation model wins by formal comparison (ΔAIC > 10). Indeterminate zone: 5 ≤ α_psy < 10 → replication trigger, not confirmation"
+        }
+      }
+    },
+    "6.B": {
+      "confirm": {
+        "OSF-T10": {
+          "row": "T10-2",
+          "text": "< 15% intermediate-state dwell"
+        },
+        "OSF-T19": {
+          "row": "T19-6.B",
+          "text": "< 15% intermediate-state dwell; Hartigan p > 0.20 in occipital electrodes"
+        },
+        "OSF-T12 H12": {
+          "row": "T12-H12",
+          "text": "All three signatures co-occur near θ"
+        },
+        "OSF-T17 T17-ignition": {
+          "row": "T17-ignition",
+          "text": "α_psy ≥ 10 in near-threshold psychometric fits (Protocol 1); bistability + minimal intermediate dwell + critical slowing co-occur (Protocol 6, Pred 6.A–6.C)"
+        }
+      },
+      "falsify": {
+        "OSF-T10": {
+          "row": "T10-2",
+          "text": "> 30% intermediate-state dwell"
+        },
+        "OSF-T19": {
+          "row": "T19-6.B",
+          "text": "> 30% intermediate-state dwell; or bimodality replicates in occipital control"
+        },
+        "OSF-T12 H12": {
+          "row": "T12-H12",
+          "text": "Failure of the registered ignition triad, adjudicated by its component criteria (positive evidence for unimodality; AC1 flat, defined as Kendall τ < 0.20 with the null supported at BF₀₁ ≥ 3)"
+        },
+        "OSF-T17 T17-ignition": {
+          "row": "T17-ignition",
+          "text": "95% interval upper bound for group Weibull α_psy on linear contrast < 5 across all paradigms, or a graded-accumulation model wins by formal comparison (ΔAIC > 10). Indeterminate zone: 5 ≤ α_psy < 10 → replication trigger, not confirmation"
+        }
+      }
+    },
+    "6.C": {
+      "confirm": {
+        "OSF-T10": {
+          "row": "T10-3",
+          "text": "AC1 Kendall τ ≥ 0.40 (decision criterion); quadratic RT fit p < 0.01 is the behavioral tier, reported without discriminating weight"
+        },
+        "OSF-T19": {
+          "row": "T19-6.C",
+          "text": "AC1 Kendall τ ≥ 0.40 in detected trials; absent or reversed in non-detected trials"
+        },
+        "OSF-T12 H12": {
+          "row": "T12-H12",
+          "text": "All three signatures co-occur near θ"
+        },
+        "OSF-T17 T17-ignition": {
+          "row": "T17-ignition",
+          "text": "α_psy ≥ 10 in near-threshold psychometric fits (Protocol 1); bistability + minimal intermediate dwell + critical slowing co-occur (Protocol 6, Pred 6.A–6.C)"
+        }
+      },
+      "falsify": {
+        "OSF-T10": {
+          "row": "T10-3",
+          "text": "Behavioral tier (reported; does not adjudicate Pred 6.C): RT curvature contradicts the behavioral prediction only with positive evidence for a convex minimum near threshold or for the registered negligible-curvature alternative; an uncertain quadratic coefficient is indeterminate. The predicted concave maximum requires a negative quadratic coefficient and a vertex within 40–60% detection. Pred 6.C is falsified by AC1: Kendall τ < 0.20 with the null supported at BF₀₁ ≥ 3. Values 0.20 ≤ τ < 0.40 are inconclusive (below the n = 20 detection floor); recruitment beyond N = 20 occurs only by amendment filed before further data collection"
+        },
+        "OSF-T19": {
+          "row": "T19-6.C",
+          "text": "AC1 flat or decreasing before detected stimuli (Kendall τ < 0.20, BF₀₁ ≥ 3); values 0.20 ≤ τ < 0.40 inconclusive."
+        },
+        "OSF-T12 H12": {
+          "row": "T12-H12",
+          "text": "Failure of the registered ignition triad, adjudicated by its component criteria (positive evidence for unimodality; AC1 flat, defined as Kendall τ < 0.20 with the null supported at BF₀₁ ≥ 3)"
+        },
+        "OSF-T17 T17-ignition": {
+          "row": "T17-ignition",
+          "text": "95% interval upper bound for group Weibull α_psy on linear contrast < 5 across all paradigms, or a graded-accumulation model wins by formal comparison (ΔAIC > 10). Indeterminate zone: 5 ≤ α_psy < 10 → replication trigger, not confirmation"
+        }
+      }
+    },
+    "6.D": {
+      "confirm": {
+        "OSF-T10": {
+          "row": "T10-4",
+          "text": "r > 0.40; peaking 200–400 ms"
+        },
+        "OSF-T19": {
+          "row": "T19-6.D",
+          "text": "Point-biserial r > 0.40 between frontoparietal coherence and detection; coherence increase peaks 200–400 ms post-stimulus; absent or reversed for frontoparietal–occipital control coherence"
+        }
+      },
+      "falsify": {
+        "OSF-T10": {
+          "row": "T10-4",
+          "text": "r < 0.20; or coherence timing outside 200–400 ms window"
+        },
+        "OSF-T19": {
+          "row": "T19-6.D",
+          "text": "Point-biserial r < 0.20; or coherence peak occurs outside 200–400 ms window; or equivalent coherence increase found at occipital control electrode pair"
+        }
+      }
+    },
+    "6.E": {
+      "confirm": {
+        "OSF-T10": {
+          "row": "T10-5",
+          "text": "≥ 3 dissociable clustering timescales; BF ≥ 100 vs. single-timescale model"
+        },
+        "OSF-T19": {
+          "row": "T19-6.E",
+          "text": "Multi-timescale model recovers ≥ 3 dissociable clustering timescales and beats the single-timescale alternative (BF₁₀ ≥ 100)"
+        }
+      },
+      "falsify": {
+        "OSF-T10": {
+          "row": "T10-5",
+          "text": "Only a single timescale is identifiable, or the single-timescale model is favored (BF₀₁ ≥ 6)"
+        },
+        "OSF-T19": {
+          "row": "T19-6.E",
+          "text": "Only a single timescale is identifiable, or the single-timescale model is favored (BF₀₁ ≥ 6)"
+        }
+      }
+    },
+    "7.A": {
+      "confirm": {
+        "OSF-T11": {
+          "row": "T11-1",
+          "text": "Cross-validated McFadden ΔR² ≥ 0.05, 95% BCa CI lower bound > 0 (metric of record); patient-only (three-group) model as mandatory co-condition (ΔR² ≥ 0.05 and BCa lower bound > 0 in both); joint C-index ≈ 0.80 secondary"
+        },
+        "OSF-T19": {
+          "row": "T19-7.A",
+          "text": "Cross-validated ΔR² ≥ 0.05, 95% BCa CI lower bound > 0 (metric of record); joint C-index ≈ 0.80 secondary"
+        },
+        "OSF-T12 H14": {
+          "row": "T12-H14",
+          "text": "Four-group AND patient-only cross-validated McFadden ΔR² ≥ 0.05, with each 95% BCa CI lower bound > 0; C-index secondary"
+        }
+      },
+      "falsify": {
+        "OSF-T11": {
+          "row": "T11-1",
+          "text": "Cross-validated joint R² ≤ max(univariate R²) with BF₀₁ ≥ 6 (H14); a joint C-index 95% CI upper bound < 0.75 without this evidence is indeterminate"
+        },
+        "OSF-T19": {
+          "row": "T19-7.A",
+          "text": "Joint model R² ≤ max(univariate HEP R², univariate PCI R²) (cross-validated) with BF₀₁ ≥ 6; or joint C-index 95% CI upper bound < 0.75"
+        },
+        "OSF-T12 H14": {
+          "row": "T12-H14",
+          "text": "Cross-validated joint-model R² ≤ max(univariate HEP R², univariate PCI R²) with the null supported at BF₀₁ ≥ 6. A joint C-index 95% CI upper bound < 0.75 without that evidence, and all other outcomes, are indeterminate and trigger the pre-registered replication."
+        }
+      }
+    },
+    "7.B": {
+      "confirm": {
+        "OSF-T11": {
+          "row": "T11-2",
+          "text": "r_PCI > 0.50 AND r_HEP < 0.20"
+        },
+        "OSF-T19": {
+          "row": "T19-7.B",
+          "text": "DMN–PCI connectivity r > 0.50 AND DMN–HEP amplitude r < 0.20 (double dissociation confirming that PCI tracks global ignition networks including DMN, while HEP is specific to the aINS interoceptive precision channel and is not a DMN proxy)"
+        }
+      },
+      "falsify": {
+        "OSF-T11": {
+          "row": "T11-2",
+          "text": "r_PCI ≤ 0.30, or r_HEP > 0.35 (HEP behaves as a DMN proxy); values between these bounds are indeterminate"
+        },
+        "OSF-T19": {
+          "row": "T19-7.B",
+          "text": "DMN–PCI r ≤ 0.30, or DMN–HEP r > 0.35 (HEP is a DMN proxy, not a specific interoceptive precision index; falsifies the APGI theoretical interpretation); values between these bounds are indeterminate. The HEP group contrast (MCS vs. VS/UWS) and the four-group gradient are reported descriptively with the Pred 7.A four-group analysis and adjudicate no code."
+        }
+      }
+    },
+    "7.C": {
+      "confirm": {
+        "OSF-T11": {
+          "row": "T11-3",
+          "text": "ΔPCI > 10% in MCS AND ΔPCI_CCRC > ΔPCI_auditory + 5% of baseline AND ΔPCI_CCRC > ΔPCI_carrier + 5% of baseline (two planned one-sided within-MCS contrasts, each tested at α = 0.025 against a margin of +5% of baseline PCI; both must pass); ΔPCI correlates with ΔHEP (r > 0.4)"
+        },
+        "OSF-T19": {
+          "row": "T19-7.C",
+          "text": "PCI increase ≥ 10% in MCS post-stimulation; VS/UWS no change; PCI change correlates with HEP change (r > 0.4); ΔPCI_CCRC exceeds both ΔPCI_auditory and ΔPCI_carrier by ≥ 5% of baseline PCI (planned contrasts, one-sided α = 0.025 each); all criteria required"
+        }
+      },
+      "falsify": {
+        "OSF-T11": {
+          "row": "T11-3",
+          "text": "No group-specific PCI change: the Perturbation × Group interaction (MCS vs. VS/UWS) meets Scenario E (p ≥ 0.05 AND BF₀₁ ≥ 6); OR ΔPCI_CCRC statistically equivalent to ΔPCI_auditory (Scenario E: p ≥ 0.05 AND BF₀₁ ≥ 6). A nonsignificant result, or η² < 0.06, without BF₀₁ ≥ 6 is indeterminate."
+        },
+        "OSF-T19": {
+          "row": "T19-7.C",
+          "text": "No group-specific PCI change: the Perturbation × Group interaction (MCS vs. VS/UWS) meets Scenario E (p ≥ 0.05 AND BF₀₁ ≥ 6); OR ΔPCI_CCRC statistically equivalent to ΔPCI_auditory (Scenario E: p ≥ 0.05 AND BF₀₁ ≥ 6). A nonsignificant result, or η² < 0.06, without BF₀₁ ≥ 6 is indeterminate."
+        }
+      }
+    },
+    "7.D": {
+      "confirm": {
+        "OSF-T11": {
+          "row": "T11-4",
+          "text": "Spearman r(HEP, CRS-R) > 0.40 at each time point; ΔR² ≥ 0.05 (primary); ΔR² > 0.10 (secondary benchmark)"
+        },
+        "OSF-T19": {
+          "row": "T19-7.D",
+          "text": "(i) Baseline HEP amplitude correlates with CRS-R total score at the 3- and 6-month follow-ups (between-participant Spearman r > 0.40 at each time point; 6 months is the primary prognostic endpoint); (ii) joint baseline PCI+HEP model achieves ΔR² ≥ 0.05 over the clinical-baseline model augmented with the better single biomarker (primary threshold); ΔR² > 0.10 is the theoretically expected value (secondary benchmark)"
+        }
+      },
+      "falsify": {
+        "OSF-T11": {
+          "row": "T11-4",
+          "text": "(i) r < 0.20 at either time point; (ii) ΔR² < 0.04 with 95% CI upper bound < 0.05; Pred 7.D falsified only if both fail"
+        },
+        "OSF-T19": {
+          "row": "T19-7.D",
+          "text": "Sub-claim (i) is falsified if Spearman r < 0.20 at either time point; sub-claim (ii) if ΔR² < 0.04 with a 95% CI upper bound < 0.05; Pred 7.D as a whole is falsified only if both sub-claims fail"
+        }
+      }
+    },
+    "7.E": {
+      "confirm": {
+        "OSF-T11": {
+          "row": "T11-5",
+          "text": "Jonckheere–Terpstra (Jonckheere, 1954; Terpstra, 1952) trend p < 0.05; PAC↔CRS-R r ≥ 0.30 (N ≥ 80 pooled)"
+        },
+        "OSF-T19": {
+          "row": "T19-7.E",
+          "text": "Jonckheere–Terpstra trend p < 0.05; PAC↔CRS-R r ≥ 0.30 (N ≥ 80 pooled)"
+        }
+      },
+      "falsify": {
+        "OSF-T11": {
+          "row": "T11-5",
+          "text": "Trend p > 0.10 AND r < 0.20"
+        },
+        "OSF-T19": {
+          "row": "T19-7.E",
+          "text": "Trend p > 0.10 AND r < 0.20"
+        }
+      }
+    },
+    "7.F": {
+      "confirm": {
+        "OSF-T11": {
+          "row": "T11-6",
+          "text": "Body-focus condition yields elevated 'bodily/visceral' subscale ratings (d > 0.45) and reduced 'detached/cognitive' ratings; effect survives arousal covariation (pupil diameter, HRV as nuisance covariates)"
+        },
+        "OSF-T19": {
+          "row": "T19-7.F",
+          "text": "Body-focus condition yields elevated 'bodily/visceral' subscale ratings (d > 0.45) and reduced 'detached/cognitive' ratings; effect survives arousal covariation (pupil diameter, HRV as nuisance covariates)"
+        }
+      },
+      "falsify": {
+        "OSF-T11": {
+          "row": "T11-6",
+          "text": "No effect of the manipulation on reportable embodiment dimensions (d < 0.20), or an effect fully absorbed by arousal covariates, falsifies the β_SM → workspace-content link at the access level only and does not bear on the core ignition account"
+        },
+        "OSF-T19": {
+          "row": "T19-7.F",
+          "text": "No effect of the manipulation on reportable embodiment dimensions (d < 0.20), or an effect fully absorbed by arousal covariates, falsifies the β_SM → workspace-content link at the access level only and does not bear on the core ignition account"
+        }
+      }
+    },
+    "7.G": {
+      "confirm": {
+        "OSF-T11": {
+          "row": "T11-7",
+          "text": "LRT p < 0.048 (registered final α) with a positive coefficient for HEP in CRS-R_3mo ~ HEP + age + etiology + (1 ∣ site); ΔR² (marginal R²) reported with bootstrap 95% CI against the smallest effect of interest ΔR² = 0.05"
+        },
+        "OSF-T19": {
+          "row": "T19-7.G",
+          "text": "LRT p < 0.048 (registered final α) with a positive HEP coefficient; a significant negative coefficient is disconfirming. ΔR² and its bootstrap 95% CI are reported against the smallest effect of interest (ΔR² = 0.05); a significant result whose CI lies wholly below 0.05 is classified as reliable but below the clinically meaningful floor and requires independent replication."
+        },
+        "OSF-T12 H14": {
+          "row": "T12-H14",
+          "text": "Four-group AND patient-only cross-validated McFadden ΔR² ≥ 0.05, with each 95% BCa CI lower bound > 0; C-index secondary"
+        }
+      },
+      "falsify": {
+        "OSF-T11": {
+          "row": "T11-7",
+          "text": "90% CI for ΔR² wholly below 0.05 AND BF₀₁ ≥ 6 (Scenario E); any other non-significant result is inconclusive"
+        },
+        "OSF-T19": {
+          "row": "T19-7.G",
+          "text": "The 90% CI for ΔR² lies wholly below 0.05 and BF₀₁ ≥ 6 (Statistical Discordance Resolution Protocol, Scenario E). Any other non-significant result is inconclusive, not disconfirming."
+        },
+        "OSF-T12 H14": {
+          "row": "T12-H14",
+          "text": "Cross-validated joint-model R² ≤ max(univariate HEP R², univariate PCI R²) with the null supported at BF₀₁ ≥ 6. A joint C-index 95% CI upper bound < 0.75 without that evidence, and all other outcomes, are indeterminate and trigger the pre-registered replication."
+        }
+      }
+    },
+    "MS-H1": {
+      "confirm": {
+        "OSF-T12 H8": {
+          "row": "T12-H8",
+          "text": "α_DFA ≈ 0.85–0.95 broadband (fGn); ≈ 0.65–0.75 partial; ∼3.2 Hz crossover (±0.5 octave), resting-state EEG"
+        }
+      },
+      "falsify": {
+        "OSF-T12 H8": {
+          "row": "T12-H8",
+          "text": "α_DFA < 0.70 (broadband, healthy adults) across two independent resting-state datasets (≥ 400 s of continuous eyes-closed EEG per participant; Appendix C), or ∼3.2 Hz crossover absent"
+        }
+      }
+    },
+    "MS-H2": {
+      "confirm": {
+        "OSF-T12 H9": {
+          "row": "T12-H9",
+          "text": "Resolvable shoulders at predicted corner frequencies f_c"
+        }
+      },
+      "falsify": {
+        "OSF-T12 H9": {
+          "row": "T12-H9",
+          "text": "No resolvable spectral shoulders at any log-spaced set of corner frequencies across the observable band, i.e., the aperiodic spectrum is a featureless power law within measurement precision."
+        }
+      }
+    }
+  }
+}

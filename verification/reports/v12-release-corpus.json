@@ -18,6 +18,7 @@
     "KC-RHO-CRIT-SR",
     "KC-RHO-KAPPA",
     "KC-TAU-PI-LEVEL",
+    "KC-TG-CUSP-MARGIN",
     "KC-U-INPUT"
   ],
   "deposit_files": 20,
@@ -25,7 +26,7 @@
   "drafts_not_in_deposit": [
     {
       "v12_draft": "APGI-Single-Source-of-Truth.md",
-      "v12_sha256": "cabc7939b5714dfe9e0d0044213531ee778055ac48c83e129d95f4775252dfce",
+      "v12_sha256": "46217ed68c5dd204528d7d349f82fd2fb4fb6f9aa05f2f4407c6990e8731b948",
       "v12_scan": {
         "uncited": 0,
         "cited": 6,

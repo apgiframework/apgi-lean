@@ -1,9 +1,9 @@
 # APGI Verification Report
 
-- Generated: 2026-11-30T02:20:34+00:00
-- Spec version: 0.7.0 · registry hash `6e4569b854eb7677…`
+- Generated: 2026-11-30T04:22:45+00:00
+- Spec version: 0.7.0 · registry hash `d5b75db69847403e…`
 - Lean build (`lake build --wfail`): **passed**
-- Python test functions: **482 passed, 0 failed** of 483 (parametrised cases collapsed)
+- Python test functions: **505 passed, 0 failed** of 506 (parametrised cases collapsed)
 - Pilot criteria met: **6 of 7**
 
 > A Lean proof establishes a consequence of a definition. It is not evidence that APGI describes the brain.
@@ -12,8 +12,8 @@
 
 - ✅ **Every canonical parameter has a source identifier, unit, version, and documented range** — all parameters complete
 - ✅ **Known discrepancies produce explicit failures** — 7 open conflicts tracked; seeded suite passed
-- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 214/214 theorems axiom-audited via #guard_msgs
-- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry 6e4569b854eb
+- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 218/218 theorems axiom-audited via #guard_msgs
+- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry d5b75db69847
 - ✅ **Python tests pass the APGI numerical tolerances (1e-9)** — 15/15 golden-vector tests passed
 - ❌ **Continuous integration produces a reproducible verification report** — generated locally (CI run required)
 - ✅ **No mathematical proof is described as empirical confirmation of APGI** — no claim cites a Lean theorem as empirical evidence
@@ -253,6 +253,10 @@
 - `Apgi.psi_abs_lt` — EQ-PSI-1 — axiom audit: pinned
 - `Apgi.psi_odd_of_symmetric` — EQ-PSI-1 — axiom audit: pinned
 - `Apgi.psi_symmetric` — EQ-PSI-1 — axiom audit: pinned
+- `Apgi.reducedCuspU_eq_cuspV` — EQ-CUSP-1 — axiom audit: pinned
+- `Apgi.reduced_cusp_bistable_iff` — EQ-CUSP-1 — axiom audit: pinned
+- `Apgi.reduced_cusp_negative_equilibrium` — EQ-CUSP-1 — axiom audit: pinned
+- `Apgi.reduced_cusp_tilt` — EQ-CUSP-1 — axiom audit: pinned
 - `Apgi.resReadout_nonneg` — EQ-RES-2 — axiom audit: pinned
 - `Apgi.resStep_abs_lt` — EQ-RES-1 — axiom audit: pinned
 - `Apgi.retain_leak_ge` — EQ-LEAK-1 — axiom audit: pinned

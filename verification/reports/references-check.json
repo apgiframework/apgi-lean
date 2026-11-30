@@ -1,0 +1,1027 @@
+{
+  "schema": "apgi-references-check/1",
+  "purpose": "Round 91: the reference list of the locked OSF record (SRC-OSF) against APGI-References.bib.",
+  "source": "SRC-OSF",
+  "source_sha256": "52c5507c8e576b0aee86872cd695b80f819e6af70d9948b2681eb815b56d1769",
+  "source_pages": [
+    148,
+    155
+  ],
+  "bib_file": "APGI-References.bib",
+  "bib_sha256": "b139028822e84b15f886a0c4053a334da5db8f0dd931275863da0790f5f6f930",
+  "record_entries": 77,
+  "record_with_doi": 71,
+  "bib_entries": 537,
+  "bib_with_doi": 504,
+  "matched_by_doi": 71,
+  "matched_by_author_year": 6,
+  "missing_from_bib": [],
+  "doi_conflicts": [],
+  "bib_not_in_record": 460,
+  "record": [
+    {
+      "page": 148,
+      "first_author": "Al",
+      "year": "2020",
+      "doi": "10.1073/pnas.1915629117"
+    },
+    {
+      "page": 148,
+      "first_author": "Albantakis",
+      "year": "2023",
+      "doi": "10.1371/journal.pcbi.1011465"
+    },
+    {
+      "page": 148,
+      "first_author": "Aubry",
+      "year": "2025",
+      "doi": "10.1016/j.brs.2025.10.007"
+    },
+    {
+      "page": 148,
+      "first_author": "Baars",
+      "year": "1988",
+      "doi": null
+    },
+    {
+      "page": 149,
+      "first_author": "Babayan",
+      "year": "2019",
+      "doi": "10.1038/sdata.2018.308"
+    },
+    {
+      "page": 149,
+      "first_author": "Bartra",
+      "year": "2013",
+      "doi": "10.1016/j.neuroimage.2013.02.063"
+    },
+    {
+      "page": 149,
+      "first_author": "Bauer",
+      "year": "2012",
+      "doi": "10.1016/j.cub.2012.01.022"
+    },
+    {
+      "page": 149,
+      "first_author": "Bechara",
+      "year": "1997",
+      "doi": "10.1126/science.275.5304.1293"
+    },
+    {
+      "page": 149,
+      "first_author": "Benjamini",
+      "year": "1995",
+      "doi": "10.1111/j.2517-6161.1995.tb02031.x"
+    },
+    {
+      "page": 149,
+      "first_author": "Benjamini",
+      "year": "2001",
+      "doi": "10.1214/aos/1013699998"
+    },
+    {
+      "page": 149,
+      "first_author": "Bigdely-Shamlo",
+      "year": "2015",
+      "doi": "10.3389/fninf.2015.00016"
+    },
+    {
+      "page": 149,
+      "first_author": "Casali",
+      "year": "2013",
+      "doi": "10.1126/scitranslmed.3006294"
+    },
+    {
+      "page": 149,
+      "first_author": "Casarotto",
+      "year": "2016",
+      "doi": "10.1002/ana.24779"
+    },
+    {
+      "page": 149,
+      "first_author": "Cogitate Consortium",
+      "year": "2025",
+      "doi": "10.1038/s41586-025-08888-1"
+    },
+    {
+      "page": 150,
+      "first_author": "Comolatti",
+      "year": "2019",
+      "doi": "10.1016/j.brs.2019.05.013"
+    },
+    {
+      "page": 150,
+      "first_author": "Craig",
+      "year": "2009",
+      "doi": "10.1038/nrn2555"
+    },
+    {
+      "page": 150,
+      "first_author": "Critchley",
+      "year": "2004",
+      "doi": "10.1038/nn1176"
+    },
+    {
+      "page": 150,
+      "first_author": "Damasio",
+      "year": "1994",
+      "doi": null
+    },
+    {
+      "page": 150,
+      "first_author": "Damasio",
+      "year": "1996",
+      "doi": "10.1098/rstb.1996.0125"
+    },
+    {
+      "page": 150,
+      "first_author": "DeCarlo",
+      "year": "1998",
+      "doi": "10.1037/1082-989x.3.2.186"
+    },
+    {
+      "page": 150,
+      "first_author": "Dehaene",
+      "year": "2005",
+      "doi": "10.1371/journal.pbio.0030141"
+    },
+    {
+      "page": 150,
+      "first_author": "Dehaene",
+      "year": "2011",
+      "doi": "10.1016/j.neuron.2011.03.018"
+    },
+    {
+      "page": 150,
+      "first_author": "Dehaene",
+      "year": "2011",
+      "doi": "10.1007/978-3-642-18015-6_4"
+    },
+    {
+      "page": 150,
+      "first_author": "Dehaene",
+      "year": "2006",
+      "doi": "10.1016/j.tics.2006.03.007"
+    },
+    {
+      "page": 150,
+      "first_author": "Dehaene",
+      "year": "2003",
+      "doi": "10.1073/pnas.1332574100"
+    },
+    {
+      "page": 151,
+      "first_author": "Faillenot",
+      "year": "2017",
+      "doi": "10.1016/j.neuroimage.2017.01.073"
+    },
+    {
+      "page": 151,
+      "first_author": "Friston",
+      "year": "2010",
+      "doi": "10.1038/nrn2787"
+    },
+    {
+      "page": 151,
+      "first_author": "Furey",
+      "year": "2000",
+      "doi": "10.1126/science.290.5500.2315"
+    },
+    {
+      "page": 151,
+      "first_author": "Gaillard",
+      "year": "2009",
+      "doi": "10.1371/journal.pbio.1000061"
+    },
+    {
+      "page": 151,
+      "first_author": "Garfinkel",
+      "year": "2014",
+      "doi": "10.1523/jneurosci.3507-13.2014"
+    },
+    {
+      "page": 151,
+      "first_author": "Garfinkel",
+      "year": "2015",
+      "doi": "10.1016/j.biopsycho.2014.11.004"
+    },
+    {
+      "page": 151,
+      "first_author": "Gorgolewski",
+      "year": "2016",
+      "doi": "10.1038/sdata.2016.44"
+    },
+    {
+      "page": 151,
+      "first_author": "Hartigan",
+      "year": "1985",
+      "doi": "10.1214/aos/1176346577"
+    },
+    {
+      "page": 151,
+      "first_author": "Hernandez-Pavon",
+      "year": "2023",
+      "doi": "10.1016/j.brs.2023.02.009"
+    },
+    {
+      "page": 151,
+      "first_author": "Holdgraf",
+      "year": "2019",
+      "doi": "10.1038/s41597-019-0105-7"
+    },
+    {
+      "page": 152,
+      "first_author": "Jonckheere",
+      "year": "1954",
+      "doi": "10.2307/2333011"
+    },
+    {
+      "page": 152,
+      "first_author": "Kasper",
+      "year": "2017",
+      "doi": "10.1016/j.jneumeth.2016.10.019"
+    },
+    {
+      "page": 152,
+      "first_author": "Koivisto",
+      "year": "2010",
+      "doi": "10.1016/j.neubiorev.2009.12.002"
+    },
+    {
+      "page": 152,
+      "first_author": "Legon",
+      "year": "2018",
+      "doi": "10.1038/s41598-018-28320-1"
+    },
+    {
+      "page": 152,
+      "first_author": "Maechler",
+      "year": "2023",
+      "doi": null
+    },
+    {
+      "page": 152,
+      "first_author": "Mehling",
+      "year": "2012",
+      "doi": "10.1371/journal.pone.0048230"
+    },
+    {
+      "page": 152,
+      "first_author": "Mumford",
+      "year": "2012",
+      "doi": "10.1016/j.neuroimage.2011.08.076"
+    },
+    {
+      "page": 152,
+      "first_author": "Mutanen",
+      "year": "2016",
+      "doi": "10.1016/j.neuroimage.2016.05.028"
+    },
+    {
+      "page": 152,
+      "first_author": "Mutanen",
+      "year": "2018",
+      "doi": "10.1016/j.neuroimage.2017.10.021"
+    },
+    {
+      "page": 152,
+      "first_author": "Naccache",
+      "year": "2025",
+      "doi": "10.1093/nc/niaf037"
+    },
+    {
+      "page": 152,
+      "first_author": "Nakagawa",
+      "year": "2013",
+      "doi": "10.1111/j.2041-210x.2012.00261.x"
+    },
+    {
+      "page": 152,
+      "first_author": "Pachitariu",
+      "year": "2024",
+      "doi": "10.1038/s41592-024-02232-7"
+    },
+    {
+      "page": 153,
+      "first_author": "Park",
+      "year": "2019",
+      "doi": "10.1016/j.neuroimage.2019.04.081"
+    },
+    {
+      "page": 153,
+      "first_author": "Park",
+      "year": "2014",
+      "doi": "10.1038/nn.3671"
+    },
+    {
+      "page": 153,
+      "first_author": "Pekala",
+      "year": "1991",
+      "doi": "10.1007/978-1-4899-0629-8"
+    },
+    {
+      "page": 153,
+      "first_author": "Pernet",
+      "year": "2019",
+      "doi": "10.1038/s41597-019-0104-8"
+    },
+    {
+      "page": 153,
+      "first_author": "Pesochin",
+      "year": "2026",
+      "doi": null
+    },
+    {
+      "page": 153,
+      "first_author": "Petzschner",
+      "year": "2019",
+      "doi": "10.1016/j.neuroimage.2018.11.037"
+    },
+    {
+      "page": 153,
+      "first_author": "Rangel",
+      "year": "2010",
+      "doi": "10.1016/j.conb.2010.03.001"
+    },
+    {
+      "page": 153,
+      "first_author": "Ratcliff",
+      "year": "2008",
+      "doi": "10.1162/neco.2008.12-06-420"
+    },
+    {
+      "page": 153,
+      "first_author": "Rebollo",
+      "year": "2018",
+      "doi": "10.7554/elife.33321"
+    },
+    {
+      "page": 153,
+      "first_author": "Richter",
+      "year": "2017",
+      "doi": "10.1016/j.neuroimage.2016.08.043"
+    },
+    {
+      "page": 153,
+      "first_author": "Rizopoulos",
+      "year": "2012",
+      "doi": "10.1016/j.csda.2011.09.007"
+    },
+    {
+      "page": 153,
+      "first_author": "Rossi",
+      "year": "2021",
+      "doi": "10.1016/j.clinph.2020.10.003"
+    },
+    {
+      "page": 154,
+      "first_author": "Samuel",
+      "year": "2022",
+      "doi": "10.1016/j.brs.2022.10.001"
+    },
+    {
+      "page": 154,
+      "first_author": "Schütt",
+      "year": "2016",
+      "doi": "10.1016/j.visres.2016.02.002"
+    },
+    {
+      "page": 154,
+      "first_author": "Sergent",
+      "year": "2004",
+      "doi": "10.1111/j.0956-7976.2004.00748.x"
+    },
+    {
+      "page": 154,
+      "first_author": "Seth",
+      "year": "2021",
+      "doi": null
+    },
+    {
+      "page": 154,
+      "first_author": "Seth",
+      "year": "2016",
+      "doi": "10.1098/rstb.2016.0007"
+    },
+    {
+      "page": 154,
+      "first_author": "Spagnolo",
+      "year": "2019",
+      "doi": "10.1111/ner.12875"
+    },
+    {
+      "page": 154,
+      "first_author": "Steingroever",
+      "year": "2015",
+      "doi": "10.5334/jopd.ak"
+    },
+    {
+      "page": 154,
+      "first_author": "Stender",
+      "year": "2014",
+      "doi": "10.1016/s0140-6736(14)60042-8"
+    },
+    {
+      "page": 154,
+      "first_author": "Terpstra",
+      "year": "1952",
+      "doi": null
+    },
+    {
+      "page": 154,
+      "first_author": "Tononi",
+      "year": "2004",
+      "doi": "10.1186/1471-2202-5-42"
+    },
+    {
+      "page": 155,
+      "first_author": "Tononi",
+      "year": "2016",
+      "doi": "10.1038/nrn.2016.44"
+    },
+    {
+      "page": 155,
+      "first_author": "Tort",
+      "year": "2010",
+      "doi": "10.1152/jn.00106.2010"
+    },
+    {
+      "page": 155,
+      "first_author": "Valdes-Sosa",
+      "year": "2021",
+      "doi": "10.1038/s41597-021-00829-7"
+    },
+    {
+      "page": 155,
+      "first_author": "Vehtari",
+      "year": "2021",
+      "doi": "10.1214/20-ba1221"
+    },
+    {
+      "page": 155,
+      "first_author": "Wagenmakers",
+      "year": "2018",
+      "doi": "10.3758/s13423-017-1343-3"
+    },
+    {
+      "page": 155,
+      "first_author": "Wannez",
+      "year": "2017",
+      "doi": "10.1002/ana.24962"
+    },
+    {
+      "page": 155,
+      "first_author": "Whitehead",
+      "year": "1993",
+      "doi": "10.1002/sim.4780122404"
+    },
+    {
+      "page": 155,
+      "first_author": "Zeng",
+      "year": "2022",
+      "doi": "10.1002/ana.26294"
+    }
+  ],
+  "matches": [
+    {
+      "page": 148,
+      "first_author": "Al",
+      "year": "2020",
+      "bib": "al2020heart",
+      "by": "doi"
+    },
+    {
+      "page": 148,
+      "first_author": "Albantakis",
+      "year": "2023",
+      "bib": "albantakis2023integrated",
+      "by": "doi"
+    },
+    {
+      "page": 148,
+      "first_author": "Aubry",
+      "year": "2025",
+      "bib": "aubry2025itrusst",
+      "by": "doi"
+    },
+    {
+      "page": 148,
+      "first_author": "Baars",
+      "year": "1988",
+      "bib": "baars1988cognitive",
+      "by": "author-year"
+    },
+    {
+      "page": 149,
+      "first_author": "Babayan",
+      "year": "2019",
+      "bib": "babayan2019mind",
+      "by": "doi"
+    },
+    {
+      "page": 149,
+      "first_author": "Bartra",
+      "year": "2013",
+      "bib": "bartra2013valuation",
+      "by": "doi"
+    },
+    {
+      "page": 149,
+      "first_author": "Bauer",
+      "year": "2012",
+      "bib": "bauer2012cholinergic",
+      "by": "doi"
+    },
+    {
+      "page": 149,
+      "first_author": "Bechara",
+      "year": "1997",
+      "bib": "bechara1997deciding",
+      "by": "doi"
+    },
+    {
+      "page": 149,
+      "first_author": "Benjamini",
+      "year": "1995",
+      "bib": "benjamini1995controlling",
+      "by": "doi"
+    },
+    {
+      "page": 149,
+      "first_author": "Benjamini",
+      "year": "2001",
+      "bib": "benjamini2001control",
+      "by": "doi"
+    },
+    {
+      "page": 149,
+      "first_author": "Bigdely-Shamlo",
+      "year": "2015",
+      "bib": "bigdelyshamlo2015prep",
+      "by": "doi"
+    },
+    {
+      "page": 149,
+      "first_author": "Casali",
+      "year": "2013",
+      "bib": "casali2013theoretically",
+      "by": "doi"
+    },
+    {
+      "page": 149,
+      "first_author": "Casarotto",
+      "year": "2016",
+      "bib": "casarotto2016stratification",
+      "by": "doi"
+    },
+    {
+      "page": 149,
+      "first_author": "Cogitate Consortium",
+      "year": "2025",
+      "bib": "cogitateconsortium2025adversarial",
+      "by": "doi"
+    },
+    {
+      "page": 150,
+      "first_author": "Comolatti",
+      "year": "2019",
+      "bib": "comolatti2019fast",
+      "by": "doi"
+    },
+    {
+      "page": 150,
+      "first_author": "Craig",
+      "year": "2009",
+      "bib": "craig2009you",
+      "by": "doi"
+    },
+    {
+      "page": 150,
+      "first_author": "Critchley",
+      "year": "2004",
+      "bib": "critchley2004neural",
+      "by": "doi"
+    },
+    {
+      "page": 150,
+      "first_author": "Damasio",
+      "year": "1994",
+      "bib": "damasio1994descartes",
+      "by": "author-year"
+    },
+    {
+      "page": 150,
+      "first_author": "Damasio",
+      "year": "1996",
+      "bib": "damasio1996somatic",
+      "by": "doi"
+    },
+    {
+      "page": 150,
+      "first_author": "DeCarlo",
+      "year": "1998",
+      "bib": "decarlo1998signal",
+      "by": "doi"
+    },
+    {
+      "page": 150,
+      "first_author": "Dehaene",
+      "year": "2005",
+      "bib": "dehaene2005ongoing",
+      "by": "doi"
+    },
+    {
+      "page": 150,
+      "first_author": "Dehaene",
+      "year": "2011",
+      "bib": "dehaene2011experimental",
+      "by": "doi"
+    },
+    {
+      "page": 150,
+      "first_author": "Dehaene",
+      "year": "2011",
+      "bib": "dehaene2011global",
+      "by": "doi"
+    },
+    {
+      "page": 150,
+      "first_author": "Dehaene",
+      "year": "2006",
+      "bib": "dehaene2006conscious",
+      "by": "doi"
+    },
+    {
+      "page": 150,
+      "first_author": "Dehaene",
+      "year": "2003",
+      "bib": "dehaene2003neuronal",
+      "by": "doi"
+    },
+    {
+      "page": 151,
+      "first_author": "Faillenot",
+      "year": "2017",
+      "bib": "faillenot2017macroanatomy",
+      "by": "doi"
+    },
+    {
+      "page": 151,
+      "first_author": "Friston",
+      "year": "2010",
+      "bib": "friston2010free",
+      "by": "doi"
+    },
+    {
+      "page": 151,
+      "first_author": "Furey",
+      "year": "2000",
+      "bib": "furey2000cholinergic",
+      "by": "doi"
+    },
+    {
+      "page": 151,
+      "first_author": "Gaillard",
+      "year": "2009",
+      "bib": "gaillard2009converging",
+      "by": "doi"
+    },
+    {
+      "page": 151,
+      "first_author": "Garfinkel",
+      "year": "2014",
+      "bib": "garfinkel2014fear",
+      "by": "doi"
+    },
+    {
+      "page": 151,
+      "first_author": "Garfinkel",
+      "year": "2015",
+      "bib": "garfinkel2015knowing",
+      "by": "doi"
+    },
+    {
+      "page": 151,
+      "first_author": "Gorgolewski",
+      "year": "2016",
+      "bib": "gorgolewski2016brain",
+      "by": "doi"
+    },
+    {
+      "page": 151,
+      "first_author": "Hartigan",
+      "year": "1985",
+      "bib": "hartigan1985dip",
+      "by": "doi"
+    },
+    {
+      "page": 151,
+      "first_author": "Hernandez-Pavon",
+      "year": "2023",
+      "bib": "hernandezpavon2023tms",
+      "by": "doi"
+    },
+    {
+      "page": 151,
+      "first_author": "Holdgraf",
+      "year": "2019",
+      "bib": "holdgraf2019ieeg",
+      "by": "doi"
+    },
+    {
+      "page": 152,
+      "first_author": "Jonckheere",
+      "year": "1954",
+      "bib": "jonckheere1954distribution",
+      "by": "doi"
+    },
+    {
+      "page": 152,
+      "first_author": "Kasper",
+      "year": "2017",
+      "bib": "kasper2017physio",
+      "by": "doi"
+    },
+    {
+      "page": 152,
+      "first_author": "Koivisto",
+      "year": "2010",
+      "bib": "koivisto2010event",
+      "by": "doi"
+    },
+    {
+      "page": 152,
+      "first_author": "Legon",
+      "year": "2018",
+      "bib": "legon2018transcranial",
+      "by": "doi"
+    },
+    {
+      "page": 152,
+      "first_author": "Maechler",
+      "year": "2023",
+      "bib": "maechler2023diptest",
+      "by": "author-year"
+    },
+    {
+      "page": 152,
+      "first_author": "Mehling",
+      "year": "2012",
+      "bib": "mehling2012multidimensional",
+      "by": "doi"
+    },
+    {
+      "page": 152,
+      "first_author": "Mumford",
+      "year": "2012",
+      "bib": "mumford2012deconvolving",
+      "by": "doi"
+    },
+    {
+      "page": 152,
+      "first_author": "Mutanen",
+      "year": "2016",
+      "bib": "mutanen2016recovering",
+      "by": "doi"
+    },
+    {
+      "page": 152,
+      "first_author": "Mutanen",
+      "year": "2018",
+      "bib": "mutanen2018automatic",
+      "by": "doi"
+    },
+    {
+      "page": 152,
+      "first_author": "Naccache",
+      "year": "2025",
+      "bib": "naccache2025gnw",
+      "by": "doi"
+    },
+    {
+      "page": 152,
+      "first_author": "Nakagawa",
+      "year": "2013",
+      "bib": "nakagawa2013general",
+      "by": "doi"
+    },
+    {
+      "page": 152,
+      "first_author": "Pachitariu",
+      "year": "2024",
+      "bib": "pachitariu2024spike",
+      "by": "doi"
+    },
+    {
+      "page": 153,
+      "first_author": "Park",
+      "year": "2019",
+      "bib": "park2019heartbeat",
+      "by": "doi"
+    },
+    {
+      "page": 153,
+      "first_author": "Park",
+      "year": "2014",
+      "bib": "park2014spontaneous",
+      "by": "doi"
+    },
+    {
+      "page": 153,
+      "first_author": "Pekala",
+      "year": "1991",
+      "bib": "pekala1991quantifying",
+      "by": "doi"
+    },
+    {
+      "page": 153,
+      "first_author": "Pernet",
+      "year": "2019",
+      "bib": "pernet2019eeg",
+      "by": "doi"
+    },
+    {
+      "page": 153,
+      "first_author": "Pesochin",
+      "year": "2026",
+      "bib": "pesochin2026thresholds",
+      "by": "author-year"
+    },
+    {
+      "page": 153,
+      "first_author": "Petzschner",
+      "year": "2019",
+      "bib": "petzschner2019focus",
+      "by": "doi"
+    },
+    {
+      "page": 153,
+      "first_author": "Rangel",
+      "year": "2010",
+      "bib": "rangel2010neural",
+      "by": "doi"
+    },
+    {
+      "page": 153,
+      "first_author": "Ratcliff",
+      "year": "2008",
+      "bib": "ratcliff2008diffusion",
+      "by": "doi"
+    },
+    {
+      "page": 153,
+      "first_author": "Rebollo",
+      "year": "2018",
+      "bib": "rebollo2018stomach",
+      "by": "doi"
+    },
+    {
+      "page": 153,
+      "first_author": "Richter",
+      "year": "2017",
+      "bib": "richter2017phase",
+      "by": "doi"
+    },
+    {
+      "page": 153,
+      "first_author": "Rizopoulos",
+      "year": "2012",
+      "bib": "rizopoulos2012fast",
+      "by": "doi"
+    },
+    {
+      "page": 153,
+      "first_author": "Rossi",
+      "year": "2021",
+      "bib": "rossi2021safety",
+      "by": "doi"
+    },
+    {
+      "page": 154,
+      "first_author": "Samuel",
+      "year": "2022",
+      "bib": "samuel2022multimodal",
+      "by": "doi"
+    },
+    {
+      "page": 154,
+      "first_author": "Schütt",
+      "year": "2016",
+      "bib": "schutt2016painfree",
+      "by": "doi"
+    },
+    {
+      "page": 154,
+      "first_author": "Sergent",
+      "year": "2004",
+      "bib": "sergent2004consciousness",
+      "by": "doi"
+    },
+    {
+      "page": 154,
+      "first_author": "Seth",
+      "year": "2021",
+      "bib": "seth2021being",
+      "by": "author-year"
+    },
+    {
+      "page": 154,
+      "first_author": "Seth",
+      "year": "2016",
+      "bib": "seth2016active",
+      "by": "doi"
+    },
+    {
+      "page": 154,
+      "first_author": "Spagnolo",
+      "year": "2019",
+      "bib": "spagnolo2019lack",
+      "by": "doi"
+    },
+    {
+      "page": 154,
+      "first_author": "Steingroever",
+      "year": "2015",
+      "bib": "steingroever2015data",
+      "by": "doi"
+    },
+    {
+      "page": 154,
+      "first_author": "Stender",
+      "year": "2014",
+      "bib": "stender2014diagnostic",
+      "by": "doi"
+    },
+    {
+      "page": 154,
+      "first_author": "Terpstra",
+      "year": "1952",
+      "bib": "terpstra1952asymptotic",
+      "by": "author-year"
+    },
+    {
+      "page": 154,
+      "first_author": "Tononi",
+      "year": "2004",
+      "bib": "tononi2004information",
+      "by": "doi"
+    },
+    {
+      "page": 155,
+      "first_author": "Tononi",
+      "year": "2016",
+      "bib": "tononi2016integrated",
+      "by": "doi"
+    },
+    {
+      "page": 155,
+      "first_author": "Tort",
+      "year": "2010",
+      "bib": "tort2010measuring",
+      "by": "doi"
+    },
+    {
+      "page": 155,
+      "first_author": "Valdes-Sosa",
+      "year": "2021",
+      "bib": "valdessosa2021cuban",
+      "by": "doi"
+    },
+    {
+      "page": 155,
+      "first_author": "Vehtari",
+      "year": "2021",
+      "bib": "vehtari2021rank",
+      "by": "doi"
+    },
+    {
+      "page": 155,
+      "first_author": "Wagenmakers",
+      "year": "2018",
+      "bib": "wagenmakers2018bayesian",
+      "by": "doi"
+    },
+    {
+      "page": 155,
+      "first_author": "Wannez",
+      "year": "2017",
+      "bib": "wannez2017repetition",
+      "by": "doi"
+    },
+    {
+      "page": 155,
+      "first_author": "Whitehead",
+      "year": "1993",
+      "bib": "whitehead1993sample",
+      "by": "doi"
+    },
+    {
+      "page": 155,
+      "first_author": "Zeng",
+      "year": "2022",
+      "bib": "zeng2022induction",
+      "by": "doi"
+    }
+  ],
+  "limitation": "Entries are split and parsed heuristically from the PDF text layer; an author-year match is a candidate, not proof of the same work. The record is locked: a missing or conflicting reference is a bib fix or an author item, never an edit of the record."
+}
