@@ -30,6 +30,7 @@ Run "recovery" { python verification\python\make_recovery_report.py }   # TC-08d
 Run "ms-event-rate" { python verification\python\ms_event_rate.py }   # SSOT 9.5 / TC-14: multi-scale stimulus-free event rate at OP-V12, about 30 s (round 91)
 Run "osf-crosscheck" { python verification\python\osf_crosscheck.py }   # round 91: OSF Tables 5-11, 19 vs 12, 17, numbers per code
 Run "references" { python verification\python\references_check.py --corpus C:\Claude\Projects\Neuro-Brain\Neuro-Input --bib C:\Claude\Projects\Neuro-Brain\APGI-References.bib }   # round 91: OSF record references vs the bib
+Run "release-repin" { python verification\python\release_repin.py }   # round 92: B-16 tasks 23 and 25 (deposit file names, v1.2 re-pin and re-source plan)
 $env:APGI_IMPL_PATH = $Impl
 Run "production-report" { python verification\python\production_report.py }   # TC-10/TC-14 report for the pinned core (task 61b)
 Remove-Item Env:APGI_IMPL_PATH

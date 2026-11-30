@@ -1,0 +1,470 @@
+{
+  "schema": "apgi-release-repin-plan/1",
+  "purpose": "B-16 tasks 23 and 25: deposit file names of the pins (done) and the v1.2 re-pin and re-source plan.",
+  "drafts_present": {
+    "SRC-NOTATION": true,
+    "SRC-MATHSPEC": true
+  },
+  "task23": [
+    {
+      "source": "SRC-NOTATION",
+      "deposit_file": "APGI-Notation-Appendix.pdf",
+      "file": "APGI-Notation-Appendix.pdf",
+      "ok": true,
+      "corpus_file": "Pesochin (2026) - APGI notation appendix (Version 1.0).pdf"
+    },
+    {
+      "source": "SRC-MATHSPEC",
+      "deposit_file": "APGI-Mathematical-Specifications.pdf",
+      "file": "APGI-Mathematical-Specifications.pdf",
+      "ok": true,
+      "corpus_file": "Pesochin (2026) - APGI mathematical specification (Version 1.0).pdf"
+    },
+    {
+      "source": "SRC-DYN",
+      "deposit_file": "APGI-Dynamical-Formulation.pdf",
+      "file": "APGI-Dynamical-Formulation.pdf",
+      "ok": true,
+      "corpus_file": "Pesochin (2026) - APGI dynamical formulation (Version 1.0).pdf"
+    },
+    {
+      "source": "SRC-OSF",
+      "deposit_file": "APGI-OSF-Preregistration.pdf",
+      "file": "APGI-OSF-Preregistration.pdf",
+      "ok": true,
+      "corpus_file": "Pesochin (2026) - APGI OSF preregistration (Version 1.1, Amendment 1).pdf"
+    },
+    {
+      "source": "SRC-PRED-REG",
+      "deposit_file": "APGI-Protocols.pdf",
+      "file": "APGI-Protocols.pdf",
+      "ok": true,
+      "corpus_file": "Pesochin (2026) - APGI protocols and prediction registry (Version 1.0).pdf"
+    },
+    {
+      "source": "SRC-PAPER1",
+      "deposit_file": "APGI-Paper1-Thresholds.pdf",
+      "file": "APGI-Paper1-Thresholds.pdf",
+      "ok": true,
+      "corpus_file": "Pesochin (2026) - Thresholds make consciousness selective- Allostatic precision-gated ignition via predictive processing.pdf"
+    }
+  ],
+  "task23_open": [],
+  "task25_pins": [
+    {
+      "source": "SRC-NOTATION",
+      "current_sha256": "14394d5371776696bfa50acd89874f25d6cc3bf0aaf3b7b384e8272e4c8199d8",
+      "v12_deposit_file": "APGI-Notation-Appendix.pdf",
+      "basis": "v1.1 deposit file; re-hash the v1.2 file of the same name"
+    },
+    {
+      "source": "SRC-MATHSPEC",
+      "current_sha256": "619e602a8d465aae40d92c199db2402011d5a1577ae6d28e304c25fa00fdf8ab",
+      "v12_deposit_file": "APGI-Mathematical-Specifications.pdf",
+      "basis": "v1.1 deposit file; re-hash the v1.2 file of the same name"
+    },
+    {
+      "source": "SRC-DYN",
+      "current_sha256": "10a964187ead4b440d4a14c2e7ae02cec7207e367ac9dfe63e38f75151e4dcbb",
+      "v12_deposit_file": "APGI-Dynamical-Formulation.pdf",
+      "basis": "v1.1 deposit file; re-hash the v1.2 file of the same name"
+    },
+    {
+      "source": "SRC-OSF",
+      "current_sha256": "52c5507c8e576b0aee86872cd695b80f819e6af70d9948b2681eb815b56d1769",
+      "v12_deposit_file": "APGI-OSF-Preregistration.pdf",
+      "basis": "v1.1 deposit file; re-hash the v1.2 file of the same name"
+    },
+    {
+      "source": "SRC-PRED-REG",
+      "current_sha256": "3a519edf419e477e414e55589ffb657e94554467028edcbf85ea6407ec0048cd",
+      "v12_deposit_file": "APGI-Protocols.pdf",
+      "basis": "v1.1 deposit file; re-hash the v1.2 file of the same name"
+    },
+    {
+      "source": "SRC-ADVANCES",
+      "current_sha256": "f27876a798cebbf4e0dcea8a305e277aeaaab502f6c0303233160abacc50725f",
+      "v12_deposit_file": null,
+      "basis": "Not the v1.1 deposit file: this pin is the 23-page v1.0 APGI-Advances; the v1.1 deposit holds a 46-page APGI-Advances.pdf, sha256 00f6509eeef25874ad73cdfc1673024f7dbd6fc8f8c1e07f77895f6057994293. No registry entry cites SRC-ADVANCES. The task-22 sentence (Biological overhead ≈ 1.7 × 10³, p. 13) is in this v1.0 file only; the v1.1 deposit file has no match for it (round 80, F31)."
+    },
+    {
+      "source": "SRC-PAPER1",
+      "current_sha256": "3c38b1184aa3638e00f528d05a120678346b1fb78d26edd266255f11623a9d08",
+      "v12_deposit_file": "APGI-Paper1-Thresholds.pdf",
+      "basis": "v1.1 deposit file; re-hash the v1.2 file of the same name"
+    },
+    {
+      "source": "SRC-MATHSPEC-V12D",
+      "current_sha256": "302b91f9eaca23f6f37eff3df0a7c4b03d93e7f38a517e8252e58fb82e0115d2",
+      "v12_deposit_file": "APGI-Mathematical-Specifications.pdf",
+      "basis": "unpublished draft; published as this deposit file"
+    },
+    {
+      "source": "SRC-SSOT-V12D",
+      "current_sha256": "ad5b40ffcb0cfd366dbe4dfef498c1183f7eb94c9aa01785dc10c2fd500f5232",
+      "v12_deposit_file": "APGI-Single-Source-of-Truth.pdf",
+      "basis": "unpublished draft; published as this deposit file"
+    }
+  ],
+  "task25_rows": [
+    {
+      "id": "mu_0",
+      "symbol": "μ(0)",
+      "candidates": [
+        "SRC-NOTATION"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "Sigma_0",
+      "symbol": "Σ(0)",
+      "candidates": [],
+      "plan": "keep SRC-SSOT (published v1.2 SSOT, B-11)"
+    },
+    {
+      "id": "Pi_bar",
+      "symbol": "Π̄",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "eta_pred",
+      "symbol": "η_pred,e, η_pred,i",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "g_ACh",
+      "symbol": "g_ACh",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "gamma_V",
+      "symbol": "γ_V",
+      "candidates": [
+        "SRC-NOTATION"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "gamma_A_M",
+      "symbol": "γ_A^M",
+      "candidates": [
+        "SRC-NOTATION"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "c_1",
+      "symbol": "c₁",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "c_2",
+      "symbol": "c₂",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "c_3",
+      "symbol": "c₃",
+      "candidates": [
+        "SRC-NOTATION"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "gamma_M_theta",
+      "symbol": "γ_M^θ",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "gamma_A_theta",
+      "symbol": "γ_A^θ",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "T_ant",
+      "symbol": "T_ant",
+      "candidates": [
+        "SRC-NOTATION"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "u_max",
+      "symbol": "u_max",
+      "candidates": [],
+      "plan": "keep SRC-SSOT (published v1.2 SSOT, B-11)"
+    },
+    {
+      "id": "tau_u",
+      "symbol": "τ_u",
+      "candidates": [],
+      "plan": "keep SRC-SSOT (published v1.2 SSOT, B-11)"
+    },
+    {
+      "id": "tau_ref",
+      "symbol": "τ_ref",
+      "candidates": [
+        "SRC-NOTATION"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "delta_ref",
+      "symbol": "δ_ref",
+      "candidates": [
+        "SRC-NOTATION"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "tau_fac",
+      "symbol": "τ_fac",
+      "candidates": [],
+      "plan": "keep SRC-SSOT (published v1.2 SSOT, B-11)"
+    },
+    {
+      "id": "tau_0_geo",
+      "symbol": "τ₀",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "k_geo",
+      "symbol": "k",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "h_hier",
+      "symbol": "h",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "w_level",
+      "symbol": "w_ℓ, w_res",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "gamma_psi",
+      "symbol": "γ_ψ",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "kappa_down",
+      "symbol": "κ_down",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "kappa_up",
+      "symbol": "κ_up",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "kappa_nn",
+      "symbol": "κ_{k,k+1}",
+      "candidates": [
+        "SRC-NOTATION"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "C_down_tau_Pi",
+      "symbol": "C_down·τ_Π",
+      "candidates": [
+        "SRC-NOTATION"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "C_up_tau_Pi",
+      "symbol": "C_up·τ_Π",
+      "candidates": [
+        "SRC-NOTATION"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "N_res",
+      "symbol": "N",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "a_cusp",
+      "symbol": "a",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "u_0",
+      "symbol": "u₀",
+      "candidates": [
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "kappa_syn",
+      "symbol": "κ_syn",
+      "candidates": [],
+      "plan": "keep SRC-SSOT (published v1.2 SSOT, B-11)"
+    },
+    {
+      "id": "alpha_psy",
+      "symbol": "α_psy",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "lambda_lapse",
+      "symbol": "λ_lapse",
+      "candidates": [
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "r_HIGH",
+      "symbol": "r_HIGH",
+      "candidates": [],
+      "plan": "keep SRC-SSOT (published v1.2 SSOT, B-11)"
+    },
+    {
+      "id": "alpha_DFA",
+      "symbol": "α_DFA",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "err_gate",
+      "symbol": "err_gate",
+      "candidates": [],
+      "plan": "keep SRC-SSOT (published v1.2 SSOT, B-11)"
+    },
+    {
+      "id": "tau_min",
+      "symbol": "τ_min",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "tau_max",
+      "symbol": "τ_max",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "m_Psi",
+      "symbol": "m_Ψ",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "kappa_pop",
+      "symbol": "κ_pop",
+      "candidates": [],
+      "plan": "keep SRC-SSOT (published v1.2 SSOT, B-11)"
+    },
+    {
+      "id": "kappa_beh",
+      "symbol": "κ_beh",
+      "candidates": [],
+      "plan": "keep SRC-SSOT (published v1.2 SSOT, B-11)"
+    },
+    {
+      "id": "alpha_psy_log",
+      "symbol": "α_psy,log",
+      "candidates": [
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
+      ],
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
+    },
+    {
+      "id": "protocol_seeds",
+      "symbol": "seed_P1…P7",
+      "candidates": [],
+      "plan": "keep SRC-SSOT (published v1.2 SSOT, B-11)"
+    }
+  ],
+  "task25_counts": {
+    "ssot_only_rows": 44,
+    "re_source_candidates": 34,
+    "keep_ssot": 10
+  }
+}

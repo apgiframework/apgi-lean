@@ -248,16 +248,20 @@
     {
       "id": "B-13",
       "blocker": "Operating point and r_max",
-      "closure_evidence": "Fitted r_max, declared θ₀ and γ_sig with reported floor and baseline rate",
-      "status": "Open (declared; r_max fit pending data)",
+      "closure_evidence": "Declared θ₀, γ_sig and r_max design value with reported floor and baseline rate (single-level and multi-scale); the r_max fit is an estimation task for the first data that identify the stimulus-free event rate, not a release condition (round 92)",
+      "status": "Closed (declared operating point; r_max stays a design value until fitted to data)",
       "artifacts": [
-        "specification/configurations.json#OP-V12"
+        "specification/configurations.json#OP-V12",
+        "Lean: Apgi.opV12_floor_le_one_percent",
+        "Lean: Apgi.opV12_baseline_hazard_le",
+        "verification/reports/ms-event-rate.json",
+        "test_ms_event_rate.py"
       ],
       "gate": {
         "decision_owner": "Uxod",
-        "date": "2026-11-27",
-        "commit": null,
-        "decision": "Declared design operating point OP-V12: γ_sig = 7.5, θ₀ = 0.62 AU, r_max = 10 s⁻¹ (floor 0.0095, stimulus-free hazard 0.095 s⁻¹ before noise); canonical default θ₀ = 0.35 unchanged; r_max to be fitted when data exist",
+        "date": "2026-11-30",
+        "commit": "dde6cf3",
+        "decision": "Declared design operating point OP-V12: γ_sig = 7.5, θ₀ = 0.62 AU, r_max = 10 s⁻¹ (floor 0.0095, stimulus-free hazard 0.095 s⁻¹ before noise); canonical default θ₀ = 0.35 unchanged; r_max to be fitted when data exist. Closed 2026-11-30 (round 92) at the author's instruction to decide B-13 to fit the series: the v1.2 release is a specification released before any protocol collects data (OSF, Amendment 2 filing), so a fitted r_max cannot be a release condition; the release states OP-V12 with its floor (0.0095) and stimulus-free rates (single level 0.130 s⁻¹, multi-scale 0.092 s⁻¹, ms-event-rate.json, commit dde6cf3), and every prediction reported at OP-V12 names r_max = 10 s⁻¹ as a design value (configurations.json fit_status). The fit remains an open estimation task, recorded in docs/REMAINING-TASKS.md",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
@@ -312,16 +316,20 @@
       "id": "B-16",
       "blocker": "Corpus hygiene for publication",
       "closure_evidence": "Tasks 22 (κ overhead), 23 (file names), 44 (θ̃ wording), 25 (re-hash and re-source)",
-      "status": "Open (author: tasks 23 and 25 at the next Zenodo release; tasks 22 and 44 done)",
+      "status": "Open (author: task 25 at the v1.2 release, by release_repin.py; tasks 22, 23 and 44 done)",
       "artifacts": [
+        "specification/source-manifest.json (task 23: every deposit-identical pin names its deposit file; round 92)",
+        "verification/python/release_repin.py",
+        "test_release_repin.py",
+        "docs/release-repin-plan.md",
         "docs/apgi-v-1-2/APGI-Mathematical-Specifications.md §7.7 (task 44)",
         "docs/v1.2-release-corpus.md (round 80, F31: the task-22 sentence, 'Biological overhead ≈ 1.7 × 10³', is in the 23-page v1.0 APGI-Advances that SRC-ADVANCES pins and absent from the v1.1 deposit's APGI-Advances.pdf, sha256 00f6509e…)"
       ],
       "gate": {
         "decision_owner": "Uxod",
-        "date": "2026-11-27",
+        "date": "2026-11-30",
         "commit": null,
-        "decision": "Task 44 applied; task 22 decided (remove the κ overhead sentence in the next APGI-Advances release) and satisfied: author confirmation 2026-11-29 (round 90, F31) that the v1.1 deposit APGI-Advances.pdf, which lacks the sentence, meets it; tasks 23 and 25 belong to the release",
+        "decision": "Task 44 applied; task 22 decided (remove the κ overhead sentence in the next APGI-Advances release) and satisfied: author confirmation 2026-11-29 (round 90, F31) that the v1.1 deposit APGI-Advances.pdf, which lacks the sentence, meets it; task 23 decided and done 2026-11-30 (round 92): the v1.2 deposit keeps the v1.1 deposit names (APGI-<Document>.pdf, no version in the name; the version is in each file's version line and the Zenodo record), and every source pin that is byte-identical to a deposit file now names it (older corpus names kept as corpus_file); task 25 decided 2026-11-30 (round 92) and planned by release_repin.py: at the release every pin is re-hashed to the v1.2 file of the same name, the 34 SSOT-only parameter rows whose symbol the v1.2 Notation Appendix or Mathematical Specification writes are re-sourced after their value and range are read in the published file, and the 10 rows neither document states keep the SSOT, published at v1.2 (B-11)",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
