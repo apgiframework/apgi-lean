@@ -1,53 +1,55 @@
-# APGI formal verification: report (round 91, 2026-11-29)
+# APGI formal verification: report (round 92, 2026-11-30)
 
 Scope: the apgi-lean repository (Lean 4 proofs, the machine-readable registry, the Python
 reference implementation and its tests) measured against the APGI Single Source of Truth
-(SSOT), framework v1.2, sha256 46217ed6… (its registry-derived tables regenerated from this
+(SSOT), framework v1.2, sha256 ad5b40ff… (its registry-derived tables regenerated from this
 round's registry; no hand edit). Production code is checked through pinned cross-tests:
 apgi-implementation at **7ec6313** (run here at 1078826, which adds only a lint fix) and
 apgi-validation at 604a3d9. The locked OSF pre-registration (v1.1, Amendment 1) is checked
 through its sha256-pinned PDF; the published v1.1 corpus through the committed Zenodo deposit
 manifest (10.5281/zenodo.23551315, 20 files).
 
-Round 91 delta (details in docs/REMAINING-TASKS.md): the author pushed round 90 (CI green on
-ae7cba0), confirmed F56, placed γ_M^θ and γ_A^θ as a declared reduced form of the core update,
-and confirmed the round-88 answers and both new drafts. F56 is now four Lean theorems. Three
-machine tasks are done: the multi-scale stimulus-free event rate at OP-V12 (SSOT §9.5), the
-cross-check of OSF Tables 5–11 and 19 against Tables 12 and 17, and the record's references
-against the series bibliography. The cross-check found four disagreements inside the locked
-record (F57–F60); the references check found none.
+Round 92 delta (details in docs/REMAINING-TASKS.md): the author pushed round 91 (CI green on
+4d6e711) and asked Claude to decide F57–F60, B-13 and B-16 to fit the series. F57–F60 are
+answered by ten Amendment 2 errata (A2-E42 … A2-E51), each aligning a locked OSF cell to the
+fullest statement the record already makes of the same code; only A2-E43 moves a boundary
+(η² = 0.10 for Pred 5.C becomes indeterminate). B-13 is closed: the release states the declared
+operating point with its floor and stimulus-free rates, and r_max stays a design value until
+data exist. B-16 task 23 is done (pins name their deposit files) and task 25 is one command at
+the release (release_repin.py). One console-encoding crash in ms_event_rate.py was fixed.
 
 A Lean proof establishes a consequence of a definition. It is never evidence that APGI
 describes the brain. An approval records an author's decision, not a truth. Every figure below
-has a numerator and a denominator. The previous round's report is in git history (ae7cba0).
+has a numerator and a denominator. The previous round's report is in git history (4d6e711).
 
 ## 1. Verdict
 
 **The formal and computational layers are publication-quality for a v1.2 verification
 preprint; the framework release is not publication-ready.** Every proof builds with
 `lake build --wfail` and every theorem's axioms are pinned (218). CI is green on the author's
-push of round 90 (ae7cba0); the round-91 commits are local and unpushed. 12 of the 18 SSOT
-release blockers are closed. Of the 6 open, 4 wait on the author (B-11, B-13, B-14, B-16) and
-2 on external people (B-07, B-17). 12 of the 20 v1.1 deposit files have a v1.2 draft, every
-draft with 0 uncited corpus-pattern hits. Conformance: 24 of 26 pass; TC-21 waits on the 8
-missing drafts, and TC-25 is not implemented (application layer). Four new author items
-(F57–F60) should be decided before Amendment 2 is filed on 2026-12-01.
+push of round 91 (4d6e711); the round-92 commits are local and unpushed. 13 of the 18 SSOT
+release blockers are closed. Of the 5 open, 3 wait on the author (B-11, B-14, B-16 task 25 at the
+release) and 2 on external people (B-07, B-17). 12 of the 20 v1.1 deposit files have a v1.2
+draft, every draft with 0 uncited corpus-pattern hits. Conformance: 24 of 26 pass; TC-21 waits
+on the 8 missing drafts, and TC-25 is not implemented (application layer). The OSF cross-check
+has no open finding; the author should review A2-E42 … A2-E51 before filing on 2026-12-01.
 
 ## 2. Evidence
 
 This PC (Windows, Python 3.12.9, Lean 4.36.0, Mathlib v4.36.0, 7.5 GB RAM),
-`verification/verify_all.ps1` with apgi-implementation at 1078826, on the final registry (23:00–23:22):
-- `make_ssot_tables.py`: SSOT tables rewritten from the registry and re-pinned (cabc7939… → 46217ed6…).
-- `ssot_locators.py --write`: 0 problems.
+`verification/verify_all.ps1` with apgi-implementation at 1078826, second full run on the final registry (01:35–01:50):
+- `make_ssot_tables.py`: SSOT tables rewritten from the registry and re-pinned (46217ed6… → ad5b40ff…).
+- `ssot_locators.py --write`: 0 problems (245 locators).
 - `release_corpus.py --zenodo … --write`: exit 0; **12 of 20** files drafted; **0 uncited hits**, 0 pin problems.
 - Extraction: **2,140 verified, 0 failed** (100 parameters).
 - **`lake build --wfail`: Build completed successfully (7248 jobs)**; 218 theorems; parallel build, no fallback.
-- `check_consistency.py`: **7 open (acknowledged), 0 unacknowledged, 0 stale**.
-- `ms_event_rate.py`, `osf_crosscheck.py`, `references_check.py`: reports written (section 4).
-- apgi-lean pytest with production: **703 passed, 1 skipped** (start of round: 672 passed, 1 skipped).
+- `check_consistency.py`: **7 open (acknowledged), 0 unacknowledged, 0 stale**; erratum check 0 problems.
+- `osf_crosscheck.py`: 9 flags, **0 unreviewed, 0 findings**; `references_check.py`: 77 of 77; `release_repin.py`: task 23 open none; task 25 planned (9 pins, 44 rows).
+- apgi-lean pytest with production: **719 passed, 1 skipped** (round 91: 703 passed, 1 skipped).
 - test_production_validation.py at 604a3d9: **15 passed, 2 skipped**.
 - make_report (`--lean-ok`): 218 theorems axiom-audited; pilot criteria 6 of 7 (the seventh is the CI run itself).
-- GitHub Actions "APGI verification": success on ae7cba0, f16be93, 3f88bf6 (read 2026-11-29).
+- GitHub Actions "APGI verification": success on 4d6e711 (run 46356223399), ae7cba0, f16be93, 3f88bf6 (read 2026-11-30).
+- The first full run of this round failed two tests (a fixed date check and the ms-event-rate source hash after the UTF-8 fix); both fixed, then the full routine was rerun.
 - No clean-clone run this round (round 87's clean clone of e5f0603 is the last).
 
 ## 3. Proof and test coverage
@@ -58,44 +60,45 @@ This PC (Windows, Python 3.12.9, Lean 4.36.0, Mathlib v4.36.0, 7.5 GB RAM),
   30 counted in CFG-CORE, 69 assigned (author-approved), **2 unassigned** (λ_allo, τ_allo).
 - Requirements: 44 (**39 pass**, 1 partial, 3 open, 1 not implemented).
 - Conformance tests: **24 pass, 1 partial (TC-21 release corpus), 1 not implemented (TC-25, application layer)**.
-- Release blockers: **12 of 18 closed**.
+- Release blockers: **13 of 18 closed** (B-13 this round).
 - OSF record registered and PDF-verified: all 23 tables and all prose from p. 1 to the end of Appendix E; the References (77 entries) checked against APGI-References.bib.
 - v1.1 deposit files with a v1.2 draft: **12 of 20**.
 - Claims: 46; 41 proved, 2 assumed, 3 unresolved.
-- Records: **2,206, all approved**; errata: 41 (A2-E1 … A2-E41), decided, filed with Amendment 2.
+- Records: **2,206, all approved**; errata: **51** (A2-E1 … A2-E51), decided, filed with Amendment 2; OSF cross-check: 0 open findings.
 - Known conflicts: 3 open entries, 7 detections, all acknowledged; they close when Amendment 2 is filed. Corpus patterns: 16.
 - Production divergences: apgi-implementation 0 open of 22; apgi-validation 0 open of 7.
 
 ## 4. What this round established
 
-1. **The reduced cusp of the Thermodynamic Grounding is the canonical cusp at a = −S.** Lean
-   proves the identity, the bistability condition 4S³ > 27θ², the existence of an unignited
-   equilibrium x < 0 at every S once θ > 0, and the tilt U(−x) < U(x) for x > 0. The draft's
-   sentence "in this reduced form ignition requires θ_t to fall below zero" is now a theorem
-   about the analogy (claim CL-7 stays unresolved).
-2. **Stimulus-free at OP-V12, the multi-scale model fires at the floor hazard.** Floor
-   r_max·σ(−4.65) = 0.0947 s⁻¹. Single-level core 0.130 s⁻¹ (95% CI 0.122–0.139), 1.38 × the
-   floor; multi-scale with the Level-1 reset 0.092 s⁻¹ (CI 0.085–0.099). The multi-scale S has
-   a 30 × smaller spread at initial weights, so the reset rule barely matters there (all-level
-   and no reset: 0.092 s⁻¹). An independent Gauss–Hermite approximation lies inside every
-   interval, and Windows and Linux reproduce the same event counts.
-3. **The locked OSF tables disagree in four places.** F57 (Pred 4.A: two different Δηₚ² under
-   one symbol in Tables 12 and 17), F58 (Pred 5.C: η² ≥ 0.10 against > 0.10), F59 (Table 12 H14
-   omits Pred 7.G's own LRT criterion), F60 (Pred 6.A: the occipital control and a ΔBIC conjunct
-   placed differently in Tables 10 and 19). Seven further numeric differences are consistent on
-   reading (merged rows, words against numbers). Every flag has a written disposition, and a new
-   one fails the tests.
-4. **The record's references are all in the series bibliography.** 77 of 77 (71 by DOI), no DOI
-   conflict.
+1. **F57–F60 have answers inside the record.** Pred 4.A: Table 12 H6 states the A2.4 falsifier,
+   so Table 17's covariate reduction (Δηₚ² ≥ 0.02) is the code's one Δηₚ² (A2-E42). Pred 5.C:
+   Protocol 5 states its interaction floor as η² > 0.10 in four of five places, and the fifth is
+   aligned (A2-E43). Pred 7.G: H14 states the 7.G rule of Tables 11, 15 and 19 under its code
+   (A2-E44, A2-E45). Pred 6.A/6.B: Tables 10 and 19 follow Protocol 6 §8, which puts ΔBIC > 10
+   with a bootstrap LRT under 6.A and regional specificity under 6.B (A2-E46 … A2-E51). Reading
+   these cells also showed that both tables let a nonsignificant occipital dip test confirm,
+   which §8 calls indeterminate; the errata remove that. Removing the ten errata brings the four
+   round-91 flags back (a test checks this).
+2. **B-13 is a release condition only for what a release can state.** The declared operating
+   point, its floor (0.0095) and both stimulus-free rates (0.130 and 0.092 s⁻¹) are registered
+   and proved or computed; a fitted r_max needs data that no protocol has collected. It is now an
+   estimation task, and r_max stays labelled a design value.
+3. **Release hygiene is mechanical.** Six pins name their deposit files (hashes unchanged);
+   at the release, one command lists every pin to re-hash, and 34 of the 44 SSOT-only parameter
+   rows are candidates for re-sourcing to the published Notation Appendix or Math Spec. The
+   other 10 keep the SSOT, which becomes a published source when its PDF is deposited.
 
 ## 5. What is conditional, assumed or open
 
 The full list is generated in docs/assumption-inventory.md. The main items:
 
-- Amendment 2 is accepted but not filed; F57–F60 are new candidates for its errata.
+- Amendment 2 is accepted but not filed; A2-E42 … A2-E51 are Claude's decisions at the author's
+  instruction and stay open to revision until the filing.
 - λ_allo and τ_allo have no membership.
 - The event-rate study fixes Π, Γ and w at initial values and θ_eff at θ₀; it is a study of the
-  reference equations at one declared point, not a prediction about data. r_max is a design value (B-13).
+  reference equations at one declared point, not a prediction about data. r_max is a design value; B-13 is closed for the release, and the
+  fit is an estimation task.
+- The task-25 re-source candidates are symbol matches; each must be read in the published file.
 - The cross-check compares numbers only; criteria in words are listed for reading, not compared.
 - No analysis code is compared against the record (application layer, TC-25).
 - TC-21 is partial: 8 of 20 deposit files lack a v1.2 draft (none carries an uncited hit).
@@ -105,17 +108,18 @@ The full list is generated in docs/assumption-inventory.md. The main items:
 
 ## 6. Independent end-to-end audit
 
-- **Baseline.** origin/main ae7cba0 equalled local main at the start; working tree clean; CI green.
-- **Defects found:** F57–F60 in the locked record. In this round's own work: a Python link to a
-  non-twin function (caught by the consistency test), a cross-check first scoped too narrowly
-  (it missed F58), one inaccurate disposition note, and a stale file copy delivered to this PC;
-  all fixed before the final run.
+- **Baseline.** origin/main 4d6e711 equalled local main at the start; working tree clean; CI green.
+- **Defects found:** ms_event_rate.py crashed on a cp1252 console after writing its report
+  (pre-existing; fixed). In this round's own work: a test read a Table 8 column that does not
+  exist; two errata first said "one-component model" where §8 says "one-component alternative";
+  two tests needed updating for the new errata. All fixed before the final run.
 - **Clean clone:** not run this round.
 
-Limits: the same agent did the work and the audit, on one PC; CI has not run on the round-91
-commits; the second reader and the four reviewers are human steps this audit does not replace.
+Limits: the same agent made the decisions, did the work and ran the audit, on one PC; CI has not
+run on the round-92 commits; the second reader and the four reviewers are human steps this audit
+does not replace.
 
-## 7. Scores (1–100): round 90 as recorded → initial (re-rated) → final
+## 7. Scores (1–100): round 91 as recorded → initial (re-rated) → final
 
 - Architecture 96 → 96 → 96
 - Mathematical correctness 97 → 97 → 97
@@ -125,18 +129,19 @@ commits; the second reader and the four reviewers are human steps this audit doe
 - Testing 98 → 98 → 98
 - Reproducibility 96 → 97 → 96
 - Documentation 98 → 98 → 98
-- Publication readiness 89 → 89 → 89
+- Publication readiness 89 → 89 → 90
 - **Overall 96 → 96 → 96**
 
 Reasons for each score are in docs/REMAINING-TASKS.md ("Rating").
 
 ## 8. Genuine blockers
 
-- Author: push apgi-lean; decide F57–F60 before the filing; file Amendment 2 on 2026-12-01 and
-  give the DOI (B-14); assign λ_allo and τ_allo; release steps (B-11, B-16: tasks 23 and 25);
-  fit r_max when data exist (B-13).
+- Author: push apgi-lean; review A2-E42 … A2-E51; file Amendment 2 on 2026-12-01 and give the
+  DOI (B-14); assign λ_allo and τ_allo; release steps (B-11; B-16 task 25 with release_repin.py).
 - External: second reader (B-07); four reviewers (B-17).
 - Machine, feasible next: v1.2 drafts in the update-plan order (Figures next, at OP-V12 with the
-  mode stated); after the filing, register the DOI and rerun the cross-check on the amended record.
+  mode stated and r_max labelled a design value); after the filing, register the DOI and rerun the
+  cross-check on the amended record.
+- Data: the r_max fit (estimation task from B-13).
 - Outside this repository: TC-25.
 - Open research: CL-26 and CL-36 are hypotheses.

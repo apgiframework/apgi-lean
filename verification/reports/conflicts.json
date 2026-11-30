@@ -1,5 +1,5 @@
 {
-  "registry_hash": "d5b75db69847403e9e5593925dc3c012748d348fb8523e314c9b43d199365d71",
+  "registry_hash": "841c0c009e7faccbc39bf2c47553576b0b0eb64b8cdbddc6f44142553cce6827",
   "acknowledged": [
     {
       "check": "register_tier_conflict",
