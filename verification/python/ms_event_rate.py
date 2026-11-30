@@ -183,6 +183,8 @@ def _rounded(x, nd: int = 9):
 
 
 def main(argv: list[str]) -> int:
+    if hasattr(sys.stdout, "reconfigure"):   # round 92: a cp1252 console (non-interactive PowerShell) cannot print γ, θ
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     rep = _rounded(build())
     if "--check" in argv:
         old = json.loads(REPORT.read_text(encoding="utf-8")) if REPORT.exists() else None
