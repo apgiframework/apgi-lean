@@ -83,8 +83,9 @@ def extension_question() -> list[str]:
     open_ = by.pop("", [])
     L = ["## Extension membership (61a, second part)", "",
          f"{len(core)} parameters are counted in the CFG-CORE manifest and are core by construction. "
-         f"Of the other {len(rest)}, {len(rest) - len(open_)} carry the membership the author approved on "
-         f"2026-11-29 (docs/extension-membership-proposal.md) and {len(open_)} still need an assignment.", ""]
+         f"Of the other {len(rest)}, {len(rest) - len(open_)} carry the membership the author approved "
+         f"(docs/extension-membership-proposal.md: 2026-11-29; λ_allo and τ_allo 2026-11-30, round 94) and "
+         f"{len(open_)} still need an assignment.", ""]
     for mod in sorted(by):
         L.append(f"- **{mod}** ({len(by[mod])}): " + ", ".join(f"`{i}`" for i in by[mod]))
     if open_:

@@ -118,4 +118,6 @@ Round 88, 2026-11-29. Proposed by Claude for the author's review; nothing is ass
 
 **Decided 2026-11-29 (round 91):** both are a *declared reduced form of the core threshold update (EQ-ALLO-R1)*, not an Extension (parameters.json `membership`). λ_allo and τ_allo (registered in round 89, after this proposal) remain unassigned: the author has not yet chosen a membership for the θ_slow baseline.
 
+**Decided 2026-11-30 (round 94):** λ_allo and τ_allo carry the membership *Descriptive: Glossary and Notation only (no v1.2 equation)* (parameters.json `membership`). No v1.2 equation, SSOT module, Lean theorem or test uses them; they are stated only in the Glossary entry "Allostatic meta-learning" and the Notation Appendix rows they were registered from, so the membership states a checked fact and adds no model claim. No parameter is left without a membership.
+
 Total: 69.

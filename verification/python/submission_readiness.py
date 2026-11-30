@@ -41,6 +41,11 @@ AMENDMENT2 = {"APGI-OSF-Preregistration.pdf", "APGI-Protocols.pdf", "APGI-Protoc
 AT_RELEASE = {"APGI-References.bib", "README.txt", "CHANGELOG.txt"}
 LOCKED = {"APGI-OSF-Preregistration.pdf"}
 RELEASE_GATES = ("B-11", "B-14", "B-16")
+# v1.2 drafts that are not v1.1 deposit files: how each leaves the repository (author decisions).
+NOT_IN_DEPOSIT = {
+    "APGI-Single-Source-of-Truth.md": "deposited as a PDF rendered from the pinned draft at the release (B-11; check with release_corpus.py --export)",
+    "APGI-Specifications.md": "internal working document, not deposited (author decision 2026-11-30, round 94)",
+}
 MARKS = {"TODO/TBD/FIXME": r"\b(?:TODO|TBD|FIXME|XXX)\b", "??": r"\?\?", "Word reference error": r"Error! (?:Reference|Bookmark)",
          "template @…@": r"@[A-Z]{2,}@", "<placeholder>": r"<(?:release date|DOI|date|TBD)[^>]*>",
          "citation needed": r"citation needed"}
@@ -109,7 +114,8 @@ def build() -> dict:
     for x in sorted(corpus["drafts_not_in_deposit"], key=lambda x: x["v12_draft"]):
         d = check_draft(x["v12_draft"])
         extra.append({"draft": x["v12_draft"], "version_now": d and d["version"], "marks": d and d["marks"],
-                      "uncited": x["v12_scan"]["uncited"]})
+                      "uncited": x["v12_scan"]["uncited"],
+                      "disposition": NOT_IN_DEPOSIT.get(x["v12_draft"], "undecided (author)")})
     drafts_present = all((DRAFTS / f["v12_draft"]).exists() for f in files if f["v12_draft"])
     counts: dict[str, int] = {}
     for f in files:
@@ -140,7 +146,8 @@ def render(r: dict) -> str:
     L += ["", "v1.2 drafts with no v1.1 deposit file:", ""]
     for x in r["drafts_not_in_deposit"]:
         L.append(f"- `{x['draft']}`: version line {x['version_now'] or 'not found'}; "
-                 + ("drafting marks " + str(x["marks"]) if x["marks"] else "no drafting marks"))
+                 + ("drafting marks " + str(x["marks"]) if x["marks"] else "no drafting marks")
+                 + f"; {x['disposition']}")
     L += ["", "A file is content-ready when it has a draft with no drafting marks and no uncited corpus-pattern hit, "
           "and needs no Amendment-2 wording. Content-ready is not submission-ready: the version line, the v1.2 DOI, "
           "the rendering and the re-pin (B-11, B-16 task 25) come at the release.", ""]

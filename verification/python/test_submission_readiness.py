@@ -70,3 +70,12 @@ def test_classify_rules():
     assert S.classify("APGI-Paper1-Thresholds.pdf", clean, 0)[0] == "draft, work remaining"
     assert S.classify("APGI-Advances.pdf", None, 0)[0] == "not drafted"
     assert S.classify("README.txt", None, 0)[0] == "generated at the release"
+
+
+def test_every_draft_outside_the_deposit_has_a_disposition():
+    """Round 94: the author decided that APGI-Specifications stays internal; the SSOT ships as a rendered PDF."""
+    r = json.loads(S.REPORT.read_text(encoding="utf-8"))
+    got = {x["draft"]: x["disposition"] for x in r["drafts_not_in_deposit"]}
+    assert set(got) == set(S.NOT_IN_DEPOSIT)
+    assert got["APGI-Specifications.md"].startswith("internal working document, not deposited")
+    assert "undecided (author)" not in got.values()
