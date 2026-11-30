@@ -1,0 +1,72 @@
+"""Round 93: v1.2 submission readiness (submission_readiness.py)."""
+import json
+
+import pytest
+
+import registry
+import submission_readiness as S
+
+
+def test_report_is_current():
+    rep = S.build()
+    if not rep["drafts_present"]:
+        pytest.skip("v1.2 drafts not present (untracked; local check)")
+    assert json.loads(S.REPORT.read_text(encoding="utf-8")) == json.loads(json.dumps(rep, ensure_ascii=False))
+    assert S.DOC.read_text(encoding="utf-8") == S.render(rep)
+
+
+def test_every_deposit_file_is_classified_once():
+    sums = {line.split()[-1].lstrip("*") for line in S.ROOT.joinpath(
+        "verification", "data", "zenodo-v1.1-SHA256SUMS.txt").read_text(encoding="utf-8").splitlines() if line.strip()}
+    files = [f["deposit_file"] for f in S.build()["files"]]
+    assert len(files) == len(set(files)) == 20
+    assert set(files) <= sums
+
+
+def test_verdict_never_claims_ready_while_a_release_gate_is_open():
+    rep = S.build()
+    open_gates = [b["id"] for b in registry.load("blockers.json")["blockers"]
+                  if b["id"] in S.RELEASE_GATES and not b["status"].startswith("Closed")]
+    assert rep["open_release_gates"] == sorted(open_gates)
+    if open_gates:
+        assert rep["verdict"].startswith("not ready to submit")
+    assert "submitted" not in S.render(rep).lower()
+
+
+def test_locked_record_keeps_its_version_line():
+    osf = next(f for f in S.build()["files"] if f["deposit_file"] == "APGI-OSF-Preregistration.pdf")
+    assert osf["version_rule"].startswith("stays 1.1")
+    assert osf["state"].startswith("locked record")
+
+
+def test_amendment2_files_are_never_content_ready():
+    for f in S.build()["files"]:
+        if f["deposit_file"] in S.AMENDMENT2 - S.LOCKED:
+            assert f["state"] != "content-ready (release steps remain)", f["deposit_file"]
+
+
+@pytest.mark.parametrize("text,want", [
+    ("Version 1.1 · October 22, 2026 · License", "1.1"),
+    ("Version: 1.2 (working draft, unreleased) License", "1.2"),
+    ("| **version** | APGI v1.2 |", "1.2"),
+    ("no line here", None),
+])
+def test_version_line(text, want):
+    assert S.version_line(text)["version"] == want
+
+
+def test_marks_ignore_base64_images_and_find_real_marks():
+    img = "![](data:image/png;base64,AAAATODOBBBB+/=)"
+    assert S.marks(img) == {}
+    assert S.marks("see Fig. ?? and TODO: fix") == {"TODO/TBD/FIXME": 1, "??": 1}
+    assert S.marks("Error! Reference source not found.") == {"Word reference error": 1}
+
+
+def test_classify_rules():
+    clean = {"marks": {}}
+    assert S.classify("APGI-Glossary.pdf", clean, 0)[0] == "content-ready (release steps remain)"
+    assert S.classify("APGI-Glossary.pdf", clean, 2)[0] == "draft, work remaining"
+    assert S.classify("APGI-Glossary.pdf", {"marks": {"??": 1}}, 0)[0] == "draft, work remaining"
+    assert S.classify("APGI-Paper1-Thresholds.pdf", clean, 0)[0] == "draft, work remaining"
+    assert S.classify("APGI-Advances.pdf", None, 0)[0] == "not drafted"
+    assert S.classify("README.txt", None, 0)[0] == "generated at the release"
