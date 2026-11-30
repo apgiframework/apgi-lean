@@ -151,6 +151,8 @@ Then file Amendment 2 on 2026-12-01 at osf.io/yk29g from the working draft (A2-E
 ### Author (Owner: Uxod)
 **F61: decided (round 95, withdraw).** Nothing left for you unless you want option (a) later; the Paper 1 and Figures drafts state why the numbers were withdrawn.
 
+**F63 (before filing Amendment 2, round 96).** The protocol JSON (all 8 files) and OSF §1.5 state the threshold as dθ/dt = −(θ − θ₀)/τ_θ + c_θ·C − Δ_info·V_info + γ_NE^θ·NE. SSOT EQ-ALLO-C1 differs: one η_θ on [C − V], NE multiplicative in θ_eff, and a δ_reset jump. No erratum maps them; A2-E35 and A2-E41 map the other Table 1 equations. Decide whether Amendment 2 carries a mapping note (docs/v1.2-protocols-json-audit.md).
+
 **F62 (at the release).** Name the code repository and tag that v1.2 cites: apgi-framework v1.1.0 stays valid for v1.1 material; a v1.2 tag needs creating.
 
 **SSOT PDF.** Replace `ZENODO\APGI-Single-Source-of-Truth-v1.2.pdf` (stale, fails `--export`) with the round-94 rendering, or render again at the release (B-11). It must pass `release_corpus.py --export`.
