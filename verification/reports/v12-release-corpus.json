@@ -19,14 +19,15 @@
     "KC-RHO-KAPPA",
     "KC-TAU-PI-LEVEL",
     "KC-TG-CUSP-MARGIN",
-    "KC-U-INPUT"
+    "KC-U-INPUT",
+    "KC-UNEXEC-SIM"
   ],
   "deposit_files": 20,
-  "with_v12_draft": 12,
+  "with_v12_draft": 14,
   "drafts_not_in_deposit": [
     {
       "v12_draft": "APGI-Single-Source-of-Truth.md",
-      "v12_sha256": "ad5b40ffcb0cfd366dbe4dfef498c1183f7eb94c9aa01785dc10c2fd500f5232",
+      "v12_sha256": "c9a18ead9447f5828c2ea3dd823aa40619a8d3c13320f9e14c3f01793d176166",
       "v12_scan": {
         "uncited": 0,
         "cited": 6,
@@ -36,7 +37,7 @@
     },
     {
       "v12_draft": "APGI-Specifications.md",
-      "v12_sha256": "b0f2c34562d50642c629d1bbeb10b093f3aa94683ecae8681d7d03756d54b11c",
+      "v12_sha256": "a9c996350dd1a84a6a10b4663136f242be08e532d495777f2fb8b441b1a7221d",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -45,7 +46,7 @@
       }
     }
   ],
-  "v12_uncited_hits": 0,
+  "v12_uncited_hits": 7,
   "pin_problems": [],
   "files": [
     {
@@ -105,11 +106,20 @@
       "file": "APGI-Figures.pdf",
       "v11_sha256": "3a57cc20638fc78babdb76c52362d98cddf921443cb88350d276ab06f7a132b4",
       "pinned_by": [],
-      "v12_draft": null,
-      "v11_scan": {
+      "v12_draft": "APGI-Figures.md",
+      "v12_sha256": "176d831809d4662a4efda67cc58a349b53f16fd283a3dfd00abe2fb68a9d7373",
+      "v12_scan": {
         "uncited": 0,
+        "cited": 6,
+        "uncited_by_pattern": {},
+        "uncited_hits": []
+      },
+      "v11_scan": {
+        "uncited": 5,
         "cited": 0,
-        "uncited_by_pattern": {}
+        "uncited_by_pattern": {
+          "KC-UNEXEC-SIM": 5
+        }
       }
     },
     {
@@ -207,15 +217,69 @@
       "v12_draft": "APGI-Paper1-Thresholds.md",
       "v12_sha256": "0b0a733f139802ff193b18f75487639b0f4250a8cfe70d927a02dd063d120467",
       "v12_scan": {
-        "uncited": 0,
+        "uncited": 7,
         "cited": 0,
-        "uncited_by_pattern": {},
-        "uncited_hits": []
+        "uncited_by_pattern": {
+          "KC-UNEXEC-SIM": 7
+        },
+        "uncited_hits": [
+          {
+            "id": "KC-UNEXEC-SIM",
+            "severity": "P0",
+            "page": 1,
+            "cited": false,
+            "text": "ters fall into three identifiability classes in simulation: well identified (r > 0.80), θ₀ and τ_S; moderately identified given independent manipu"
+          },
+          {
+            "id": "KC-UNEXEC-SIM",
+            "severity": "P0",
+            "page": 1,
+            "cited": false,
+            "text": "[0.1, 1.2] | context-dependent threshold shifts | moderate (r ≈ 0.71 in simulation; Supplementary Figure S1) | 3 | | **Threshold baseline (θ₀)"
+          },
+          {
+            "id": "KC-UNEXEC-SIM",
+            "severity": "P0",
+            "page": 1,
+            "cited": false,
+            "text": "5.0, τ_S = 300 ms; neural SNR = 4) and fitted via Bayesian MCMC (Stan), 1,000 runs with independent seeds. These fixed values defi"
+          },
+          {
+            "id": "KC-UNEXEC-SIM",
+            "severity": "P0",
+            "page": 1,
+            "cited": false,
+            "text": "truth values drawn from their Table S1 ranges. All fits met R̂ < 1.01, bulk and tail effective sample sizes > 400 and zero diverg"
+          },
+          {
+            "id": "KC-UNEXEC-SIM",
+            "severity": "P0",
+            "page": 1,
+            "cited": false,
+            "text": "parameter tuning: bistability of the response distribution (94.2% of combinations); HEP–P3b trial-wise r > 0.30 (91.8%) and p"
+          },
+          {
+            "id": "KC-UNEXEC-SIM",
+            "severity": "P0",
+            "page": 1,
+            "cited": false,
+            "text": "ution (94.2% of combinations); HEP–P3b trial-wise r > 0.30 (91.8%) and post-block threshold elevation (96.4%). One-at-a-time"
+          },
+          {
+            "id": "KC-UNEXEC-SIM",
+            "severity": "P0",
+            "page": 1,
+            "cited": false,
+            "text": "l-wise r > 0.30 (91.8%) and post-block threshold elevation (96.4%). One-at-a-time sensitivity (±50%): θ₀ is most influential"
+          }
+        ]
       },
       "v11_scan": {
-        "uncited": 0,
+        "uncited": 5,
         "cited": 0,
-        "uncited_by_pattern": {}
+        "uncited_by_pattern": {
+          "KC-UNEXEC-SIM": 5
+        }
       }
     },
     {
@@ -294,7 +358,14 @@
       "file": "APGI-Theoretical-Positioning.pdf",
       "v11_sha256": "f240dcfedc3edd639eefcb348bb72b46db64e93aa099652663e1a1738993f38d",
       "pinned_by": [],
-      "v12_draft": null,
+      "v12_draft": "APGI-Theoretical-Positioning.md",
+      "v12_sha256": "746c54a2eca6c81b64b9849cb9dbb4a76f1cdc0a1d97f1ec3adc038cc2fa80fe",
+      "v12_scan": {
+        "uncited": 0,
+        "cited": 0,
+        "uncited_by_pattern": {},
+        "uncited_hits": []
+      },
       "v11_scan": {
         "uncited": 0,
         "cited": 0,

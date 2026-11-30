@@ -13,10 +13,10 @@
   "drafts_present": true,
   "counts": {
     "content-ready (release steps remain)": 6,
-    "draft, work remaining": 5,
+    "draft, work remaining": 7,
     "generated at the release": 3,
     "locked record (no edit); Amendment 2 filed beside it": 1,
-    "not drafted": 5
+    "not drafted": 3
   },
   "files": [
     {
@@ -50,12 +50,11 @@
     },
     {
       "deposit_file": "APGI-Figures.pdf",
-      "v12_draft": null,
-      "version_now": null,
+      "v12_draft": "APGI-Figures.md",
+      "version_now": "1.2",
       "version_rule": "1.2 · <release date> at the release step (update plan §5 step 5)",
-      "state": "not drafted",
+      "state": "draft, work remaining",
       "remaining": [
-        "no v1.2 draft (update plan §6)",
         "Amendment-2 wording after B-14 is filed (update plan §2.3)"
       ]
     },
@@ -100,6 +99,7 @@
       "version_rule": "1.2 · <release date> at the release step (update plan §5 step 5)",
       "state": "draft, work remaining",
       "remaining": [
+        "7 uncited corpus-pattern hits (TC-21)",
         "Amendment-2 wording after B-14 is filed (update plan §2.3)"
       ]
     },
@@ -142,12 +142,11 @@
     },
     {
       "deposit_file": "APGI-Theoretical-Positioning.pdf",
-      "v12_draft": null,
-      "version_now": null,
+      "v12_draft": "APGI-Theoretical-Positioning.md",
+      "version_now": "1.2",
       "version_rule": "1.2 · <release date> at the release step (update plan §5 step 5)",
-      "state": "not drafted",
+      "state": "draft, work remaining",
       "remaining": [
-        "no v1.2 draft (update plan §6)",
         "Amendment-2 wording after B-14 is filed (update plan §2.3)"
       ]
     },
@@ -216,13 +215,15 @@
       "draft": "APGI-Single-Source-of-Truth.md",
       "version_now": "1.2",
       "marks": {},
-      "uncited": 0
+      "uncited": 0,
+      "disposition": "deposited as a PDF rendered from the pinned draft at the release (B-11; check with release_corpus.py --export)"
     },
     {
       "draft": "APGI-Specifications.md",
       "version_now": null,
       "marks": {},
-      "uncited": 0
+      "uncited": 0,
+      "disposition": "internal working document, not deposited (author decision 2026-11-30, round 94)"
     }
   ],
   "verdict": "not ready to submit: release gates open (B-11, B-14, B-16)"

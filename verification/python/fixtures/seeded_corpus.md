@@ -17,3 +17,4 @@ KC-U-INPUT: The reservoir state evolves as x(t+1) = f(W_res·x(t) + W_in·u(t)),
 KC-TG-CUSP-MARGIN: The reduced cusp is U(x) = ¼x⁴ − ½S_t·x² + U_t/U_o·x, with U(x) = θ_t − S_t.
 
 KC-GAMMA-NE-SIGN: | **γ_NE** | NE modulation strength on the effective threshold | sign estimated (§4.4); default > 0 |
+KC-UNEXEC-SIM: All fits used Bayesian MCMC (Stan) and met R̂ < 1.01 over 1,000 runs.
