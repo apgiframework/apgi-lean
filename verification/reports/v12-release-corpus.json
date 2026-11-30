@@ -46,7 +46,7 @@
       }
     }
   ],
-  "v12_uncited_hits": 7,
+  "v12_uncited_hits": 0,
   "pin_problems": [],
   "files": [
     {
@@ -215,64 +215,12 @@
         "SRC-PAPER1"
       ],
       "v12_draft": "APGI-Paper1-Thresholds.md",
-      "v12_sha256": "0b0a733f139802ff193b18f75487639b0f4250a8cfe70d927a02dd063d120467",
+      "v12_sha256": "3a0985655c61dd96d2231fa8f55d24a4ac56ca45fe2ff14cc3b17889c5568fa6",
       "v12_scan": {
-        "uncited": 7,
+        "uncited": 0,
         "cited": 0,
-        "uncited_by_pattern": {
-          "KC-UNEXEC-SIM": 7
-        },
-        "uncited_hits": [
-          {
-            "id": "KC-UNEXEC-SIM",
-            "severity": "P0",
-            "page": 1,
-            "cited": false,
-            "text": "ters fall into three identifiability classes in simulation: well identified (r > 0.80), θ₀ and τ_S; moderately identified given independent manipu"
-          },
-          {
-            "id": "KC-UNEXEC-SIM",
-            "severity": "P0",
-            "page": 1,
-            "cited": false,
-            "text": "[0.1, 1.2] | context-dependent threshold shifts | moderate (r ≈ 0.71 in simulation; Supplementary Figure S1) | 3 | | **Threshold baseline (θ₀)"
-          },
-          {
-            "id": "KC-UNEXEC-SIM",
-            "severity": "P0",
-            "page": 1,
-            "cited": false,
-            "text": "5.0, τ_S = 300 ms; neural SNR = 4) and fitted via Bayesian MCMC (Stan), 1,000 runs with independent seeds. These fixed values defi"
-          },
-          {
-            "id": "KC-UNEXEC-SIM",
-            "severity": "P0",
-            "page": 1,
-            "cited": false,
-            "text": "truth values drawn from their Table S1 ranges. All fits met R̂ < 1.01, bulk and tail effective sample sizes > 400 and zero diverg"
-          },
-          {
-            "id": "KC-UNEXEC-SIM",
-            "severity": "P0",
-            "page": 1,
-            "cited": false,
-            "text": "parameter tuning: bistability of the response distribution (94.2% of combinations); HEP–P3b trial-wise r > 0.30 (91.8%) and p"
-          },
-          {
-            "id": "KC-UNEXEC-SIM",
-            "severity": "P0",
-            "page": 1,
-            "cited": false,
-            "text": "ution (94.2% of combinations); HEP–P3b trial-wise r > 0.30 (91.8%) and post-block threshold elevation (96.4%). One-at-a-time"
-          },
-          {
-            "id": "KC-UNEXEC-SIM",
-            "severity": "P0",
-            "page": 1,
-            "cited": false,
-            "text": "l-wise r > 0.30 (91.8%) and post-block threshold elevation (96.4%). One-at-a-time sensitivity (±50%): θ₀ is most influential"
-          }
-        ]
+        "uncited_by_pattern": {},
+        "uncited_hits": []
       },
       "v11_scan": {
         "uncited": 5,

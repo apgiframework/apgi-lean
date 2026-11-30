@@ -1,9 +1,9 @@
 # APGI verification: remaining tasks
 
-State as of 2026-11-30, 09:30 ET (round 94). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, sha256 **c9a18ead…**, pinned as SRC-SSOT-V12D; was ad5b40ff…: round 94 labelled the two Appendix-A r_max settings, and `make_ssot_tables.py` re-pinned it). Mathematical Specification draft unchanged (SRC-MATHSPEC-V12D 302b91f9…). Registry spec 0.7.0, thirteen files, registry hash **7163863e…** (Apgi/Spec.lean; was 841c0c00…).
+State as of 2026-11-30, 14:00 ET (round 95; round 94 below). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, sha256 **c9a18ead…**, pinned as SRC-SSOT-V12D; was ad5b40ff…: round 94 labelled the two Appendix-A r_max settings, and `make_ssot_tables.py` re-pinned it). Mathematical Specification draft unchanged (SRC-MATHSPEC-V12D 302b91f9…). Registry spec 0.7.0, thirteen files, registry hash **7163863e…** (Apgi/Spec.lean; was 841c0c00…).
 
 - Repositories, all `main` only:
-  - apgi-lean: origin/main **608a3b4** (round 93, pushed by the author; `git ls-remote` 2026-11-30 13:05 UTC); GitHub Actions "APGI verification" **success** on 608a3b4 (run 46424405261) and 4d6e711 (46356223399). Local, **not pushed**: round 94 commits 8070b28 (author decisions), fe0d649 (F61 pattern, drafts, SSOT labels) and the docs commit that carries this file.
+  - apgi-lean: origin/main **3c5d6d9** (round 94, pushed by the author; CI "APGI verification" success on 3c5d6d9, 608a3b4 and 4d6e711, read 2026-11-30 15:40 UTC). Local, not pushed: the round-95 docs commit.
   - apgi-implementation: origin/main 1078826, unchanged. apgi-validation: origin/main 604a3d9, unchanged.
 - Round 94 checks (this PC, Windows, Python 3.12.9, Lean 4.36.0; `verify_all.ps1 -Impl C:\Claude\Projects\apgi-implementation` at 1078826):
   - Baseline on 608a3b4, run 08:07–08:23: every step exit 0. Release corpus 12 drafts, 0 uncited. Extraction 2,140 / 0. `lake build --wfail` green (7248 jobs). Consistency 7 / 0 / 0. pytest 730 passed / 1 skipped; validation 15 / 2; pilot 6/7.
@@ -16,14 +16,23 @@ State as of 2026-11-30, 09:30 ET (round 94). Measured against **APGI Single Sour
 
 - Release blockers closed (SSOT §30.1, from specification/blockers.json): **13 of 18**, unchanged. Open: B-07 (external: second reader), B-11 (author: v1.2 tag and Zenodo DOI), B-14 (author: file Amendment 2 on 2026-12-01 at osf.io/yk29g), B-16 (author: task 25 at the release, one command), B-17 (external: reviewers).
 - v1.2 documents (docs/v1.2-release-corpus.md): **14 of 20** deposit files have a v1.2 working draft (12 → 14: Figures, Theoretical-Positioning). Without a draft: Advances, Protocols, Protocols-JSON.zip, References.bib, README, CHANGELOG.
-- Submission readiness (docs/v1.2-submission-readiness.md): **not ready to submit** (B-11, B-14, B-16 open). 6 content-ready; 7 drafts with work remaining (Amendment-2 wording; Paper 1 also its 7 F61 hits); 3 not drafted; 3 generated at the release; OSF locked. Not deposited: the SSOT ships as a rendered PDF; APGI-Specifications stays internal (author, round 94).
-- Corpus patterns: **17** (KC-UNEXEC-SIM new). Uncited hits in the v1.2 drafts: **7**, all F61 in Paper 1.
-- Conformance tests TC-01…TC-26: **24 pass, 1 partial (TC-21: 6 deposit files without a draft, 7 uncited F61 hits), 1 not implemented (TC-25, application layer)**.
+- Submission readiness (docs/v1.2-submission-readiness.md): **not ready to submit** (B-11, B-14, B-16 open). 6 content-ready; 7 drafts with work remaining (Amendment-2 wording); 3 not drafted; 3 generated at the release; OSF locked. Not deposited: the SSOT ships as a rendered PDF; APGI-Specifications stays internal (author, round 94).
+- Corpus patterns: **17** (KC-UNEXEC-SIM new in round 94). Uncited hits in the v1.2 drafts: **0** (round 95: F61 applied to Paper 1; were 7).
+- Conformance tests TC-01…TC-26: **24 pass, 1 partial (TC-21: 6 deposit files without a draft), 1 not implemented (TC-25, application layer)**.
 - Lean: **218 theorems in 10 modules**, all axiom-pinned; no sorry, admit or axiom declaration. No Lean source changed except the generated Spec.lean hash.
 - Equations: 61 of 61 with a Lean-backed statement. Claims: 46 (41 proved, 2 assumed, 3 unresolved). Requirements: 44 (39 pass, 1 partial, 3 open, 1 not implemented). Parameters: 101 (**71 with an approved `membership`, 30 counted in CFG-CORE, 0 unassigned**). Known conflicts: 3 open entries, 7 detections. Records: 2,206, all approved. Errata: 51 (A2-E1 … A2-E51).
-- Author findings open: F3, F7, F8, F10, F23, **F61, F62** (new). Closed this round by the author's decision: λ_allo/τ_allo membership, APGI-Specifications disposition.
+- Author findings open: F3, F7, F8, F10, F23, **F62**. Closed: λ_allo/τ_allo membership and the APGI-Specifications disposition (round 94); **F61 (round 95, decided by Claude at the author's instruction: withdraw)**.
 
-## Done this round (2026-11-30, round 94)
+## Round 95 (2026-11-30, 13:22–14:00 ET): F61 decided; .docx and PDF renderings of the v1.2 drafts
+
+The author asked Claude to decide F61, to leave apgi-validation alone for now, and to make .docx versions of every file in docs/apgi-v-1-2 from the .md content, then PDFs delivered to C:\Claude\Projects\Zenodo-version1-2.
+
+- **F61 decided: withdraw (option b).** Rule: SSOT §17 ("implementations MUST demonstrate practical recovery … and publish the code and results"; the HIGH-tier target r > 0.85 is "not yet established for the registered parameters"), and the B-13 rule that a release made before any data can state only what exists. Running a new five-parameter study would need design choices no source fixes (observation channels, the "neural SNR = 4" definition, estimator), so it is not the default. Applied to the Paper 1 v1.2 draft by .scratch/r95/f61_paper1.py (exact replacements; backup .scratch/r95/APGI-Paper1-Thresholds.pre-F61.md): §4.7 identifiability classes and the §4.7 posterior-correlation projection; Table 3 cardiac-phase row (simulated 12–20% / 8–34% magnitudes; the decision bands ≥ 12% / < 5% / 5–12% stay); Table S1 (θ₀ and β_SM recovery cells; the τ_EMA "swept in §A.5" notes); Appendix A.4 rewritten (Table S2, Supplementary Figure S1 and their numbers withdrawn; SSOT §17 requirement, OSF r > 0.85 target, failed-recovery dispositions and the §17.1 structural degeneracies stated instead); A.5 rewritten (Monte-Carlo and one-at-a-time numbers and Supplementary Figure S2 withdrawn; the "architectural logic" claim marked unsupported in this version); B.3 (the Table S2 recovery levels and the simulated condition number removed; the structural block-diagonal statement kept); the two embedded S1/S2 images removed. KC-UNEXEC-SIM: 0 hits in Paper 1; release corpus 0 uncited hits; 58 tests (release corpus, readiness, conflicts) pass. The Figures draft already withdrew the same panels (round 94). Paper 1 remains "draft, work remaining" for the Amendment-2 wording only.
+- **.docx (15 files, docs/apgi-v-1-2-docx/, gitignored like the drafts).** pandoc 3.1.3 with a reader that changes no text (no smart quotes, no implicit figure captions, no raw-TeX dropping, no citation parsing), a Lua filter that turns the drafts' `<sub>`, `<sup>` and underline spans into Word formatting and keeps any other literal `<…>` text, \(…\) math to Word equations (texmath: two spacing macros inside \text{} normalized in the Thermodynamic Grounding), content-sized table column widths, and a reference document (Letter, 1-inch margins, 11 pt body, ruled tables). Tooling: .scratch/r95/conv/ (convert.py, rawhtml.lua, ref94.docx, check2.py). **Defect found and fixed:** Competing-Theories Table 1 had four unescaped `|` inside cells (`·|zᵉ|_ex`), which split cells and dropped their tails; inside table rows a `|` now separates cells only with a space or the line edge on both sides; every pipe table then has a constant column count (153 tables). **Content check** (check2-result.txt): every text block of every .md is found in its .docx; table counts (md = docx, all 15) and image counts (md = docx) agree; the 5 remaining flags are verification artifacts (a base64 image definition; TeX command names vs rendered symbols), inspected. The SSOT .docx carries one added line, its provenance stamp "Rendered from the pinned Markdown · SSOT draft sha256 c9a18ead…" (F30), which the export check requires.
+- **PDFs.** Word 16 automation stalled on the first file (no output for 6 minutes, probably a hidden dialog); Claude stopped that automation instance (PID 3260, started by the script) and rendered with LibreOffice 24.2 in the cloud workspace (libreoffice-math installed so Word equations render; fonts Caladea/Carlito, metric-compatible with Cambria/Calibri, embedded). Visual checks: title pages, equations (Theoretical-Positioning hazard, Thermodynamic Grounding), figures, wide OSF and SSOT tables. **Delivered to C:\Claude\Projects\Zenodo-version1-2:** 12 PDFs under their deposit names, APGI-Single-Source-of-Truth-v1.2.pdf (**passes `release_corpus.py --export`**), APGI-OSF-Preregistration.pdf **copied unchanged from the v1.1 deposit** (the locked record; byte-identical; Amendment 2 is filed beside it, never a re-rendered record), and APGI-Supplementary-Materials.xlsx (the v1.2 working draft). APGI-Specifications is not delivered (internal, author decision round 94); its .docx exists.
+- **What these PDFs are not yet:** final v1.2 deposit files. Each still carries its draft version line (1.1 or "1.2 (working draft, unreleased)"), the v1.1 version DOI and companion citations, and, in 7 files, the registered v1.1 wording that Amendment 2 replaces after the filing (B-14). Advances, Protocols, Protocols-JSON.zip, References.bib, README.txt and CHANGELOG.txt are not in the folder (no draft yet, or written at the release). After the final edits: rerun the conversion (.scratch/r95/conv/convert.py), render, and run `release_corpus.py --zenodo C:\Claude\Projects\Zenodo-version1-2 --write` and `release_repin.py --release` on the folder.
+
+## Round 94 (2026-11-30)
 
 The author reported every repository pushed and asked for the full v1.1 → v1.2 programme. The ZENODO folder was read for the first time since round 92. Round 93 could not read it.
 
@@ -140,11 +149,7 @@ git -C C:\Claude\Projects\apgi-lake push origin main
 Then file Amendment 2 on 2026-12-01 at osf.io/yk29g from the working draft (A2-E1 … A2-E51).
 
 ### Author (Owner: Uxod)
-**F61 (before the release; CRITICAL).** Choose per item:
-- (a) Run the Paper 1 recovery and sensitivity analyses at the v1.2 core and archive the outputs. Claude can build the runs once you fix the design: model, parameter ranges, observation channels, SNR definition, estimator.
-- (b) Withdraw the numbers from Paper 1 (§4 identifiability classes, Table S1 recovery column, Appendix A.4, A.5) and from the Figures, as the Figures draft already does.
-
-If you hold fits outside apgi-framework v1.1.0, archive them and cite them; that also answers F61. KC-UNEXEC-SIM keeps TC-21 open until the 7 Paper 1 statements are changed or cited.
+**F61: decided (round 95, withdraw).** Nothing left for you unless you want option (a) later; the Paper 1 and Figures drafts state why the numbers were withdrawn.
 
 **F62 (at the release).** Name the code repository and tag that v1.2 cites: apgi-framework v1.1.0 stays valid for v1.1 material; a v1.2 tag needs creating.
 
@@ -170,7 +175,7 @@ If you hold fits outside apgi-framework v1.1.0, archive them and cite them; that
 - Add the Amendment-2 wording to the 7 drafts that need it (Dynamical-Formulation, Figures, Notation, Paper 1, Paper 4, Supplementary, Theoretical-Positioning).
 - Draft Advances, Protocols and Protocols-JSON.
 
-**F61, option (a), if chosen:** a recovery and a sweep at the v1.2 core in the recovery_pipeline.py pattern (design hash, `--check`, report-is-current test), with per-run outputs archived.
+**F61 option (a), only if you ask for it later:** a recovery and a sweep at the v1.2 core in the recovery_pipeline.py pattern (design hash, `--check`, report-is-current test), with per-run outputs archived.
 
 **At release:** References.bib, README and CHANGELOG; rerun `submission_readiness.py` after `release_corpus.py --zenodo <v1.2 folder>`. The verdict must read "release gates closed" and every file must be content-ready or generated.
 

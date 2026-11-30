@@ -15,6 +15,7 @@ __pycache__/
 # v1.2 source drafts: never commit (public repo; sources are pinned by sha256 only)
 /apgi-v-1-2/
 /docs/apgi-v-1-2/
+/docs/apgi-v-1-2-docx/
 /docs/APGI-Single-Source-of-Truth.md
 # local run logs and scratch (verification/verify_all.ps1 writes .verify.log)
 /.build.log

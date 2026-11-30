@@ -15,6 +15,8 @@ Round 94 delta (details in docs/REMAINING-TASKS.md):
 - Two more v1.2 drafts (Figures, Theoretical-Positioning; 14 of 20).
 - The audit found that Paper 1's recovery and sensitivity results (Stan fits, R̂ < 1.01, a 10,000-run sweep) have no executed analysis in the code release they cite (**F61**, now a P0 corpus pattern). It also found that the SSOT PDF in the ZENODO folder renders an older draft. A current rendering was made and passes the export check.
 
+Round 95 addendum (2026-11-30, 14:00 ET): F61 decided (withdraw, SSOT §17) and applied to the Paper 1 draft, so the release corpus has 0 uncited corpus-pattern hits again. All 15 v1.2 drafts were converted to .docx (docs/apgi-v-1-2-docx; every .md text block found in its .docx; a cell-splitting `|` defect in Competing-Theories Table 1 fixed in the converter), and PDFs were delivered to C:\Claude\Projects\Zenodo-version1-2. They are working-draft renderings, not final deposit files: version lines, the v1.2 DOI and the Amendment-2 wording come at the release. The SSOT PDF there passes the export check; the OSF PDF is the locked v1.1 record, unchanged. No Lean, registry or production file changed.
+
 A Lean proof establishes a consequence of a definition. It is never evidence that APGI
 describes the brain. An approval records an author's decision, not a truth. Every figure below
 has a numerator and a denominator. Earlier reports are in git history (608a3b4, 4d6e711).
@@ -29,7 +31,7 @@ preprint; the framework release is not publication-ready.**
 - 13 of the 18 SSOT release blockers are closed. Of the 5 open, 3 wait on the author (B-11, B-14, B-16 task 25) and 2 on external people (B-07, B-17).
 - 14 of the 20 v1.1 deposit files have a v1.2 draft.
 - Conformance: 24 of 26 pass. TC-21 is partial (6 drafts missing; 7 uncited F61 hits in the Paper 1 draft), and TC-25 is not implemented (application layer).
-- Before submission, the author must resolve F61: either run and archive the Paper 1 recovery and sensitivity analyses at the v1.2 core, or withdraw their numbers.
+- F61 is decided (round 95): the Paper 1 recovery and sensitivity numbers are withdrawn in the v1.2 drafts.
 
 ## 2. Evidence
 
@@ -88,7 +90,7 @@ with apgi-implementation at 1078826:
 
 The full list is generated in docs/assumption-inventory.md. The main items:
 
-- F61 (author): run and archive, or withdraw. F62 (author): the v1.2 code citation.
+- F61: decided in round 95 (withdraw). F62 (author): the v1.2 code citation.
 - Amendment 2 is accepted but not filed; A2-E42 … A2-E51 stay open to revision until the filing. The Amendment-2 wording waits in 7 drafts.
 - The event-rate study fixes Π, Γ and w at initial values and θ_eff at θ₀; r_max is a design value, and its fit is an estimation task.
 - The task-25 re-source candidates are symbol matches; each must be read in the published file.
