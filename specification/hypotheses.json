@@ -38945,7 +38945,7 @@
       "reason": "Every Protocol 4 contrast is within-subject across the four sessions, and artifact load (movement, sweat) can depend on the metabolic state, so dropping only a failed session would make missingness depend on the manipulated factor. Applying the gate per session keeps each session's data quality at the registered floor; excluding the participant keeps the crossover balanced. Retention for sensitivity analyses follows the Protocol 1 rule; exclusions count against the enrollment buffer.",
       "decision_owner": "Uxod",
       "decision_date": "2026-11-29",
-      "decided_by": "Proposed by Claude (round 85) and adopted at the author's instruction to implement the best answers; open to revision until Amendment 2 is filed",
+      "decided_by": "Proposed by Claude (round 85) and adopted at the author's instruction to implement the best answers; the per-participant reading confirmed by the author 2026-11-29 (round 90) over the session-only reading; open to revision until Amendment 2 is filed",
       "amendment": "Amendment 2 working draft §A2.6 (https://claude.ai/artifact/KoqCqBjwHTPNSG5Swghgqn)",
       "status": "Decided; files with Amendment 2",
       "record_status": "Proposed",

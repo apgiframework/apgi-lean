@@ -1,7 +1,7 @@
 # APGI Verification Report
 
-- Generated: 2026-11-30T00:49:26+00:00
-- Spec version: 0.7.0 · registry hash `1a2ba63fa83f32b8…`
+- Generated: 2026-11-30T01:55:25+00:00
+- Spec version: 0.7.0 · registry hash `ddaca75226e395eb…`
 - Lean build (`lake build --wfail`): **passed**
 - Python test functions: **480 passed, 0 failed** of 481 (parametrised cases collapsed)
 - Pilot criteria met: **6 of 7**
@@ -13,7 +13,7 @@
 - ✅ **Every canonical parameter has a source identifier, unit, version, and documented range** — all parameters complete
 - ✅ **Known discrepancies produce explicit failures** — 7 open conflicts tracked; seeded suite passed
 - ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 214/214 theorems axiom-audited via #guard_msgs
-- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry 1a2ba63fa83f
+- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry ddaca75226e3
 - ✅ **Python tests pass the APGI numerical tolerances (1e-9)** — 15/15 golden-vector tests passed
 - ❌ **Continuous integration produces a reproducible verification report** — generated locally (CI run required)
 - ✅ **No mathematical proof is described as empirical confirmation of APGI** — no claim cites a Lean theorem as empirical evidence
