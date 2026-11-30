@@ -151,7 +151,11 @@ Then file Amendment 2 on 2026-12-01 at osf.io/yk29g from the working draft (A2-E
 ### Author (Owner: Uxod)
 **F61: decided (round 95, withdraw).** Nothing left for you unless you want option (a) later; the Paper 1 and Figures drafts state why the numbers were withdrawn.
 
-**F63 (before filing Amendment 2, round 96).** The protocol JSON (all 8 files) and OSF §1.5 state the threshold as dθ/dt = −(θ − θ₀)/τ_θ + c_θ·C − Δ_info·V_info + γ_NE^θ·NE. SSOT EQ-ALLO-C1 differs: one η_θ on [C − V], NE multiplicative in θ_eff, and a δ_reset jump. No erratum maps them; A2-E35 and A2-E41 map the other Table 1 equations. Decide whether Amendment 2 carries a mapping note (docs/v1.2-protocols-json-audit.md).
+**Amendment 2, filing version (round 97, 2026-11-30).** docs/apgi-v-1-2-docx/APGI-OSF-Amendment-2.docx (17 pp.; generator .scratch/r97/make_a2.js). It builds the author's working draft (Claude Doc rev 81) into filing text; the errata cells come from hypotheses.json (47 draft rows matched the registry exactly; A2-E30 … E34 now listed separately). Three decisions by Claude at the author's instruction:
+- **A2-E52 (F63):** a mapping note for the §1.5 threshold equation against EQ-ALLO-C1. c_θ·Cₜ is the per-event increment (η_θ·c₂·B(t−1) and δ_reset·B(t), RD-C2-RESET); Δ_info·V_info maps to η_θ·V; the NE forms are equal only at stationarity, when τ_θ·γ_NE^θ·NE = θ*·γ_NE·g_NE.
+- **A2.1 sample rule:** the Pred 1.F falsifier needs about N = 385, so it is adjudicated on the pooled samples, and any null short of it is indeterminate.
+- **A2.4 sequential Bayes plan for Pred 4.A:** looks at 55/65/75/85/90 analyzable, a ceiling of 105 enrolled. Simulated: confirmation 0.83 at d_z = 0.50 and false confirmation 0.001 under the null; the draft's fixed-N and A2.2 power values reproduce.
+To do after the author confirms: register A2-E52 in hypotheses.json errata (bound to the p. 5 locked equation; check_consistency erratum check), then run the full routine (the registry hash moves); add Pred 1.G and the A2.4 plan to the registry records at the filing. The Claude Doc working draft is not edited; the .docx supersedes it for filing.
 
 **F62 (at the release).** Name the code repository and tag that v1.2 cites: apgi-framework v1.1.0 stays valid for v1.1 material; a v1.2 tag needs creating.
 
