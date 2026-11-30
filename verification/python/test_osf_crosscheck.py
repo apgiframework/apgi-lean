@@ -19,7 +19,26 @@ def test_every_flag_is_reviewed():
 
 
 def test_findings_are_listed():
-    assert X.build()["findings"] == ["F57", "F58", "F59", "F60"]
+    """Round 91 found F57-F60; round 92 answered them with Amendment 2 errata, so none is open."""
+    rep = X.build()
+    assert rep["findings"] == []
+    assert rep["resolved_findings"] == {"F57": ["A2-E42"], "F58": ["A2-E43"], "F59": ["A2-E44", "A2-E45"],
+                                        "F60": [f"A2-E{i}" for i in range(46, 52)]}
+
+
+def test_round91_findings_reappear_without_the_round92_errata():
+    """Removing A2-E42 ... A2-E51 brings back the four round-91 disagreements (the errata, not a parser change,
+    closed them)."""
+    import registry
+    h = registry.load("hypotheses.json")
+    keep = [e for e in h["errata"] if int(e["id"].split("E")[1]) <= 41]
+    regs = {r["table"]["id"]: {"table": r["table"], "rows": [dict(x) for x in r["rows"]]} for r in h["registers"]}
+    for e in keep:
+        if e.get("row") and e.get("column"):
+            (r,) = [x for x in regs[e["register"]]["rows"] if x["id"] == e["row"]]
+            r[e["column"]] = r[e["column"]].replace(e["registered"], e["corrected"], 1)
+    keys = {f["key"] for f in X.flags(X.collect(regs))}
+    assert {"4.A|falsify|δηₚ²", "5.C|confirm|η²", "6.A|confirm|p", "7.G|confirm|δr²"} <= keys
 
 
 def test_errata_are_applied_before_comparison():

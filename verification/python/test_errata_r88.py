@@ -22,7 +22,7 @@ from extract_sources import MD_ESCAPE, apply_errata, errata
 H = registry.load("hypotheses.json")
 REG = {g["table"]["id"]: g for g in H["registers"]}
 ERR = {e["id"]: e for e in errata()}
-NEW = {k: e for k, e in ERR.items() if int(k.split("E")[1]) >= 36}
+NEW = {k: e for k, e in ERR.items() if 36 <= int(k.split("E")[1]) <= 41}  # round 92 adds A2-E42 on (test_errata_r92.py)
 FIX = {tid: {r["id"]: r for r in apply_errata(tid, g["rows"])} for tid, g in REG.items()}
 TIER = {c: p["severity_tier"] for p in H["predictions"] for c in p["codes"]}
 PRED = re.compile(r"(?:Pred )?(\d)\.([A-G])(?:–(?:\d)\.([A-G]))?|(MS-H\d)")

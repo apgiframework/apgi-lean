@@ -4,7 +4,7 @@ Machine task (round 91): compare, code by code, the numbers that OSF Tables 5–
 Table 19 (prediction protocols) state with those of Table 12 (falsifiable hypothesis register) and Table 17
 (falsification criteria by epistemic tier and severity). All four are registered verbatim in
 specification/hypotheses.json and verified against the pinned SRC-OSF PDF by extract_sources.py, so this check
-reads the pinned record, not a re-extraction. The Amendment 2 errata (A2-E1 … A2-E41) are applied first: the
+reads the pinned record, not a re-extraction. The Amendment 2 errata (A2-E1 … A2-E51) are applied first: the
 comparison is of the record as it will stand once Amendment 2 is filed.
 
 Method. Every cell is split by role: confirming (Tables 5–7, 9–11 `threshold`; Table 8 and 19 `confirming`;
@@ -54,7 +54,9 @@ _NUM = r"[−-]?\d+(?:[.,]\d+)?"
 _CMP = re.compile(r"([^\s;,(]{1,24}(?:\([^)]{0,40}\))?)\s*(≥|≤|>|<|=)\s*(" + _NUM + r")\s*(%|µV|ms|s|Hz)?")
 
 # Reviewed dispositions, keyed "code|role|quantity". `consistent` needs a reason; a finding names it (F-number) and
-# is listed for the author. Written after reading every flagged cell in full (round 91).
+# is listed for the author. Written after reading every flagged cell in full (round 91). Round 92: F57-F60 answered by
+# the Amendment 2 errata A2-E42 ... A2-E51; with them applied F57, F58 and F60 raise no flag and F59's two flags
+# are one row stating two codes (RESOLVED below).
 DISPOSITIONS: dict[str, dict] = {
     "0.A|confirm|r": {"class": "consistent", "note": "Table 12 H2 states the whole 0.A–0.C gate (r > 0.35 behavioral; aINS r > 0.30); 0.A's r > 0.35 is in both."},
     "0.C|confirm|r": {"class": "consistent", "note": "Table 12 H2 states the whole 0.A–0.C gate; 0.C's aINS r > 0.30 is in both."},
@@ -62,12 +64,15 @@ DISPOSITIONS: dict[str, dict] = {
     "2.C|confirm|τ": {"class": "consistent", "note": "Both confirm on median within-seed Kendall τ > 0.3; Table 6's 'τ = 0.3 is well above the detection floor' restates the bound."},
     "3.C|confirm|p": {"class": "consistent", "note": "Table 7 bounds the absent sensory-contrast effect at p > 0.20; Table 19 states the same condition in words ('absence of sensory contrast effect') without the bound. Same criterion, less specific in Table 19."},
     "5.E|falsify|bf₀₁": {"class": "consistent", "note": "Table 9 quotes the equivalence rule (BF₀₁ ≥ 6) in parentheses; both call BF₀₁ < 3 alone indeterminate."},
-    "6.A|confirm|p": {"class": "finding", "finding": "F60", "note": "Table 10 attaches the occipital control (Hartigan p > 0.20) to Pred 6.A; Table 19 attaches it to Pred 6.B and instead confirms 6.A on the dip test plus a two-component mixture ΔBIC > 10, which Table 10 does not state. The registered 6.A criterion differs between the two tables (placement and the ΔBIC conjunct)."},
-    "4.A|falsify|δηₚ²": {"class": "finding", "finding": "F57", "note": "Table 12 H6 falsifies Pred 4.A on 'no change … (Δηₚ² < 0.02)'; Table 17 (allostatic) counts the interaction as absorbed by arousal when the covariate *reduction* is Δηₚ² ≥ 0.02. The two Δηₚ² are different quantities under one symbol (an effect size against a reduction by covariates), and neither Table 8 nor Table 19 states a Δηₚ² criterion (both use Scenario E). The Pred 4.A re-registration (Amendment 2, R8) is the place to name one estimand."},
-    "5.C|confirm|η²": {"class": "finding", "finding": "F58", "note": "Table 9 confirms Pred 5.C at η² ≥ 0.10; Table 19 at η² > 0.10. A boundary disagreement only (η² = 0.10 exactly); the locked text cannot be edited, so it is an erratum candidate for the author."},
     "6.C|falsify|τ": {"class": "consistent", "note": "Table 12 H12 states the AC1 falsifier τ < 0.20 (BF₀₁ ≥ 3); Tables 10 and 19 state the same falsifier and add the inconclusive band 0.20 ≤ τ < 0.40, whose upper edge is the τ < 0.40 read here."},
-    "7.G|confirm|δr²": {"class": "finding", "finding": "F59", "note": "Table 12 H14 covers Pred 7.A and 7.G in one row and states only the 7.A criterion (four-group and patient-only cross-validated McFadden ΔR² ≥ 0.05, BCa lower bound > 0). Tables 11 and 19 confirm 7.G (the Amendment 1 confirmatory primary) on LRT p < 0.048, with ΔR² = 0.05 as the smallest effect of interest that is reported, not a confirmation bound. Table 12 therefore does not state the registered decision criterion of its own confirmatory primary."},
+    "7.A|confirm|δr²": {"class": "consistent", "note": "Table 12 H14 states both codes of its row (A2-E44, F59): its ΔR² ≥ 0.05 is Pred 7.A's bound, as in Tables 11 and 19; its ΔR² = 0.05 is Pred 7.G's smallest effect of interest."},
+    "7.G|confirm|δr²": {"class": "consistent", "note": "Table 12 H14 states both codes of its row (A2-E44, F59): Pred 7.G confirms on LRT p < 0.048 with ΔR² = 0.05 the reported smallest effect of interest, as in Tables 11 and 19; its ΔR² ≥ 0.05 is Pred 7.A's bound."},
 }
+
+
+# Findings of this check answered by Amendment 2 errata (finding -> errata), kept so the report says how each closed.
+RESOLVED: dict[str, list[str]] = {"F57": ["A2-E42"], "F58": ["A2-E43"], "F59": ["A2-E44", "A2-E45"],
+                                  "F60": ["A2-E46", "A2-E47", "A2-E48", "A2-E49", "A2-E50", "A2-E51"]}
 
 
 def codes_of(s: str) -> list[str]:
@@ -162,6 +167,7 @@ def build() -> dict:
         "unreviewed": [f["key"] for f in fl if not f["disposition"]],
         "stale_dispositions": sorted(set(DISPOSITIONS) - {f["key"] for f in fl}),
         "findings": sorted({d["finding"] for d in DISPOSITIONS.values() if d["class"] == "finding"}),
+        "resolved_findings": {f: [e for e in es if e in applied] for f, es in RESOLVED.items()},
         "text": {c: {r: {t: {"row": rid, "text": txt} for t, (rid, txt) in v.items()} for r, v in src[c].items()}
                  for c in sorted(src)},
     }
@@ -176,7 +182,9 @@ def render(rep: dict) -> str:
          "Numeric criteria are extracted per code and role (confirming, falsifying) and compared where two or more "
          "tables state the same quantity. Criteria in words are not compared; the per-code text is in the JSON report.", "",
          f"**Flags: {len(rep['flags'])}; unreviewed: {len(rep['unreviewed'])}; findings for the author: "
-         f"{', '.join(rep['findings']) or 'none'}.**", ""]
+         f"{', '.join(rep['findings']) or 'none'}.**", "",
+         "Answered by Amendment 2 errata (round 92): " + "; ".join(f"{k} by {', '.join(v)}" for k, v in
+                                                                  rep["resolved_findings"].items()) + ".", ""]
     for f in rep["flags"]:
         d = f["disposition"] or {"class": "UNREVIEWED", "note": ""}
         tag = d["class"] if d["class"] != "finding" else f"finding {d['finding']}"

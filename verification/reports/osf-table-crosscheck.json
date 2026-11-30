@@ -38,7 +38,17 @@
     "A2-E36",
     "A2-E37",
     "A2-E38",
-    "A2-E41"
+    "A2-E41",
+    "A2-E42",
+    "A2-E43",
+    "A2-E44",
+    "A2-E45",
+    "A2-E46",
+    "A2-E47",
+    "A2-E48",
+    "A2-E49",
+    "A2-E50",
+    "A2-E51"
   ],
   "codes": 42,
   "codes_in_T12_or_T17": 21,
@@ -562,60 +572,6 @@
       }
     },
     {
-      "key": "4.A|falsify|δηₚ²",
-      "code": "4.A",
-      "role": "falsify",
-      "quantity": "δηₚ²",
-      "values": {
-        "OSF-T12 H6": [
-          [
-            "<",
-            0.02,
-            ""
-          ]
-        ],
-        "OSF-T17 T17-allostatic": [
-          [
-            "≥",
-            0.02,
-            ""
-          ]
-        ]
-      },
-      "disposition": {
-        "class": "finding",
-        "finding": "F57",
-        "note": "Table 12 H6 falsifies Pred 4.A on 'no change … (Δηₚ² < 0.02)'; Table 17 (allostatic) counts the interaction as absorbed by arousal when the covariate *reduction* is Δηₚ² ≥ 0.02. The two Δηₚ² are different quantities under one symbol (an effect size against a reduction by covariates), and neither Table 8 nor Table 19 states a Δηₚ² criterion (both use Scenario E). The Pred 4.A re-registration (Amendment 2, R8) is the place to name one estimand."
-      }
-    },
-    {
-      "key": "5.C|confirm|η²",
-      "code": "5.C",
-      "role": "confirm",
-      "quantity": "η²",
-      "values": {
-        "OSF-T9": [
-          [
-            "≥",
-            0.1,
-            ""
-          ]
-        ],
-        "OSF-T19": [
-          [
-            ">",
-            0.1,
-            ""
-          ]
-        ]
-      },
-      "disposition": {
-        "class": "finding",
-        "finding": "F58",
-        "note": "Table 9 confirms Pred 5.C at η² ≥ 0.10; Table 19 at η² > 0.10. A boundary disagreement only (η² = 0.10 exactly); the locked text cannot be edited, so it is an erratum candidate for the author."
-      }
-    },
-    {
       "key": "5.E|falsify|bf₀₁",
       "code": "5.E",
       "role": "falsify",
@@ -644,38 +600,6 @@
       "disposition": {
         "class": "consistent",
         "note": "Table 9 quotes the equivalence rule (BF₀₁ ≥ 6) in parentheses; both call BF₀₁ < 3 alone indeterminate."
-      }
-    },
-    {
-      "key": "6.A|confirm|p",
-      "code": "6.A",
-      "role": "confirm",
-      "quantity": "p",
-      "values": {
-        "OSF-T10": [
-          [
-            "<",
-            0.05,
-            ""
-          ],
-          [
-            ">",
-            0.2,
-            ""
-          ]
-        ],
-        "OSF-T19": [
-          [
-            "<",
-            0.05,
-            ""
-          ]
-        ]
-      },
-      "disposition": {
-        "class": "finding",
-        "finding": "F60",
-        "note": "Table 10 attaches the occipital control (Hartigan p > 0.20) to Pred 6.A; Table 19 attaches it to Pred 6.B and instead confirms 6.A on the dip test plus a two-component mixture ΔBIC > 10, which Table 10 does not state. The registered 6.A criterion differs between the two tables (placement and the ΔBIC conjunct)."
       }
     },
     {
@@ -722,6 +646,44 @@
       }
     },
     {
+      "key": "7.A|confirm|δr²",
+      "code": "7.A",
+      "role": "confirm",
+      "quantity": "δr²",
+      "values": {
+        "OSF-T11": [
+          [
+            "≥",
+            0.05,
+            ""
+          ]
+        ],
+        "OSF-T19": [
+          [
+            "≥",
+            0.05,
+            ""
+          ]
+        ],
+        "OSF-T12 H14": [
+          [
+            "=",
+            0.05,
+            ""
+          ],
+          [
+            "≥",
+            0.05,
+            ""
+          ]
+        ]
+      },
+      "disposition": {
+        "class": "consistent",
+        "note": "Table 12 H14 states both codes of its row (A2-E44, F59): its ΔR² ≥ 0.05 is Pred 7.A's bound, as in Tables 11 and 19; its ΔR² = 0.05 is Pred 7.G's smallest effect of interest."
+      }
+    },
+    {
       "key": "7.G|confirm|δr²",
       "code": "7.G",
       "role": "confirm",
@@ -743,6 +705,11 @@
         ],
         "OSF-T12 H14": [
           [
+            "=",
+            0.05,
+            ""
+          ],
+          [
             "≥",
             0.05,
             ""
@@ -750,20 +717,34 @@
         ]
       },
       "disposition": {
-        "class": "finding",
-        "finding": "F59",
-        "note": "Table 12 H14 covers Pred 7.A and 7.G in one row and states only the 7.A criterion (four-group and patient-only cross-validated McFadden ΔR² ≥ 0.05, BCa lower bound > 0). Tables 11 and 19 confirm 7.G (the Amendment 1 confirmatory primary) on LRT p < 0.048, with ΔR² = 0.05 as the smallest effect of interest that is reported, not a confirmation bound. Table 12 therefore does not state the registered decision criterion of its own confirmatory primary."
+        "class": "consistent",
+        "note": "Table 12 H14 states both codes of its row (A2-E44, F59): Pred 7.G confirms on LRT p < 0.048 with ΔR² = 0.05 the reported smallest effect of interest, as in Tables 11 and 19; its ΔR² ≥ 0.05 is Pred 7.A's bound."
       }
     }
   ],
   "unreviewed": [],
   "stale_dispositions": [],
-  "findings": [
-    "F57",
-    "F58",
-    "F59",
-    "F60"
-  ],
+  "findings": [],
+  "resolved_findings": {
+    "F57": [
+      "A2-E42"
+    ],
+    "F58": [
+      "A2-E43"
+    ],
+    "F59": [
+      "A2-E44",
+      "A2-E45"
+    ],
+    "F60": [
+      "A2-E46",
+      "A2-E47",
+      "A2-E48",
+      "A2-E49",
+      "A2-E50",
+      "A2-E51"
+    ]
+  },
   "text": {
     "0.A": {
       "confirm": {
@@ -1347,7 +1328,7 @@
         },
         "OSF-T12 H6": {
           "row": "T12-H6",
-          "text": "No change, arousal-matched, across two labs (Δηₚ² < 0.02)"
+          "text": "Pred 4.A as re-registered in Amendment 2 (A2.4), across two labs: (a) Scenario E on the criterion shift Δc (p ≥ 0.05 and BF₀₁ ≥ 6); or (b) a liberal shift (95% interval of Δc wholly below 0); or (c) the shift absorbed by arousal covariates (reduction Δηₚ² ≥ 0.02 after covariate adjustment, as Table 17 registers)"
         },
         "OSF-T17 T17-allostatic": {
           "row": "T17-allostatic",
@@ -1471,7 +1452,7 @@
       "confirm": {
         "OSF-T9": {
           "row": "T9-3",
-          "text": "η² ≥ 0.10"
+          "text": "η² > 0.10"
         },
         "OSF-T19": {
           "row": "T19-5.C",
@@ -1537,11 +1518,11 @@
       "confirm": {
         "OSF-T10": {
           "row": "T10-1",
-          "text": "Hartigan p < 0.05 frontoparietal; p > 0.20 occipital"
+          "text": "Frontoparietal: 2-component Gaussian mixture ΔBIC > 10 over one component (parametric-bootstrap likelihood-ratio test p < 0.05) and Hartigan p < 0.05; the occipital control is the regional-specificity test of Pred 6.B"
         },
         "OSF-T19": {
           "row": "T19-6.A",
-          "text": "Hartigan's dip test p < 0.05; 2-component Gaussian BIC substantially lower than 1-component (ΔBIC > 10)"
+          "text": "Hartigan's dip test p < 0.05; 2-component Gaussian BIC substantially lower than 1-component (ΔBIC > 10; parametric-bootstrap likelihood-ratio test p < 0.05, because the mixture likelihood-ratio test is non-regular)"
         },
         "OSF-T12 H12": {
           "row": "T12-H12",
@@ -1555,7 +1536,7 @@
       "falsify": {
         "OSF-T10": {
           "row": "T10-1",
-          "text": "Positive model evidence favoring the registered one-component model over the bimodal model, or positive evidence against the registered frontoparietal-versus-occipital specificity contrast. Hartigan p > 0.20 alone is indeterminate; significant versus nonsignificant dip tests do not establish a regional difference."
+          "text": "Positive model evidence favoring the registered one-component model over the bimodal model: unimodality established two-sided (Hartigan p > 0.20 and ΔBIC < 2 favoring one component; p. 124), with dip p > 0.20 and 2 ≤ ΔBIC ≤ 10 indeterminate. The frontoparietal-versus-occipital specificity contrast is Pred 6.B's. Hartigan p > 0.20 alone is indeterminate; significant versus nonsignificant dip tests do not establish a regional difference."
         },
         "OSF-T19": {
           "row": "T19-6.A",
@@ -1575,11 +1556,11 @@
       "confirm": {
         "OSF-T10": {
           "row": "T10-2",
-          "text": "< 15% intermediate-state dwell"
+          "text": "< 15% intermediate-state dwell; regional specificity: positive model evidence for the registered occipital one-component alternative and a direct frontoparietal-versus-occipital contrast under the fixed model-comparison procedure (§8, p. 122)"
         },
         "OSF-T19": {
           "row": "T19-6.B",
-          "text": "< 15% intermediate-state dwell; Hartigan p > 0.20 in occipital electrodes"
+          "text": "< 15% intermediate-state dwell; regional specificity: positive model evidence for the registered occipital one-component alternative and a direct frontoparietal-versus-occipital contrast under the fixed model-comparison procedure (a nonsignificant occipital dip test, Hartigan p > 0.20, alone is indeterminate)"
         },
         "OSF-T12 H12": {
           "row": "T12-H12",
@@ -1593,7 +1574,7 @@
       "falsify": {
         "OSF-T10": {
           "row": "T10-2",
-          "text": "> 30% intermediate-state dwell"
+          "text": "> 30% intermediate-state dwell; or positive evidence against the registered frontoparietal-versus-occipital specificity contrast (bimodality replicates in the occipital control)"
         },
         "OSF-T19": {
           "row": "T19-6.B",
@@ -1703,7 +1684,7 @@
         },
         "OSF-T12 H14": {
           "row": "T12-H14",
-          "text": "Four-group AND patient-only cross-validated McFadden ΔR² ≥ 0.05, with each 95% BCa CI lower bound > 0; C-index secondary"
+          "text": "Pred 7.A: four-group AND patient-only cross-validated McFadden ΔR² ≥ 0.05, with each 95% BCa CI lower bound > 0; C-index secondary. Pred 7.G (confirmatory primary): positive HEP coefficient with LRT p < 0.048 (registered final α); ΔR² reported with its bootstrap 95% CI against the smallest effect of interest ΔR² = 0.05"
         }
       },
       "falsify": {
@@ -1717,7 +1698,7 @@
         },
         "OSF-T12 H14": {
           "row": "T12-H14",
-          "text": "Cross-validated joint-model R² ≤ max(univariate HEP R², univariate PCI R²) with the null supported at BF₀₁ ≥ 6. A joint C-index 95% CI upper bound < 0.75 without that evidence, and all other outcomes, are indeterminate and trigger the pre-registered replication."
+          "text": "Pred 7.A: cross-validated joint-model R² ≤ max(univariate HEP R², univariate PCI R²) with the null supported at BF₀₁ ≥ 6. A joint C-index 95% CI upper bound < 0.75 without that evidence, and all other outcomes, are indeterminate and trigger the pre-registered replication. Pred 7.G: the 90% CI for ΔR² lies wholly below 0.05 and BF₀₁ ≥ 6 (Scenario E); any other non-significant result is inconclusive, not disconfirming."
         }
       }
     },
@@ -1843,7 +1824,7 @@
         },
         "OSF-T12 H14": {
           "row": "T12-H14",
-          "text": "Four-group AND patient-only cross-validated McFadden ΔR² ≥ 0.05, with each 95% BCa CI lower bound > 0; C-index secondary"
+          "text": "Pred 7.A: four-group AND patient-only cross-validated McFadden ΔR² ≥ 0.05, with each 95% BCa CI lower bound > 0; C-index secondary. Pred 7.G (confirmatory primary): positive HEP coefficient with LRT p < 0.048 (registered final α); ΔR² reported with its bootstrap 95% CI against the smallest effect of interest ΔR² = 0.05"
         }
       },
       "falsify": {
@@ -1857,7 +1838,7 @@
         },
         "OSF-T12 H14": {
           "row": "T12-H14",
-          "text": "Cross-validated joint-model R² ≤ max(univariate HEP R², univariate PCI R²) with the null supported at BF₀₁ ≥ 6. A joint C-index 95% CI upper bound < 0.75 without that evidence, and all other outcomes, are indeterminate and trigger the pre-registered replication."
+          "text": "Pred 7.A: cross-validated joint-model R² ≤ max(univariate HEP R², univariate PCI R²) with the null supported at BF₀₁ ≥ 6. A joint C-index 95% CI upper bound < 0.75 without that evidence, and all other outcomes, are indeterminate and trigger the pre-registered replication. Pred 7.G: the 90% CI for ΔR² lies wholly below 0.05 and BF₀₁ ≥ 6 (Scenario E); any other non-significant result is inconclusive, not disconfirming."
         }
       }
     },
