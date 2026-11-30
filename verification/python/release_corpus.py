@@ -88,11 +88,21 @@ def pages_of(path: Path) -> list[str]:
     return X.read_pages(path)
 
 
+_SUBSUP = re.compile(r"<(sub|sup)>(.*?)</\1>", re.S)
+
+
+def unmarkup(text: str) -> str:
+    """Round 90: drafts converted from .docx by pandoc write indices as HTML (W<sub>in</sub>·u(t)); the corpus
+    patterns are written for the PDF text layer and LaTeX-style indices (W_in, W_{in}), so <sub>x</sub> becomes
+    _x and <sup>x</sup> becomes ^x before matching. Text without such tags is returned unchanged."""
+    return _SUBSUP.sub(lambda m: ("_" if m.group(1) == "sub" else "^") + m.group(2), text)
+
+
 def scan_file(path: Path) -> list[dict]:
     """Every match of every active pattern, page by page, with its cited flag (cf. extract_sources.scan)."""
     hits = []
     for n, page in enumerate(pages_of(path), 1):
-        text = X.collapse(page)
+        text = X.collapse(unmarkup(page))
         for p in X.active_patterns():
             for m in re.finditer(p["pattern"], text):
                 hits.append({"id": p["id"], "severity": p["severity"], "page": n,

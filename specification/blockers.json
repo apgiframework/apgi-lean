@@ -21,7 +21,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-02",
@@ -41,7 +41,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-03",
@@ -62,7 +62,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-04",
@@ -82,7 +82,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-05",
@@ -102,7 +102,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-06",
@@ -121,7 +121,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-07",
@@ -143,7 +143,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-08",
@@ -162,7 +162,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-09",
@@ -183,7 +183,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-10",
@@ -203,7 +203,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-11",
@@ -223,7 +223,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-12",
@@ -243,7 +243,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-13",
@@ -262,7 +262,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-14",
@@ -285,7 +285,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-15",
@@ -306,13 +306,13 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-16",
       "blocker": "Corpus hygiene for publication",
       "closure_evidence": "Tasks 22 (κ overhead), 23 (file names), 44 (θ̃ wording), 25 (re-hash and re-source)",
-      "status": "Open (author: next Zenodo release)",
+      "status": "Open (author: tasks 23 and 25 at the next Zenodo release; tasks 22 and 44 done)",
       "artifacts": [
         "docs/apgi-v-1-2/APGI-Mathematical-Specifications.md §7.7 (task 44)",
         "docs/v1.2-release-corpus.md (round 80, F31: the task-22 sentence, 'Biological overhead ≈ 1.7 × 10³', is in the 23-page v1.0 APGI-Advances that SRC-ADVANCES pins and absent from the v1.1 deposit's APGI-Advances.pdf, sha256 00f6509e…)"
@@ -321,12 +321,12 @@
         "decision_owner": "Uxod",
         "date": "2026-11-27",
         "commit": null,
-        "decision": "Task 44 applied; task 22 decided (remove the κ overhead sentence in the next APGI-Advances release); tasks 23 and 25 belong to the release",
+        "decision": "Task 44 applied; task 22 decided (remove the κ overhead sentence in the next APGI-Advances release) and satisfied: author confirmation 2026-11-29 (round 90, F31) that the v1.1 deposit APGI-Advances.pdf, which lacks the sentence, meets it; tasks 23 and 25 belong to the release",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-17",
@@ -345,7 +345,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "B-18",
@@ -366,7 +366,7 @@
       },
       "record_status": "Proposed",
       "owner": "Uxod",
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     }
   ]
 }

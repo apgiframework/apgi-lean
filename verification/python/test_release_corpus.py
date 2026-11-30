@@ -66,6 +66,18 @@ def test_uncited_defect_is_reported(tmp_path):
     assert s["uncited_by_pattern"] == {"KC-GAMMA-NE-SIGN": 1} and s["cited"] == 1
 
 
+def test_html_indices_are_scanned(tmp_path):
+    """Round 90: a pandoc-converted .docx writes W<sub>in</sub>·u(t); the scan must see the retired input form."""
+    f = tmp_path / "draft.md"
+    f.write_text("τ<sub>eff</sub>(t)·dx/dt = −x + tanh(W<sub>res</sub>·x + g<sub>Π</sub>(t)·W<sub>in</sub>·u(t))\n",
+                 encoding="utf-8")
+    assert R.summarise(R.scan_file(f))["uncited_by_pattern"] == {"KC-U-INPUT": 1}
+    g = tmp_path / "fixed.md"
+    g.write_text("tanh(W<sub>res</sub>·x + g<sub>Π</sub>(t)·W<sub>in</sub>·z<sub>t</sub>)\n", encoding="utf-8")
+    assert R.summarise(R.scan_file(g))["uncited"] == 0
+    assert R.unmarkup("plain W_in·z") == "plain W_in·z"
+
+
 def test_report_is_current():
     if not R.DRAFTS.exists():
         pytest.skip("v1.2 drafts not present (untracked); the committed report stands")

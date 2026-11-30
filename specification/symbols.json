@@ -128,7 +128,7 @@
     {"id": "theta_tilde", "symbol": "θ̃", "meaning": "Dimensionless rescaled cusp threshold (θ_eff − S)/u₀", "unit": "dimensionless"},
     {"id": "Gamma", "symbol": "Γ_ℓ", "meaning": "Synchrony gate R_ℓ²", "unit": "dimensionless"},
     {"id": "R_kur", "symbol": "R_ℓ", "meaning": "Kuramoto order parameter", "unit": "dimensionless"},
-    {"id": "z_vec", "symbol": "zₜ", "meaning": "Stacked standardized errors [zᵉ_t, zⁱ_eff,t]ᵀ; the reservoir input of EQ-RES-1 (F54)", "unit": "dimensionless"}
+    {"id": "z_vec", "symbol": "zₜ", "meaning": "Stacked standardized errors [zᵉ_t, zⁱ_eff,t]ᵀ; the reservoir input of EQ-RES-1 (F54; F55 author decision 2026-11-29: the Mathematical Specification §10 reading, not the observations xᵉ_t, xⁱ_t)", "unit": "dimensionless"}
   ],
   "reserved": [
     {"symbol": "Φ", "meaning": "IIT integrated information; never an APGI quantity"},

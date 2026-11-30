@@ -49,7 +49,7 @@ def render() -> str:
          "(`approve_records.py`); TC-01 passes when every record carries both.", "",
          "Flagged ⚑: Proposed, Extension, Deprecated, Open or Retired records: the ones to read before approving. "
          "The second question of 61a, which parameter rows belong to Extension modules, is set out in the last "
-         "section: no row has been assigned by machine.", ""]
+         "section; its assignments come from the author-approved proposal, not from a rule.", ""]
     for name, recs in G.items():
         by = defaultdict(list)
         for r in recs:
@@ -68,8 +68,9 @@ def render() -> str:
 
 
 def extension_question() -> list[str]:
-    """61a, second part: parameters counted in the CFG-CORE manifest are core by construction; the rest
-    are listed by role for the author to assign (Core, Extension, or measurement/decision/bridge)."""
+    """61a, second part: parameters counted in the CFG-CORE manifest are core by construction; the rest carry
+    the `membership` the author approved on 2026-11-29 (docs/extension-membership-proposal.md, round 90), and
+    any parameter still without one is listed for the author to assign."""
     C = {c["id"]: c for c in registry.load("configurations.json")["configurations"]}
     P = registry.params()
     def counted(c):
@@ -78,13 +79,16 @@ def extension_question() -> list[str]:
     rest = sorted(set(P) - core)
     by = defaultdict(list)
     for pid in rest:
-        by[P[pid]["role"]].append(pid)
+        by[P[pid].get("membership") or ""].append(pid)
+    open_ = by.pop("", [])
     L = ["## Extension membership (61a, second part)", "",
          f"{len(core)} parameters are counted in the CFG-CORE manifest and are core by construction. "
-         f"The other {len(rest)} are counted in no manifest; each needs one assignment: Core, Extension "
-         "(named module), or measurement / decision / bridge / constant (no module). Grouped by registry role:", ""]
-    for role in sorted(by):
-        L.append(f"- **{role}** ({len(by[role])}): " + ", ".join(f"`{i}`" for i in by[role]))
+         f"Of the other {len(rest)}, {len(rest) - len(open_)} carry the membership the author approved on "
+         f"2026-11-29 (docs/extension-membership-proposal.md) and {len(open_)} still need an assignment.", ""]
+    for mod in sorted(by):
+        L.append(f"- **{mod}** ({len(by[mod])}): " + ", ".join(f"`{i}`" for i in by[mod]))
+    if open_:
+        L += ["", "⚑ **Unassigned** (author decision): " + ", ".join(f"`{i}`" for i in open_)]
     return L + [""]
 
 

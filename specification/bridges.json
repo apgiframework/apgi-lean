@@ -42,7 +42,7 @@
           "quote": "AU-to-nat scaling alone (λ_AU) does not supply a bit count."
         }
       ],
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "BR-KAPPA-SYN",
@@ -94,7 +94,7 @@
           "quote": "The registered retirement band applies to κ_syn."
         }
       ],
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "BR-LANDAUER",
@@ -126,7 +126,7 @@
           "quote": "it is never a falsifier and never a measured neural efficiency"
         }
       ],
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "BR-SDT-DV",
@@ -154,7 +154,7 @@
           "quote": "Changing a registered dependent variable requires a prospective amendment."
         }
       ],
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     }
   ],
   "observables": [
@@ -175,7 +175,7 @@
           "quote": "Latent; stimulus evidence and model-derived error"
         }
       ],
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "OBS-THETA",
@@ -194,7 +194,7 @@
           "quote": "Conditional on gain, noise and criterion"
         }
       ],
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "OBS-B",
@@ -213,7 +213,7 @@
           "quote": "Report and access can dissociate"
         }
       ],
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     },
     {
       "id": "OBS-PI-I",
@@ -232,7 +232,7 @@
           "quote": "HEP is not a direct precision meter (P0 gate)"
         }
       ],
-      "approval_date": null
+      "approval_date": "2026-11-29", "approved_by": "Uxod"
     }
   ]
 }

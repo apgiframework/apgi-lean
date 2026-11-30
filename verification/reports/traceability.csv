@@ -141,7 +141,8 @@ REQ-UNITS,"§4, units.json",tested,pass,TC-02,test,test_equations.py::test_au_ne
 REQ-UNITS,"§4, units.json",tested,pass,TC-02,test,test_conflicts.py::test_kappa_as_mol_atp_per_bit_is_rejected
 REQ-UNITS,"§4, units.json",tested,pass,TC-02,equation,EQ-BR-2
 REQ-UNITS,"§4, units.json",tested,pass,TC-02,claim,CL-8
-REQ-TC-01,§24 TC-01,tested,partial,TC-01,test,test_requirements.py::test_every_record_has_status_axis
+REQ-TC-01,§24 TC-01,tested,pass,TC-01,test,test_requirements.py::test_every_record_has_status_axis
+REQ-TC-01,§24 TC-01,tested,pass,TC-01,test,test_requirements.py::test_every_record_is_approved
 REQ-TC-02,§24 TC-02,tested,pass,TC-02,test,test_equations.py::test_units_are_declared
 REQ-TC-02,§24 TC-02,tested,pass,TC-02,test,test_equations.py::test_ignition_exponent_dimensionless
 REQ-TC-03,§24 TC-03,tested,pass,TC-03,test,test_registry_files.py::test_symbols_unique_and_not_retired

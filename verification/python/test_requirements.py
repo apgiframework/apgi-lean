@@ -40,6 +40,14 @@ def test_every_record_has_status_axis():
     assert CC.record_status_check(P, E, C) == []
 
 
+def test_every_record_is_approved():
+    """TC-01 (61a, round 90): every record of the approval list carries the author's approval date and name."""
+    import make_approval_list as M
+    missing = [r["id"] for v in M.groups().values() for r in v
+               if not (r.get("approval_date") and r.get("approved_by"))]
+    assert missing == [], missing[:10]
+
+
 def test_axiom_pins_are_standard():
     """TC-22: no pinned axiom list goes beyond [propext, Classical.choice, Quot.sound]; no sorry, admit or axiom."""
     assert CC.axiom_check() == []

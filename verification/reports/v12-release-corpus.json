@@ -21,11 +21,11 @@
     "KC-U-INPUT"
   ],
   "deposit_files": 20,
-  "with_v12_draft": 10,
+  "with_v12_draft": 12,
   "drafts_not_in_deposit": [
     {
       "v12_draft": "APGI-Single-Source-of-Truth.md",
-      "v12_sha256": "e6060c6a0baf46c0449c5f895d7e99452e1b720fa1cb8e2918688942cc116fad",
+      "v12_sha256": "cabc7939b5714dfe9e0d0044213531ee778055ac48c83e129d95f4775252dfce",
       "v12_scan": {
         "uncited": 0,
         "cited": 6,
@@ -115,7 +115,14 @@
       "file": "APGI-Glossary.pdf",
       "v11_sha256": "6e2ffae8875f2a2dcd461b196a5af07671a613e95adb8d553913907400f7b685",
       "pinned_by": [],
-      "v12_draft": null,
+      "v12_draft": "APGI-Glossary.md",
+      "v12_sha256": "e3b5c857489a47a4d4598842279234391035839b71e9394775484cd500c76c05",
+      "v12_scan": {
+        "uncited": 0,
+        "cited": 0,
+        "uncited_by_pattern": {},
+        "uncited_hits": []
+      },
       "v11_scan": {
         "uncited": 0,
         "cited": 0,
@@ -297,7 +304,14 @@
       "file": "APGI-Thermodynamic-Grounding.pdf",
       "v11_sha256": "082be93cbb1fe4a73dc425190fdd54c5a2f42e33ec0f309a6a8859787c3c86cf",
       "pinned_by": [],
-      "v12_draft": null,
+      "v12_draft": "APGI-Thermodynamic-Grounding.md",
+      "v12_sha256": "9484f8c4a4b92d6ba4c019909d79cd874da8ee40df98b9c540232c7245f80de4",
+      "v12_scan": {
+        "uncited": 0,
+        "cited": 0,
+        "uncited_by_pattern": {},
+        "uncited_hits": []
+      },
       "v11_scan": {
         "uncited": 0,
         "cited": 0,
