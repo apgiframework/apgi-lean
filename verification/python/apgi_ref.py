@@ -65,6 +65,12 @@ def cusp_equilibria(a: float, theta: float, imag_tol: float = 1e-9) -> list[floa
     return merged
 
 
+def reduced_cusp_U(S: float, theta: float, x: float) -> float:
+    """Thermodynamic Grounding §2.2 reduced cusp U(x) = ¼x⁴ − ½S·x² + θ·x (F56, confirmed 2026-11-29).
+    Lean: Apgi.reducedCuspU, equal to cusp_V with a = −S (Apgi.reducedCuspU_eq_cuspV)."""
+    return x**4 / 4 - S * x**2 / 2 + theta * x
+
+
 def convex_update(x: float, u: float, gain: float) -> float:
     """EQ-UPD-1. Lean: Apgi.convex_update_mem_Icc."""
     return x + gain * (u - x)

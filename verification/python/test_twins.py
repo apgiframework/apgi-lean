@@ -114,6 +114,29 @@ def test_cusp_discriminant(a, theta):
     assert len(R.cusp_equilibria(a, theta)) == (3 if d < 0 else 1)
 
 
+@given(st.floats(-10, 10), st.floats(-10, 10), st.floats(-5, 5))
+def test_reduced_cusp_is_canonical(S, theta, x):
+    """Lean: Apgi.reducedCuspU_eq_cuspV (F56): U(x; S, θ) = V(x; a = −S, θ)."""
+    u, v = R.reduced_cusp_U(S, theta, x), R.cusp_V(-S, theta, x)
+    assert abs(u - v) <= 1e-12 * max(1.0, abs(u), x**4)
+
+
+@given(st.floats(-10, 10), st.floats(-10, 10))
+def test_reduced_cusp_bistable_iff(S, theta):
+    """Lean: Apgi.reduced_cusp_bistable_iff (F56): three equilibria iff 4S³ > 27θ²."""
+    gap = 4 * S**3 - 27 * theta**2
+    assume(abs(gap) > 1e-3 * max(1.0, abs(S) ** 3))
+    assert len(R.cusp_equilibria(-S, theta)) == (3 if gap > 0 else 1)
+
+
+@given(st.floats(-10, 10), st.floats(1e-3, 10), st.floats(1e-3, 5))
+def test_reduced_cusp_unignited_well_persists(S, theta, x):
+    """Lean: Apgi.reduced_cusp_negative_equilibrium and Apgi.reduced_cusp_tilt (F56): at θ > 0 an
+    equilibrium x < 0 exists for every S, and U(−x) = U(x) − 2θx < U(x) for x > 0."""
+    assert min(R.cusp_equilibria(-S, theta)) < 0
+    assert R.reduced_cusp_U(S, theta, -x) < R.reduced_cusp_U(S, theta, x)
+
+
 @given(st.floats(-5, 5), st.floats(0, 10), unit, unit, unit)
 def test_convex_update_bounded(lo, width, fx, fu, gain):
     """Lean: Apgi.convex_update_mem_Icc."""

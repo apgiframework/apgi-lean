@@ -287,6 +287,63 @@ theorem cusp_monostable_of_extinction {a u₀ S θe : ℝ} (ha : a < 0) (hu : 0 
   have := le_abs_self ((θe - S) / u₀)
   linarith
 
+/-! ## Reduced cusp of the Thermodynamic Grounding §2.2 (F56)
+
+The v1.1 Thermodynamic Grounding wrote its reduced cusp with an undefined
+coefficient and a second clause that equated the potential with the gate
+margin. The v1.2 draft writes U(x) = ¼x⁴ − ½S·x² + θ·x, confirmed by the
+author on 2026-11-29 (F56). It is `cuspV` with splitting factor a = −S and
+linear coefficient θ; the theorems below are the paragraph's own claims. They
+are statements about the analogy, not about cortex (claim CL-7 stays
+unresolved). -/
+
+/-- The reduced cusp potential U(x) = ¼x⁴ − ½S·x² + θ·x (TG §2.2, F56). -/
+noncomputable def reducedCuspU (S θ x : ℝ) : ℝ := x ^ 4 / 4 - S * x ^ 2 / 2 + θ * x
+
+/-- F56: the reduced form is the canonical `cuspV` with a = −S. -/
+theorem reducedCuspU_eq_cuspV (S θ x : ℝ) : reducedCuspU S θ x = cuspV (-S) θ x := by
+  unfold reducedCuspU cuspV
+  ring
+
+/-- F56: the reduced landscape has three equilibria iff 4S³ > 27θ². -/
+theorem reduced_cusp_bistable_iff (S θ : ℝ) :
+    CuspBistable (-S) θ ↔ 27 * θ ^ 2 < 4 * S ^ 3 := by
+  have e : (4 : ℝ) * (-S) ^ 3 + 27 * θ ^ 2 = 27 * θ ^ 2 - 4 * S ^ 3 := by ring
+  exact (cusp_three_equilibria_iff (-S) θ).trans
+    (by rw [e]; constructor <;> intro h <;> linarith)
+
+/-- F56: at a positive threshold an unignited (x < 0) equilibrium exists for
+    every S, so raising S alone never removes it; in the reduced form ignition
+    needs θ < 0. -/
+theorem reduced_cusp_negative_equilibrium (S θ : ℝ) (hθ : 0 < θ) :
+    ∃ x < 0, x ^ 3 - S * x + θ = 0 := by
+  set M : ℝ := |S| + θ + 1 with hM
+  have hS := abs_nonneg S
+  have hM1 : 1 ≤ M := by linarith
+  have hM2 : M ≤ M ^ 2 := by nlinarith
+  have hSM : S * M ≤ |S| * M := mul_le_mul_of_nonneg_right (le_abs_self S) (by linarith)
+  have hθM : θ ≤ θ * M := by nlinarith
+  have hcub : M * M ≤ M * M ^ 2 := mul_le_mul_of_nonneg_left hM2 (by linarith)
+  have hlo : (-M) ^ 3 - S * (-M) + θ < 0 := by
+    have e : (-M) ^ 3 - S * (-M) + θ = -(M * M ^ 2) + S * M + θ := by ring
+    rw [e]
+    nlinarith
+  have hf : Continuous fun x : ℝ => x ^ 3 - S * x + θ := by fun_prop
+  obtain ⟨x, ⟨_, hx0⟩, hx⟩ := intermediate_value_Ioo (show -M ≤ 0 by linarith) hf.continuousOn
+    (show (0 : ℝ) ∈ Set.Ioo ((-M) ^ 3 - S * (-M) + θ) ((0 : ℝ) ^ 3 - S * 0 + θ) from
+      ⟨hlo, by simp [hθ]⟩)
+  exact ⟨x, hx0, hx⟩
+
+/-- F56: at a positive threshold every state x > 0 lies above its mirror −x,
+    U(−x) = U(x) − 2θx: the tilt favours the unignited side. -/
+theorem reduced_cusp_tilt {S θ x : ℝ} (hθ : 0 < θ) (hx : 0 < x) :
+    reducedCuspU S θ (-x) < reducedCuspU S θ x := by
+  have e : reducedCuspU S θ (-x) = reducedCuspU S θ x - 2 * θ * x := by
+    unfold reducedCuspU
+    ring
+  rw [e]
+  nlinarith [mul_pos hθ hx]
+
 end Apgi
 
 end
@@ -368,3 +425,19 @@ end
 /-- info: 'Apgi.cusp_monostable_of_extinction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Apgi.cusp_monostable_of_extinction
+
+/-- info: 'Apgi.reducedCuspU_eq_cuspV' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.reducedCuspU_eq_cuspV
+
+/-- info: 'Apgi.reduced_cusp_bistable_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.reduced_cusp_bistable_iff
+
+/-- info: 'Apgi.reduced_cusp_negative_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.reduced_cusp_negative_equilibrium
+
+/-- info: 'Apgi.reduced_cusp_tilt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.reduced_cusp_tilt

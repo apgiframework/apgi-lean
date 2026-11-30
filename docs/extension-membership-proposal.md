@@ -116,4 +116,6 @@ Round 88, 2026-11-29. Proposed by Claude for the author's review; nothing is ass
 - `gamma_M_theta` γ_M^θ: EQ-ALLO-R1 reduced allostatic form: a declared reduced form of the core update, or an Extension
 - `gamma_A_theta` γ_A^θ: as γ_M^θ
 
+**Decided 2026-11-29 (round 91):** both are a *declared reduced form of the core threshold update (EQ-ALLO-R1)*, not an Extension (parameters.json `membership`). λ_allo and τ_allo (registered in round 89, after this proposal) remain unassigned: the author has not yet chosen a membership for the θ_slow baseline.
+
 Total: 69.

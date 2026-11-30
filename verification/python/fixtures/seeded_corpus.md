@@ -14,5 +14,6 @@ KC-CTHETA-UNIT: | **c\_θ** | Threshold-update cost coefficient | n/a | \[0.001,
 KC-LOOPGAIN-NO-TAU: γ_ψ ∈ [1, 3], motivated by the heuristic loop-gain condition γ_ψ² < 1/(C_down·C_up).
 KC-TAU-PI-LEVEL: Precision decays per level with τ_Π = τ_ℓ/10 and α_Π ∈ [0.01, 0.1].
 KC-U-INPUT: The reservoir state evolves as x(t+1) = f(W_res·x(t) + W_in·u(t)), driven by the input u(t).
+KC-TG-CUSP-MARGIN: The reduced cusp is U(x) = ¼x⁴ − ½S_t·x² + U_t/U_o·x, with U(x) = θ_t − S_t.
 
 KC-GAMMA-NE-SIGN: | **γ_NE** | NE modulation strength on the effective threshold | sign estimated (§4.4); default > 0 |
