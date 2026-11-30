@@ -1,12 +1,12 @@
 # APGI verification: remaining tasks
 
-State as of 2026-11-30 (round 92). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, sha256 **@SSOT@…**, pinned as SRC-SSOT-V12D; `make_ssot_tables.py` rewrote its registry-derived parts for B-13, B-16 and R1, no hand edit). Mathematical Specification draft unchanged (SRC-MATHSPEC-V12D 302b91f9…). Registry spec 0.7.0, thirteen files, registry hash **@REG@…** (Apgi/Spec.lean; was d5b75db6…).
+State as of 2026-11-30 (round 92; round-93 addendum below). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, sha256 **ad5b40ff…**, pinned as SRC-SSOT-V12D; `make_ssot_tables.py` rewrote its registry-derived parts for B-13, B-16 and R1, no hand edit). Mathematical Specification draft unchanged (SRC-MATHSPEC-V12D 302b91f9…). Registry spec 0.7.0, thirteen files, registry hash **841c0c00…** (Apgi/Spec.lean; was d5b75db6…).
 
 - Repositories, all `main` only:
   - apgi-lean: origin/main **4d6e711** (round 91, pushed by the author; `git ls-remote` 2026-11-30); GitHub Actions "APGI verification" **success** on 4d6e711 (run 46356223399; also ae7cba0, f16be93, 3f88bf6). Local, **not pushed**: the round-92 commits c882f86 (F57–F60 errata), fb6f682 (B-13, B-16), 0934fd0 (ms_event_rate fix) and the docs commit that carries this file.
   - apgi-implementation: origin/main 1078826, unchanged.
   - apgi-validation: origin/main 604a3d9, unchanged.
-- Round 92 final checks (this PC, Windows, Python 3.12.9, Lean 4.36.0; `verify_all.ps1 -Impl C:\Claude\Projects\apgi-implementation` at 1078826, second full run on the final tree): @CHECKS@
+- Round 92 final checks (this PC, Windows, Python 3.12.9, Lean 4.36.0; `verify_all.ps1 -Impl C:\Claude\Projects\apgi-implementation` at 1078826, second full run on the final tree): verify_all.ps1 run 01:35–01:50 (.verify.log), every step exit 0: release corpus 20 deposit files, 12 with a v1.2 draft, 0 uncited hits, 0 pin problems; extraction 2,140 verified / 0 failed; `lake build --wfail` green (7248 jobs; 218 theorems, axioms pinned); consistency 7 acknowledged / 0 unacknowledged / 0 stale; OSF cross-check 9 flags, 0 unreviewed, 0 findings; pytest with production 719 passed / 1 skipped; validation 15 passed / 2 skipped (declared variant); report pilot criteria 6/7. No clean-clone run.
 - Rating against the SSOT (1–100, nine dimensions): **overall 96 (round 91) → 96 (re-rated) → 96**. Reasons at the end of this file.
 
 ## Completion against the SSOT (numerator / denominator)
@@ -19,6 +19,18 @@ State as of 2026-11-30 (round 92). Measured against **APGI Single Source of Trut
 - Equations: 61 of 61 with a Lean-backed statement. Claims: 46 (41 proved, 2 assumed, 3 unresolved). Requirements: 44 (39 pass, 1 partial, 3 open, 1 not implemented). Parameters: 101 (69 with an approved `membership`, 30 counted in CFG-CORE, 2 unassigned: λ_allo, τ_allo). Known conflicts: 3 open entries, 7 detections. Records: 2,206, all approved. **Errata: 51 (A2-E1 … A2-E51)**, decided, filed with Amendment 2; A2-E42 … A2-E51 new this round.
 - OSF cross-check: **0 open findings** (F57–F60 answered by A2-E42 … A2-E51); 9 flags, all reviewed consistent.
 - Author findings open: F3, F7, F8, F10, F23; λ_allo/τ_allo membership. Closed this round by decision at the author's instruction: **F57, F58, F59, F60, B-13, B-16 task 23**, and the procedure for B-16 task 25.
+
+## Round 93 addendum (2026-11-30, 07:35 ET; docs and one report generator, no registry or Lean change)
+
+The author asked Claude to verify that the papers are ready for v1.2 submission, to suggest a handling for λ_allo/τ_allo, and to finish this list. Registry, SSOT, drafts and Lean are unchanged, so the registry hash (841c0c00…) and the round-92 verify_all results above still hold.
+
+- **Push status corrected.** The author reported all repositories pushed; `git ls-remote` (2026-11-30 12:38 UTC) shows apgi-lean origin HEAD **4d6e711**. The round-92 commits c882f86, fb6f682, 0934fd0 and 7783dcf, and this round's commit, are **not on GitHub**; CI has not run on them.
+- **Defects fixed.** (1) This file was committed in 7783dcf with four unfilled template markers (SSOT hash, registry hash, final checks, test count); they now carry the round-92 values, each checked against the tree (sha256 of the SSOT draft, `specHash` in Apgi/Spec.lean, .verify.log of the 01:35 run). (2) docs/v1.2-update-plan.md §3 and §4 still called F53 and F54 open; both were decided in round 89 (f15a1fb; EQ-MS-5, EQ-RESET-2, KC-U-INPUT) and the drafts carry them. Corrected.
+- **New: v1.2 submission readiness per deposit file** (verification/python/submission_readiness.py; verification/reports/submission-readiness.json, docs/v1.2-submission-readiness.md; added to verify_all.ps1 after the release-corpus step; test_submission_readiness.py, 11 tests). For each of the 20 deposit files: draft present, version line now and the rule that governs it, drafting marks (TODO/TBD/FIXME, ??, Word reference errors, template markers; base64 images ignored), uncited corpus hits, Amendment-2 dependency (update plan §2.3), and the open release gates. Result: **not ready to submit** (B-11, B-14, B-16 open). Content-ready (only release steps remain): **6** (Competing-Theories, Glossary, Mathematical-Specifications, Paper 2, Paper 3, Thermodynamic-Grounding). Draft with Amendment-2 wording to add: **5** (Dynamical-Formulation, Notation-Appendix, Paper 1, Paper 4, Supplementary-Materials). Not drafted: **5** (Advances, Figures, Protocols, Protocols-JSON, Theoretical-Positioning). Generated at release: **3** (References.bib, README, CHANGELOG). Locked: **1** (OSF; stays v1.1, Amendment 2 beside it). No draft has a drafting mark.
+- **Version lines (expected, not a defect).** Eight drafts still read "Version 1.1 · October 22, 2026" (Dynamical-Formulation, Math Spec, Notation, Papers 1–4, and OSF by design); Competing-Theories, Glossary and Thermodynamic-Grounding read "1.2 (working draft, unreleased)"; Specifications has none. The update plan sets "Version 1.2 · <release date>" at §5 step 5, and the pinned drafts must then be re-pinned (task 25).
+- **Not checked this round:** the .docx sources in C:\Claude\Projects\APGI-November-2026 and the v1.1 deposit in ZENODO (folder access for this session was refused). Figures and Theoretical-Positioning drafts need the v1.1 PDFs, so they stay open.
+- **Python suite** on the Cowork Linux VM (Python 3.10.12, requirements.txt pins): 649 passed, 2 skipped, 1 environment-only failure (test_references_check reads the Windows path C:\Claude\Projects\Neuro-Brain; it passes on Windows). No `lake build` here (no Lean toolchain on the VM); no Lean file changed.
+- **Recommendation for the author: λ_allo / τ_allo membership** (see the Author list).
 
 ## Done this round (2026-11-30, round 92)
 
@@ -51,7 +63,7 @@ Round 91 (2026-11-29): F56 decided and proved (reduced cusp); γ_M^θ/γ_A^θ me
 
 ### Next step (one at a time)
 
-**Push apgi-lean** (the round-92 commits) and check its CI:
+**Push apgi-lean** (the round-92 commits and the round-93 commit; GitHub still shows 4d6e711) and check its CI:
 
 ```powershell
 git -C C:\Claude\Projects\apgi-lake push origin main
@@ -62,7 +74,8 @@ Then file Amendment 2 on 2026-12-01 at osf.io/yk29g from the working draft, whic
 ### Author (Owner: Uxod)
 **Review A2-E42 … A2-E51** in the Amendment 2 draft §A2.6 before filing (Claude's decisions at your instruction; A2-E43 is the only one that moves a boundary).
 **File Amendment 2** on 2026-12-01 at osf.io/yk29g; then give Claude the amendment DOI: the registry closes B-14, KC-OSF-TIER-1F, KC-OSF-TIER-H5 and KC-OSF-T17-SEVERITY, and updates R4, R8, R10, the Table 12/15 records and the A2.6 errata.
-**Membership.** λ_allo and τ_allo (the θ_slow baseline of the Glossary's "Allostatic meta-learning"; no SSOT §11 module names it).
+**Membership: λ_allo and τ_allo** (round 93 recommendation; one word from you settles it). No v1.2 equation, SSOT module, Lean theorem or test uses them; they appear only in the Glossary entry "Allostatic meta-learning" (dθ_slow/dt = λ_allo·(θ_target − θ_slow) + γ_SM·M̂) and in the Notation Appendix rows they were registered from (round 89). Recommended: membership **"Descriptive: Glossary and Notation only (no v1.2 equation)"**. It states a checked fact, adds no model claim, keeps the extraction check on the Notation values, and can be changed later. Not recommended: "Extension: Temporal strata" (the Glossary calls it "the Level-1 approximation" of the hierarchy, but no source maps τ_allo onto a stratum, so that would add a claim), or deregistering (drops the check). Applying it edits two rows of parameters.json, so the registry hash moves: next Windows round runs generate_lean.py, `lake build --wfail` and verify_all.ps1.
+**Specifications draft (new item, from update plan §3).** Decide whether APGI-Specifications ships in v1.2 and under which deposit name; it is not in the v1.1 deposit list and has no version line.
 **O1.** Delete the stale APGI-November-2026 SSOT .docx if wanted (labelled, not removed).
 **B-16 task 25 at release.** Run `release_repin.py --release <v1.2 folder>`, re-pin the listed sources, re-source the 34 candidate rows after reading them in the published files (docs/release-repin-plan.md).
 **B-07 / B-17.** Recruit the second reader and four reviewers; send the review packet.
@@ -72,6 +85,8 @@ Then file Amendment 2 on 2026-12-01 at osf.io/yk29g from the working draft, whic
 **v1.2 drafts**, in the update plan §6 order: Figures (regenerate every simulation figure with the v1.2 core at OP-V12, stating the mode and that r_max is a design value; needs the figure list from the v1.1 APGI-Figures.pdf), then Advances, Protocols and Protocols-JSON after B-14 is filed; Theoretical-Positioning; References.bib, README and CHANGELOG at release.
 **After the filing:** register the Amendment 2 DOI, close B-14 and the three known conflicts; rerun osf_crosscheck.py on the amended record.
 **TC-21 remainder, 62b remainder, 70 remainder, 61b, TC-25** as before.
+**Appendix-A r_max wording (LOW, round 93).** The SSOT's sentence on the Appendix-A simulation (line "trial-window read-out, per-step hazard, τ_S = 300 ms, γ_sig = 5, r_max = 10 s⁻¹") and the same sentence in APGI-Specifications state r_max = 10 s⁻¹ without "design value"; Specifications also has "r_max = 20 s⁻¹" in the γ_sig band note. These are simulation settings, not OP-V12 predictions, so B-13's rule does not strictly apply; add "(design value)" at the next SSOT edit (re-pin and SSOT routine apply).
+**Submission readiness at release:** rerun `submission_readiness.py` after `release_corpus.py --zenodo <v1.2 folder>`; the verdict must read "release gates closed" and every file content-ready or generated.
 
 ### Estimation tasks (need data; not release conditions)
 **r_max fit (from B-13).** Fit r_max when the first data set that identifies the stimulus-free event rate exists; until then OP-V12's r_max = 10 s⁻¹ is a design value (configurations.json `fit_status`).
@@ -84,7 +99,7 @@ Three columns: round 91 as recorded → initial (round 91's tree re-rated: pushe
 - Specification coverage 99 → 99 → 99: TC-21 partial, TC-25 not implemented.
 - Implementation 95 → 95 → 95: no production change.
 - Proof completeness 92 → 92 → 92: 218 theorems.
-- Testing 98 → 98 → 98: @TESTS@ tests; each decision has its own test, and the cross-check test shows the round-91 findings return without the errata.
+- Testing 98 → 98 → 98: 719 + 15 tests; each decision has its own test, and the cross-check test shows the round-91 findings return without the errata.
 - Reproducibility 96 → 97 → 96: round 91 pushed with CI green (re-rated up); round 92 is local until pushed; no clean-clone run; one console-encoding crash fixed.
 - Documentation 98 → 98 → 98: release re-pin plan added; Amendment 2 draft carries all 51 errata.
 - Publication readiness 89 → 89 → 90: the four record disagreements resolved in the amendment before filing; blockers 13 of 18; task 23 done and task 25 reduced to one command. Still not filed or tagged, no reviewers, 8 drafts missing.

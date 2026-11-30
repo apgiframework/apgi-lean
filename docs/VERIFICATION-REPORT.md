@@ -18,6 +18,15 @@ operating point with its floor and stimulus-free rates, and r_max stays a design
 data exist. B-16 task 23 is done (pins name their deposit files) and task 25 is one command at
 the release (release_repin.py). One console-encoding crash in ms_event_rate.py was fixed.
 
+Round 93 addendum (2026-11-30, docs and one report generator; registry, drafts and Lean
+unchanged): a per-file v1.2 submission-readiness report (docs/v1.2-submission-readiness.md)
+finds the release **not ready to submit** while B-11, B-14 and B-16 are open; 6 of 20 deposit
+files are content-ready, 5 drafts await the Amendment-2 wording, 5 files have no draft, 3 are
+generated at the release and the OSF record stays locked. No draft has a drafting mark. Two
+documentation defects were fixed (unfilled markers in REMAINING-TASKS; F53/F54 still called open
+in the update plan). GitHub still shows apgi-lean at 4d6e711: the round-92 and round-93 commits
+are local.
+
 A Lean proof establishes a consequence of a definition. It is never evidence that APGI
 describes the brain. An approval records an author's decision, not a truth. Every figure below
 has a numerator and a denominator. The previous round's report is in git history (4d6e711).
