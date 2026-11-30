@@ -299,6 +299,47 @@ def test_twin_ms_level_step_vs_single_leak():
     assert per_level == pytest.approx(lams[0] - lams[1])
 
 
+def test_twin_ms_level_input_stationary():
+    """EQ-MS-5, F53 (round 89). Lean: Apgi.msLevelInput_off, Apgi.msLevelInput_on, Apgi.msLevelStep_fixed,
+    Apgi.ms_stationary_agree, Apgi.ms_stationary_agree_iff. With Ψ off the level input is |z|_ex; with Ψ on it
+    is |Ψ(z)|_ex. An integrator at its input stays there, so at the stationary point EQ-MS-3 equals EQ-MS-2 of the
+    same input, and not of a different one."""
+    z, ap, am, gp, gm, mpsi = 1.3, 1.2, 0.8, 0.9, 1.5, 0.55
+    assert R.ms_level_input(z) == pytest.approx(abs(z) - R.M0)
+    assert R.ms_level_input(-z, True, ap, am, gp, gm, mpsi) == pytest.approx(R.psi_excess(-z, ap, am, gp, gm, mpsi))
+    w, prec, gam = [0.5, 0.3, 0.2], [1.2, 0.8, 1.0], [1.0, 0.7, 0.9]
+    zs = [1.3, -0.4, 2.1]
+    a = [R.ms_level_input(zi, True, ap, am, gp, gm, mpsi) for zi in zs]
+    lams = [0.3, 0.02, 1e-4]
+    assert R.ms_level_step(lams, a, a) == pytest.approx(a)
+    drives = [R.ms_drive(p, ai, g) for p, ai, g in zip(prec, a, gam)]
+    assert R.ms_integrated(w, prec, gam, R.ms_level_step(lams, a, a)) == pytest.approx(R.ms_global(w, drives))
+    b = [R.ms_level_input(zi) for zi in zs]               # integrator fed |z|_ex while the drive uses |Ψ(z)|_ex
+    assert R.ms_integrated(w, prec, gam, R.ms_level_step(lams, b, b)) != pytest.approx(R.ms_global(w, drives))
+
+
+def test_twin_ms_reset_level1():
+    """EQ-RESET-2, F53 (round 89). Lean: Apgi.msResetL1_higher, Apgi.msAgg_resetL1, Apgi.msStepL1_higher_indep,
+    Apgi.msResetAll_iterate. The Level-1 reset lowers the read-out by (1 − ρ)·c₁·G₁ only and leaves Levels ℓ ≥ 2 on
+    the trajectory they would follow with no event; an all-level reset leaves ρ^k of every stratum after k events."""
+    w, prec, gam = [0.4, 0.3, 0.3], [1.1, 0.9, 1.0], [1.0, 0.8, 0.6]
+    G, x, lams, rho = [0.9, 0.5, -0.2], [0.3, 0.1, 0.05], [0.2, 0.01, 1e-5], 0.3
+    c = [a * b * d for a, b, d in zip(w, prec, gam)]
+    Gr = R.ms_reset_level1(G, rho)
+    assert Gr[1:] == G[1:]
+    assert R.ms_integrated(w, prec, gam, Gr) == pytest.approx(R.ms_integrated(w, prec, gam, G) - (1 - rho) * c[0] * G[0])
+    on, off = R.ms_level_step(lams, Gr, x), R.ms_level_step(lams, G, x)
+    assert on[1:] == off[1:] and on[0] != pytest.approx(off[0])
+    Gk = G
+    for _ in range(7):
+        Gk = R.ms_reset_all(Gk, rho)
+    assert Gk == pytest.approx([rho ** 7 * g for g in G])
+    # the memory bound of SSOT §9.5: at rate ν the all-level reset caps every τ_ℓ near 1/(ν ln(1/ρ))
+    for nu, r, lo, hi in ((0.1, 0.1, 4.3, 4.4), (0.1, 0.5, 14.3, 14.5)):
+        tau_eff = 1.0 / (1.0 / (182 * 86400.0) + nu * math.log(1.0 / r))
+        assert lo <= tau_eff <= hi
+
+
 def test_twin_kuramoto_reservoir_bridges():
     """EQ-KUR-2, EQ-RES-1/2, EQ-LAND-1, EQ-BR-1…3. Lean: Apgi.kurRate_synchronized, Apgi.resStep_abs_lt,
     Apgi.resReadout_nonneg, Apgi.landauer_310K_within_tolerance, Apgi.landauer_300K_below,

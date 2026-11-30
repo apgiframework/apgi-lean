@@ -341,6 +341,101 @@ theorem msLevelStep_ne_singleLeak (lam : Fin 2 → ℝ) (h : lam 0 ≠ lam 1) :
     Matrix.cons_val_one] at hh
   linarith
 
+/-! ## EQ-MS-5: the level input, Ψ inside the integrated drive (F53, round 89) -/
+
+/-- The level-ℓ integrator input a_ℓ (SSOT EQ-MS-5): |Ψ(z_ℓ)|_ex when the valence transform is on,
+    |z_ℓ|_ex when it is off. -/
+noncomputable def msLevelInput (psiOn : Bool) (αp αm γp γm mPsi m0 z : ℝ) : ℝ :=
+  if psiOn then |psi αp αm γp γm z| - mPsi else |z| - m0
+
+/-- With Ψ off the level input is the core excess magnitude |z|_ex. -/
+theorem msLevelInput_off (αp αm γp γm mPsi m0 z : ℝ) :
+    msLevelInput false αp αm γp γm mPsi m0 z = |z| - m0 := by
+  simp [msLevelInput]
+
+/-- With Ψ on the level input is the excess magnitude that EQ-MS-1 weights. -/
+theorem msLevelInput_on (αp αm γp γm mPsi m0 z : ℝ) :
+    msLevelInput true αp αm γp γm mPsi m0 z = |psi αp αm γp γm z| - mPsi := by
+  simp [msLevelInput]
+
+/-- An integrator fed its own value is at its stationary point, at every rate. -/
+theorem msLevelStep_fixed {n : ℕ} (lam a : Fin n → ℝ) : msLevelStep lam a a = a := by
+  funext i
+  simp only [msLevelStep, leakStep]
+  ring
+
+/-- Stationary agreement (F53): with gains held constant and every level integrator at the
+    stationary point of its input a, the integrate-then-weight read-out EQ-MS-3 equals the
+    instantaneous aggregate EQ-MS-2 of the level drives EQ-MS-1 built from the same input. -/
+theorem ms_stationary_agree {n : ℕ} (lam w prel gate a : Fin n → ℝ) :
+    msAgg (fun i => w i * prel i * gate i) (msLevelStep lam a a) =
+      ∑ i, w i * msDrive (prel i) (a i) (gate i) := by
+  rw [msLevelStep_fixed]
+  unfold msAgg msDrive
+  exact Finset.sum_congr rfl (fun i _ => by ring)
+
+/-- The agreement needs the same input: for one level with a nonzero weighted gain, the stationary
+    read-out of an integrator fed b equals the level drive built from a only when b = a. This is why
+    Ψ must enter the integrated drive whenever it enters the level salience. -/
+theorem ms_stationary_agree_iff (lam w prel gate a b : ℝ) (hc : w * prel * gate ≠ 0) :
+    msAgg (fun _ : Fin 1 => w * prel * gate)
+        (msLevelStep (fun _ => lam) (fun _ => b) (fun _ => b)) =
+      ∑ _i : Fin 1, w * msDrive prel a gate ↔ b = a := by
+  rw [msLevelStep_fixed]
+  simp only [msAgg, msDrive, Fin.sum_univ_one]
+  constructor
+  · intro h
+    have h' : (w * prel * gate) * (b - a) = 0 := by linarith
+    rcases mul_eq_zero.mp h' with h0 | h0
+    · exact absurd h0 hc
+    · linarith
+  · intro h
+    rw [h]
+    ring
+
+/-! ## EQ-RESET-2: the multi-scale reset acts on Level 1 (F53, round 89) -/
+
+/-- On an ignition event in multi-scale mode only the Level-1 integrator (index 0) is scaled:
+    G₁ ← ρ·G₁, G_ℓ unchanged for ℓ ≥ 2. -/
+noncomputable def msResetL1 {n : ℕ} (ρ : ℝ) (G : Fin (n + 1) → ℝ) : Fin (n + 1) → ℝ :=
+  fun i => if i = 0 then ρ * G i else G i
+
+theorem msResetL1_higher {n : ℕ} (ρ : ℝ) (G : Fin (n + 1) → ℝ) (i : Fin (n + 1)) (hi : i ≠ 0) :
+    msResetL1 ρ G i = G i := by
+  simp [msResetL1, hi]
+
+/-- After a Level-1 reset the read-out falls by (1 − ρ)·c₁·G₁ and by nothing else. -/
+theorem msAgg_resetL1 {n : ℕ} (ρ : ℝ) (c G : Fin (n + 1) → ℝ) :
+    msAgg c (msResetL1 ρ G) = msAgg c G - (1 - ρ) * (c 0 * G 0) := by
+  unfold msAgg msResetL1
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ]
+  simp only [Fin.succ_ne_zero, ↓reduceIte]
+  ring
+
+/-- One multi-scale step with the Level-1 reset: reset on B = true, then every level integrates. -/
+noncomputable def msStepL1 {n : ℕ} (B : Bool) (ρ : ℝ) (lam G x : Fin (n + 1) → ℝ) :
+    Fin (n + 1) → ℝ :=
+  msLevelStep lam (if B then msResetL1 ρ G else G) x
+
+/-- The integrators of Levels ℓ ≥ 2 evolve as if no event occurred. -/
+theorem msStepL1_higher_indep {n : ℕ} (ρ : ℝ) (lam G x : Fin (n + 1) → ℝ) (i : Fin (n + 1))
+    (hi : i ≠ 0) : msStepL1 true ρ lam G x i = msStepL1 false ρ lam G x i := by
+  simp [msStepL1, msLevelStep, msResetL1, hi]
+
+/-- The rejected alternative: a reset of every level multiplies the whole state by ρ per event. -/
+noncomputable def msResetAll {n : ℕ} (ρ : ℝ) (G : Fin n → ℝ) : Fin n → ℝ := fun i => ρ * G i
+
+/-- k events leave ρ^k of every stratum, whatever its time constant. -/
+theorem msResetAll_iterate {n : ℕ} (ρ : ℝ) (k : ℕ) (G : Fin n → ℝ) :
+    (msResetAll ρ)^[k] G = fun i => ρ ^ k * G i := by
+  induction k generalizing G with
+  | zero => funext i; simp
+  | succ k ih =>
+    rw [Function.iterate_succ_apply, ih]
+    funext i
+    simp only [msResetAll]
+    ring
+
 /-! ## EQ-KUR-2 -/
 
 /-- Within-level Kuramoto rate ω + (K/N)·Σ_j sin(φ_j − φ_i). -/
@@ -354,13 +449,14 @@ theorem kurRate_synchronized {n : ℕ} (c ω K : ℝ) (i : Fin n) :
 
 /-! ## EQ-RES-1, EQ-RES-2 -/
 
+/-- EQ-RES-1 with the reservoir input z = [zᵉ, zⁱ_eff] (F54: u is reserved for urgency). -/
 noncomputable def resStep {n m : ℕ} (W : Fin n → Fin n → ℝ) (Win : Fin n → Fin m → ℝ)
-    (u : Fin m → ℝ) (x : Fin n → ℝ) (i : Fin n) : ℝ :=
-  Real.tanh (∑ j, W i j * x j + ∑ k, Win i k * u k)
+    (z : Fin m → ℝ) (x : Fin n → ℝ) (i : Fin n) : ℝ :=
+  Real.tanh (∑ j, W i j * x j + ∑ k, Win i k * z k)
 
 /-- The tanh reservoir state is bounded in (−1, 1) componentwise for any weights and input. -/
 theorem resStep_abs_lt {n m : ℕ} (W : Fin n → Fin n → ℝ) (Win : Fin n → Fin m → ℝ)
-    (u : Fin m → ℝ) (x : Fin n → ℝ) (i : Fin n) : |resStep W Win u x i| < 1 :=
+    (z : Fin m → ℝ) (x : Fin n → ℝ) (i : Fin n) : |resStep W Win z x i| < 1 :=
   Real.abs_tanh_lt_one _
 
 /-- S_res = [W_outᵀx]₊. -/
@@ -593,3 +689,39 @@ end
 /-- info: 'Apgi.msLevelStep_ne_singleLeak' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Apgi.msLevelStep_ne_singleLeak
+
+/-- info: 'Apgi.msLevelInput_off' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.msLevelInput_off
+
+/-- info: 'Apgi.msLevelInput_on' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.msLevelInput_on
+
+/-- info: 'Apgi.msLevelStep_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.msLevelStep_fixed
+
+/-- info: 'Apgi.ms_stationary_agree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.ms_stationary_agree
+
+/-- info: 'Apgi.ms_stationary_agree_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.ms_stationary_agree_iff
+
+/-- info: 'Apgi.msResetL1_higher' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.msResetL1_higher
+
+/-- info: 'Apgi.msAgg_resetL1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.msAgg_resetL1
+
+/-- info: 'Apgi.msStepL1_higher_indep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.msStepL1_higher_indep
+
+/-- info: 'Apgi.msResetAll_iterate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.msResetAll_iterate

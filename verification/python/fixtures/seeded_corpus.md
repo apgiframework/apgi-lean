@@ -13,5 +13,6 @@ KC-GAMMA-SIG-UNIT: γ_sig = 1/τ_σ links steepness to temperature, canonical ba
 KC-CTHETA-UNIT: | **c\_θ** | Threshold-update cost coefficient | n/a | \[0.001, 0.5\] |
 KC-LOOPGAIN-NO-TAU: γ_ψ ∈ [1, 3], motivated by the heuristic loop-gain condition γ_ψ² < 1/(C_down·C_up).
 KC-TAU-PI-LEVEL: Precision decays per level with τ_Π = τ_ℓ/10 and α_Π ∈ [0.01, 0.1].
+KC-U-INPUT: The reservoir state evolves as x(t+1) = f(W_res·x(t) + W_in·u(t)), driven by the input u(t).
 
 KC-GAMMA-NE-SIGN: | **γ_NE** | NE modulation strength on the effective threshold | sign estimated (§4.4); default > 0 |

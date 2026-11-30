@@ -17,14 +17,15 @@
     "KC-LOOPGAIN-NO-TAU",
     "KC-RHO-CRIT-SR",
     "KC-RHO-KAPPA",
-    "KC-TAU-PI-LEVEL"
+    "KC-TAU-PI-LEVEL",
+    "KC-U-INPUT"
   ],
   "deposit_files": 20,
   "with_v12_draft": 10,
   "drafts_not_in_deposit": [
     {
       "v12_draft": "APGI-Single-Source-of-Truth.md",
-      "v12_sha256": "036b4daea4a8b0bc15b3571657b793a123d2a5aa7ab661dfbdc62649ab35f15b",
+      "v12_sha256": "d09d157722a9886ad6067cfae15e284bf180e16e6d4fbff68f630ce7cda725f7",
       "v12_scan": {
         "uncited": 0,
         "cited": 6,
@@ -34,7 +35,7 @@
     },
     {
       "v12_draft": "APGI-Specifications.md",
-      "v12_sha256": "e9101659e99d2f5651fa8f6be1745762d576384eb3b4db4882e6e74966483d00",
+      "v12_sha256": "b0f2c34562d50642c629d1bbeb10b093f3aa94683ecae8681d7d03756d54b11c",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -84,7 +85,7 @@
         "SRC-DYN"
       ],
       "v12_draft": "APGI-Dynamical-Formulation.md",
-      "v12_sha256": "398b76f25fe9b95f4764a805daea9fb0d98dc30c0ff26375b68fd3f5b855c6d8",
+      "v12_sha256": "d52e50fa07eb366ba19555028e830d7da176ad2e67cccbfe84fdb58ff420b5d4",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -92,9 +93,11 @@
         "uncited_hits": []
       },
       "v11_scan": {
-        "uncited": 0,
+        "uncited": 4,
         "cited": 0,
-        "uncited_by_pattern": {}
+        "uncited_by_pattern": {
+          "KC-U-INPUT": 4
+        }
       }
     },
     {
@@ -126,7 +129,7 @@
         "SRC-MATHSPEC"
       ],
       "v12_draft": "APGI-Mathematical-Specifications.md",
-      "v12_sha256": "7121224b52235f1fd5a1ff06114592aa15ae123cd7dc0d9ced1a48a0376ec81c",
+      "v12_sha256": "302b91f9eaca23f6f37eff3df0a7c4b03d93e7f38a517e8252e58fb82e0115d2",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -134,11 +137,12 @@
         "uncited_hits": []
       },
       "v11_scan": {
-        "uncited": 2,
+        "uncited": 6,
         "cited": 0,
         "uncited_by_pattern": {
           "KC-GAMMA-NE-SIGN": 1,
-          "KC-GAMMA-SIG-UNIT": 1
+          "KC-GAMMA-SIG-UNIT": 1,
+          "KC-U-INPUT": 4
         }
       }
     },
@@ -149,7 +153,7 @@
         "SRC-NOTATION"
       ],
       "v12_draft": "APGI-Notation-Appendix.md",
-      "v12_sha256": "1edbd4da52f1de9e09ab22f1f997b01a90c3ac80a31bbdc2f03facf77bf55565",
+      "v12_sha256": "9bdfb8c8be9d64d193fc8d12e12078dd186b2f03b2e34b968ff946d2eb73531a",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -157,11 +161,12 @@
         "uncited_hits": []
       },
       "v11_scan": {
-        "uncited": 3,
+        "uncited": 8,
         "cited": 0,
         "uncited_by_pattern": {
           "KC-CTHETA-UNIT": 1,
-          "KC-GAMMA-NE-SIGN": 2
+          "KC-GAMMA-NE-SIGN": 2,
+          "KC-U-INPUT": 5
         }
       }
     },
@@ -210,7 +215,7 @@
       "v11_sha256": "e15fd1d318c4456ca2b301d5b1f2965ceb385c368aebf21c4257c95bb0720c26",
       "pinned_by": [],
       "v12_draft": "APGI-Paper2-LiquidCortex.md",
-      "v12_sha256": "65bf936a1dbdee0a6a85e5e170b4bcb447720a261dfd51252e9916e52491a509",
+      "v12_sha256": "84f3291f28d73e208b539e5b9562a94d97a54cc72fc701aaabcd0b6df0929e64",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -218,9 +223,11 @@
         "uncited_hits": []
       },
       "v11_scan": {
-        "uncited": 0,
+        "uncited": 7,
         "cited": 0,
-        "uncited_by_pattern": {}
+        "uncited_by_pattern": {
+          "KC-U-INPUT": 7
+        }
       }
     },
     {

@@ -1,9 +1,9 @@
 # APGI Verification Report
 
-- Generated: 2026-11-29T21:36:24+00:00
-- Spec version: 0.6.0 · registry hash `3298c4f292793c3a…`
+- Generated: 2026-11-30T00:49:26+00:00
+- Spec version: 0.7.0 · registry hash `1a2ba63fa83f32b8…`
 - Lean build (`lake build --wfail`): **passed**
-- Python test functions: **478 passed, 0 failed** of 479 (parametrised cases collapsed)
+- Python test functions: **480 passed, 0 failed** of 481 (parametrised cases collapsed)
 - Pilot criteria met: **6 of 7**
 
 > A Lean proof establishes a consequence of a definition. It is not evidence that APGI describes the brain.
@@ -12,8 +12,8 @@
 
 - ✅ **Every canonical parameter has a source identifier, unit, version, and documented range** — all parameters complete
 - ✅ **Known discrepancies produce explicit failures** — 7 open conflicts tracked; seeded suite passed
-- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 205/205 theorems axiom-audited via #guard_msgs
-- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry 3298c4f29279
+- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 214/214 theorems axiom-audited via #guard_msgs
+- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry 1a2ba63fa83f
 - ✅ **Python tests pass the APGI numerical tolerances (1e-9)** — 15/15 golden-vector tests passed
 - ❌ **Continuous integration produces a reproducible verification report** — generated locally (CI run required)
 - ✅ **No mathematical proof is described as empirical confirmation of APGI** — no claim cites a Lean theorem as empirical evidence
@@ -176,14 +176,23 @@
 - `Apgi.loopGain_scaled_couplings` — EQ-LOOP-1 — axiom audit: pinned
 - `Apgi.lyapunov_decoupled` — EQ-LOOP-1 — axiom audit: pinned
 - `Apgi.meanAbsStdNormal_eq` — EQ-EXCESS-1 — axiom audit: pinned
+- `Apgi.msAgg_resetL1` — EQ-RESET-2 — axiom audit: pinned
 - `Apgi.msDrive_gate_monotone` — EQ-MS-1 — axiom audit: pinned
 - `Apgi.msDrive_gate_one` — EQ-MS-1 — axiom audit: pinned
 - `Apgi.msDrive_sign_symmetric` — EQ-MS-1 — axiom audit: pinned
 - `Apgi.msGlobal_ge` — EQ-MS-2, EQ-MS-3 — axiom audit: pinned
 - `Apgi.msGlobal_le` — EQ-MS-2, EQ-MS-3 — axiom audit: pinned
+- `Apgi.msLevelInput_off` — EQ-MS-5 — axiom audit: pinned
+- `Apgi.msLevelInput_on` — EQ-MS-5 — axiom audit: pinned
 - `Apgi.msLevelStep_agg_of_common_rate` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.msLevelStep_fixed` — EQ-MS-5 — axiom audit: pinned
 - `Apgi.msLevelStep_ne_singleLeak` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.msResetAll_iterate` — EQ-RESET-2 — axiom audit: pinned
+- `Apgi.msResetL1_higher` — EQ-RESET-2 — axiom audit: pinned
+- `Apgi.msStepL1_higher_indep` — EQ-RESET-2 — axiom audit: pinned
 - `Apgi.msTarget_band` — EQ-MS-4 — axiom audit: pinned
+- `Apgi.ms_stationary_agree` — EQ-MS-5 — axiom audit: pinned
+- `Apgi.ms_stationary_agree_iff` — EQ-MS-5 — axiom audit: pinned
 - `Apgi.neClamp_bound` — EQ-NE-1 — axiom audit: pinned
 - `Apgi.neClamp_nonneg` — EQ-NE-1 — axiom audit: pinned
 - `Apgi.neClamp_of_le` — EQ-NE-1 — axiom audit: pinned

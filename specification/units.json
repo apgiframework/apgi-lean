@@ -16,6 +16,6 @@
     "ATP/bit":       {"atp": 1, "bit": -1},
     "mol_ATP/bit":   {"amount": 1, "bit": -1}
   },
-  "scale_to": {"ms": ["s", "0.001"], "s": ["s", "1"]},
+  "scale_to": {"ms": ["s", "0.001"], "s": ["s", "1"], "h": ["s", "3600"]},
   "calibration_maps": []
 }

@@ -15,10 +15,10 @@ CI fails if this file is out of date (`generate_lean.py --check`).
 namespace Apgi
 
 /-- Registry version this file was generated from. -/
-def specVersion : String := "0.6.0"
+def specVersion : String := "0.7.0"
 
 /-- SHA-256 of the specification files this file was generated from. -/
-def specHash : String := "3298c4f292793c3a602db1aaab5ae4fa5451db1bcc8f15c008f776ca6036372f"
+def specHash : String := "1a2ba63fa83f32b81795df33aa2b7c334e7b58ee611b9e9f8ac193442fd718f0"
 
 /-- `theta_floor` (AU) — SRC-MATHSPEC, role: state_invariant. -/
 noncomputable def θ_floor : ℝ := 0

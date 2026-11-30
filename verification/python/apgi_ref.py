@@ -507,6 +507,29 @@ def ms_integrated(weights, prec, gammas, G, w_res: float = 0.0, s_res: float = 0
     return sum(w * p * g * gl for w, p, g, gl in zip(weights, prec, gammas, G)) + w_res * s_res
 
 
+def ms_level_input(z: float, psi_on: bool = False, a_plus: float = 1.0, a_minus: float = 1.0, g_plus: float = 1.0,
+                   g_minus: float = 1.0, m_psi: float = 0.0, m0: float = M0) -> float:
+    """EQ-MS-5 level input a_ℓ: |Ψ(z_ℓ)|_ex when Ψ is on, |z_ℓ|_ex when off (F53, round 89)."""
+    if psi_on:
+        return psi_excess(z, a_plus, a_minus, g_plus, g_minus, m_psi)
+    return abs(z) - m0
+
+
+def ms_level_step(lams, G, a) -> list[float]:
+    """EQ-MS-5 / Math Spec Eq. 52: every level integrator G_ℓ ← (1 − λ_ℓ)·G_ℓ + λ_ℓ·a_ℓ."""
+    return [leak_step(g, ai, lam) for lam, g, ai in zip(lams, G, a)]
+
+
+def ms_reset_level1(G, rho: float) -> list[float]:
+    """EQ-RESET-2: in multi-scale mode an ignition scales G₁ only (index 0); G_ℓ for ℓ ≥ 2 is untouched."""
+    return [rho * g if i == 0 else g for i, g in enumerate(G)]
+
+
+def ms_reset_all(G, rho: float) -> list[float]:
+    """The rejected all-level reset of F53: every stratum scaled by ρ per event (kept for the twin test)."""
+    return [rho * g for g in G]
+
+
 def ms_threshold_target(theta0_l: float, kappa_down: float, pi_up: float, pi_max: float, phase_up: float) -> float:
     """EQ-MS-4: θ₀,ℓ(t) = θ₀,ℓ[1 + κ_down(Π_{ℓ+1}/Π_max)cos φ̄_{ℓ+1}], bounded in [0.5, 1.5]·θ₀,ℓ."""
     f = 1.0 + kappa_down * (pi_up / pi_max) * math.cos(phase_up)
@@ -531,9 +554,9 @@ def kuramoto_rate(i: int, phases, omega: float, K: float, xi: float = 0.0, inter
     return omega + own + cross + xi
 
 
-def reservoir_step(x, W_res, W_in, u, xi=None, f=np.tanh):
-    """EQ-RES-1: x(t+1) = f(W_res x(t) + W_in u(t) + ξ_t)."""
-    pre = np.asarray(W_res) @ np.asarray(x) + np.asarray(W_in) @ np.atleast_1d(u)
+def reservoir_step(x, W_res, W_in, z, xi=None, f=np.tanh):
+    """EQ-RES-1: x(t+1) = f(W_res x(t) + W_in z_t + ξ_t), z_t = [zᵉ_t, zⁱ_eff,t]ᵀ (F54: u(t) is urgency only)."""
+    pre = np.asarray(W_res) @ np.asarray(x) + np.asarray(W_in) @ np.atleast_1d(z)
     if xi is not None:
         pre = pre + xi
     return f(pre)

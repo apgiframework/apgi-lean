@@ -268,7 +268,7 @@
       "id": "B-14",
       "blocker": "OSF Amendment 2",
       "closure_evidence": "R4 (before P0), R10 (before P1 steepness), R8 (before P4), the A2.6 data-admissibility errata (before P4 and P6), recovery readings",
-      "status": "Open (author: file on OSF)",
+      "status": "Open (author: file on OSF, osf.io/yk29g, planned 2026-12-01)",
       "artifacts": [
         "Amendment 2 working draft (author's private doc, https://claude.ai/artifact/KoqCqBjwHTPNSG5Swghgqn)",
         "specification/revisions.json#R4",
@@ -280,7 +280,7 @@
         "decision_owner": "Uxod",
         "date": "2026-11-27",
         "commit": null,
-        "decision": "R4, R8, R10, the F24 errata and the §17 gate and dispositions decided 2026-11-27 and drafted; A2.6 errata for F40-F52 (A2-E1 to A2-E35) and for F37, F38, F39 and the F50 direction cell (A2-E36 to A2-E41, round 88) proposed by Claude and adopted at the author's instruction 2026-11-29 (A2-E3, the Protocol 4 rule, for the author to confirm); four values left for the author before filing on OSF",
+        "decision": "R4, R8, R10, the F24 errata and the §17 gate and dispositions decided 2026-11-27 and drafted; A2.6 errata for F40-F52 (A2-E1 to A2-E35) and for F37, F38, F39 and the F50 direction cell (A2-E36 to A2-E41, round 88) proposed by Claude and adopted at the author's instruction 2026-11-29 (A2-E3, the Protocol 4 rule, for the author to confirm; Claude recommends confirming it, round 89); the four A2.1-A2.4 values proposed by Claude in round 89 as suggestions in the draft, pending the author's acceptance. Author, 2026-11-29: filing planned for 2026-12-01 at osf.io/yk29g; no Protocol 0, 1 or 4 data have been collected before filing. B-14 closes when the author confirms the filing and gives the amendment DOI",
         "independent_reviewer": null
       },
       "record_status": "Proposed",

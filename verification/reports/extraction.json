@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T21:19:35+00:00",
+  "generated": "2026-11-30T00:29:43+00:00",
   "tool": "extract_sources.py --corpus",
   "source_pins": {
     "SRC-NOTATION": {
@@ -38,12 +38,12 @@
       "file": "Pesochin (2026) - Thresholds make consciousness selective- Allostatic precision-gated ignition via predictive processing.pdf"
     },
     "SRC-MATHSPEC-V12D": {
-      "sha256": "7121224b52235f1fd5a1ff06114592aa15ae123cd7dc0d9ced1a48a0376ec81c",
+      "sha256": "302b91f9eaca23f6f37eff3df0a7c4b03d93e7f38a517e8252e58fb82e0115d2",
       "found": true,
       "file": "APGI-Mathematical-Specifications.md"
     },
     "SRC-SSOT-V12D": {
-      "sha256": "036b4daea4a8b0bc15b3571657b793a123d2a5aa7ab661dfbdc62649ab35f15b",
+      "sha256": "d09d157722a9886ad6067cfae15e284bf180e16e6d4fbff68f630ce7cda725f7",
       "found": true,
       "file": "APGI-Single-Source-of-Truth.md"
     }
@@ -2359,6 +2359,66 @@
           "quote": "1 = 10101 … 7 = 70707; Protocol 0 registered separately",
           "status": "found",
           "values": []
+        }
+      ]
+    },
+    "lambda_allo": {
+      "status": "verified",
+      "param_hash": "7fac94580e507fadd0ad69e515ade47df021552e6ba0aeaa5135394977826ec1",
+      "evidence": [
+        {
+          "source": "SRC-NOTATION",
+          "page": 14,
+          "quote": "Allostatic threshold-adaptation rate, = 1/τ_ allo with τ_ allo = 616 h. Distinct from τ_θ",
+          "status": "found",
+          "values": []
+        },
+        {
+          "source": "SRC-NOTATION",
+          "page": 38,
+          "quote": "λ_ allo Allostatic adaptation rate",
+          "status": "found",
+          "values": []
+        }
+      ]
+    },
+    "tau_allo": {
+      "status": "verified",
+      "param_hash": "809c162de30ef92066a2b63bf3ff096a8fdf1f7e7ed5aeafec8cc4eb940e3d2d",
+      "evidence": [
+        {
+          "source": "SRC-NOTATION",
+          "page": 14,
+          "quote": "Allostatic threshold-adaptation rate, = 1/τ_ allo with τ_ allo = 616 h. Distinct from τ_θ",
+          "status": "found",
+          "values": [
+            {
+              "field": "range.lo",
+              "document": "6",
+              "registry": "21600",
+              "match": true
+            },
+            {
+              "field": "range.hi",
+              "document": "16",
+              "registry": "57600",
+              "match": true
+            }
+          ]
+        },
+        {
+          "source": "SRC-NOTATION",
+          "page": 38,
+          "quote": "τ_ allo Allostatic time constant h 6",
+          "status": "found",
+          "values": [
+            {
+              "field": "range.lo",
+              "document": "6",
+              "registry": "21600",
+              "match": true
+            }
+          ]
         }
       ]
     }
