@@ -39863,6 +39863,25 @@
       "record_status": "Proposed",
       "owner": "Uxod",
       "approval_date": null
+    },
+    {
+      "id": "A2-E52",
+      "finding": "F63",
+      "kind": "note",
+      "register": "OSF-G0a",
+      "after_row": "G0a-81",
+      "column": null,
+      "registered": "",
+      "corrected": "Note (no equation changes). The threshold equation of §1.5 is registered as written and is the form every protocol fits. Its relation to SSOT v1.2 EQ-ALLO-C1, dθ/dt = −(θ − θ₀)/τ_θ + η_θ[C(t) − V(t)] + δ_reset·Σₖ δ_D(t − tₖ) + ξ_θ(t), with C(t) = c₁·S(t) + c₂·B(t−1) (EQ-COST-1) and V(t) = v₁·|zᵉ| + v₂·|zⁱ_eff| (EQ-VAL-1), is: (a) Cost. Cₜ is the metabolic cost of the just-completed ignition, so c_θ·Cₜ is the per-event increment that v1.2 writes as η_θ·c₂·B(t−1) and δ_reset·B(t); these are one increment one step apart and are not separately identifiable (A2.5, RD-C2-RESET). The registered form has no S-dependent cost term (c₁ = 0). (b) Value. Δ_info·V_info,t corresponds to η_θ·V(t); V_info,t is the expected Bayesian surprise, and V(t) is its v1.2 first-order proxy. (c) Noradrenaline. γ_NE^θ·NE(t) is an additive rate on θ; v1.2 applies noradrenaline to the effective-threshold read-out, θ_eff = θ·(1 + γ_NE·g_NE) with |γ_NE|·g_NE ≤ 0.5 (EQ-NE-1, EQ-THEFF-1). The two forms are not equal. For NE constant over many τ_θ they give the same stationary threshold shift when τ_θ·γ_NE^θ·NE = θ*·γ_NE·g_NE, where θ* is the stationary threshold. Protocol analyses use the registered form; a model prediction simulated with the v1.2 core states which form it uses.",
+      "reason": "F63 (round 96): the protocol specifications (release 1.1.0) and §1.5 state the registered threshold equation (record G0a-81, p. 5) and SSOT v1.2 states EQ-ALLO-C1; A2-E35 and A2-E41 map the other Table 1 equations, and this note completes the mapping. Every claim of the note is proved in Lean (round 99, Apgi/Coverage.lean, section A2-E52): (a) cost: Apgi.allostatic_two_step_event, Apgi.reset_cost_two_step, Apgi.reset_cost_two_step_eq, Apgi.osf_cost_matches_v12_iff; (b) value and the between-event rate: Apgi.osfThetaRate_eq_allo, Apgi.osfPath_hasDerivAt; (c) noradrenaline: Apgi.osfThetaRate_eq_zero_iff, Apgi.alloPath_tendsto, Apgi.osf_ne_stationary_shift, Apgi.osf_ne_stationary_agree_iff, Apgi.osf_ne_transient_gap, Apgi.osf_ne_transient_ne. The statistical non-identifiability of c₂ and δ_reset is RD-C2-RESET (recovery study), not a Lean claim.",
+      "decision_owner": "Uxod",
+      "decision_date": "2026-11-30",
+      "decided_by": "Decided by Claude (round 97) at the author's instruction of 2026-11-30; proved in Lean in round 99 at the author's instruction of 2026-12-01; open to revision until Amendment 2 is filed",
+      "amendment": "Amendment 2 filing version §A2.6 (docs/apgi-v-1-2-docx/APGI-OSF-Amendment-2.docx)",
+      "status": "Decided; files with Amendment 2",
+      "record_status": "Proposed",
+      "owner": "Uxod",
+      "approval_date": null
     }
   ],
   "sections": [

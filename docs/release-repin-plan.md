@@ -18,7 +18,7 @@ A candidate is a symbol match, not a verified statement: at the release, read ea
 - SRC-ADVANCES (f27876a798ce…) → —: Not the v1.1 deposit file: this pin is the 23-page v1.0 APGI-Advances; the v1.1 deposit holds a 46-page APGI-Advances.pdf, sha256 00f6509eeef25874ad73cdfc1673024f7dbd6fc8f8c1e07f77895f6057994293. No registry entry cites SRC-ADVANCES. The task-22 sentence (Biological overhead ≈ 1.7 × 10³, p. 13) is in this v1.0 file only; the v1.1 deposit file has no match for it (round 80, F31).
 - SRC-PAPER1 (3c38b1184aa3…) → APGI-Paper1-Thresholds.pdf: v1.1 deposit file; re-hash the v1.2 file of the same name
 - SRC-MATHSPEC-V12D (302b91f9eaca…) → APGI-Mathematical-Specifications.pdf: unpublished draft; published as this deposit file
-- SRC-SSOT-V12D (c9a18ead9447…) → APGI-Single-Source-of-Truth.pdf: unpublished draft; published as this deposit file
+- SRC-SSOT-V12D (aa39e9ac311c…) → APGI-Single-Source-of-Truth.pdf: unpublished draft; published as this deposit file
 
 ## SSOT-only parameter rows
 

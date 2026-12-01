@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T13:29:23+00:00",
+  "generated": "2026-12-01T22:42:57+00:00",
   "tool": "extract_sources.py --corpus",
   "source_pins": {
     "SRC-NOTATION": {
@@ -43,7 +43,7 @@
       "file": "APGI-Mathematical-Specifications.md"
     },
     "SRC-SSOT-V12D": {
-      "sha256": "c9a18ead9447f5828c2ea3dd823aa40619a8d3c13320f9e14c3f01793d176166",
+      "sha256": "aa39e9ac311c011803701e7d32bec0ebc36c7636c1dea16f8fd8cce8575c57fc",
       "found": true,
       "file": "APGI-Single-Source-of-Truth.md"
     }

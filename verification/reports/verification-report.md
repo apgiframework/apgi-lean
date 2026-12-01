@@ -1,9 +1,9 @@
 # APGI Verification Report
 
-- Generated: 2026-11-30T13:48:26+00:00
-- Spec version: 0.7.0 · registry hash `7163863ebf27f5a3…`
+- Generated: 2026-12-01T23:42:48+00:00
+- Spec version: 0.7.0 · registry hash `d049e333845b1bb3…`
 - Lean build (`lake build --wfail`): **passed**
-- Python test functions: **527 passed, 0 failed** of 528 (parametrised cases collapsed)
+- Python test functions: **533 passed, 0 failed** of 534 (parametrised cases collapsed)
 - Pilot criteria met: **6 of 7**
 
 > A Lean proof establishes a consequence of a definition. It is not evidence that APGI describes the brain.
@@ -12,8 +12,8 @@
 
 - ✅ **Every canonical parameter has a source identifier, unit, version, and documented range** — all parameters complete
 - ✅ **Known discrepancies produce explicit failures** — 7 open conflicts tracked; seeded suite passed
-- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 218/218 theorems axiom-audited via #guard_msgs
-- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry 7163863ebf27
+- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 230/230 theorems axiom-audited via #guard_msgs
+- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry d049e333845b
 - ✅ **Python tests pass the APGI numerical tolerances (1e-9)** — 15/15 golden-vector tests passed
 - ❌ **Continuous integration produces a reproducible verification report** — generated locally (CI run required)
 - ✅ **No mathematical proof is described as empirical confirmation of APGI** — no claim cites a Lean theorem as empirical evidence
@@ -62,6 +62,7 @@
 - **CL-43** TC-08a and TC-08c: a common offset of S and θ_eff, and the joint rescaling S′ = aS + b, θ′ = aθ + b, γ′ = γ/a (a ≠ 0), leave the event-sequence likelihood unchanged; (γ_sig, S, θ) is not identifiable from event data unless the scale is fixed. — `Apgi.ignitionProb_shift` (passed), `Apgi.ignitionProb_rescale` (passed), `Apgi.hazardLik_shift` (passed), `Apgi.hazardLik_rescale` (passed), `Apgi.hazardLik_not_injective` (passed)
 - **CL-44** TC-08b: with γ_NE = 0, g_NE, β_SM and M̂ enter the whole pipeline only through g_NE·exp(β_SM·M̂); distinct settings with the same product give identical trajectories for every input and draw sequence. — `Apgi.pipeStep_gain_product` (passed), `Apgi.traj_gain_product` (passed), `Apgi.gain_product_not_injective` (passed)
 - **CL-45** TC-08g: EQ-ALLO-1 sees η_θ and the cost and value weights c₁, c₂, v₁, v₂ only through the products η_θ·c₁, η_θ·c₂, η_θ·v₁, η_θ·v₂: scaling η_θ by a ≠ 0 and the four weights by 1/a gives the identical trajectory for every input and draw sequence, and with η_θ = 0 the weights do not enter at all. — `Apgi.pipeStep_scaleAllo` (passed), `Apgi.traj_scaleAllo` (passed), `Apgi.scaleAllo_not_injective` (passed), `Apgi.pipeStep_weights_eta_zero` (passed), `Apgi.traj_weights_eta_zero` (passed)
+- **CL-47** A2-E52 (F63): between events with NE off, the registered OSF §1.5 threshold rate is EQ-ALLO-C1 under c_θ·C = η_θ·c₂·B(t−1) and Δ_info·V_info = η_θ·V; with the floor inactive, the registered per-event increment c_θ reproduces the v1.2 pair δ_reset·B(t), η_θ·c₂·B(t−1) from the second step after the event exactly when c_θ = e^{−dt/τ_θ}·δ_reset + η_θ·c₂; the additive NE rate and the multiplicative read-out give the same stationary threshold exactly when τ_θ·γ_NE^θ·NE = θ*·γ_NE·g_NE and then differ at every finite time after NE onset by τ_θ·k·e^{−t/τ_θ}. Mathematics of the mapping only; it says nothing about which form describes the brain. — `Apgi.osfThetaRate_eq_allo` (passed), `Apgi.osfPath_hasDerivAt` (passed), `Apgi.osfThetaRate_eq_zero_iff` (passed), `Apgi.alloPath_tendsto` (passed), `Apgi.osf_ne_stationary_shift` (passed), `Apgi.osf_ne_stationary_agree_iff` (passed), `Apgi.osf_ne_transient_gap` (passed), `Apgi.osf_ne_transient_ne` (passed), `Apgi.allostatic_two_step_event` (passed), `Apgi.reset_cost_two_step` (passed), `Apgi.reset_cost_two_step_eq` (passed), `Apgi.osf_cost_matches_v12_iff` (passed)
 
 ### Assumed
 - **CL-8** κ (ATP per bit of ignition-event information) has no canonical value; published sensitivity calculations span 3 × 10³ to 10⁹ ATP/bit. — no evidence registered
@@ -80,7 +81,9 @@
 - `Apgi.L1_point_outside_band` — EQ-GEO-1 — axiom audit: pinned
 - `Apgi.L2_point_vs_bands` — EQ-GEO-1 — axiom audit: pinned
 - `Apgi.alloPath_hasDerivAt` — EQ-ALLO-C1 — axiom audit: pinned
+- `Apgi.alloPath_tendsto` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.alloReduced_hasDerivAt` — EQ-ALLO-R1 — axiom audit: pinned
+- `Apgi.allostatic_two_step_event` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.anticipated_zero` — EQ-ANT-1 — axiom audit: pinned
 - `Apgi.au_quantity_tier3_only` — EQ-BR-1 — axiom audit: pinned
 - `Apgi.bridge_quantities_cross_tiers` — EQ-BR-1 — axiom audit: pinned
@@ -208,11 +211,19 @@
 - `Apgi.operatingRange_invariant_of_target` — EQ-THR-1 — axiom audit: pinned
 - `Apgi.operatingRange_not_invariant` — EQ-THR-1 — axiom audit: pinned
 - `Apgi.orders_differ` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.osfPath_hasDerivAt` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.osfPrecEq_between` — EQ-PREC-ODE-1 — axiom audit: pinned
 - `Apgi.osfPrecRate_decompose` — EQ-PREC-ODE-1 — axiom audit: pinned
 - `Apgi.osfPrecRate_eq_precOdeRate_iff` — EQ-PREC-ODE-1 — axiom audit: pinned
 - `Apgi.osfPrecRate_equilibrium` — EQ-PREC-ODE-1 — axiom audit: pinned
 - `Apgi.osfPrecRate_strictAnti` — EQ-PREC-ODE-1 — axiom audit: pinned
+- `Apgi.osfThetaRate_eq_allo` — EQ-ALLO-C1 — axiom audit: pinned
+- `Apgi.osfThetaRate_eq_zero_iff` — EQ-ALLO-C1 — axiom audit: pinned
+- `Apgi.osf_cost_matches_v12_iff` — EQ-ALLO-C1 — axiom audit: pinned
+- `Apgi.osf_ne_stationary_agree_iff` — EQ-NE-1 — axiom audit: pinned
+- `Apgi.osf_ne_stationary_shift` — EQ-NE-1 — axiom audit: pinned
+- `Apgi.osf_ne_transient_gap` — EQ-NE-1 — axiom audit: pinned
+- `Apgi.osf_ne_transient_ne` — EQ-NE-1 — axiom audit: pinned
 - `Apgi.pReport_mem_Icc` — EQ-OBS-2 — axiom audit: pinned
 - `Apgi.pReport_monotone` — EQ-OBS-2 — axiom audit: pinned
 - `Apgi.pipeInv_step` — EQ-PIPE-1 — axiom audit: pinned
@@ -259,6 +270,8 @@
 - `Apgi.reduced_cusp_tilt` — EQ-CUSP-1 — axiom audit: pinned
 - `Apgi.resReadout_nonneg` — EQ-RES-2 — axiom audit: pinned
 - `Apgi.resStep_abs_lt` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.reset_cost_two_step` — EQ-ALLO-C1 — axiom audit: pinned
+- `Apgi.reset_cost_two_step_eq` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.retain_leak_ge` — EQ-LEAK-1 — axiom audit: pinned
 - `Apgi.sampler_volume` — EQ-HAZARD-1 — axiom audit: pinned
 - `Apgi.scaleAllo_not_injective` — EQ-ALLO-1 — axiom audit: pinned

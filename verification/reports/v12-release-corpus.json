@@ -27,7 +27,7 @@
   "drafts_not_in_deposit": [
     {
       "v12_draft": "APGI-Single-Source-of-Truth.md",
-      "v12_sha256": "c9a18ead9447f5828c2ea3dd823aa40619a8d3c13320f9e14c3f01793d176166",
+      "v12_sha256": "aa39e9ac311c011803701e7d32bec0ebc36c7636c1dea16f8fd8cce8575c57fc",
       "v12_scan": {
         "uncited": 0,
         "cited": 6,

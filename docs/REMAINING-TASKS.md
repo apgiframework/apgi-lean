@@ -1,6 +1,6 @@
 # APGI verification: remaining tasks
 
-State as of 2026-11-30, 14:00 ET (round 95; round 94 below). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, sha256 **c9a18ead…**, pinned as SRC-SSOT-V12D; was ad5b40ff…: round 94 labelled the two Appendix-A r_max settings, and `make_ssot_tables.py` re-pinned it). Mathematical Specification draft unchanged (SRC-MATHSPEC-V12D 302b91f9…). Registry spec 0.7.0, thirteen files, registry hash **7163863e…** (Apgi/Spec.lean; was 841c0c00…).
+State as of 2026-12-01, 17:40 ET (round 99; earlier rounds below; rounds 96–98 recorded in docs/v1.2-protocols-json-audit.md and docs/v1.2-protocols-json-release.md). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, sha256 **c9a18ead…**, pinned as SRC-SSOT-V12D; was ad5b40ff…: round 94 labelled the two Appendix-A r_max settings, and `make_ssot_tables.py` re-pinned it). Mathematical Specification draft unchanged (SRC-MATHSPEC-V12D 302b91f9…). Registry spec 0.7.0, thirteen files, registry hash **7163863e…** (Apgi/Spec.lean; was 841c0c00…).
 
 - Repositories, all `main` only:
   - apgi-lean: origin/main **3c5d6d9** (round 94, pushed by the author; CI "APGI verification" success on 3c5d6d9, 608a3b4 and 4d6e711, read 2026-11-30 15:40 UTC). Local, not pushed: the round-95 docs commit.
@@ -14,14 +14,25 @@ State as of 2026-11-30, 14:00 ET (round 95; round 94 below). Measured against **
 
 ## Completion against the SSOT (numerator / denominator)
 
-- Release blockers closed (SSOT §30.1, from specification/blockers.json): **13 of 18**, unchanged. Open: B-07 (external: second reader), B-11 (author: v1.2 tag and Zenodo DOI), B-14 (author: file Amendment 2 on 2026-12-01 at osf.io/yk29g), B-16 (author: task 25 at the release, one command), B-17 (external: reviewers).
+- Release blockers closed (SSOT §30.1, from specification/blockers.json): **13 of 18**, unchanged. Open: B-07 (external: second reader), B-11 (author: v1.2 tag and Zenodo DOI), B-14 (author: file Amendment 2 on 2026-12-04, moved from 2026-12-01 at osf.io/yk29g), B-16 (author: task 25 at the release, one command), B-17 (external: reviewers).
 - v1.2 documents (docs/v1.2-release-corpus.md): **14 of 20** deposit files have a v1.2 working draft (12 → 14: Figures, Theoretical-Positioning). Without a draft: Advances, Protocols, Protocols-JSON.zip, References.bib, README, CHANGELOG.
 - Submission readiness (docs/v1.2-submission-readiness.md): **not ready to submit** (B-11, B-14, B-16 open). 6 content-ready; 7 drafts with work remaining (Amendment-2 wording); 3 not drafted; 3 generated at the release; OSF locked. Not deposited: the SSOT ships as a rendered PDF; APGI-Specifications stays internal (author, round 94).
 - Corpus patterns: **17** (KC-UNEXEC-SIM new in round 94). Uncited hits in the v1.2 drafts: **0** (round 95: F61 applied to Paper 1; were 7).
 - Conformance tests TC-01…TC-26: **24 pass, 1 partial (TC-21: 6 deposit files without a draft), 1 not implemented (TC-25, application layer)**.
-- Lean: **218 theorems in 10 modules**, all axiom-pinned; no sorry, admit or axiom declaration. No Lean source changed except the generated Spec.lean hash.
-- Equations: 61 of 61 with a Lean-backed statement. Claims: 46 (41 proved, 2 assumed, 3 unresolved). Requirements: 44 (39 pass, 1 partial, 3 open, 1 not implemented). Parameters: 101 (**71 with an approved `membership`, 30 counted in CFG-CORE, 0 unassigned**). Known conflicts: 3 open entries, 7 detections. Records: 2,206, all approved. Errata: 51 (A2-E1 … A2-E51).
+- Lean: **230 theorems in 10 modules** (round 99: +12 for A2-E52 in Coverage.lean), all axiom-pinned; no sorry, admit or axiom declaration.
+- Equations: 61 of 61 with a Lean-backed statement. Claims: 47 (42 proved, 2 assumed, 3 unresolved; CL-47 approved by the author 2026-12-01). Requirements: 44 (39 pass, 1 partial, 3 open, 1 not implemented). Parameters: 101 (**71 with an approved `membership`, 30 counted in CFG-CORE, 0 unassigned**). Known conflicts: 3 open entries, 7 detections. Records: 2,206, all approved. Errata: 51 (A2-E1 … A2-E51).
 - Author findings open: F3, F7, F8, F10, F23, **F62**. Closed: λ_allo/τ_allo membership and the APGI-Specifications disposition (round 94); **F61 (round 95, decided by Claude at the author's instruction: withdraw)**.
+
+## Round 99 (2026-12-01, 16:08–17:40 ET): A2-E52 proved in Lean; filing moved to 2026-12-04
+
+The author reported all repositories pushed, moved the Amendment 2 filing to 2026-12-04, installed jsonschema on Windows, and asked for verification, for A2-E52's claim to be resolved, and for all Lean tasks to be finished before the v1.2 tag and DOI.
+
+- **Protocols-JSON 1.2.0 verified on Windows** (Python 3.12.9, jsonschema 4.25.1): the unzipped copy and the deposited zip both validate (8 of 8). Rebuilt after this round's changes (filing date, A2-E52 proof note, SSOT draft aa39e9ac…): Zenodo-version1-2\APGI-Protocols-JSON.zip sha256 a92b43ae…; docs/v1.2-protocols-json-release.md has a round-99 section.
+- **A2-E52 in Lean** (Apgi/Coverage.lean, section A2-E52): `osfThetaRate` (the registered §1.5 rate) and 12 theorems. (a) Cost: `allostatic_two_step_event`, `reset_cost_two_step`, `reset_cost_two_step_eq`, `osf_cost_matches_v12_iff` (c_θ = e^{−dt/τ}·δ_reset + η_θ·c₂ exactly). (b) Value and rate: `osfThetaRate_eq_allo`, `osfPath_hasDerivAt`. (c) NE: `osfThetaRate_eq_zero_iff`, `alloPath_tendsto`, `osf_ne_stationary_shift`, `osf_ne_stationary_agree_iff`, `osf_ne_transient_gap`, `osf_ne_transient_ne`. Compiled first as a scratch file (.scratch/r99), then in the library; the first `--wfail` build failed only on ten docstring lines over 100 characters, reflowed.
+- **Registry:** hypotheses.json errata A2-E52 (kind note, register OSF-G0a, after G0a-81, the locked p. 5 equation; text from the filing .docx); epistemic-claims.json CL-47 (proved, record Proposed, approved by the author 2026-12-01); equations.json EQ-ALLO-C1 and EQ-NE-1 link the theorems and the twins in the new test_errata_a2e52.py; blockers.json B-14 planned 2026-12-04.
+- **Amendment 2 .docx regenerated** (.scratch/r97/make_a2.js, three date sentences → 4 December; backup .scratch/r99/APGI-OSF-Amendment-2.pre-r99.docx); sha256 927f3be6….
+- **Full routine** (verify_all.ps1, 16:38–17:16 ET): every step exit 0 except the parallel `lake build` (std::bad_alloc in Identifiability; the sequential fallback and the retry are green with `--wfail`, 230/230 theorems audited). Consistency 7 / 0 / 0. pytest **736 passed, 1 skipped, 1 failed**: `test_requirements.py::test_every_record_is_approved` on CL-47, which needs the author's approval (approval_date, approved_by). Validation 15 / 2.
+- **Not done here:** the SSOT PDF in Zenodo-version1-2 renders draft c9a18ead…; the draft is now aa39e9ac… (B-14 date, CL-47), so render it again at the release (it must pass `--export`). Local commit only: this PC's shell cannot push (SSH key not available to it).
 
 ## Round 95 (2026-11-30, 13:22–14:00 ET): F61 decided; .docx and PDF renderings of the v1.2 drafts
 
@@ -146,7 +157,7 @@ Round-92 audit:
 git -C C:\Claude\Projects\apgi-lake push origin main
 ```
 
-Then file Amendment 2 on 2026-12-01 at osf.io/yk29g from the working draft (A2-E1 … A2-E51).
+Then file Amendment 2 on 2026-12-04 at osf.io/yk29g from the filing .docx (A2-E1 … A2-E52).
 
 ### Author (Owner: Uxod)
 **F61: decided (round 95, withdraw).** Nothing left for you unless you want option (a) later; the Paper 1 and Figures drafts state why the numbers were withdrawn.
@@ -155,13 +166,13 @@ Then file Amendment 2 on 2026-12-01 at osf.io/yk29g from the working draft (A2-E
 - **A2-E52 (F63):** a mapping note for the §1.5 threshold equation against EQ-ALLO-C1. c_θ·Cₜ is the per-event increment (η_θ·c₂·B(t−1) and δ_reset·B(t), RD-C2-RESET); Δ_info·V_info maps to η_θ·V; the NE forms are equal only at stationarity, when τ_θ·γ_NE^θ·NE = θ*·γ_NE·g_NE.
 - **A2.1 sample rule:** the Pred 1.F falsifier needs about N = 385, so it is adjudicated on the pooled samples, and any null short of it is indeterminate.
 - **A2.4 sequential Bayes plan for Pred 4.A:** looks at 55/65/75/85/90 analyzable, a ceiling of 105 enrolled. Simulated: confirmation 0.83 at d_z = 0.50 and false confirmation 0.001 under the null; the draft's fixed-N and A2.2 power values reproduce.
-To do after the author confirms: register A2-E52 in hypotheses.json errata (bound to the p. 5 locked equation; check_consistency erratum check), then run the full routine (the registry hash moves); add Pred 1.G and the A2.4 plan to the registry records at the filing. The Claude Doc working draft is not edited; the .docx supersedes it for filing.
+Done in round 99: A2-E52 registered (note bound to G0a-81, p. 5) and proved in Lean (12 theorems, claim CL-47); full routine green except the CL-47 approval test. At the filing: add Pred 1.G and the A2.4 plan to the registry records. The Claude Doc working draft is not edited; the .docx supersedes it for filing.
 
 **F62 (at the release).** Name the code repository and tag that v1.2 cites: apgi-framework v1.1.0 stays valid for v1.1 material; a v1.2 tag needs creating.
 
 **SSOT PDF.** Replace `ZENODO\APGI-Single-Source-of-Truth-v1.2.pdf` (stale, fails `--export`) with the round-94 rendering, or render again at the release (B-11). It must pass `release_corpus.py --export`.
 
-**Review A2-E42 … A2-E51**, then **file Amendment 2** on 2026-12-01 at osf.io/yk29g and give Claude the DOI. The registry then closes B-14, KC-OSF-TIER-1F, KC-OSF-TIER-H5 and KC-OSF-T17-SEVERITY, and updates R4, R8, R10, the Table 12/15 records and the A2.6 errata.
+**Review A2-E42 … A2-E51**, then **file Amendment 2** on 2026-12-04 at osf.io/yk29g and give Claude the DOI. The registry then closes B-14, KC-OSF-TIER-1F, KC-OSF-TIER-H5 and KC-OSF-T17-SEVERITY, and updates R4, R8, R10, the Table 12/15 records and the A2.6 errata.
 
 **Review the two new drafts:** APGI-Figures (S1/S2 withdrawal wording) and APGI-Theoretical-Positioning (§1 hazard paragraph). Change lists are in `Claude outputs/`.
 
@@ -179,7 +190,7 @@ To do after the author confirms: register A2-E52 in hypotheses.json errata (boun
 - Close B-14 and the three known conflicts.
 - Rerun osf_crosscheck.py on the amended record.
 - Add the Amendment-2 wording to the 7 drafts that need it (Dynamical-Formulation, Figures, Notation, Paper 1, Paper 4, Supplementary, Theoretical-Positioning).
-- Draft Advances, Protocols and Protocols-JSON.
+- Draft Advances and Protocols. Protocols-JSON 1.2.0 is built (round 98, docs/v1.2-protocols-json-release.md; Zenodo-version1-2\APGI-Protocols-JSON.zip, 41 predictions with Pred 1.G, Amendment 2 recorded as pending): after the filing run `Claude outputs\protocols-json-v1.2\tools\set_amendment_doi.py` with the DOI and `--zip`. New findings F64 (somatic form vs EQ-PREC-SM-1 at g_NE ≠ 1) and F65 (β_SM range) to register.
 
 **F61 option (a), only if you ask for it later:** a recovery and a sweep at the v1.2 core in the recovery_pipeline.py pattern (design hash, `--check`, report-is-current test), with per-run outputs archived.
 
@@ -199,7 +210,7 @@ Three columns: round 93 as recorded → initial (round 93's tree re-rated with w
 - Mathematical correctness 97 → 97 → 97: no equation or proof changed; the TP draft now states the v1.2 core.
 - Specification coverage 99 → 99 → 99: TC-21 partial (6 drafts missing, 7 F61 hits), TC-25 not implemented; no parameter unassigned.
 - Implementation 95 → 95 → 95: no production change.
-- Proof completeness 92 → 92 → 92: 218 theorems; CL-26 (Lyapunov), CL-36 (H10) and CL-7 (empirical) unchanged.
+- Proof completeness 92 → 92 → 92 (round 99: 93): 230 theorems; A2-E52 proved (CL-47); CL-26 (Lyapunov), CL-36 (H10) and CL-7 (empirical) unchanged.
 - Testing 98 → 98 → 98: 731 + 15 tests; a seeded fixture for KC-UNEXEC-SIM; a disposition test.
 - Reproducibility 96 → 97 → 97: round 93 was pushed with CI green (re-rated up). Round 94 is local until pushed. Clean clone: see the audit.
 - Documentation 98 → 98 → 98: two change lists, update plan corrected, current SSOT rendering.

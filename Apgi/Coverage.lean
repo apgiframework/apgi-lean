@@ -512,6 +512,157 @@ theorem erasureRatio_ge_one_iff {E N EL : ℝ} (hN : 0 < N) (hL : 0 < EL) :
   unfold erasureRatio
   exact one_le_div (mul_pos hN hL)
 
+/-! ## A2-E52 (F63): the registered OSF §1.5 threshold equation and EQ-ALLO-C1
+
+The registration fits dθ/dt = −(θ − θ₀)/τ_θ + c_θ·C − Δ_info·V_info + γ_NE^θ·NE (OSF §1.5, p. 5).
+Amendment 2 note A2-E52 maps it to EQ-ALLO-C1: (a) the cost term is the per-event increment that
+v1.2 splits into δ_reset·B(t) and η_θ·c₂·B(t−1); (b) Δ_info·V_info is η_θ·V; (c) the additive NE
+rate and the multiplicative read-out θ_eff = θ·(1 + γ_NE·g_NE) agree only at stationarity. -/
+
+/-- OSF §1.5 (p. 5), the registered threshold rate: dθ/dt = −(θ − θ₀)/τ_θ + c_θ·C − Δ_info·V_info
+    + γ_NE^θ·NE. -/
+noncomputable def osfThetaRate (θ θ₀ τ cθ C Δ Vi γθ NE : ℝ) : ℝ :=
+  -(θ - θ₀) / τ + cθ * C - Δ * Vi + γθ * NE
+
+/-- A2-E52 (a, b), between events with NE off: with c_θ·C = η_θ·c₂·B(t−1) (the registered cost of
+    the just-completed ignition; c₁ = c₃ = 0) and Δ_info·V_info = η_θ·V, the registered rate is
+    the deterministic EQ-ALLO-C1 rate −(θ − θ₀)/τ + η_θ[C − V], C = EQ-COST-1, V = EQ-VAL-1. -/
+theorem osfThetaRate_eq_allo (θ θ₀ τ η c2 Bp S a v1 v2 ze zi γθ : ℝ) :
+    osfThetaRate θ θ₀ τ (η * c2) Bp η (valueV v1 v2 ze zi) γθ 0 =
+      -(θ - θ₀) / τ + η * (costC 0 c2 0 S Bp a - valueV v1 v2 ze zi) := by
+  unfold osfThetaRate costC
+  ring
+
+/-- Between events with a constant registered drive, `alloPath` solves the registered §1.5 rate. -/
+theorem osfPath_hasDerivAt {θ₀ τ cθ C Δ Vi γθ NE θi : ℝ} (hτ : τ ≠ 0) (t : ℝ) :
+    HasDerivAt (alloPath θ₀ τ (cθ * C - Δ * Vi + γθ * NE) θi)
+      (osfThetaRate (alloPath θ₀ τ (cθ * C - Δ * Vi + γθ * NE) θi t) θ₀ τ cθ C Δ Vi γθ NE) t := by
+  have h := alloPath_hasDerivAt (θ₀ := θ₀) (D := cθ * C - Δ * Vi + γθ * NE) (θi := θi) hτ t
+  refine h.congr_deriv ?_
+  unfold osfThetaRate
+  ring
+
+/-- The registered rate vanishes exactly at θ* = θ₀ + τ_θ·(c_θ·C − Δ_info·V_info + γ_NE^θ·NE). -/
+theorem osfThetaRate_eq_zero_iff {θ θ₀ τ cθ C Δ Vi γθ NE : ℝ} (hτ : τ ≠ 0) :
+    osfThetaRate θ θ₀ τ cθ C Δ Vi γθ NE = 0 ↔ θ = θ₀ + τ * (cθ * C - Δ * Vi + γθ * NE) := by
+  have e : osfThetaRate θ θ₀ τ cθ C Δ Vi γθ NE =
+      (θ₀ + τ * (cθ * C - Δ * Vi + γθ * NE) - θ) / τ := by
+    unfold osfThetaRate
+    field_simp
+    ring
+  rw [e, div_eq_zero_iff, sub_eq_zero]
+  constructor
+  · rintro (h | h)
+    · exact h.symm
+    · exact absurd h hτ
+  · intro h
+    exact Or.inl h.symm
+
+/-- For τ > 0 the threshold path under a constant drive converges to θ₀ + τ·D: the stationary
+    threshold that A2-E52 (c) compares ("NE constant over many τ_θ"). -/
+theorem alloPath_tendsto {θ₀ τ D θi : ℝ} (hτ : 0 < τ) :
+    Filter.Tendsto (alloPath θ₀ τ D θi) Filter.atTop (nhds (θ₀ + τ * D)) := by
+  have h1 : Filter.Tendsto (fun t : ℝ => t / τ) Filter.atTop Filter.atTop :=
+    Filter.tendsto_id.atTop_div_const hτ
+  have h2 : Filter.Tendsto (fun t : ℝ => Real.exp (-(t / τ))) Filter.atTop (nhds 0) :=
+    Real.tendsto_exp_neg_atTop_nhds_zero.comp h1
+  have h3 := (h2.const_mul (θi - (θ₀ + τ * D))).const_add (θ₀ + τ * D)
+  have hf : alloPath θ₀ τ D θi =
+      fun x => θ₀ + τ * D + (θi - (θ₀ + τ * D)) * Real.exp (-(x / τ)) := by
+    funext x
+    rfl
+  rw [hf]
+  simpa using h3
+
+/-- A2-E52 (c): with NE held constant, the additive rate γ_NE^θ·NE moves the stationary threshold
+    by exactly τ_θ·γ_NE^θ·NE. -/
+theorem osf_ne_stationary_shift (θ₀ τ D γθ NE : ℝ) :
+    (θ₀ + τ * (D + γθ * NE)) - (θ₀ + τ * D) = τ * (γθ * NE) := by
+  ring
+
+/-- A2-E52 (c): the registered stationary threshold equals the v1.2 read-out θ*·(1 + γ_NE·g_NE) of
+    the NE-free stationary threshold θ* (EQ-NE-1 clamp applied, EQ-THEFF-1) exactly when
+    τ_θ·γ_NE^θ·NE = θ*·γ_NE·g_NE. -/
+theorem osf_ne_stationary_agree_iff (θ₀ τ D γθ NE γ g : ℝ) :
+    θ₀ + τ * (D + γθ * NE) = (θ₀ + τ * D) * (1 + γ * neClamp γ g) ↔
+      τ * (γθ * NE) = (θ₀ + τ * D) * (γ * neClamp γ g) := by
+  constructor <;> intro h <;> linear_combination h
+
+/-- Start at the NE-free stationary threshold θ* and switch on an additive rate k: the registered
+    path stays short of θ* + τ·k by exactly τ·k·e^{−t/τ}. -/
+theorem osf_ne_transient_gap (θ₀ τ D k t : ℝ) :
+    (θ₀ + τ * D) + τ * k - alloPath θ₀ τ (D + k) (θ₀ + τ * D) t =
+      τ * k * Real.exp (-(t / τ)) := by
+  unfold alloPath
+  ring
+
+/-- A2-E52 (c), "the two forms are not equal": even when their stationary values agree, the
+    registered threshold differs from the v1.2 read-out θ*·(1 + γ_NE·g_NE) at every time t
+    whenever τ_θ·k ≠ 0; they agree only in the limit (`alloPath_tendsto`). -/
+theorem osf_ne_transient_ne {θ₀ τ D k γ g : ℝ} (hk : τ * k ≠ 0)
+    (hagree : τ * k = (θ₀ + τ * D) * (γ * neClamp γ g)) (t : ℝ) :
+    alloPath θ₀ τ (D + k) (θ₀ + τ * D) t ≠ (θ₀ + τ * D) * (1 + γ * neClamp γ g) := by
+  intro h
+  have gap := osf_ne_transient_gap θ₀ τ D k t
+  rw [h] at gap
+  have hz : τ * k * Real.exp (-(t / τ)) = 0 := by linear_combination -gap + hagree
+  rcases mul_eq_zero.1 hz with h0 | h0
+  · exact hk h0
+  · exact (Real.exp_pos _).ne' h0
+
+/-- An ignition at step 0 enters the v1.2 core twice: δ_reset·B(0) in step 0 (EQ-RESET-1) and
+    η_θ·c₂·B(0) in step 1, through the cost of the previous step's ignition (EQ-COST-1); two
+    exact-decay steps with the floor inactive. -/
+theorem allostatic_two_step_event (θ θ₀ η C₀ V₀ c1 c2 c3 S₁ a₁ V₁ δ dt τ : ℝ) :
+    decayStep (allostaticStep (decayStep (allostaticStep θ η C₀ V₀ δ 1) θ₀ dt τ) η
+        (costC c1 c2 c3 S₁ 1 a₁) V₁ δ 0) θ₀ dt τ =
+      decayStep (decayStep (θ + η * (C₀ - V₀) + δ) θ₀ dt τ +
+        η * (c1 * S₁ + c3 * a₁ - V₁) + η * c2) θ₀ dt τ := by
+  unfold allostaticStep costC decayStep
+  ring
+
+/-- A2-E52 (a), one increment one step apart: with q = e^{−dt/τ} the two-step threshold is θ₀ +
+    q²(θ − θ₀ + a₀) + q·a₁ + q·(q·δ + w), where a₀ and a₁ collect the event-independent terms and
+    w = η_θ·c₂; the event acts only through q·δ + w. -/
+theorem reset_cost_two_step (θ θ₀ a₀ a₁ δ w dt τ : ℝ) :
+    decayStep (decayStep (θ + a₀ + δ) θ₀ dt τ + a₁ + w) θ₀ dt τ =
+      θ₀ + Real.exp (-(dt / τ)) ^ 2 * (θ - θ₀ + a₀) + Real.exp (-(dt / τ)) * a₁ +
+        Real.exp (-(dt / τ)) * (Real.exp (-(dt / τ)) * δ + w) := by
+  unfold decayStep
+  ring
+
+/-- Two (δ_reset, η_θ·c₂) pairs with the same q·δ + w give the same threshold from step 2 on; they
+    differ only at step 1, by q·(δ − δ′). The statistical non-identifiability is RD-C2-RESET
+    (A2.5). -/
+theorem reset_cost_two_step_eq {θ θ₀ a₀ a₁ δ δ' w w' dt τ : ℝ}
+    (h : Real.exp (-(dt / τ)) * δ + w = Real.exp (-(dt / τ)) * δ' + w') :
+    decayStep (decayStep (θ + a₀ + δ) θ₀ dt τ + a₁ + w) θ₀ dt τ =
+      decayStep (decayStep (θ + a₀ + δ') θ₀ dt τ + a₁ + w') θ₀ dt τ := by
+  rw [reset_cost_two_step, reset_cost_two_step, h]
+
+/-- The registered form carries the same event as one increment c_θ in step 1 and nothing in step
+    0 (Cₜ is a rate, OSF p. 6: with one event in the step, Δt·c_θ·Cₜ = c_θ per event). Its step-2
+    threshold equals the v1.2 one exactly when c_θ = q·δ_reset + η_θ·c₂. -/
+theorem osf_cost_matches_v12_iff {θ θ₀ a₀ a₁ δ w cθ dt τ : ℝ} :
+    decayStep (decayStep (θ + a₀) θ₀ dt τ + a₁ + cθ) θ₀ dt τ =
+        decayStep (decayStep (θ + a₀ + δ) θ₀ dt τ + a₁ + w) θ₀ dt τ ↔
+      cθ = Real.exp (-(dt / τ)) * δ + w := by
+  have hq : Real.exp (-(dt / τ)) ≠ 0 := (Real.exp_pos _).ne'
+  have hl : decayStep (decayStep (θ + a₀) θ₀ dt τ + a₁ + cθ) θ₀ dt τ =
+      θ₀ + Real.exp (-(dt / τ)) ^ 2 * (θ - θ₀ + a₀) + Real.exp (-(dt / τ)) * a₁ +
+        Real.exp (-(dt / τ)) * cθ := by
+    unfold decayStep
+    ring
+  rw [hl, reset_cost_two_step]
+  constructor
+  · intro h
+    have h' : Real.exp (-(dt / τ)) * cθ =
+        Real.exp (-(dt / τ)) * (Real.exp (-(dt / τ)) * δ + w) := by
+      linear_combination h
+    exact mul_left_cancel₀ hq h'
+  · intro h
+    rw [h]
+
 end Apgi
 
 end
@@ -725,3 +876,51 @@ end
 /-- info: 'Apgi.msResetAll_iterate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Apgi.msResetAll_iterate
+
+/-- info: 'Apgi.osfThetaRate_eq_allo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osfThetaRate_eq_allo
+
+/-- info: 'Apgi.osfPath_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osfPath_hasDerivAt
+
+/-- info: 'Apgi.osfThetaRate_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osfThetaRate_eq_zero_iff
+
+/-- info: 'Apgi.alloPath_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.alloPath_tendsto
+
+/-- info: 'Apgi.osf_ne_stationary_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osf_ne_stationary_shift
+
+/-- info: 'Apgi.osf_ne_stationary_agree_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osf_ne_stationary_agree_iff
+
+/-- info: 'Apgi.osf_ne_transient_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osf_ne_transient_gap
+
+/-- info: 'Apgi.osf_ne_transient_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osf_ne_transient_ne
+
+/-- info: 'Apgi.allostatic_two_step_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.allostatic_two_step_event
+
+/-- info: 'Apgi.reset_cost_two_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.reset_cost_two_step
+
+/-- info: 'Apgi.reset_cost_two_step_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.reset_cost_two_step_eq
+
+/-- info: 'Apgi.osf_cost_matches_v12_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osf_cost_matches_v12_iff
