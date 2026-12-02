@@ -110,10 +110,17 @@ REQ-LOOP-GAIN,§12.5 EQ-LOOP-1,proved,pass,,test,test_production.py::test_defaul
 REQ-LOOP-GAIN,§12.5 EQ-LOOP-1,proved,pass,,equation,EQ-LOOP-1
 REQ-LOOP-GAIN,§12.5 EQ-LOOP-1,proved,pass,,claim,CL-24
 REQ-LYAPUNOV,§12.5 conjecture,conditional,open,,lean,Apgi.lyapunov_decoupled
+REQ-LYAPUNOV,§12.5 conjecture,conditional,open,,lean,Apgi.precPi_meets_conjectured_rate
+REQ-LYAPUNOV,§12.5 conjecture,conditional,open,,lean,Apgi.precPi_equilibrium_decay
+REQ-LYAPUNOV,§12.5 conjecture,conditional,open,,lean,Apgi.precPi_meets_conjectured_rate_topFree
 REQ-LYAPUNOV,§12.5 conjecture,conditional,open,,test,test_pipeline_lean.py::test_lyapunov_decoupled
+REQ-LYAPUNOV,§12.5 conjecture,conditional,open,,test,test_round100_lean.py::test_twin_one_sided_lipschitz_exact
+REQ-LYAPUNOV,§12.5 conjecture,conditional,open,,test,test_round100_lean.py::test_twin_trajectory_bound
+REQ-LYAPUNOV,§12.5 conjecture,conditional,open,,test,test_round100_lean.py::test_registered_levels_symmetric_part
 REQ-LYAPUNOV,§12.5 conjecture,conditional,open,,equation,EQ-LOOP-1
 REQ-LYAPUNOV,§12.5 conjecture,conditional,open,,claim,CL-26
 REQ-LYAPUNOV,§12.5 conjecture,conditional,open,,claim,CL-37
+REQ-LYAPUNOV,§12.5 conjecture,conditional,open,,claim,CL-48
 REQ-TIERS,§4,proved,pass,,lean,Apgi.Tier
 REQ-TIERS,§4,proved,pass,,lean,Apgi.Tier.admits
 REQ-TIERS,§4,proved,pass,,lean,Apgi.tier_examples

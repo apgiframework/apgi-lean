@@ -21,6 +21,9 @@ exact algebraic facts and are proved here:
   input and draw sequence (`traj_gain_product`), and such distinct settings exist
   (`gain_product_not_injective`).
 
+`fisher_dpi_fin` (CL-46, round 100) proves that no parameter-free report of B(t) carries more
+Fisher information than B(t) itself, on finite outcome sets.
+
 The likelihood is the Bernoulli likelihood of the event sequence B(t) under the hazard
 sampler (EQ-HAZARD-1). The observation model EQ-OBS-1/2 depends on the data only through the
 propensity path, so `propensity_path_rescale` carries over to it.
@@ -246,6 +249,92 @@ theorem traj_weights_eta_zero {W : Type*} (R : RefEstimator W) (p : PipeParams)
     rw [traj_weights_eta_zero R p hη c1 c2 v1 v2 s₀ xe xi u n]
     exact pipeStep_weights_eta_zero R p hη c1 c2 v1 v2 _ _ _ _
 
+/-! ## CL-46: Fisher-information data-processing inequality on finite outcome sets
+
+The recovery study (task 62b) observes the every-step event sequence B(t); a report
+(EQ-OBS-1/2) is a kernel of B(t) that does not depend on the pipeline parameters. This
+bounds what any report can identify by what B(t) identifies (round 100; was assumed). -/
+
+/-- Fisher information of a finite family at one parameter value, from the probabilities `p`
+and their derivatives `dp`: Σₓ p′(x)² / p(x). -/
+noncomputable def fisherFin {X : Type*} [Fintype X] (p dp : X → ℝ) : ℝ :=
+  ∑ x, dp x ^ 2 / p x
+
+/-- Push-forward through a kernel K(y | x) that does not depend on the parameter:
+q(y) = Σₓ K(y | x)·p(x). Applied to `dp` it gives q′. -/
+noncomputable def pushK {X Y : Type*} [Fintype X] (K : Y → X → ℝ) (p : X → ℝ) : Y → ℝ :=
+  fun y => ∑ x, K y x * p x
+
+/-- Fisher information is non-negative on a non-negative family. -/
+theorem fisherFin_nonneg {X : Type*} [Fintype X] {p : X → ℝ} (hp : ∀ x, 0 ≤ p x) (dp : X → ℝ) :
+    0 ≤ fisherFin p dp :=
+  Finset.sum_nonneg fun x _ => div_nonneg (sq_nonneg _) (hp x)
+
+/-- A parameter-free kernel carries derivatives through: if each p(x) has derivative p′(x) at θ,
+then q(y) = Σₓ K(y | x)·p(x) has derivative Σₓ K(y | x)·p′(x). -/
+theorem pushK_hasDerivAt {X Y : Type*} [Fintype X] (K : Y → X → ℝ) (p : ℝ → X → ℝ)
+    (dp : X → ℝ) (θ : ℝ) (h : ∀ x, HasDerivAt (fun t => p t x) (dp x) θ) (y : Y) :
+    HasDerivAt (fun t => pushK K (p t) y) (pushK K dp y) θ := by
+  unfold pushK
+  exact HasDerivAt.fun_sum fun x _ => (h x).const_mul (K y x)
+
+/-- **Data-processing inequality for Fisher information (finite outcome sets).** For a Markov
+kernel K (K ≥ 0, Σ_y K(y | x) = 1) that does not depend on the parameter and a family with
+p(x) > 0, the information in the output y is at most the information in the input x. -/
+theorem fisher_dpi_fin {X Y : Type*} [Fintype X] [Fintype Y] (K : Y → X → ℝ)
+    (hK : ∀ y x, 0 ≤ K y x) (hK1 : ∀ x, ∑ y, K y x = 1) (p dp : X → ℝ) (hp : ∀ x, 0 < p x) :
+    fisherFin (pushK K p) (pushK K dp) ≤ fisherFin p dp := by
+  classical
+  unfold fisherFin pushK
+  have hy : ∀ y, (∑ x, K y x * dp x) ^ 2 / (∑ x, K y x * p x) ≤
+      ∑ x, K y x * (dp x ^ 2 / p x) := by
+    intro y
+    set s := Finset.univ.filter (fun x => 0 < K y x) with hs
+    have pos : ∀ x ∈ s, 0 < K y x := fun x hx => (Finset.mem_filter.mp hx).2
+    have keep : ∀ f : X → ℝ, ∑ x ∈ s, K y x * f x = ∑ x, K y x * f x := fun f =>
+      Finset.sum_filter_of_ne fun x _ hne =>
+        lt_of_le_of_ne (hK y x) fun h0 => hne (by rw [← h0, zero_mul])
+    rw [← keep dp, ← keep p]
+    calc (∑ x ∈ s, K y x * dp x) ^ 2 / (∑ x ∈ s, K y x * p x)
+        ≤ ∑ x ∈ s, (K y x * dp x) ^ 2 / (K y x * p x) :=
+          Finset.sq_sum_div_le_sum_sq_div s _ fun x hx => mul_pos (pos x hx) (hp x)
+      _ = ∑ x ∈ s, K y x * (dp x ^ 2 / p x) := by
+          refine Finset.sum_congr rfl fun x hx => ?_
+          have h1 := (pos x hx).ne'
+          have h2 := (hp x).ne'
+          field_simp
+      _ ≤ ∑ x, K y x * (dp x ^ 2 / p x) :=
+          Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun x _ _ =>
+            mul_nonneg (hK y x) (div_nonneg (sq_nonneg _) (hp x).le)
+  calc ∑ y, (∑ x, K y x * dp x) ^ 2 / (∑ x, K y x * p x)
+      ≤ ∑ y, ∑ x, K y x * (dp x ^ 2 / p x) := Finset.sum_le_sum fun y _ => hy y
+    _ = ∑ x, (∑ y, K y x) * (dp x ^ 2 / p x) := by
+        rw [Finset.sum_comm]; exact Finset.sum_congr rfl fun x _ => (Finset.sum_mul ..).symm
+    _ = ∑ x, dp x ^ 2 / p x := by simp [hK1]
+
+/-- The matrix form: for every direction v in parameter space, vᵀ I_Y v ≤ vᵀ I_X v
+(Loewner order), with ∂ᵢp the partial derivatives. -/
+theorem fisher_dpi_quad {X Y ι : Type*} [Fintype X] [Fintype Y] [Fintype ι] (K : Y → X → ℝ)
+    (hK : ∀ y x, 0 ≤ K y x) (hK1 : ∀ x, ∑ y, K y x = 1) (p : X → ℝ) (hp : ∀ x, 0 < p x)
+    (dps : ι → X → ℝ) (v : ι → ℝ) :
+    fisherFin (pushK K p) (fun y => ∑ i, v i * pushK K (dps i) y) ≤
+      fisherFin p (fun x => ∑ i, v i * dps i x) := by
+  have e : (fun y => ∑ i, v i * pushK K (dps i) y) = pushK K (fun x => ∑ i, v i * dps i x) := by
+    funext y
+    simp only [pushK, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun i _ => by ring
+  rw [e]
+  exact fisher_dpi_fin K hK hK1 p _ hp
+
+/-- A direction with zero information in x has zero information in y: a parameter combination
+unidentified from the event sequence is unidentified from any parameter-free report. -/
+theorem fisher_dpi_unidentified {X Y : Type*} [Fintype X] [Fintype Y] (K : Y → X → ℝ)
+    (hK : ∀ y x, 0 ≤ K y x) (hK1 : ∀ x, ∑ y, K y x = 1) (p dp : X → ℝ) (hp : ∀ x, 0 < p x)
+    (h0 : fisherFin p dp = 0) : fisherFin (pushK K p) (pushK K dp) = 0 :=
+  le_antisymm (h0 ▸ fisher_dpi_fin K hK hK1 p dp hp)
+    (fisherFin_nonneg (fun y => Finset.sum_nonneg fun x _ => mul_nonneg (hK y x) (hp x).le) _)
+
 /-! ## Axiom audit -/
 
 /-- info: 'Apgi.ignitionProb_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -323,5 +412,25 @@ theorem traj_weights_eta_zero {W : Type*} (R : RefEstimator W) (p : PipeParams)
 /-- info: 'Apgi.traj_weights_eta_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Apgi.traj_weights_eta_zero
+
+/-- info: 'Apgi.fisherFin_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.fisherFin_nonneg
+
+/-- info: 'Apgi.pushK_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.pushK_hasDerivAt
+
+/-- info: 'Apgi.fisher_dpi_fin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.fisher_dpi_fin
+
+/-- info: 'Apgi.fisher_dpi_quad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.fisher_dpi_quad
+
+/-- info: 'Apgi.fisher_dpi_unidentified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.fisher_dpi_unidentified
 
 end Apgi

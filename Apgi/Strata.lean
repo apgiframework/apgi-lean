@@ -14,6 +14,8 @@ verification cannot establish full L0–L4 stability without explicit assumption
   empirical hypothesis, never proved; only its consequences are.
 * `lyapunov_decoupled` proves the §12.5 Lyapunov bound **only in the zero-coupling,
   zero-forcing limit** (loop gain 0). The coupled conjecture stays unresolved (CL-26).
+  For one τ_Π and one C_down its precision half holds at every loop gain in the SSOT's
+  open-loop ODE (`precPi_meets_conjectured_rate`, Coverage.lean, CL-48); the θ half does not.
 
 Proved facts: L0 lies outside the ignition model; geometric spacing at k = 133 reproduces
 the SSOT table; its two known band violations (L1 at 6.65 s, L2 at 14.74 min) are

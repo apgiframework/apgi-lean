@@ -663,6 +663,286 @@ theorem osf_cost_matches_v12_iff {θ θ₀ a₀ a₁ δ w cθ dt τ : ℝ} :
   · intro h
     rw [h]
 
+/-! ## CL-48: EQ-PREC-ODE-1 as the SSOT states it is an open-loop contraction
+
+Round 100. No SSOT equation makes εₗ or z_{ℓ−1} depend on Π (SSOT §12.5, EQ-STD-1), so the drive
+uₗ = α_Π|εₗ| + C_up·ψ(z_{ℓ−1}) is an input. Levels 0 … n carry their own τ_Π,ℓ and C_down,ℓ
+(SSOT §12.5 sets τ_Π = max(1 s, τ_ℓ/10) per level); the SSOT does not say what couples the top
+level, so both readings are covered: an exogenous input `top`, or no coupling (C_down,top = 0).
+The θ half of the §12.5 conjecture and any closed loop stay open (CL-26). -/
+
+/-- The level above ℓ: Π_{ℓ+1} below the top, the exogenous input `top` at the top level. -/
+def precUp {n : ℕ} (top : ℝ) (P : Fin (n + 1) → ℝ) : Fin (n + 1) → ℝ :=
+  Fin.lastCases top fun i => P i.succ
+
+/-- The coupling of the level below: C_down,ℓ−1, and 0 at the lowest level. -/
+def cPrev {n : ℕ} (c : Fin (n + 1) → ℝ) : Fin (n + 1) → ℝ :=
+  Fin.cases 0 fun i => c i.castSucc
+
+/-- EQ-PREC-ODE-1 at every level, unclamped, with per-level τ_Π,ℓ and C_down,ℓ. -/
+noncomputable def precField {n : ℕ} (τ c : Fin (n + 1) → ℝ) (top : ℝ) (u P : Fin (n + 1) → ℝ) :
+    Fin (n + 1) → ℝ :=
+  fun l => -P l / τ l + u l + c l * (precUp top P l - P l)
+
+/-- `precField` is `precOdeRate` at every level, with the drive written out. -/
+theorem precField_eq_precOdeRate {n : ℕ} (τ c : Fin (n + 1) → ℝ) (α cu γ top : ℝ)
+    (eps zdown P : Fin (n + 1) → ℝ) (l : Fin (n + 1)) :
+    precField τ c top (fun k => α * |eps k| + cu * psiSmall γ (zdown k)) P l =
+      precOdeRate (P l) (eps l) (precUp top P l) (zdown l) (τ l) α (c l) cu γ := by
+  simp only [precField, precOdeRate]; ring
+
+theorem precUp_sub {n : ℕ} (top : ℝ) (P Q : Fin (n + 1) → ℝ) (l : Fin (n + 1)) :
+    precUp top P l - precUp top Q l = precUp 0 (fun k => P k - Q k) l := by
+  induction l using Fin.lastCases with
+  | last => simp [precUp]
+  | cast i => simp [precUp]
+
+/-- Re-indexing the coupling sum: Σₗ C_down,ℓ·(d_{ℓ+1})² = Σₗ C_down,ℓ−1·dₗ² (top term 0). -/
+theorem precUp_weighted_sq_sum {n : ℕ} (c d : Fin (n + 1) → ℝ) :
+    ∑ l, c l * precUp 0 d l ^ 2 = ∑ l, cPrev c l * d l ^ 2 := by
+  rw [Fin.sum_univ_castSucc, Fin.sum_univ_succ]
+  simp [precUp, cPrev]
+
+/-- **One-sided Lipschitz bound.** If λ ≤ 1/τ_Π,ℓ + (C_down,ℓ − C_down,ℓ−1)/2 at every level,
+two states driven by the same inputs satisfy Σ (P − Q)(F(P) − F(Q)) ≤ −λ·Σ (P − Q)², whatever
+α_Π, C_up and γ_ψ are. -/
+theorem precField_contract {n : ℕ} {τ c : Fin (n + 1) → ℝ} {lam : ℝ} (hc : ∀ l, 0 ≤ c l)
+    (hlam : ∀ l, lam ≤ 1 / τ l + (c l - cPrev c l) / 2) (top : ℝ) (u P Q : Fin (n + 1) → ℝ) :
+    ∑ l, (P l - Q l) * (precField τ c top u P l - precField τ c top u Q l) ≤
+      -lam * ∑ l, (P l - Q l) ^ 2 := by
+  set d : Fin (n + 1) → ℝ := fun k => P k - Q k with hd
+  set e : Fin (n + 1) → ℝ := precUp 0 d with he
+  have pt : ∀ l, (P l - Q l) * (precField τ c top u P l - precField τ c top u Q l) =
+      -(1 / τ l) * d l ^ 2 + c l * (d l * e l - d l ^ 2) := by
+    intro l
+    have := precUp_sub top P Q l
+    simp only [precField, hd, he] at this ⊢
+    rw [show precUp top P l = precUp top Q l + precUp 0 (fun k => P k - Q k) l by linarith]
+    ring
+  have young : ∀ l, -(1 / τ l) * d l ^ 2 + c l * (d l * e l - d l ^ 2) ≤
+      -(1 / τ l + c l / 2) * d l ^ 2 + c l * e l ^ 2 / 2 := by
+    intro l
+    nlinarith [mul_nonneg (hc l) (sq_nonneg (d l - e l))]
+  have reidx := precUp_weighted_sq_sum c d
+  have h3 : ∑ l, c l * e l ^ 2 / 2 = ∑ l, cPrev c l * d l ^ 2 / 2 := by
+    rw [← Finset.sum_div, ← Finset.sum_div, he, reidx]
+  have hr : ∀ l, -(1 / τ l + c l / 2) * d l ^ 2 + cPrev c l * d l ^ 2 / 2 ≤ -lam * d l ^ 2 := by
+    intro l
+    nlinarith [mul_le_mul_of_nonneg_right (hlam l) (sq_nonneg (d l))]
+  calc ∑ l, (P l - Q l) * (precField τ c top u P l - precField τ c top u Q l)
+      = ∑ l, (-(1 / τ l) * d l ^ 2 + c l * (d l * e l - d l ^ 2)) :=
+        Finset.sum_congr rfl fun l _ => pt l
+    _ ≤ ∑ l, (-(1 / τ l + c l / 2) * d l ^ 2 + c l * e l ^ 2 / 2) :=
+        Finset.sum_le_sum fun l _ => young l
+    _ = ∑ l, (-(1 / τ l + c l / 2) * d l ^ 2 + cPrev c l * d l ^ 2 / 2) := by
+        rw [Finset.sum_add_distrib, Finset.sum_add_distrib, h3]
+    _ ≤ ∑ l, -lam * d l ^ 2 := Finset.sum_le_sum fun l _ => hr l
+    _ = -lam * ∑ l, (P l - Q l) ^ 2 := by rw [← Finset.mul_sum]
+
+/-- **Contraction along trajectories.** Under the level condition of `precField_contract`, two
+solutions driven by the same inputs satisfy W(t) ≤ W(0)·e^{−2λt} for t ≥ 0,
+W = Σₗ (Pₗ − Qₗ)². -/
+theorem precField_contract_traj {n : ℕ} {τ c : Fin (n + 1) → ℝ} {lam : ℝ} (hc : ∀ l, 0 ≤ c l)
+    (hlam : ∀ l, lam ≤ 1 / τ l + (c l - cPrev c l) / 2)
+    (top : ℝ → ℝ) (u : ℝ → Fin (n + 1) → ℝ) (P Q : ℝ → Fin (n + 1) → ℝ)
+    (hP : ∀ t, 0 ≤ t → ∀ l, HasDerivAt (fun s => P s l) (precField τ c (top t) (u t) (P t) l) t)
+    (hQ : ∀ t, 0 ≤ t → ∀ l, HasDerivAt (fun s => Q s l) (precField τ c (top t) (u t) (Q t) l) t)
+    {t : ℝ} (ht : 0 ≤ t) :
+    ∑ l, (P t l - Q t l) ^ 2 ≤ (∑ l, (P 0 l - Q 0 l) ^ 2) * Real.exp (-(2 * lam) * t) := by
+  set W : ℝ → ℝ := fun s => ∑ l, (P s l - Q s l) ^ 2 with hW
+  set W' : ℝ → ℝ := fun s => ∑ l, 2 * (P s l - Q s l) *
+    (precField τ c (top s) (u s) (P s) l - precField τ c (top s) (u s) (Q s) l) with hW'
+  set g : ℝ → ℝ := fun s => W s * Real.exp ((2 * lam) * s) with hg
+  have dW : ∀ s, 0 ≤ s → HasDerivAt W (W' s) s := by
+    intro s hs
+    have := HasDerivAt.fun_sum (u := Finset.univ) fun l _ =>
+      ((hP s hs l).sub (hQ s hs l)).mul ((hP s hs l).sub (hQ s hs l))
+    convert this using 1
+    · funext r; simp only [hW, sq, Pi.sub_apply, Pi.mul_apply]
+    · simp only [hW', Pi.sub_apply]; exact Finset.sum_congr rfl fun l _ => by ring
+  have dg : ∀ s, 0 ≤ s → HasDerivAt g (W' s * Real.exp ((2 * lam) * s) +
+      W s * (Real.exp ((2 * lam) * s) * (2 * lam))) s := by
+    intro s hs
+    have he : HasDerivAt (fun r => Real.exp ((2 * lam) * r))
+        (Real.exp ((2 * lam) * s) * (2 * lam)) s := by
+      simpa using ((hasDerivAt_id s).const_mul (2 * lam)).exp
+    exact (dW s hs).mul he
+  have neg : ∀ s, 0 ≤ s → W' s * Real.exp ((2 * lam) * s) +
+      W s * (Real.exp ((2 * lam) * s) * (2 * lam)) ≤ 0 := by
+    intro s _
+    have hcon := precField_contract hc hlam (top s) (u s) (P s) (Q s)
+    have h2 : W' s = 2 * ∑ l, (P s l - Q s l) *
+        (precField τ c (top s) (u s) (P s) l - precField τ c (top s) (u s) (Q s) l) := by
+      simp only [hW', Finset.mul_sum]; exact Finset.sum_congr rfl fun l _ => by ring
+    have hle : W' s + W s * (2 * lam) ≤ 0 := by
+      have e : W' s + W s * (2 * lam) = 2 * ((∑ l, (P s l - Q s l) *
+          (precField τ c (top s) (u s) (P s) l - precField τ c (top s) (u s) (Q s) l)) -
+          (-lam * ∑ l, (P s l - Q s l) ^ 2)) := by
+        rw [h2]; simp only [hW]; ring
+      rw [e]; linarith
+    have e2 : W' s * Real.exp ((2 * lam) * s) + W s * (Real.exp ((2 * lam) * s) * (2 * lam)) =
+        Real.exp ((2 * lam) * s) * (W' s + W s * (2 * lam)) := by ring
+    rw [e2]; exact mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le hle
+  have anti : AntitoneOn g (Set.Ici 0) := by
+    refine antitoneOn_of_hasDerivWithinAt_nonpos (f' := fun s => W' s * Real.exp ((2 * lam) * s) +
+      W s * (Real.exp ((2 * lam) * s) * (2 * lam))) (convex_Ici 0) ?_ ?_ ?_
+    · exact fun s hs => (dg s hs).continuousAt.continuousWithinAt
+    · intro s hs
+      rw [interior_Ici] at hs
+      exact (dg s (le_of_lt hs)).hasDerivWithinAt
+    · intro s hs
+      rw [interior_Ici] at hs
+      exact neg s (le_of_lt hs)
+  have hgt : g t ≤ g 0 := anti (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr ht) ht
+  simp only [hg, mul_zero, Real.exp_zero, mul_one] at hgt
+  have hinv : Real.exp ((2 * lam) * t) * Real.exp (-(2 * lam) * t) = 1 := by
+    rw [← Real.exp_add]; simp
+  calc W t = W t * Real.exp ((2 * lam) * t) * Real.exp (-(2 * lam) * t) := by
+        rw [mul_assoc, hinv, mul_one]
+    _ ≤ W 0 * Real.exp (-(2 * lam) * t) :=
+        mul_le_mul_of_nonneg_right hgt (Real.exp_pos _).le
+
+/-- With constant inputs and an equilibrium Π* (F(Π*) = 0), V_Π(t) = Σₗ (Πₗ(t) − Πₗ*)² decays
+as e^{−2λt} under the level condition. -/
+theorem precPi_equilibrium_decay {n : ℕ} {τ c : Fin (n + 1) → ℝ} {lam : ℝ} (hc : ∀ l, 0 ≤ c l)
+    (hlam : ∀ l, lam ≤ 1 / τ l + (c l - cPrev c l) / 2)
+    (top : ℝ) (u Ps : Fin (n + 1) → ℝ) (heq : ∀ l, precField τ c top u Ps l = 0)
+    (P : ℝ → Fin (n + 1) → ℝ)
+    (hP : ∀ t, 0 ≤ t → ∀ l, HasDerivAt (fun s => P s l) (precField τ c top u (P t) l) t)
+    {t : ℝ} (ht : 0 ≤ t) :
+    ∑ l, (P t l - Ps l) ^ 2 ≤ (∑ l, (P 0 l - Ps l) ^ 2) * Real.exp (-(2 * lam) * t) :=
+  precField_contract_traj hc hlam (fun _ => top) (fun _ => u) P (fun _ => Ps) hP
+    (fun t _ l => by rw [heq l]; exact hasDerivAt_const t (Ps l)) ht
+
+/-- One τ_Π and one C_down ≥ 0 at every level, top level coupled to an exogenous input: the level
+condition holds with λ = 1/τ_Π, for every C_down. -/
+theorem precLevel_uniform {n : ℕ} {τ cd : ℝ} (hcd : 0 ≤ cd) (l : Fin (n + 1)) :
+    1 / τ ≤ 1 / τ + ((fun _ => cd : Fin (n + 1) → ℝ) l - cPrev (fun _ => cd) l) / 2 := by
+  induction l using Fin.cases with
+  | zero => simp only [cPrev, Fin.cases_zero]; linarith
+  | succ i => simp only [cPrev, Fin.cases_succ]; linarith
+
+/-- Couplings between 0 and C_down and every 1/τ_Π,ℓ ≥ ρ: the level condition holds with
+λ = ρ − C_down/2. This covers an uncoupled top level (C_down,top = 0) and any per-level
+couplings; λ may then be ≤ 0, in which case the bound is weaker than decay. -/
+theorem precLevel_bounded {n : ℕ} {τ c : Fin (n + 1) → ℝ} {ρ cd : ℝ}
+    (hτ : ∀ l, ρ ≤ 1 / τ l) (hc : ∀ l, 0 ≤ c l ∧ c l ≤ cd) (l : Fin (n + 1)) :
+    ρ - cd / 2 ≤ 1 / τ l + (c l - cPrev c l) / 2 := by
+  have hp : cPrev c l ≤ cd := by
+    induction l using Fin.cases with
+    | zero => simpa [cPrev] using (hc 0).1.trans (hc 0).2
+    | succ i => simpa [cPrev] using (hc i.castSucc).2
+  linarith [hτ l, (hc l).1]
+
+/-- **Precision half of the §12.5 rate.** In the uniform case with an exogenous top input, the
+precision part of V̇ meets λ = min(1/τ_Π, 1/τ_θ)·(1 − G) for every loop gain G ≥ 0. -/
+theorem precPi_meets_conjectured_rate {n : ℕ} {τ τθ cd G : ℝ} (hτ : 0 < τ) (hτθ : 0 < τθ)
+    (hcd : 0 ≤ cd) (hG : 0 ≤ G) (top : ℝ) (u P Q : Fin (n + 1) → ℝ) :
+    2 * ∑ l, (P l - Q l) * (precField (fun _ => τ) (fun _ => cd) top u P l -
+        precField (fun _ => τ) (fun _ => cd) top u Q l) ≤
+      -(min (1 / τ) (1 / τθ) * (1 - G)) * ∑ l, (P l - Q l) ^ 2 := by
+  have hcon := precField_contract (τ := fun _ => τ) (lam := 1 / τ) (fun _ => hcd)
+    (fun l => precLevel_uniform hcd l) top u P Q
+  have hS : 0 ≤ ∑ l, (P l - Q l) ^ 2 := Finset.sum_nonneg fun l _ => sq_nonneg _
+  have hm : min (1 / τ) (1 / τθ) ≤ 1 / τ := min_le_left _ _
+  have hm0 : 0 < min (1 / τ) (1 / τθ) := lt_min (by positivity) (by positivity)
+  have hk : min (1 / τ) (1 / τθ) * (1 - G) ≤ 2 * (1 / τ) := by nlinarith
+  nlinarith [mul_le_mul_of_nonneg_right hk hS]
+
+/-- With the top level uncoupled, the same rate holds when C_down·τ_Π ≤ 1/2 (the Paper 3 gain). -/
+theorem precPi_meets_conjectured_rate_topFree {n : ℕ} {τ τθ cd G : ℝ} (hτ : 0 < τ)
+    (hτθ : 0 < τθ) (hcd : 0 ≤ cd) (hg : cd * τ ≤ 1 / 2) (hG : 0 ≤ G) (top : ℝ)
+    (u P Q : Fin (n + 1) → ℝ) :
+    2 * ∑ l, (P l - Q l) * (precField (fun _ => τ) (Fin.lastCases 0 fun _ => cd) top u P l -
+        precField (fun _ => τ) (Fin.lastCases 0 fun _ => cd) top u Q l) ≤
+      -(min (1 / τ) (1 / τθ) * (1 - G)) * ∑ l, (P l - Q l) ^ 2 := by
+  have hc : ∀ l : Fin (n + 1), 0 ≤ (Fin.lastCases 0 fun _ => cd : Fin (n + 1) → ℝ) l := by
+    intro l
+    induction l using Fin.lastCases with
+    | last => simp
+    | cast i => simpa using hcd
+  have hb : ∀ l : Fin (n + 1), 0 ≤ (Fin.lastCases 0 fun _ => cd : Fin (n + 1) → ℝ) l ∧
+      (Fin.lastCases 0 fun _ => cd : Fin (n + 1) → ℝ) l ≤ cd := by
+    intro l
+    induction l using Fin.lastCases with
+    | last => simpa using hcd
+    | cast i => simpa using hcd
+  have hcon := precField_contract (τ := fun _ => τ) (lam := 1 / τ - cd / 2) hc
+    (fun l => precLevel_bounded (τ := fun _ => τ) (fun _ => le_rfl) hb l) top u P Q
+  have hS : 0 ≤ ∑ l, (P l - Q l) ^ 2 := Finset.sum_nonneg fun l _ => sq_nonneg _
+  have hm : min (1 / τ) (1 / τθ) ≤ 1 / τ := min_le_left _ _
+  have hm0 : 0 < min (1 / τ) (1 / τθ) := lt_min (by positivity) (by positivity)
+  have hcd' : cd * 2 ≤ 1 / τ := by rw [le_div_iff₀ hτ]; linarith
+  have h1 : min (1 / τ) (1 / τθ) * (1 - G) ≤ min (1 / τ) (1 / τθ) := by
+    nlinarith [mul_nonneg hm0.le hG]
+  have hk : min (1 / τ) (1 / τθ) * (1 - G) ≤ 2 * (1 / τ - cd / 2) := by linarith
+  nlinarith [mul_le_mul_of_nonneg_right hk hS]
+
+/-! ### The clamped discrete step -/
+
+/-- The clamp Π ↦ max Π_min (min Π_max Π) is 1-Lipschitz. -/
+theorem clampPi_lipschitz (lo hi x y : ℝ) :
+    |max lo (min hi x) - max lo (min hi y)| ≤ |x - y| := by
+  have a1 := neg_abs_le (x - y)
+  have a2 := le_abs_self (x - y)
+  rw [abs_le]
+  constructor <;>
+  rcases min_cases hi x with ⟨h1, h1'⟩ | ⟨h1, h1'⟩ <;>
+  rcases min_cases hi y with ⟨h2, h2'⟩ | ⟨h2, h2'⟩ <;>
+  rcases max_cases lo (min hi x) with ⟨h3, h3'⟩ | ⟨h3, h3'⟩ <;>
+  rcases max_cases lo (min hi y) with ⟨h4, h4'⟩ | ⟨h4, h4'⟩ <;>
+  linarith
+
+/-- One step Π ↦ clamp(Π + dt·F(Π)) (forward Euler, then the SSOT clamp to [Π_min, Π_max]). -/
+noncomputable def precStepClamp {n : ℕ} (τ c : Fin (n + 1) → ℝ) (top dt lo hi : ℝ)
+    (u P : Fin (n + 1) → ℝ) : Fin (n + 1) → ℝ :=
+  fun l => max lo (min hi (P l + dt * precField τ c top u P l))
+
+/-- **Discrete contraction (max norm), per level.** If dt·(1/τ_Π,ℓ + C_down,ℓ) ≤ 1, one clamped
+step brings level ℓ's difference within (1 − dt/τ_Π,ℓ)·M, M the largest level difference before
+the step. No condition links the levels, and either top-level reading is covered. -/
+theorem precStepClamp_contract {n : ℕ} {τ c : Fin (n + 1) → ℝ} {dt lo hi M : ℝ}
+    (hc : ∀ l, 0 ≤ c l) (hdt : 0 ≤ dt) (hstep : ∀ l, dt * (1 / τ l + c l) ≤ 1) (top : ℝ)
+    (u P Q : Fin (n + 1) → ℝ) (hM : ∀ l, |P l - Q l| ≤ M) (l : Fin (n + 1)) :
+    |precStepClamp τ c top dt lo hi u P l - precStepClamp τ c top dt lo hi u Q l| ≤
+      (1 - dt / τ l) * M := by
+  refine (clampPi_lipschitz _ _ _ _).trans ?_
+  have hup : |precUp 0 (fun k => P k - Q k) l| ≤ M := by
+    induction l using Fin.lastCases with
+    | last => simpa [precUp] using (abs_nonneg _).trans (hM 0)
+    | cast i => simpa [precUp] using hM i.succ
+  have hs := precUp_sub top P Q l
+  set d := P l - Q l with hd
+  set e := precUp 0 (fun k => P k - Q k) l with he
+  have key : P l + dt * precField τ c top u P l - (Q l + dt * precField τ c top u Q l) =
+      (1 - dt / τ l - dt * c l) * d + dt * c l * e := by
+    simp only [precField]
+    rw [show precUp top P l = precUp top Q l + e by linarith]
+    ring
+  rw [key]
+  have ha : 0 ≤ 1 - dt / τ l - dt * c l := by
+    have : dt / τ l = dt * (1 / τ l) := by ring
+    nlinarith [hstep l]
+  have hb : 0 ≤ dt * c l := mul_nonneg hdt (hc l)
+  calc |(1 - dt / τ l - dt * c l) * d + dt * c l * e|
+      ≤ |(1 - dt / τ l - dt * c l) * d| + |dt * c l * e| := abs_add_le _ _
+    _ = (1 - dt / τ l - dt * c l) * |d| + dt * c l * |e| := by
+        rw [abs_mul, abs_mul, abs_of_nonneg ha, abs_of_nonneg hb]
+    _ ≤ (1 - dt / τ l - dt * c l) * M + dt * c l * M :=
+        add_le_add (mul_le_mul_of_nonneg_left (hM l) ha) (mul_le_mul_of_nonneg_left hup hb)
+    _ = (1 - dt / τ l) * M := by ring
+
+/-- The SSOT step rule dt ≤ τ_Π,ℓ/10 (EQ-STEP-1) and the Paper 3 gain C_down,ℓ·τ_Π,ℓ ≤ 1/2 give
+the step condition dt·(1/τ_Π,ℓ + C_down,ℓ) ≤ 1 (indeed ≤ 3/20). -/
+theorem precStep_condition_of_ssot {τ cd dt : ℝ} (hτ : 0 < τ) (hcd : 0 ≤ cd)
+    (hdt : dt ≤ τ / 10) (hg : cd * τ ≤ 1 / 2) : dt * (1 / τ + cd) ≤ 3 / 20 := by
+  have e : dt * (1 / τ + cd) = dt / τ + dt * cd := by field_simp
+  have h1 : dt / τ ≤ 1 / 10 := by rw [div_le_iff₀ hτ]; linarith
+  have h2 : dt * cd ≤ 1 / 20 := by
+    have : dt * cd * 10 ≤ τ * cd := by nlinarith
+    nlinarith
+  linarith
+
 end Apgi
 
 end
@@ -924,3 +1204,55 @@ end
 /-- info: 'Apgi.osf_cost_matches_v12_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Apgi.osf_cost_matches_v12_iff
+
+/-- info: 'Apgi.precField_eq_precOdeRate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precField_eq_precOdeRate
+
+/-- info: 'Apgi.precUp_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precUp_sub
+
+/-- info: 'Apgi.precUp_weighted_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precUp_weighted_sq_sum
+
+/-- info: 'Apgi.precField_contract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precField_contract
+
+/-- info: 'Apgi.precField_contract_traj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precField_contract_traj
+
+/-- info: 'Apgi.precPi_equilibrium_decay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precPi_equilibrium_decay
+
+/-- info: 'Apgi.precLevel_uniform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precLevel_uniform
+
+/-- info: 'Apgi.precLevel_bounded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precLevel_bounded
+
+/-- info: 'Apgi.precPi_meets_conjectured_rate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precPi_meets_conjectured_rate
+
+/-- info: 'Apgi.precPi_meets_conjectured_rate_topFree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precPi_meets_conjectured_rate_topFree
+
+/-- info: 'Apgi.clampPi_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.clampPi_lipschitz
+
+/-- info: 'Apgi.precStepClamp_contract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precStepClamp_contract
+
+/-- info: 'Apgi.precStep_condition_of_ssot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precStep_condition_of_ssot

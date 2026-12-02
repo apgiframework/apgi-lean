@@ -10,7 +10,8 @@ under the hazard sampler (EQ-HAZARD-1), with the inputs known. Given B, the path
 are deterministic functions of the parameters, so the likelihood is exact. This is an oracle
 observation: a hit/report (EQ-OBS-1/2) is a parameter-free function of B plus guess and lapse
 noise, so by the data-processing inequality for Fisher information a report-level experiment
-carries at most the information measured here (assumed standard result, not proved in Lean).
+carries at most the information measured here (CL-46, proved in Lean for finite outcome sets:
+Apgi.fisher_dpi_fin, Apgi.fisher_dpi_quad).
 A parameter that is not identified here is not identified from behavior; one that is
 identified here may still fail from behavior.
 

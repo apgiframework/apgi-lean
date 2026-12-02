@@ -2,7 +2,7 @@
   "design_status": "Synthetic recovery-study design for SSOT §17 and TC-08d–g (task 62b). Every value in this file is a study-design choice and NOT a registered APGI value, except the entries listed under 'registered_values_used', which are copied from specification/parameters.json and checked against it by test_recovery_pipeline.py. The generating ranges of the composite gains k_C = η_θ·c₁, k_V = η_θ·v₁, k_C2 = η_θ·c₂, k_V2 = η_θ·v₂ and of δ_reset in the c2_reset block (per step at this dt) were chosen so that θ moves by O(0.1 AU); they are not estimates of anything. r_max is unregistered (B-13) and fixed here at 5/s.",
   "observation": "Every-step ignition events B(t) with known inputs (oracle observation). A behavioral report is a parameter-free garbling of B, so this bounds what behavior can identify from above.",
   "design_sha256": "1660f524af397154bb2fa9261e8a8317afa8c2a228e5f6fc568431444dc9d9b4",
-  "source_sha256": "b1144a890bcc1d8db3c71334b63d5a14e1eab54b6cf3b377733760a59bb9f13c",
+  "source_sha256": "9529ca05fb7ee108363a7feffb3d8520d6e7c6c2f7a7d20b9881c65584e9cba4",
   "gate": {
     "r_HIGH": 0.85,
     "err_gate": 0.2
