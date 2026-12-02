@@ -1,16 +1,12 @@
 # APGI verification: remaining tasks
 
-State as of 2026-12-01, 17:40 ET (round 99; earlier rounds below; rounds 96–98 recorded in docs/v1.2-protocols-json-audit.md and docs/v1.2-protocols-json-release.md). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, sha256 **c9a18ead…**, pinned as SRC-SSOT-V12D; was ad5b40ff…: round 94 labelled the two Appendix-A r_max settings, and `make_ssot_tables.py` re-pinned it). Mathematical Specification draft unchanged (SRC-MATHSPEC-V12D 302b91f9…). Registry spec 0.7.0, thirteen files, registry hash **7163863e…** (Apgi/Spec.lean; was 841c0c00…).
+State as of 2026-12-01, 23:45 ET (round 100; earlier rounds below; rounds 96–98 recorded in docs/v1.2-protocols-json-audit.md and docs/v1.2-protocols-json-release.md). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, sha256 **66e06860…**, pinned as SRC-SSOT-V12D; was aa39e9ac… after round 99: `make_ssot_tables.py` re-pinned it for the CL-46 and CL-48 rows). Mathematical Specification draft unchanged (SRC-MATHSPEC-V12D 302b91f9…). Registry spec 0.7.0, thirteen files, registry hash **d1e39284…** (Apgi/Spec.lean).
 
 - Repositories, all `main` only:
-  - apgi-lean: origin/main **3c5d6d9** (round 94, pushed by the author; CI "APGI verification" success on 3c5d6d9, 608a3b4 and 4d6e711, read 2026-11-30 15:40 UTC). Local, not pushed: the round-95 docs commit.
-  - apgi-implementation: origin/main 1078826, unchanged. apgi-validation: origin/main 604a3d9, unchanged.
-- Round 94 checks (this PC, Windows, Python 3.12.9, Lean 4.36.0; `verify_all.ps1 -Impl C:\Claude\Projects\apgi-implementation` at 1078826):
-  - Baseline on 608a3b4, run 08:07–08:23: every step exit 0. Release corpus 12 drafts, 0 uncited. Extraction 2,140 / 0. `lake build --wfail` green (7248 jobs). Consistency 7 / 0 / 0. pytest 730 passed / 1 skipped; validation 15 / 2; pilot 6/7.
-  - Final registry, run 08:25–08:48: every step exit 0 except release-corpus. Release-corpus exits 1 by design: 20 deposit files, 14 with a v1.2 draft, **7 uncited hits, all KC-UNEXEC-SIM in the Paper 1 draft (F61)**, 0 pin problems. Extraction 2,140 verified / 0 failed. `lake build --wfail` green (7248 jobs; 218 theorems, axioms pinned). Consistency 7 acknowledged / 0 unacknowledged / 0 stale. OSF cross-check 9 flags, 0 unreviewed, 0 findings. References 77 of 77. pytest with production **731 passed / 1 skipped**; validation 15 passed / 2 skipped; pilot criteria 6/7.
-  - After the run, one wording change in make_approval_list.py; regenerated, and the 64 tests of the four affected test files pass.
-  - Clean clone: fresh clone of fe0d649 (09:00–09:23 ET, .scratch/r94/clone94.log): `lake exe cache get` 9,116 Mathlib files; `generate_lean.py` leaves no diff; **`lake build --wfail` green (7248 jobs)**; consistency 7 / 0 / 0; traceability and approval list regenerate with no diff; pytest **662 passed, 70 skipped, 0 failed** (the skips need the untracked drafts or the corpus, as in CI).
-- Rating against the SSOT (1–100, nine dimensions): **overall 96 (round 93) → 96 (re-rated) → 96**. Reasons at the end of this file.
+  - apgi-lean: origin/main **3a3d3ba** (round 99, pushed by the author; `git ls-remote` 2026-12-02 02:45 UTC). CI "APGI verification" success on 3a3d3ba (all five jobs: Lean `lake build --wfail` + axiom audit, registry/consistency/pytest on 3.11 and 3.12, apgi-validation cross-check, report; completed 02:42–02:43 UTC). Local, not pushed: the round-100 commits.
+  - apgi-implementation: origin/main 1078826, unchanged. apgi-validation: origin/main **da1999c** (four author commits of 2026-11-30 after 604a3d9: CI baseline, release manifest, isort, Makefile); the local checkout used by `verify_all.ps1` is still 604a3d9.
+- Round 100 checks (this PC, Windows, Python 3.12.9, Lean 4.36.0; `verify_all.ps1` 22:54–23:30 ET with apgi-implementation at 1078826): every step exit 0. Release corpus 14 of 20 drafted, 0 uncited, 0 pin problems. Extraction 2,140 verified / 0 failed. Parallel `lake build` hit std::bad_alloc as before; the sequential fallback built every module with `--wfail` and the retry was green (**7248 jobs**). Consistency 7 / 0 / 0. pytest **746 passed / 1 skipped / 0 failed**; validation (604a3d9) 15 passed / 2 skipped.
+- Rating against the SSOT (1–100, nine dimensions): **overall 96 → 96**; proof completeness 93 → 94. Reasons at the end of this file.
 
 ## Completion against the SSOT (numerator / denominator)
 
@@ -19,9 +15,26 @@ State as of 2026-12-01, 17:40 ET (round 99; earlier rounds below; rounds 96–98
 - Submission readiness (docs/v1.2-submission-readiness.md): **not ready to submit** (B-11, B-14, B-16 open). 6 content-ready; 7 drafts with work remaining (Amendment-2 wording); 3 not drafted; 3 generated at the release; OSF locked. Not deposited: the SSOT ships as a rendered PDF; APGI-Specifications stays internal (author, round 94).
 - Corpus patterns: **17** (KC-UNEXEC-SIM new in round 94). Uncited hits in the v1.2 drafts: **0** (round 95: F61 applied to Paper 1; were 7).
 - Conformance tests TC-01…TC-26: **24 pass, 1 partial (TC-21: 6 deposit files without a draft), 1 not implemented (TC-25, application layer)**.
-- Lean: **230 theorems in 10 modules** (round 99: +12 for A2-E52 in Coverage.lean), all axiom-pinned; no sorry, admit or axiom declaration.
-- Equations: 61 of 61 with a Lean-backed statement. Claims: 47 (42 proved, 2 assumed, 3 unresolved; CL-47 approved by the author 2026-12-01). Requirements: 44 (39 pass, 1 partial, 3 open, 1 not implemented). Parameters: 101 (**71 with an approved `membership`, 30 counted in CFG-CORE, 0 unassigned**). Known conflicts: 3 open entries, 7 detections. Records: 2,206, all approved. Errata: 51 (A2-E1 … A2-E51).
+- Lean: **248 theorems in 10 proof modules** (round 100: +5 in Identifiability.lean for CL-46, +13 in Coverage.lean for CL-48), each with a `#guard_msgs` axiom pin to [propext, Classical.choice, Quot.sound]; no sorry, admit or axiom declaration (`--wfail`).
+- **Lean-provable registry items: all done except CL-26, which is blocked by the SSOT** (it needs an equation the SSOT does not state; see round 100). CL-7 and CL-36 are empirical hypotheses and CL-8 is an assumption about the literature (κ has no canonical value); none of the three is a Lean target.
+- Equations: 61 of 61 with a Lean-backed statement. Claims: **48 (44 proved, 1 assumed, 3 unresolved)**; CL-46 assumed → proved and CL-48 new, both approved by the author 2026-12-01. Requirements: 44 (39 pass, 1 partial, 3 open, 1 not implemented). Parameters: 101 (**71 with an approved `membership`, 30 counted in CFG-CORE, 0 unassigned**). Known conflicts: 3 open entries, 7 detections. Records: 2,206, all approved. Errata: 51 (A2-E1 … A2-E51).
 - Author findings open: F3, F7, F8, F10, F23, **F62**. Closed: λ_allo/τ_allo membership and the APGI-Specifications disposition (round 94); **F61 (round 95, decided by Claude at the author's instruction: withdraw)**.
+
+## Round 100 (2026-12-01, 21:45–23:45 ET): the remaining Lean work
+
+The author reported all repositories pushed and asked for all Lean work to be finished and verified. Audit at the start: origin/main = local main = 3a3d3ba, CI green on it; of the five non-proved claims, two had a possible Lean target (CL-26 and CL-46); CL-7 and CL-36 are empirical and CL-8 is a literature assumption.
+
+- **CL-46 proved (was assumed).** Apgi/Identifiability.lean, section CL-46: `fisherFin`, `pushK` and `fisherFin_nonneg`, `pushK_hasDerivAt`, `fisher_dpi_fin` (data-processing inequality for Fisher information through a Markov kernel that does not depend on the parameter, finite outcome sets, every input probability > 0; proof: Sedrakyan's inequality per output, then Σ_y K(y|x) = 1), `fisher_dpi_quad` (every direction of parameter space, i.e. the Loewner order of the information matrices) and `fisher_dpi_unidentified`. This is the case the recovery study uses: B(t) over a finite horizon and the binary report of EQ-OBS-2, with r_max, g and λ_lapse fixed. The general measure-theoretic statement is not formalized (CL-46 note). recovery_pipeline.py's docstring now cites the theorems; the recovery report was regenerated with unchanged numbers.
+- **CL-48 new: the SSOT precision ODE is an open-loop contraction.** Apgi/Coverage.lean, section CL-48 (13 theorems; defs `precUp`, `cPrev`, `precField`, `precStepClamp`). No SSOT equation makes ε_ℓ or z_{ℓ−1} depend on Π (SSOT §12.5; EQ-STD-1), so the drive is an input. With per-level τ_Π,ℓ and C_down,ℓ and the top level either coupled to an exogenous input or uncoupled (the SSOT does not say which): `precField_contract` (one-sided Lipschitz bound whenever λ ≤ 1/τ_Π,ℓ + (C_down,ℓ − C_down,ℓ−1)/2 at every level), `precField_contract_traj` (W(t) ≤ W(0)·e^{−2λt}, Gronwall through `antitoneOn_of_hasDerivWithinAt_nonpos`), `precPi_equilibrium_decay`; `precLevel_uniform` (one τ_Π, one C_down, exogenous top: λ = 1/τ_Π for every C_down ≥ 0), `precLevel_bounded`; `precPi_meets_conjectured_rate` (the precision half of the §12.5 rate at every loop gain G ≥ 0) and `_topFree` (uncoupled top, C_down·τ_Π ≤ 1/2); `clampPi_lipschitz`, `precStepClamp_contract` (forward Euler then the clamp: a per-level max-norm contraction by 1 − dt/τ_Π,ℓ when dt·(1/τ_Π,ℓ + C_down,ℓ) ≤ 1) and `precStep_condition_of_ssot` (dt ≤ τ_Π/10 and C_down·τ_Π ≤ 1/2 give ≤ 3/20). `precField_eq_precOdeRate` ties the field to the existing `precOdeRate`.
+- **Computation, not proof:** at the registered per-level values (τ_Π,ℓ = max(1 s, τ_ℓ/10) at k = 133, C_down,ℓ = 0.1/τ_Π,ℓ) the Lean level condition fails at L2, but the symmetric part of the linear precision system is negative definite, largest eigenvalue −0.64 (exogenous top) or −0.54 (uncoupled top) × min_ℓ 1/τ_Π,ℓ, so the precision part still meets the §12.5 rate at gain 0.02 (`test_registered_levels_symmetric_part`, float64).
+- **CL-26 stays unresolved, with the blocker stated exactly** (CL-26 note, REQ-LYAPUNOV limitation): the θ half couples θ_ℓ to Π_{ℓ+1} only through the EQ-MS-4 relaxation target, which varies with cos φ̄_{ℓ+1}(t) (not autonomous) and enters through κ_down, not the EQ-LOOP-1 gain; and no SSOT equation closes the loop through ε_{ℓ−1} or z_{ℓ−1}. A proof of the conjecture as stated needs an equation the SSOT does not contain. Not invented here.
+- **Registry:** equations.json links (EQ-OBS-2: the Fisher defs and theorems; EQ-PREC-ODE-1, EQ-LOOP-1, EQ-STEP-1: the CL-48 theorems); epistemic-claims.json CL-46 (text, status, evidence, note) and CL-48; CL-26 note; requirements.json REQ-LYAPUNOV (claims, Lean, tests, limitation). New test file test_round100_lean.py (9 tests: theorems exist, are axiom-pinned and linked; claim texts; exact-fraction and float64 twins of every theorem family, including the EQ-OBS-2 kernel on all 2⁶ event sequences).
+- **Approvals:** CL-46 and CL-48 approved by the author 2026-12-01 (approve_records.py). CL-48 was approved twice: the first text assumed one τ_Π and one C_down at every level; Claude's audit found SSOT §12.5 sets τ_Π per level, the theorems were generalized and the narrower text re-approved.
+- **Process:** each section compiled first as a scratch file (.scratch/r100/Scratch.lean, Scratch2.lean; axioms printed), then in the library. Scratch defects fixed before the library: two `simp` normal forms, an implicit `f'` for the antitone lemma, unused hypotheses that `--wfail` would reject, one line over 100 characters.
+
+Round-100 audit (same agent, same PC):
+- Defects found: (1) the first CL-48 text and theorems (uniform τ_Π) overstated their reach; generalized before commit. (2) The "Next step" section below still asked for the round-94 push; replaced. (3) docs/VERIFICATION-REPORT.md still described round 94; rewritten. (4) The handoff said apgi-validation was unchanged at 604a3d9; origin is at da1999c. (5) APGI-Protocols-JSON.zip (round 99) records SSOT draft aa39e9ac…; the draft is now 66e06860…, so rebuild it after the filing with the DOI step, as already planned.
+- Not done: no clean-clone run this round; CI has not run on the round-100 commits until they are pushed.
 
 ## Round 99 (2026-12-01, 16:08–17:40 ET): A2-E52 proved in Lean; filing moved to 2026-12-04
 
@@ -151,13 +164,15 @@ Round-92 audit:
 
 ### Next step (one at a time)
 
-**Push apgi-lean** (round 94: 8070b28, fe0d649 and the docs commit; GitHub shows 608a3b4) and check its CI:
+**Push apgi-lean** (round-100 commits on top of 3a3d3ba) and check that CI is green on them:
 
 ```powershell
 git -C C:\Claude\Projects\apgi-lake push origin main
 ```
 
-Then file Amendment 2 on 2026-12-04 at osf.io/yk29g from the filing .docx (A2-E1 … A2-E52).
+Then file Amendment 2 on 2026-12-04 at osf.io/yk29g from the filing .docx (A2-E1 … A2-E52) and give Claude the DOI (B-14).
+
+**Lean: complete for this SSOT.** Every registry claim with a Lean target is proved except CL-26, which needs an equation the SSOT does not state. If a future SSOT adds a closed-loop linearization or a per-level θ ODE, CL-26 becomes a Lean task again.
 
 ### Author (Owner: Uxod)
 **F61: decided (round 95, withdraw).** Nothing left for you unless you want option (a) later; the Paper 1 and Figures drafts state why the numbers were withdrawn.
@@ -210,7 +225,7 @@ Three columns: round 93 as recorded → initial (round 93's tree re-rated with w
 - Mathematical correctness 97 → 97 → 97: no equation or proof changed; the TP draft now states the v1.2 core.
 - Specification coverage 99 → 99 → 99: TC-21 partial (6 drafts missing, 7 F61 hits), TC-25 not implemented; no parameter unassigned.
 - Implementation 95 → 95 → 95: no production change.
-- Proof completeness 92 → 92 → 92 (round 99: 93): 230 theorems; A2-E52 proved (CL-47); CL-26 (Lyapunov), CL-36 (H10) and CL-7 (empirical) unchanged.
+- Proof completeness 92 → 92 → 92 (round 99: 93; **round 100: 94**): 248 theorems; CL-46 proved (was assumed); CL-48 (open-loop precision contraction) proved; every Lean-provable claim is done except CL-26, which the SSOT blocks; CL-36 (H10) and CL-7 are empirical.
 - Testing 98 → 98 → 98: 731 + 15 tests; a seeded fixture for KC-UNEXEC-SIM; a disposition test.
 - Reproducibility 96 → 97 → 97: round 93 was pushed with CI green (re-rated up). Round 94 is local until pushed. Clean clone: see the audit.
 - Documentation 98 → 98 → 98: two change lists, update plan corrected, current SSOT rendering.
