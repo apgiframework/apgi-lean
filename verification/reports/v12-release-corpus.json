@@ -27,7 +27,7 @@
   "drafts_not_in_deposit": [
     {
       "v12_draft": "APGI-Single-Source-of-Truth.md",
-      "v12_sha256": "66e068603db07d50259fd79ddd36cd2a7bc65d6741550233390802d759b97116",
+      "v12_sha256": "6f95fc8e274acc0615e66ce4c7a6a93edf359cce942d7d219ae63aa1fe201de8",
       "v12_scan": {
         "uncited": 0,
         "cited": 6,
@@ -54,7 +54,7 @@
       "v11_sha256": "00f6509eeef25874ad73cdfc1673024f7dbd6fc8f8c1e07f77895f6057994293",
       "pinned_by": [],
       "v12_draft": "APGI-Advances.md",
-      "v12_sha256": "845d3d73f0c8e69fbfe27de55e3df1c9d3dc98c1deacb0cf6fbeead8de6e471d",
+      "v12_sha256": "ac581852404c432dc31af19ba279f088cb9db27635546bce8f3331951564242c",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -222,7 +222,7 @@
         "SRC-PAPER1"
       ],
       "v12_draft": "APGI-Paper1-Thresholds.md",
-      "v12_sha256": "3a0985655c61dd96d2231fa8f55d24a4ac56ca45fe2ff14cc3b17889c5568fa6",
+      "v12_sha256": "98c64de558d52f8d7430c95c1ce27b9fa7b75038c5b9f19646a54a85522f1472",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -303,7 +303,7 @@
         "SRC-PRED-REG"
       ],
       "v12_draft": "APGI-Protocols.md",
-      "v12_sha256": "912aa0b38a116ea2d1586862e6995e9f9f29aff0533b0a8dac9137533b65fcbb",
+      "v12_sha256": "17815975160577ed2729c494cf0e910f7a1442fa4900e7d09ae491847b27d7b2",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,

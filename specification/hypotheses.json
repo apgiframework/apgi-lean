@@ -39882,6 +39882,25 @@
       "record_status": "Proposed",
       "owner": "Uxod",
       "approval_date": null
+    },
+    {
+      "id": "A2-E53",
+      "finding": "F64",
+      "kind": "note",
+      "register": "OSF-G0a",
+      "after_row": "G0a-87",
+      "column": null,
+      "registered": "",
+      "corrected": "Note (no equation changes). The somatic-marker form Πⁱ_eff = Πⁱ_baseline·exp(β_SM·M̂(c,a)) is registered as written and is the form protocol analyses fit. SSOT v1.2 EQ-PREC-SM-1 writes Πⁱ_eff = clamp[Π_min, Π_max](g_NE·Πⁱ_baseline·exp(β_SM·M̂(c,a))). The two are equal when g_NE = 1 and the product lies inside the clamp band. Otherwise the registered Πⁱ_baseline stands for the v1.2 product g_NE·Πⁱ_baseline; the two factors are identified only as that product. The route g_NE → Πⁱ_eff that A2.2 names is this product: under the registered form, an atomoxetine effect on Πⁱ_eff is a change in that product and is not attributed to g_NE alone. A model prediction simulated with the v1.2 core states which form it uses.",
+      "reason": "F64 (round 98): A2.2 assigns noradrenaline to Πⁱ_eff through g_NE, which appears in SSOT v1.2 EQ-PREC-SM-1 but not in the registered somatic-marker form (record G0a-87, p. 5). Proved in Lean (round 102, Apgi/Coverage.lean, section A2-E53): Apgi.precEff_one_eq_osfSomatic, Apgi.precEff_eq_osfSomatic_product, Apgi.precClamp_eq_self, Apgi.a2e53_agree_inside_clamp, Apgi.a2e53_product_inside_clamp; the two factors are identified only as their product: Apgi.gain_product_not_injective.",
+      "decision_owner": "Uxod",
+      "decision_date": "2026-12-03",
+      "decided_by": "Proposed by Claude (round 102); adopted by the author on 2026-12-03 (chose the Amendment 2 filing version with A2-E53).",
+      "amendment": "Amendment 2 filing version §A2.6 (docs/apgi-v-1-2-docx/APGI-OSF-Amendment-2.docx)",
+      "status": "Decided; files with Amendment 2",
+      "record_status": "Proposed",
+      "owner": "Uxod",
+      "approval_date": null
     }
   ],
   "sections": [

@@ -1,9 +1,9 @@
 # APGI Verification Report
 
-- Generated: 2026-12-04T01:15:12+00:00
-- Spec version: 0.7.0 · registry hash `d1e39284cd3199c9…`
+- Generated: 2026-12-04T03:30:51+00:00
+- Spec version: 0.7.0 · registry hash `6f13d919b416a122…`
 - Lean build (`lake build --wfail`): **passed**
-- Python test functions: **543 passed, 0 failed** of 544 (parametrised cases collapsed)
+- Python test functions: **547 passed, 0 failed** of 548 (parametrised cases collapsed)
 - Pilot criteria met: **6 of 7**
 
 > A Lean proof establishes a consequence of a definition. It is not evidence that APGI describes the brain.
@@ -12,8 +12,8 @@
 
 - ✅ **Every canonical parameter has a source identifier, unit, version, and documented range** — all parameters complete
 - ✅ **Known discrepancies produce explicit failures** — 7 open conflicts tracked; seeded suite passed
-- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 248/248 theorems axiom-audited via #guard_msgs
-- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry d1e39284cd31
+- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 253/253 theorems axiom-audited via #guard_msgs
+- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry 6f13d919b416
 - ✅ **Python tests pass the APGI numerical tolerances (1e-9)** — 15/15 golden-vector tests passed
 - ❌ **Continuous integration produces a reproducible verification report** — generated locally (CI run required)
 - ✅ **No mathematical proof is described as empirical confirmation of APGI** — no claim cites a Lean theorem as empirical evidence
@@ -81,6 +81,8 @@
 - `Apgi.L0_outside_ignition_model` — EQ-GEO-1 — axiom audit: pinned
 - `Apgi.L1_point_outside_band` — EQ-GEO-1 — axiom audit: pinned
 - `Apgi.L2_point_vs_bands` — EQ-GEO-1 — axiom audit: pinned
+- `Apgi.a2e53_agree_inside_clamp` — EQ-PREC-SM-1 — axiom audit: pinned
+- `Apgi.a2e53_product_inside_clamp` — EQ-PREC-SM-1 — axiom audit: pinned
 - `Apgi.alloPath_hasDerivAt` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.alloPath_tendsto` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.alloReduced_hasDerivAt` — EQ-ALLO-R1 — axiom audit: pinned
@@ -251,9 +253,12 @@
 - `Apgi.pipeStep_theta_from_state` — EQ-THEFF-1 — axiom audit: pinned
 - `Apgi.pipeStep_variance_uses_preupdate_mean` — EQ-EMA-1 — axiom audit: pinned
 - `Apgi.pipeStep_weights_eta_zero` — EQ-ALLO-1 — axiom audit: pinned
+- `Apgi.precClamp_eq_self` — EQ-PREC-SM-1 — axiom audit: pinned
 - `Apgi.precClamp_mem_Icc` — EQ-PREC-SM-1, EQ-PREC-ACH-1, EQ-SM-1 — axiom audit: pinned
+- `Apgi.precEff_eq_osfSomatic_product` — EQ-PREC-SM-1 — axiom audit: pinned
 - `Apgi.precEff_monotone_marker` — EQ-PREC-SM-1 — axiom audit: pinned
 - `Apgi.precEff_nonneg` — EQ-PREC-SM-1 — axiom audit: pinned
+- `Apgi.precEff_one_eq_osfSomatic` — EQ-PREC-SM-1 — axiom audit: pinned
 - `Apgi.precField_contract` — EQ-PREC-ODE-1 — axiom audit: pinned
 - `Apgi.precField_contract_traj` — EQ-PREC-ODE-1 — axiom audit: pinned
 - `Apgi.precField_eq_precOdeRate` — EQ-PREC-ODE-1 — axiom audit: pinned

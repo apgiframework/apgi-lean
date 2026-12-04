@@ -1,4 +1,4 @@
-# APGI formal verification: report (round 102, 2026-12-03)
+# APGI formal verification: report (round 102b, 2026-12-03)
 
 Scope: the apgi-lean repository (Lean 4 proofs, the machine-readable registry, the Python
 reference implementation and its tests) measured against the APGI Single Source of Truth
@@ -7,6 +7,12 @@ no hand edit). Production code is checked through pinned cross-tests: apgi-imple
 1078826 and apgi-validation at 604a3d9 (origin is at da1999c, four later author commits). The
 locked OSF pre-registration (v1.1, Amendment 1) is checked through its sha256-pinned PDF; the
 published v1.1 corpus through the committed Zenodo deposit manifest (10.5281/zenodo.23551315).
+
+Round 102b delta: the Amendment 2 filing file is final (A2-E1 … A2-E53; A2.4 load factor fully
+crossed; no checklist inside). A2-E53 (F64) is registered and proved in Lean (six statements in
+Apgi/Coverage.lean, section A2-E53). Protocols-JSON 1.2.0 is rebuilt against the final file. Paper 1
+Appendix A.4 now states the executed full-pipeline recovery study instead of the F61 gap. The
+post-filing steps are one script, dry-run on a copy. `verify_all.ps1` 22:08–22:31 ET, every step exit 0: `lake build --wfail` 7248 jobs (all modules rebuilt after the registry hash moved), consistency 7 / 0 / 0, extraction 2,140 / 0, release corpus 16 of 20 with 0 uncited hits, pytest **751 passed / 1 skipped / 0 failed**, validation 15 / 2.
 
 Round 102 delta (details in docs/REMAINING-TASKS.md): no registry record, equation or proof
 changed. The full routine is green (verify_all.ps1 19:56–20:15 ET: `lake build --wfail` 7248 jobs on

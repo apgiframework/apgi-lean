@@ -943,6 +943,41 @@ theorem precStep_condition_of_ssot {τ cd dt : ℝ} (hτ : 0 < τ) (hcd : 0 ≤ 
     nlinarith
   linarith
 
+/-! ## A2-E53 (F64): the registered somatic-marker form and EQ-PREC-SM-1
+
+The OSF record (§1.5, record G0a-87, p. 5) registers Πⁱ_eff = Πⁱ_baseline·exp(β_SM·M̂); SSOT v1.2
+EQ-PREC-SM-1 writes clamp_[Π_min, Π_max](g_NE·Πⁱ_baseline·exp(β_SM·M̂)). The two agree when
+g_NE = 1 and the value lies inside the clamp band; otherwise the registered baseline stands for
+the product g_NE·Πⁱ_baseline (`gain_product_not_injective`: the data identify only that product). -/
+
+/-- The registered OSF somatic-marker form, Πⁱ_eff = Πⁱ_baseline·exp(β_SM·M̂). -/
+noncomputable def osfSomatic (pb βSM M : ℝ) : ℝ := pb * Real.exp (βSM * M)
+
+theorem precEff_one_eq_osfSomatic (pb βSM M : ℝ) : precEff 1 pb βSM M = osfSomatic pb βSM M := by
+  unfold precEff osfSomatic
+  ring
+
+theorem precEff_eq_osfSomatic_product (g pb βSM M : ℝ) :
+    precEff g pb βSM M = osfSomatic (g * pb) βSM M := by
+  unfold precEff osfSomatic
+  ring
+
+theorem precClamp_eq_self {lo hi x : ℝ} (h1 : lo ≤ x) (h2 : x ≤ hi) : precClamp lo hi x = x := by
+  unfold precClamp
+  rw [min_eq_right h2, max_eq_right h1]
+
+theorem a2e53_agree_inside_clamp {lo hi pb βSM M : ℝ} (h1 : lo ≤ osfSomatic pb βSM M)
+    (h2 : osfSomatic pb βSM M ≤ hi) :
+    precClamp lo hi (precEff 1 pb βSM M) = osfSomatic pb βSM M := by
+  rw [precEff_one_eq_osfSomatic]
+  exact precClamp_eq_self h1 h2
+
+theorem a2e53_product_inside_clamp {lo hi g pb βSM M : ℝ} (h1 : lo ≤ osfSomatic (g * pb) βSM M)
+    (h2 : osfSomatic (g * pb) βSM M ≤ hi) :
+    precClamp lo hi (precEff g pb βSM M) = osfSomatic (g * pb) βSM M := by
+  rw [precEff_eq_osfSomatic_product]
+  exact precClamp_eq_self h1 h2
+
 end Apgi
 
 end
@@ -1256,3 +1291,27 @@ end
 /-- info: 'Apgi.precStep_condition_of_ssot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Apgi.precStep_condition_of_ssot
+
+/-- info: 'Apgi.osfSomatic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.osfSomatic
+
+/-- info: 'Apgi.precEff_one_eq_osfSomatic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precEff_one_eq_osfSomatic
+
+/-- info: 'Apgi.precEff_eq_osfSomatic_product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precEff_eq_osfSomatic_product
+
+/-- info: 'Apgi.precClamp_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.precClamp_eq_self
+
+/-- info: 'Apgi.a2e53_agree_inside_clamp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.a2e53_agree_inside_clamp
+
+/-- info: 'Apgi.a2e53_product_inside_clamp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Apgi.a2e53_product_inside_clamp
