@@ -23,7 +23,7 @@
     "KC-UNEXEC-SIM"
   ],
   "deposit_files": 20,
-  "with_v12_draft": 14,
+  "with_v12_draft": 16,
   "drafts_not_in_deposit": [
     {
       "v12_draft": "APGI-Single-Source-of-Truth.md",
@@ -53,7 +53,14 @@
       "file": "APGI-Advances.pdf",
       "v11_sha256": "00f6509eeef25874ad73cdfc1673024f7dbd6fc8f8c1e07f77895f6057994293",
       "pinned_by": [],
-      "v12_draft": null,
+      "v12_draft": "APGI-Advances.md",
+      "v12_sha256": "845d3d73f0c8e69fbfe27de55e3df1c9d3dc98c1deacb0cf6fbeead8de6e471d",
+      "v12_scan": {
+        "uncited": 0,
+        "cited": 0,
+        "uncited_by_pattern": {},
+        "uncited_hits": []
+      },
       "v11_scan": {
         "uncited": 0,
         "cited": 0,
@@ -65,7 +72,7 @@
       "v11_sha256": "583c861938f019fb0847e116c2afa4550f670cba90dd75bf56502c9cae886034",
       "pinned_by": [],
       "v12_draft": "APGI-Competing-Theories.md",
-      "v12_sha256": "92514e7cfcd80c5b3b0f35b14bc793914747a0a7c6b208bfbef53438d71f5c7e",
+      "v12_sha256": "a517071238105c8783d2e3d5b9c9b1225110f7698f3771315591a9374d2e48f3",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -107,7 +114,7 @@
       "v11_sha256": "3a57cc20638fc78babdb76c52362d98cddf921443cb88350d276ab06f7a132b4",
       "pinned_by": [],
       "v12_draft": "APGI-Figures.md",
-      "v12_sha256": "176d831809d4662a4efda67cc58a349b53f16fd283a3dfd00abe2fb68a9d7373",
+      "v12_sha256": "5d49e6976a864a58f16645eb62c05bbceac025efddf28c48b09bd70075d114f4",
       "v12_scan": {
         "uncited": 0,
         "cited": 6,
@@ -127,7 +134,7 @@
       "v11_sha256": "6e2ffae8875f2a2dcd461b196a5af07671a613e95adb8d553913907400f7b685",
       "pinned_by": [],
       "v12_draft": "APGI-Glossary.md",
-      "v12_sha256": "e3b5c857489a47a4d4598842279234391035839b71e9394775484cd500c76c05",
+      "v12_sha256": "e7014b256960111559113afac6728566ceb8cf0cb9d67f8cb3724994c72e2ebf",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -295,7 +302,14 @@
       "pinned_by": [
         "SRC-PRED-REG"
       ],
-      "v12_draft": null,
+      "v12_draft": "APGI-Protocols.md",
+      "v12_sha256": "912aa0b38a116ea2d1586862e6995e9f9f29aff0533b0a8dac9137533b65fcbb",
+      "v12_scan": {
+        "uncited": 0,
+        "cited": 0,
+        "uncited_by_pattern": {},
+        "uncited_hits": []
+      },
       "v11_scan": {
         "uncited": 0,
         "cited": 0,
@@ -307,7 +321,7 @@
       "v11_sha256": "f240dcfedc3edd639eefcb348bb72b46db64e93aa099652663e1a1738993f38d",
       "pinned_by": [],
       "v12_draft": "APGI-Theoretical-Positioning.md",
-      "v12_sha256": "746c54a2eca6c81b64b9849cb9dbb4a76f1cdc0a1d97f1ec3adc038cc2fa80fe",
+      "v12_sha256": "e66d25d9e1106138da2d3223baefb07c9ba62a3cbbe88d6a2d5b088344daafcc",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -325,7 +339,7 @@
       "v11_sha256": "082be93cbb1fe4a73dc425190fdd54c5a2f42e33ec0f309a6a8859787c3c86cf",
       "pinned_by": [],
       "v12_draft": "APGI-Thermodynamic-Grounding.md",
-      "v12_sha256": "9484f8c4a4b92d6ba4c019909d79cd874da8ee40df98b9c540232c7245f80de4",
+      "v12_sha256": "5d32d4baea994952273068edd21c32716d57e158429b285ef56a7b2251a8d34d",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,

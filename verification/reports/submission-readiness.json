@@ -13,20 +13,20 @@
   "drafts_present": true,
   "counts": {
     "content-ready (release steps remain)": 6,
-    "draft, work remaining": 7,
-    "generated at the release": 3,
+    "draft, work remaining": 9,
+    "generated at the release (draft present)": 3,
     "locked record (no edit); Amendment 2 filed beside it": 1,
-    "not drafted": 3
+    "not drafted": 1
   },
   "files": [
     {
       "deposit_file": "APGI-Advances.pdf",
-      "v12_draft": null,
-      "version_now": null,
+      "v12_draft": "APGI-Advances.md",
+      "version_now": "1.2",
       "version_rule": "1.2 · <release date> at the release step (update plan §5 step 5)",
-      "state": "not drafted",
+      "state": "draft, work remaining",
       "remaining": [
-        "no v1.2 draft (update plan §6)",
+        "drafting marks: ⟨…⟩ placeholder ×4",
         "Amendment-2 wording after B-14 is filed (update plan §2.3)"
       ]
     },
@@ -130,12 +130,12 @@
     },
     {
       "deposit_file": "APGI-Protocols.pdf",
-      "v12_draft": null,
-      "version_now": null,
+      "v12_draft": "APGI-Protocols.md",
+      "version_now": "1.2",
       "version_rule": "1.2 · <release date> at the release step (update plan §5 step 5)",
-      "state": "not drafted",
+      "state": "draft, work remaining",
       "remaining": [
-        "no v1.2 draft (update plan §6)",
+        "drafting marks: ⟨…⟩ placeholder ×2",
         "Amendment-2 wording after B-14 is filed (update plan §2.3)"
       ]
     },
@@ -169,12 +169,13 @@
     },
     {
       "deposit_file": "APGI-References.bib",
-      "v12_draft": null,
+      "v12_draft": "release-files/APGI-References.bib",
       "version_now": null,
       "version_rule": "1.2 · <release date> at the release step (update plan §5 step 5)",
-      "state": "generated at the release",
+      "state": "generated at the release (draft present)",
       "remaining": [
-        "written at the release step (update plan §6)"
+        "completed at the release step (update plan §6)",
+        "fill-in marks: ⟨…⟩ placeholder ×2"
       ]
     },
     {
@@ -190,22 +191,24 @@
     },
     {
       "deposit_file": "README.txt",
-      "v12_draft": null,
+      "v12_draft": "release-files/README.txt",
       "version_now": null,
       "version_rule": "1.2 · <release date> at the release step (update plan §5 step 5)",
-      "state": "generated at the release",
+      "state": "generated at the release (draft present)",
       "remaining": [
-        "written at the release step (update plan §6)"
+        "completed at the release step (update plan §6)",
+        "fill-in marks: ⟨…⟩ placeholder ×5"
       ]
     },
     {
       "deposit_file": "CHANGELOG.txt",
-      "v12_draft": null,
+      "v12_draft": "release-files/CHANGELOG.txt",
       "version_now": null,
       "version_rule": "1.2 · <release date> at the release step (update plan §5 step 5)",
-      "state": "generated at the release",
+      "state": "generated at the release (draft present)",
       "remaining": [
-        "written at the release step (update plan §6)"
+        "completed at the release step (update plan §6)",
+        "fill-in marks: ⟨…⟩ placeholder ×11"
       ]
     }
   ],

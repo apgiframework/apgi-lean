@@ -1,9 +1,9 @@
 # APGI Verification Report
 
-- Generated: 2026-12-02T04:30:00+00:00
+- Generated: 2026-12-04T01:15:12+00:00
 - Spec version: 0.7.0 · registry hash `d1e39284cd3199c9…`
 - Lean build (`lake build --wfail`): **passed**
-- Python test functions: **542 passed, 0 failed** of 543 (parametrised cases collapsed)
+- Python test functions: **543 passed, 0 failed** of 544 (parametrised cases collapsed)
 - Pilot criteria met: **6 of 7**
 
 > A Lean proof establishes a consequence of a definition. It is not evidence that APGI describes the brain.

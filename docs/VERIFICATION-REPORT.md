@@ -1,4 +1,4 @@
-# APGI formal verification: report (round 100, 2026-12-01)
+# APGI formal verification: report (round 102, 2026-12-03)
 
 Scope: the apgi-lean repository (Lean 4 proofs, the machine-readable registry, the Python
 reference implementation and its tests) measured against the APGI Single Source of Truth
@@ -8,7 +8,15 @@ no hand edit). Production code is checked through pinned cross-tests: apgi-imple
 locked OSF pre-registration (v1.1, Amendment 1) is checked through its sha256-pinned PDF; the
 published v1.1 corpus through the committed Zenodo deposit manifest (10.5281/zenodo.23551315).
 
-Round 100 delta (details in docs/REMAINING-TASKS.md):
+Round 102 delta (details in docs/REMAINING-TASKS.md): no registry record, equation or proof
+changed. The full routine is green (verify_all.ps1 19:56–20:15 ET: `lake build --wfail` 7248 jobs on
+the first attempt, consistency 7 / 0 / 0, pytest 747 passed / 1 skipped / 0 failed, validation 15 / 2).
+submission_readiness.py now flags ⟨…⟩ fill-in placeholders and reads the release-file drafts. The
+Amendment 2 filing text had two provenance lines that stopped at A2-E51; corrected filing options and a
+proposed F64 note (A2-E53) are prepared for the author. The SSOT PDF rendered from 66e06860… passes
+`release_corpus.py --export`.
+
+Round 100 delta:
 - CL-46, the recovery study's Fisher-information bound, is proved in Lean for finite outcome
   sets (was assumed).
 - CL-48 is new: the SSOT's precision ODE is an open-loop contraction under a per-level
@@ -30,10 +38,10 @@ publication-ready.**
 - Every proof builds with `lake build --wfail` (7248 jobs). Each of the 248 theorems has a
   pinned axiom list within [propext, Classical.choice, Quot.sound]. The library has no sorry,
   admit or axiom declaration.
-- CI is green on 3a3d3ba (round 99). The round-100 commits are local until the author pushes.
+- CI was green on 3a3d3ba (round 99); round 100 (9d857e5) is pushed. The round-102 commit is local until the author pushes.
 - 13 of the 18 SSOT release blockers are closed. Of the 5 open, 3 wait on the author (B-11,
   B-14 on 2026-12-04, B-16 task 25) and 2 on external people (B-07, B-17).
-- 14 of the 20 v1.1 deposit files have a v1.2 draft, with 0 uncited corpus-pattern hits.
+- 16 of the 20 v1.1 deposit files have a v1.2 draft, with 0 uncited corpus-pattern hits; the three release files (README, CHANGELOG, References.bib) have drafts.
 - Conformance: 24 of 26 pass. TC-21 is partial (6 drafts missing), and TC-25 is not
   implemented (application layer).
 

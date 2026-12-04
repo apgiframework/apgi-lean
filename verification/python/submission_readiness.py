@@ -6,7 +6,8 @@ Answers "is each paper ready to submit as v1.2?" from what the repository can ch
 - the draft's version line, and the rule that governs it: the OSF draft equals the locked record and keeps
   "Version 1.1" (Amendment 2 is a separate record); every other file takes "Version 1.2 · <release date>" at the
   release step (docs/v1.2-update-plan.md §2.1 and §5 step 5);
-- leftover drafting marks (TODO, TBD, FIXME, "??", "Error! Reference", template @…@, <release date>), with
+- leftover drafting marks (TODO, TBD, FIXME, "??", "Error! Reference", template @…@, <release date>,
+  ⟨A2-DOI⟩-style fill-in placeholders), with
   base64 image data ignored;
 - uncited corpus-pattern hits, from verification/reports/v12-release-corpus.json (TC-21);
 - whether the file cites Pred 0.B / 1.E / 4.A and so waits for the Amendment-2 wording (update plan §2.3);
@@ -28,6 +29,7 @@ import registry
 
 ROOT = registry.ROOT
 DRAFTS = ROOT / "docs" / "apgi-v-1-2"
+RELEASE_FILES = DRAFTS / "release-files"   # round 102: drafts of the files written at the release (README, CHANGELOG, bib)
 CORPUS = ROOT / "verification" / "reports" / "v12-release-corpus.json"
 REPORT = ROOT / "verification" / "reports" / "submission-readiness.json"
 DOC = ROOT / "docs" / "v1.2-submission-readiness.md"
@@ -48,7 +50,10 @@ NOT_IN_DEPOSIT = {
 }
 MARKS = {"TODO/TBD/FIXME": r"\b(?:TODO|TBD|FIXME|XXX)\b", "??": r"\?\?", "Word reference error": r"Error! (?:Reference|Bookmark)",
          "template @…@": r"@[A-Z]{2,}@", "<placeholder>": r"<(?:release date|DOI|date|TBD)[^>]*>",
-         "citation needed": r"citation needed"}
+         "citation needed": r"citation needed",
+         # round 102: fill-in markers such as ⟨A2-DOI⟩ and ⟨A2-FILED⟩ (set by a2_wording.py --apply after the
+         # Amendment 2 filing); upper-case and hyphenated, so math brackets such as ⟨f′(x)⟩ are not matched.
+         "⟨…⟩ placeholder": r"⟨[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+⟩"}
 DATA_URI = re.compile(r"data:[a-z/+.-]+;base64,[A-Za-z0-9+/=\s]+")
 VERSION = re.compile(r"Version:?\s*(\d+\.\d+)([^\n]{0,60})")
 
@@ -77,8 +82,22 @@ def check_draft(name: str) -> dict | None:
     return {"draft": name, **version_line(t), "marks": marks(t)}
 
 
-def classify(dep: str, d: dict | None, uncited: int) -> tuple[str, list[str]]:
+def check_release_file(dep: str) -> dict | None:
+    """Round 102: a draft of a file written at the release (docs/apgi-v-1-2/release-files/<deposit name>)."""
+    f = RELEASE_FILES / dep
+    if not f.exists():
+        return None
+    return {"draft": "release-files/" + dep, "version": None, "line": None,
+            "marks": marks(f.read_text(encoding="utf-8")), "release_file": True}
+
+
+def classify(dep: str, d: dict | None, uncited: int, b14_closed: bool = False) -> tuple[str, list[str]]:
     todo = []
+    if dep in AT_RELEASE and d is not None and d.get("release_file"):
+        todo.append("completed at the release step (update plan §6)")
+        if d["marks"]:
+            todo.append("fill-in marks: " + ", ".join(f"{k} ×{v}" for k, v in d["marks"].items()))
+        return "generated at the release (draft present)", todo
     if d is None:
         if dep in AT_RELEASE:
             return "generated at the release", ["written at the release step (update plan §6)"]
@@ -88,7 +107,9 @@ def classify(dep: str, d: dict | None, uncited: int) -> tuple[str, list[str]]:
             todo.append("drafting marks: " + ", ".join(f"{k} ×{v}" for k, v in d["marks"].items()))
         if uncited:
             todo.append(f"{uncited} uncited corpus-pattern hits (TC-21)")
-    if dep in AMENDMENT2 and dep not in LOCKED:
+    if dep in AMENDMENT2 and dep not in LOCKED and not b14_closed:
+        # round 102: once B-14 is closed the wording is in the drafts (a2_wording.py --apply); any ⟨A2-…⟩ left
+        # over is caught as a fill-in placeholder by marks().
         todo.append("Amendment-2 wording after B-14 is filed (update plan §2.3)")
     if dep in LOCKED:
         return "locked record (no edit); Amendment 2 filed beside it", todo
@@ -104,11 +125,13 @@ def build() -> dict:
     for e in corpus["files"]:
         dep = e["file"]
         d = check_draft(e["v12_draft"]) if e["v12_draft"] else None
+        if d is None and dep in AT_RELEASE:
+            d = check_release_file(dep)
         uncited = (e.get("v12_scan") or {}).get("uncited", 0)
-        state, todo = classify(dep, d, uncited)
+        state, todo = classify(dep, d, uncited, gates.get("B-14", "").startswith("Closed"))
         version_rule = ("stays 1.1: the draft equals the locked record" if dep in LOCKED
                         else "1.2 · <release date> at the release step (update plan §5 step 5)")
-        files.append({"deposit_file": dep, "v12_draft": e["v12_draft"], "version_now": d and d["version"],
+        files.append({"deposit_file": dep, "v12_draft": e["v12_draft"] or (d and d["draft"]), "version_now": d and d["version"],
                       "version_rule": version_rule, "state": state, "remaining": todo})
     extra = []
     for x in sorted(corpus["drafts_not_in_deposit"], key=lambda x: x["v12_draft"]):
@@ -137,7 +160,9 @@ def render(r: dict) -> str:
     L += ["", "Per deposit file (" + "; ".join(f"{k}: {v}" for k, v in r["counts"].items()) + "):", ""]
     for f in r["files"]:
         head = f"- **{f['deposit_file']}**: {f['state']}"
-        if f["v12_draft"]:
+        if f["v12_draft"] and f["v12_draft"].startswith("release-files/"):
+            head += f"; draft `{f['v12_draft']}`"
+        elif f["v12_draft"]:
             head += f"; draft `{f['v12_draft']}`, version line now {f['version_now'] or 'not found'}"
         L.append(head)
         L.append(f"  - version: {f['version_rule']}")

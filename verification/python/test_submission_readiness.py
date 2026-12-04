@@ -62,6 +62,12 @@ def test_marks_ignore_base64_images_and_find_real_marks():
     assert S.marks("Error! Reference source not found.") == {"Word reference error": 1}
 
 
+def test_marks_find_fill_in_placeholders_but_not_math_brackets():
+    """Round 102: ⟨A2-DOI⟩ and ⟨A2-FILED⟩ stay in the Advances and Protocols drafts until the filing."""
+    assert S.marks("Amendment 2 (filed ⟨A2-FILED⟩; https://doi.org/⟨A2-DOI⟩)") == {"⟨…⟩ placeholder": 2}
+    assert S.marks("⟨f′(x)⟩ and ⟨x⟩ and ⟨ξ(t)ξ(t′)⟩ and ⟨Cₜ⟩ and ⟨V_info,t⟩") == {}
+
+
 def test_classify_rules():
     clean = {"marks": {}}
     assert S.classify("APGI-Glossary.pdf", clean, 0)[0] == "content-ready (release steps remain)"
@@ -70,6 +76,13 @@ def test_classify_rules():
     assert S.classify("APGI-Paper1-Thresholds.pdf", clean, 0)[0] == "draft, work remaining"
     assert S.classify("APGI-Advances.pdf", None, 0)[0] == "not drafted"
     assert S.classify("README.txt", None, 0)[0] == "generated at the release"
+    assert S.classify("APGI-Paper1-Thresholds.pdf", clean, 0, b14_closed=True)[0] == "content-ready (release steps remain)"
+    assert S.classify("APGI-Paper1-Thresholds.pdf", {"marks": {"⟨…⟩ placeholder": 1}}, 0,
+                      b14_closed=True)[0] == "draft, work remaining"
+    rf = {"marks": {"⟨…⟩ placeholder": 3}, "release_file": True}
+    state, todo = S.classify("README.txt", rf, 0)
+    assert state == "generated at the release (draft present)"
+    assert any(t.startswith("fill-in marks") for t in todo)
 
 
 def test_every_draft_outside_the_deposit_has_a_disposition():

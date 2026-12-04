@@ -1,24 +1,49 @@
 # APGI verification: remaining tasks
 
-State as of 2026-12-01, 23:45 ET (round 100; earlier rounds below; rounds 96–98 recorded in docs/v1.2-protocols-json-audit.md and docs/v1.2-protocols-json-release.md). Measured against **APGI Single Source of Truth (SSOT), framework v1.2** (docs/apgi-v-1-2/APGI-Single-Source-of-Truth.md, sha256 **66e06860…**, pinned as SRC-SSOT-V12D; was aa39e9ac… after round 99: `make_ssot_tables.py` re-pinned it for the CL-46 and CL-48 rows). Mathematical Specification draft unchanged (SRC-MATHSPEC-V12D 302b91f9…). Registry spec 0.7.0, thirteen files, registry hash **d1e39284…** (Apgi/Spec.lean).
+State as of 2026-12-03, 20:40 ET (round 102; earlier rounds below). SSOT v1.2 draft sha256 **66e06860…** (unchanged), Mathematical Specification draft 302b91f9… (unchanged), registry spec 0.7.0, registry hash **d1e39284…** (unchanged). Round 102 changed no registry record, equation or proof.
 
-- Repositories, all `main` only:
-  - apgi-lean: origin/main **3a3d3ba** (round 99, pushed by the author; `git ls-remote` 2026-12-02 02:45 UTC). CI "APGI verification" success on 3a3d3ba (all five jobs: Lean `lake build --wfail` + axiom audit, registry/consistency/pytest on 3.11 and 3.12, apgi-validation cross-check, report; completed 02:42–02:43 UTC). Local, not pushed: the round-100 commits.
-  - apgi-implementation: origin/main 1078826, unchanged. apgi-validation: origin/main **da1999c** (four author commits of 2026-11-30 after 604a3d9: CI baseline, release manifest, isort, Makefile); the local checkout used by `verify_all.ps1` is still 604a3d9.
-- Round 100 checks (this PC, Windows, Python 3.12.9, Lean 4.36.0; `verify_all.ps1` 22:54–23:30 ET with apgi-implementation at 1078826): every step exit 0. Release corpus 14 of 20 drafted, 0 uncited, 0 pin problems. Extraction 2,140 verified / 0 failed. Parallel `lake build` hit std::bad_alloc as before; the sequential fallback built every module with `--wfail` and the retry was green (**7248 jobs**). Consistency 7 / 0 / 0. pytest **746 passed / 1 skipped / 0 failed**; validation (604a3d9) 15 passed / 2 skipped.
-- Rating against the SSOT (1–100, nine dimensions): **overall 96 → 96**; proof completeness 93 → 94. Reasons at the end of this file.
+- Repositories, all `main` only: apgi-lean origin/main **9d857e5** (round 100 docs, pushed by the author; `git ls-remote` 2026-12-02); local adds the round-102 commit. apgi-implementation 1078826; apgi-validation origin da1999c, local checkout used by `verify_all.ps1` 604a3d9.
+- Round 102 checks (this PC, Windows, Python 3.12.9, Lean 4.36.0; `verify_all.ps1` 19:56–20:15 ET): every step exit 0; `lake build --wfail` 7248 jobs; consistency 7 / 0 / 0; pytest **747 passed / 1 skipped / 0 failed**; validation 15 / 2.
+- Rating against the SSOT: **overall 96** (unchanged); publication readiness 89 → **90** (filing text corrected, F64 answered, all release files drafted). Per-file and per-folder ratings: Claude outputs/APGI-v1.2-ratings-r102.md.
 
 ## Completion against the SSOT (numerator / denominator)
 
 - Release blockers closed (SSOT §30.1, from specification/blockers.json): **13 of 18**, unchanged. Open: B-07 (external: second reader), B-11 (author: v1.2 tag and Zenodo DOI), B-14 (author: file Amendment 2 on 2026-12-04, moved from 2026-12-01 at osf.io/yk29g), B-16 (author: task 25 at the release, one command), B-17 (external: reviewers).
-- v1.2 documents (docs/v1.2-release-corpus.md): **14 of 20** deposit files have a v1.2 working draft (12 → 14: Figures, Theoretical-Positioning). Without a draft: Advances, Protocols, Protocols-JSON.zip, References.bib, README, CHANGELOG.
-- Submission readiness (docs/v1.2-submission-readiness.md): **not ready to submit** (B-11, B-14, B-16 open). 6 content-ready; 7 drafts with work remaining (Amendment-2 wording); 3 not drafted; 3 generated at the release; OSF locked. Not deposited: the SSOT ships as a rendered PDF; APGI-Specifications stays internal (author, round 94).
+- v1.2 documents (docs/v1.2-release-corpus.md): **16 of 20** deposit files have a v1.2 working draft (round 101: Advances, Protocols). Protocols-JSON 1.2.0 is built in Claude outputs/protocols-json-v1.2 (not a draft file the corpus maps). References.bib, README and CHANGELOG have drafts in docs/apgi-v-1-2/release-files/ (round 102), completed at the release.
+- Submission readiness (docs/v1.2-submission-readiness.md): **not ready to submit** (B-11, B-14, B-16 open). 6 content-ready; 9 drafts with work remaining (Amendment-2 wording and placeholders); 1 not drafted (Protocols-JSON.zip, built elsewhere); 3 release files drafted; OSF locked. Not deposited: the SSOT ships as a rendered PDF; APGI-Specifications stays internal (author, round 94).
 - Corpus patterns: **17** (KC-UNEXEC-SIM new in round 94). Uncited hits in the v1.2 drafts: **0** (round 95: F61 applied to Paper 1; were 7).
 - Conformance tests TC-01…TC-26: **24 pass, 1 partial (TC-21: 6 deposit files without a draft), 1 not implemented (TC-25, application layer)**.
 - Lean: **248 theorems in 10 proof modules** (round 100: +5 in Identifiability.lean for CL-46, +13 in Coverage.lean for CL-48), each with a `#guard_msgs` axiom pin to [propext, Classical.choice, Quot.sound]; no sorry, admit or axiom declaration (`--wfail`).
 - **Lean-provable registry items: all done except CL-26, which is blocked by the SSOT** (it needs an equation the SSOT does not state; see round 100). CL-7 and CL-36 are empirical hypotheses and CL-8 is an assumption about the literature (κ has no canonical value); none of the three is a Lean target.
 - Equations: 61 of 61 with a Lean-backed statement. Claims: **48 (44 proved, 1 assumed, 3 unresolved)**; CL-46 assumed → proved and CL-48 new, both approved by the author 2026-12-01. Requirements: 44 (39 pass, 1 partial, 3 open, 1 not implemented). Parameters: 101 (**71 with an approved `membership`, 30 counted in CFG-CORE, 0 unassigned**). Known conflicts: 3 open entries, 7 detections. Records: 2,206, all approved. Errata: 51 (A2-E1 … A2-E51).
-- Author findings open: F3, F7, F8, F10, F23, **F62**. Closed: λ_allo/τ_allo membership and the APGI-Specifications disposition (round 94); **F61 (round 95, decided by Claude at the author's instruction: withdraw)**.
+- Author findings open: F3, F7, F8, F10, F23, F62, **F64** (proposed note A2-E53, round 102), **F65** (proposed disposition: acknowledged difference, round 102). Closed: λ_allo/τ_allo membership and the APGI-Specifications disposition (round 94); **F61 (round 95, decided by Claude at the author's instruction: withdraw)**.
+
+## Round 102 (2026-12-03, 19:46–20:40 ET): day before the Amendment 2 filing
+
+The author asked Claude to continue toward v1.2, fix and update everything it can (blockers included) against current evidence, and rate every file and folder. Filing of Amendment 2 is 2026-12-04. Start: origin/main = local main = 9d857e5, tree clean; apgi-implementation 1078826, apgi-validation local 604a3d9.
+
+- **Amendment 2 filing text: one defect found and two filing options prepared** (docs/apgi-v-1-2-docx/, gitignored; generators .scratch/r102/).
+  - Defect: the round-99 filing .docx (sha256 927f3be6…) says "hypotheses.json errata A2-E1 to A2-E51" in its Basis bullet and its A2.6 Provenance paragraph, while the registry, the table and every other line run to A2-E52. Fixed in `APGI-OSF-Amendment-2-r102-base.docx` (aa623fb7…; text diff against the round-99 file: those two lines only).
+  - **F64 answered as a proposed note A2-E53** (`APGI-OSF-Amendment-2-r102-with-A2-E53.docx`, 319901ec…, 17 pp.; rows .scratch/r102/errata_rows_e53.json; registry entry drafted in .scratch/r102/A2-E53-proposal.json, **not** in hypotheses.json). Why it matters now: A2.2 names the route g_NE → Πⁱ_eff for the atomoxetine arm, but the registered somatic form (record G0a-87, p. 5) has no g_NE. The note maps it: the two forms agree when g_NE = 1 inside the clamp; otherwise the registered Πⁱ_baseline stands for the v1.2 product g_NE·Πⁱ_baseline, which is all the data identify (Lean: Apgi.precEff, Apgi.precClamp_mem_Icc, Apgi.gain_product_not_injective). No equation, threshold or decision rule changes. Timing: Protocols 0 and 3.
+  - **F65 (β_SM range): no amendment proposed.** The registered "typically 0.3–0.7" (G0a-100, p. 6) constrains an exploratory parameter only (Protocol 3 exploratory analysis ii); SSOT v1.2 gives [0.1, 1.2] with a waking band [0.3, 0.8]. Proposed disposition: record it as an acknowledged difference; a fit that touches 0.7 reports the boundary. Author decision.
+- **Five drafts had no title line** (round-101 finding): Competing-Theories, Figures, Glossary, Theoretical-Positioning, Thermodynamic-Grounding now open with the title of their v1.1 source (.docx Title paragraph, matched to the v1.1 deposit PDF page 1). Backups .scratch/r102/backup/. Re-rendered .docx and PDF (pandoc 3.1.3 + LibreOffice 24.2 with libreoffice-math, as round 95); the five PDFs in Zenodo-version1-2 replaced (old copies .scratch/r102/zenodo-pre/).
+- **SSOT PDF re-rendered from draft 66e06860…** (59 pp.); Zenodo-version1-2\APGI-Single-Source-of-Truth-v1.2.pdf replaced and **passes `release_corpus.py --export`**.
+- **submission_readiness.py:** flags fill-in placeholders (⟨A2-DOI⟩-style, upper-case and hyphenated, so math brackets such as ⟨f′(x)⟩ are not caught); reads drafts of the release files from docs/apgi-v-1-2/release-files/; once B-14 is closed it drops the generic "Amendment-2 wording" item and relies on the placeholder check. Three new tests.
+- **Release-file drafts** (docs/apgi-v-1-2/release-files/, gitignored): README.txt (file map, precedence rule, 5 placeholders), CHANGELOG.txt (R1–R18, OP-V12, per-document changes, limitations; 11 placeholders) and APGI-References.bib (543 entries: v1.1's 532, the 5 round-78 entries, and 6 DOIs first cited in the v1.2 drafts, fields from Crossref, APA text verbatim from the drafts: Schönbrodt 2017, Orlando 2024, Cui 2007, Sauer 2005, Rouder 2009, eLife 111743 (2026)). The pesochin2026* self-citations still read v1.1.
+- **Literature check (PubMed, 2026-12-03).** Still no study of the HEP under atomoxetine (A2.2's statement holds). Cardiac-phase effects on detection remain mixed: faster detection in diastole (Saltafossi 2023, doi:10.1016/j.biopsycho.2023.108642), smaller SSVEPs for systole-coupled stimuli (Ren 2024, doi:10.1016/j.neuroimage.2024.120808), and preregistered nulls (Li 2024, doi:10.1111/psyp.14506; Orlandi 2026, doi:10.1016/j.cognition.2026.106770). For the open A2.4 choice this favours **fully crossed** over removed: an effect that is real but variable is best balanced across load and state, not left to chance.
+- **Ratings:** "Claude outputs/APGI-v1.2-ratings-r102.md" rates all 142 tracked files, the untracked deliverables and every folder (generator .scratch/r102/make_ratings.py).
+- **Full routine:** `verify_all.ps1` 19:56–20:15 ET, apgi-implementation 1078826: every step exit 0. Release corpus **16 of 20** drafted, 0 uncited, 0 pin problems. Extraction 2,140 / 0. `lake build --wfail` green on the first, parallel attempt (7248 jobs). Consistency 7 / 0 / 0. pytest **747 passed / 1 skipped / 0 failed**; validation (604a3d9) 15 / 2. Submission readiness: not ready to submit (B-11, B-14, B-16); 6 content-ready, 9 drafts with work remaining (Amendment-2 wording; Advances and Protocols carry 4 and 2 ⟨…⟩ placeholders), 3 release files drafted, 1 not drafted (Protocols-JSON.zip: built outside docs/apgi-v-1-2, so the corpus does not map it), 1 locked.
+
+Round-102 audit (same agent):
+- Defects found: (1) the A2-E51/A2-E52 provenance lines in the filing .docx (pre-existing since round 99); (2) docs/APGI-Single-Source-of-Truth.md is a stale gitignored duplicate (c24ae5b7…, pre-round-94 wording), not deleted; (3) the release-critical generators (make_v12.py, a2_wording.py, make_a2.js, convert.py) live only in the gitignored .scratch/; (4) the TG and TP renders print \text{…} inside equations letter-spaced (LibreOffice, pre-existing since round 95); (5) the "Next step" below still asked for the round-100 push.
+- Not done: no clean clone; F64/F65 not written into the registry (author first); no edit of the round-99 filing .docx itself.
+
+## Round 101 (2026-12-02, to 01:40 ET; docs only, nothing committed)
+
+Recorded here from the round-101 handoff (this file was not updated in that round).
+- APGI-Advances and APGI-Protocols v1.2 drafted from the author's v1.1 .docx (Advances 44990363…, Protocols e5862882…; words checked against the v1.1 deposit PDFs) by `.scratch/r101/make_v12.py` (after `v12_prep.py`): Advances 24 edits, Protocols 88 edits + 6 references, all exact counted replacements carrying Amendment 2 (A2.1–A2.6, wording from the filing .docx and Protocols-JSON 1.2.0). Drafts docs/apgi-v-1-2/APGI-Advances.md, APGI-Protocols.md (+ APGI-Protocols-media/); renders docs/apgi-v-1-2-docx/ and Claude outputs/v1.2-render/ (39 and 74 pp.). Change list: Claude outputs/APGI-Advances-Protocols-v1.2-changes.md. Corpus 16 of 20 drafted, 0 uncited, 0 pin problems.
+- Amendment 2 wording for the 7 other drafts: `.scratch/r101/a2_wording.py` (66 replacements + 28 xlsx cells), `--check` passes; `--apply --doi <DOI> --filed 2026-12-04` also fills ⟨A2-DOI⟩/⟨A2-FILED⟩ in Advances and Protocols.
+- Found: five drafts had no title line (fixed in round 102); submission_readiness.py did not flag ⟨…⟩ placeholders (fixed in round 102). Open author choice: A2.4 cardiac-phase load factor "removed or fully crossed" (the filing text and both drafts state both).
 
 ## Round 100 (2026-12-01, 21:45–23:45 ET): the remaining Lean work
 
@@ -164,15 +189,16 @@ Round-92 audit:
 
 ### Next step (one at a time)
 
-**Push apgi-lean** (round-100 commits on top of 3a3d3ba) and check that CI is green on them:
+**2026-12-04: file Amendment 2** at osf.io/yk29g. File one of these two (docs/apgi-v-1-2-docx/):
+- **Recommended:** `APGI-OSF-Amendment-2-r102-with-A2-E53.docx`, which adds the F64 note A2-E53 (gives A2.2's g_NE route a registered form).
+- If you decline A2-E53: `APGI-OSF-Amendment-2-r102-base.docx`.
+Both fix the A2-E51/A2-E52 provenance lines of the round-99 file. A2.4 still says the cardiac-phase factor is "removed … or fully crossed with load"; Claude recommends fully crossed (round 102 literature check). If you choose before filing, edit that one sentence in Word; if not, the next amendment must fix it before Protocol 4 collects data.
 
-```powershell
-git -C C:\Claude\Projects\apgi-lake push origin main
-```
+Then give Claude the DOI, the filing date and the name of the file you filed. Claude then (one round): copies the filed file to APGI-OSF-Amendment-2.docx; registers A2-E53 if filed; runs `a2_wording.py --apply`; rebuilds Protocols-JSON (`build_v12.py`, which records the filed file's sha256) and runs `set_amendment_doi.py --zip`; closes B-14, KC-OSF-TIER-1F, KC-OSF-TIER-H5, KC-OSF-T17-SEVERITY; re-renders the 9 changed drafts; reruns the routine.
 
-Then file Amendment 2 on 2026-12-04 at osf.io/yk29g from the filing .docx (A2-E1 … A2-E52) and give Claude the DOI (B-14).
+**Also yours (no deadline):** push the round-102 commit (`git -C C:\Claude\Projects\apgi-lake push origin main`); decide F65; decide F62 (code repository and tag for v1.2); delete the stale `docs\APGI-Single-Source-of-Truth.md` and the five superseded SSOT PDFs in `Claude outputs\` if you agree.
 
-**Lean: complete for this SSOT.** Every registry claim with a Lean target is proved except CL-26, which needs an equation the SSOT does not state. If a future SSOT adds a closed-loop linearization or a per-level θ ODE, CL-26 becomes a Lean task again.
+**Lean: complete for this SSOT.** Every registry claim with a Lean target is proved except CL-26, which needs an equation the SSOT does not state.
 
 ### Author (Owner: Uxod)
 **F61: decided (round 95, withdraw).** Nothing left for you unless you want option (a) later; the Paper 1 and Figures drafts state why the numbers were withdrawn.
@@ -230,6 +256,7 @@ Three columns: round 93 as recorded → initial (round 93's tree re-rated with w
 - Reproducibility 96 → 97 → 97: round 93 was pushed with CI green (re-rated up). Round 94 is local until pushed. Clean clone: see the audit.
 - Documentation 98 → 98 → 98: two change lists, update plan corrected, current SSOT rendering.
 - Publication readiness 90 → 88 → 89: re-rated down because the round-93 tree carried F61 unflagged (Paper 1 states results without an executed analysis). Up one in the final column: 14 of 20 drafts, F61 machine-gated, the stale SSOT PDF found and a current one made, every membership and the Specifications disposition decided. Still: Amendment 2 not filed, no tag, no reviewers, F61 open.
+- Round 102: publication readiness 89 → **90** (filing-text provenance fixed, F64 answered by a proposed note, title lines restored, SSOT PDF current, all three release files drafted); every other dimension unchanged.
 - **Overall 96 → 96 → 96.** A perfect specification score would still not be a claim of scientific truth (SSOT §31). F61 is the kind of defect this register exists to catch: a stated result is only as good as the run that produced it.
 
 ---
