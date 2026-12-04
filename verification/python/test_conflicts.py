@@ -199,3 +199,17 @@ def test_ci_checks_out_the_pinned_production_commits():
     refs = dict(_re.findall(r"repository:\s*apgiframework/(\S+)\s+ref:\s*([0-9a-f]{40})", wf))
     assert refs.get("apgi-implementation") == KNOWN["production"]["commit"]
     assert refs.get("apgi-validation") == KNOWN["production_secondary"]["commit"]
+
+
+def test_f65_registered_beta_sm_range_is_inside_the_ssot_range():
+    """Round 102b (author decision 2026-12-03): F65 is an acknowledged difference. It is harmless only while the
+    registered β_SM interval [0.3, 0.7] lies inside the SSOT v1.2 waking band and admissible range."""
+    kc = {k["id"]: k for k in KNOWN["conflicts"]}["KC-BETA-SM-RANGE"]
+    assert kc["status"] == "resolved" and "2026-12-03" in kc["resolution"]
+    beta = registry.params()["beta_SM"]
+    lo, hi = float(beta["range"]["lo"]), float(beta["range"]["hi"])
+    assert "Waking sub-band [0.3, 0.8]" in beta["definition"]
+    reg_lo, reg_hi, wake_lo, wake_hi = 0.3, 0.7, 0.3, 0.8
+    assert lo <= wake_lo <= reg_lo < reg_hi <= wake_hi <= hi
+    rows = {r["id"]: r for g in registry.load("hypotheses.json")["registers"] for r in g.get("rows", [])}
+    assert "β_SM (typically 0.3–0.7)" in rows["G0a-100"]["text"]

@@ -1,4 +1,4 @@
-# APGI formal verification: report (round 102b, 2026-12-03)
+# APGI formal verification: report (round 102c, 2026-12-04)
 
 Scope: the apgi-lean repository (Lean 4 proofs, the machine-readable registry, the Python
 reference implementation and its tests) measured against the APGI Single Source of Truth
@@ -7,6 +7,8 @@ no hand edit). Production code is checked through pinned cross-tests: apgi-imple
 1078826 and apgi-validation at 604a3d9 (origin is at da1999c, four later author commits). The
 locked OSF pre-registration (v1.1, Amendment 1) is checked through its sha256-pinned PDF; the
 published v1.1 corpus through the committed Zenodo deposit manifest (10.5281/zenodo.23551315).
+
+Round 102c delta: F65 recorded as an acknowledged difference (KC-BETA-SM-RANGE, with a containment test) and F62 decided (code citations in the release manifest). Routine green: pytest 753 passed / 1 skipped / 0 failed; Lean 7248 jobs after the sequential fallback. Release steps: docs/RELEASE-v1.2-STEPS.md.
 
 Round 102b delta: the Amendment 2 filing file is final (A2-E1 … A2-E53; A2.4 load factor fully
 crossed; no checklist inside). A2-E53 (F64) is registered and proved in Lean (six statements in

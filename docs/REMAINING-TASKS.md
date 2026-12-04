@@ -1,9 +1,9 @@
 # APGI verification: remaining tasks
 
-State as of 2026-12-03, 22:40 ET (round 102b; earlier rounds below). SSOT v1.2 draft sha256 **6f95fc8e…** (round 102b: registry-derived tables regenerated for A2-E53 and 253 theorems; was 66e06860…), Mathematical Specification draft 302b91f9… (unchanged), registry spec 0.7.0, registry hash **6f13d919…** (was d1e39284…; A2-E53, R8, EQ-PREC-SM-1 links). Round 102b added erratum A2-E53, six Lean statements and the R8 load-factor choice; registry hash moved (Apgi/Spec.lean).
+State as of 2026-12-04, 00:20 ET (round 102c; earlier rounds below). SSOT v1.2 draft sha256 **6f95fc8e…** (round 102b: registry-derived tables regenerated for A2-E53 and 253 theorems; was 66e06860…), Mathematical Specification draft 302b91f9… (unchanged), registry spec 0.7.0, registry hash **eaa7b99c…** (round 102c: KC-BETA-SM-RANGE; 6f13d919… after 102b, d1e39284… before). Round 102b added erratum A2-E53, six Lean statements and the R8 load-factor choice; registry hash moved (Apgi/Spec.lean).
 
 - Repositories, all `main` only: apgi-lean origin/main **9d857e5** (round 100 docs, pushed by the author; `git ls-remote` 2026-12-02); local adds the round-102 commit. apgi-implementation 1078826; apgi-validation origin da1999c, local checkout used by `verify_all.ps1` 604a3d9.
-- Round 102b checks (this PC, Windows, Python 3.12.9, Lean 4.36.0; `verify_all.ps1` 22:08–22:31 ET): every step exit 0; `lake build --wfail` 7248 jobs; consistency 7 / 0 / 0; pytest **751 passed / 1 skipped / 0 failed**; validation 15 / 2.
+- Round 102c checks (this PC, Windows, Python 3.12.9, Lean 4.36.0; `verify_all.ps1` 23:35–00:12 ET): every step green (parallel Lean build fell back to sequential, then 7248 jobs); consistency 7 / 0 / 0; pytest **753 passed / 1 skipped / 0 failed**; validation 15 / 2.
 - Rating against the SSOT: **overall 96** (unchanged); publication readiness 89 → **90** (filing text corrected, F64 answered, all release files drafted). Per-file and per-folder ratings: Claude outputs/APGI-v1.2-ratings-r102.md.
 
 ## Completion against the SSOT (numerator / denominator)
@@ -16,7 +16,15 @@ State as of 2026-12-03, 22:40 ET (round 102b; earlier rounds below). SSOT v1.2 d
 - Lean: **253 theorems in 10 proof modules** (round 102b: +5 in Coverage.lean for A2-E53; 248 before) (round 100: +5 in Identifiability.lean for CL-46, +13 in Coverage.lean for CL-48), each with a `#guard_msgs` axiom pin to [propext, Classical.choice, Quot.sound]; no sorry, admit or axiom declaration (`--wfail`).
 - **Lean-provable registry items: all done except CL-26, which is blocked by the SSOT** (it needs an equation the SSOT does not state; see round 100). CL-7 and CL-36 are empirical hypotheses and CL-8 is an assumption about the literature (κ has no canonical value); none of the three is a Lean target.
 - Equations: 61 of 61 with a Lean-backed statement. Claims: **48 (44 proved, 1 assumed, 3 unresolved)**; CL-46 assumed → proved and CL-48 new, both approved by the author 2026-12-01. Requirements: 44 (39 pass, 1 partial, 3 open, 1 not implemented). Parameters: 101 (**71 with an approved `membership`, 30 counted in CFG-CORE, 0 unassigned**). Known conflicts: 3 open entries, 7 detections. Records: 2,206, all approved. Errata: 53 (A2-E1 … A2-E53).
-- Author findings open: F3, F7, F8, F10, F23, F62, **F65** (proposed disposition: acknowledged difference). Closed in round 102b: **F64** (A2-E53, adopted and proved). Closed: λ_allo/τ_allo membership and the APGI-Specifications disposition (round 94); **F61 (round 95, decided by Claude at the author's instruction: withdraw)**.
+- Author findings open: F3, F7, F8, F10, F23. Closed in round 102b/c: **F64** (A2-E53), **F65** (acknowledged difference, KC-BETA-SM-RANGE), **F62** (code citation, release-manifest.json). Closed: λ_allo/τ_allo membership and the APGI-Specifications disposition (round 94); **F61 (round 95, decided by Claude at the author's instruction: withdraw)**.
+
+## Round 102c (2026-12-03 23:31 – 2026-12-04 00:20 ET): F65 and F62 decided; release steps written
+
+The author asked Claude to implement F65 as an acknowledged difference and to decide F62, and for detailed author steps for the v1.2 tag and DOI.
+- **F65 closed (author decision 2026-12-03):** known-conflicts.json KC-BETA-SM-RANGE (status resolved). Basis: the registered β_SM interval [0.3, 0.7] (G0a-100, p. 6) lies inside the SSOT waking band [0.3, 0.8] and range [0.1, 1.2], so registered fits stay admissible; β_SM feeds no decision rule; a fit at 0.7 is reported as a boundary estimate. Test test_conflicts.py::test_f65_registered_beta_sm_range_is_inside_the_ssot_range. Carried into Protocols-JSON (beta_SM conflict_note, CHANGELOG) and the CHANGELOG.txt draft.
+- **F62 closed (decided by Claude at the author's instruction, 2026-12-03):** v1.2 cites apgiframework/apgi-implementation tag v1.2.0 at the pinned commit 7ec6313 (reference implementation of the v1.2 core), apgiframework/apgi-lean tag v1.2.0 at the release commit (verification and registry), and keeps apgiframework/apgi-framework tag v1.1.0 for the figure and simulation scripts the documents cite (unchanged, so no new tag). Rule: a document cites the tag of the code that produced the statement; apgi-validation is not cited (application layer, TC-25). Recorded in make_release_manifest.py (`release.code_citations`, `code_citation_rule`); test_release_decisions.py. README.txt and CHANGELOG.txt drafts filled.
+- **docs/RELEASE-v1.2-STEPS.md:** the eight release steps in order (OSF filing, A2 wording, Zenodo DOI reservation, final documents, OpenTimestamps, tags, Zenodo publish, verification), each marked You or Claude, with the exact commands.
+- **Full routine:** `verify_all.ps1` 23:35–00:12 ET, every step exit 0 except the parallel `lake build` (std::bad_alloc, the known memory limit); the sequential fallback built every module with `--wfail` and the retry was green (7248 jobs). Consistency 7 / 0 / 0; extraction 2,140 / 0; pytest **753 passed / 1 skipped / 0 failed**; validation 15 / 2. SSOT draft unchanged (6f95fc8e…). Protocols-JSON rebuilt for the F65 text: 8/8 valid, jsonschema 8/8 on Windows, zip ba5d5cc6… in Zenodo-version1-2.
 
 ## Round 102b (2026-12-03, 21:48–22:40 ET): filing text final; A2.4 fully crossed; A2-E53 adopted; Appendix A.4 restored
 
@@ -203,11 +211,7 @@ Round-92 audit:
 
 ### Next step (one at a time)
 
-**2026-12-04: file `docs\apgi-v-1-2-docx\APGI-OSF-Amendment-2.docx` on OSF** (osf.io/yk29g; sha256 914951d6…; final: A2-E1 … A2-E53, A2.4 fully crossed, no checklist inside). Before filing, confirm two facts only you know: no data collected yet for Protocols 0–7, and the A2.4 ceiling of 105 enrolled fits site capacity. Then give Claude the DOI and the filing date.
-
-Claude then runs `.scratch\r102\after_filing.ps1 -Doi <DOI> -Filed 2026-12-04` (dry run passed), closes B-14, KC-OSF-TIER-1F, KC-OSF-TIER-H5 and KC-OSF-T17-SEVERITY in the registry, reruns `osf_crosscheck.py`, re-renders the 9 changed drafts and runs `verify_all.ps1`.
-
-**Also yours:** push the round-102b commit; decide F65 (proposed: acknowledged difference) and F62 (code repository and tag for v1.2).
+Follow **docs/RELEASE-v1.2-STEPS.md**. Step 1 is yours on 2026-12-04: file `docs\apgi-v-1-2-docx\APGI-OSF-Amendment-2.docx` at osf.io/yk29g and send Claude the DOI and date. Each later step names who does it.
 
 **Lean: complete for this SSOT.** Every registry claim with a Lean target is proved except CL-26, which needs an equation the SSOT does not state.
 
@@ -220,7 +224,7 @@ Claude then runs `.scratch\r102\after_filing.ps1 -Doi <DOI> -Filed 2026-12-04` (
 - **A2.4 sequential Bayes plan for Pred 4.A:** looks at 55/65/75/85/90 analyzable, a ceiling of 105 enrolled. Simulated: confirmation 0.83 at d_z = 0.50 and false confirmation 0.001 under the null; the draft's fixed-N and A2.2 power values reproduce.
 Done in round 99: A2-E52 registered (note bound to G0a-81, p. 5) and proved in Lean (12 theorems, claim CL-47); full routine green except the CL-47 approval test. At the filing: add Pred 1.G and the A2.4 plan to the registry records. The Claude Doc working draft is not edited; the .docx supersedes it for filing.
 
-**F62 (at the release).** Name the code repository and tag that v1.2 cites: apgi-framework v1.1.0 stays valid for v1.1 material; a v1.2 tag needs creating.
+**F62: decided (round 102c).** apgi-implementation v1.2.0 at 7ec6313, apgi-lean v1.2.0 at the release commit, apgi-framework v1.1.0 kept for the figure scripts; the tag commands are in docs/RELEASE-v1.2-STEPS.md step 6.
 
 **SSOT PDF.** Replace `ZENODO\APGI-Single-Source-of-Truth-v1.2.pdf` (stale, fails `--export`) with the round-94 rendering, or render again at the release (B-11). It must pass `release_corpus.py --export`.
 

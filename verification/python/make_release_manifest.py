@@ -24,7 +24,22 @@ def main() -> None:
         "framework_version": "APGI v1.2 (working draft)",
         "spec_version": params["spec_version"],
         "registry_hash": registry_hash(),
-        "release": {"tag": None, "doi": None, "note": "Filled in when the v1.2 Zenodo release is minted (task 25, B-11)."},
+        "release": {"tag": None, "doi": None, "note": "Filled in when the v1.2 Zenodo release is minted (task 25, B-11).",
+                    # F62, decided by Claude at the author's instruction of 2026-12-03 (round 102b): which code v1.2 cites.
+                    "code_citations": [
+                        {"repository": "apgiframework/apgi-implementation", "tag": "v1.2.0",
+                         "commit": kc["production"]["commit"],
+                         "role": "reference implementation of the SSOT v1.2 core; the commit the verification pins"},
+                        {"repository": "apgiframework/apgi-lean", "tag": "v1.2.0",
+                         "commit": "the release commit, after the task-25 re-pin",
+                         "role": "formal verification (Lean 4) and the machine-readable registry of v1.2"},
+                        {"repository": "apgiframework/apgi-framework", "tag": "v1.1.0", "commit": "existing tag",
+                         "role": "figure and simulation scripts the documents cite; unchanged in v1.2, so no new tag"},
+                    ],
+                    "code_citation_rule": ("A document cites the tag of the code that produced the statement: figure "
+                                           "scripts stay at apgi-framework v1.1.0; the v1.2 core and its verification are "
+                                           "cited at their v1.2.0 tags. apgi-validation is not cited (application layer, "
+                                           "TC-25).")},
         "licenses": {"text_and_records": "CC-BY-4.0", "data": "consent-compatible access terms (per dataset)"},
         "repositories": [
             {"name": "apgiframework/apgi-lean", "commit": "HEAD of main at release", "license": "MIT", "license_file": "LICENSE"},
