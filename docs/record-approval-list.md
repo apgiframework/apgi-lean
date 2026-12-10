@@ -228,7 +228,7 @@ Flagged ⚑: Proposed, Extension, Deprecated, Open or Retired records: the ones 
 - ⚑ `CL-44` TC-08b: with γ_NE = 0, g_NE, β_SM and M̂ enter the whole pipeline only through g_NE·exp… — approved 2026-11-29
 - ⚑ `CL-45` TC-08g: EQ-ALLO-1 sees η_θ and the cost and value weights c₁, c₂, v₁, v₂ only through t… — approved 2026-11-29
 - ⚑ `CL-46` Recovery bound used by the full-pipeline study (task 62b): a behavioral report (EQ-OBS-… — approved 2026-12-01
-- ⚑ `CL-47` A2-E52 (F63): between events with NE off, the registered OSF §1.5 threshold rate is EQ-… — approved 2026-12-01
+- ⚑ `CL-47` A2-E52: between events with NE off, the registered OSF §1.5 threshold rate is EQ-ALLO-C… — approved 2026-12-01
 - ⚑ `CL-48` EQ-PREC-ODE-1 as the SSOT states it is open loop: no SSOT equation makes ε_ℓ or z_{ℓ−1}… — approved 2026-12-01
 
 ### Canonical v1.2 (16)
