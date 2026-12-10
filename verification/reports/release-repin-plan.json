@@ -95,13 +95,13 @@
     },
     {
       "source": "SRC-MATHSPEC-V12D",
-      "current_sha256": "302b91f9eaca23f6f37eff3df0a7c4b03d93e7f38a517e8252e58fb82e0115d2",
+      "current_sha256": "0006af5a8fe391f216a81759076fa85274cbcbb7d5a734409d26f365cb6e1c23",
       "v12_deposit_file": "APGI-Mathematical-Specifications.pdf",
       "basis": "unpublished draft; published as this deposit file"
     },
     {
       "source": "SRC-SSOT-V12D",
-      "current_sha256": "6f95fc8e274acc0615e66ce4c7a6a93edf359cce942d7d219ae63aa1fe201de8",
+      "current_sha256": "2cc02b8c4d377066d88e3a19a29fb4c96c1deea95618d0e5650411d25862c9e4",
       "v12_deposit_file": "APGI-Single-Source-of-Truth.pdf",
       "basis": "unpublished draft; published as this deposit file"
     }
@@ -325,17 +325,19 @@
       "id": "C_down_tau_Pi",
       "symbol": "C_down·τ_Π",
       "candidates": [
-        "SRC-NOTATION"
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
       ],
-      "plan": "re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)"
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
     },
     {
       "id": "C_up_tau_Pi",
       "symbol": "C_up·τ_Π",
       "candidates": [
-        "SRC-NOTATION"
+        "SRC-NOTATION",
+        "SRC-MATHSPEC"
       ],
-      "plan": "re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)"
+      "plan": "re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)"
     },
     {
       "id": "N_res",

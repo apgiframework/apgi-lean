@@ -1,49 +1,49 @@
 {
-  "generated": "2026-12-04T04:43:56+00:00",
+  "generated": "2026-12-10T01:52:37+00:00",
   "tool": "extract_sources.py --corpus",
   "source_pins": {
     "SRC-NOTATION": {
       "sha256": "14394d5371776696bfa50acd89874f25d6cc3bf0aaf3b7b384e8272e4c8199d8",
       "found": true,
-      "file": "Pesochin (2026) - APGI notation appendix (Version 1.0).pdf"
+      "file": "APGI-Notation-Appendix.pdf"
     },
     "SRC-MATHSPEC": {
       "sha256": "619e602a8d465aae40d92c199db2402011d5a1577ae6d28e304c25fa00fdf8ab",
       "found": true,
-      "file": "Pesochin (2026) - APGI companion documents- Mathematical Specifications, Notation Appendix v1.0 and Protocols.pdf"
+      "file": "APGI-Mathematical-Specifications.pdf"
     },
     "SRC-DYN": {
       "sha256": "10a964187ead4b440d4a14c2e7ae02cec7207e367ac9dfe63e38f75151e4dcbb",
       "found": true,
-      "file": "Pesochin (2026) - APGI dynamical formulation (Version 1.0).pdf"
+      "file": "APGI-Dynamical-Formulation.pdf"
     },
     "SRC-OSF": {
       "sha256": "52c5507c8e576b0aee86872cd695b80f819e6af70d9948b2681eb815b56d1769",
       "found": true,
-      "file": "Pesochin (2026) - APGI OSF preregistration (Version 1.1, Amendment 1).pdf"
+      "file": "APGI-OSF-Preregistration.pdf"
     },
     "SRC-PRED-REG": {
       "sha256": "3a519edf419e477e414e55589ffb657e94554467028edcbf85ea6407ec0048cd",
       "found": true,
-      "file": "Pesochin (2026) - APGI protocols and prediction registry (Version 1.0).pdf"
+      "file": "APGI-Protocols.pdf"
     },
     "SRC-ADVANCES": {
       "sha256": "f27876a798cebbf4e0dcea8a305e277aeaaab502f6c0303233160abacc50725f",
-      "found": true,
-      "file": "Pesochin (2026) - APGI-Advances.pdf"
+      "found": false,
+      "file": null
     },
     "SRC-PAPER1": {
       "sha256": "3c38b1184aa3638e00f528d05a120678346b1fb78d26edd266255f11623a9d08",
       "found": true,
-      "file": "Pesochin (2026) - Thresholds make consciousness selective- Allostatic precision-gated ignition via predictive processing.pdf"
+      "file": "APGI-Paper1-Thresholds.pdf"
     },
     "SRC-MATHSPEC-V12D": {
-      "sha256": "302b91f9eaca23f6f37eff3df0a7c4b03d93e7f38a517e8252e58fb82e0115d2",
+      "sha256": "0006af5a8fe391f216a81759076fa85274cbcbb7d5a734409d26f365cb6e1c23",
       "found": true,
       "file": "APGI-Mathematical-Specifications.md"
     },
     "SRC-SSOT-V12D": {
-      "sha256": "6f95fc8e274acc0615e66ce4c7a6a93edf359cce942d7d219ae63aa1fe201de8",
+      "sha256": "2cc02b8c4d377066d88e3a19a29fb4c96c1deea95618d0e5650411d25862c9e4",
       "found": true,
       "file": "APGI-Single-Source-of-Truth.md"
     }

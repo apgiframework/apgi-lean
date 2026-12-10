@@ -23,11 +23,11 @@
     "KC-UNEXEC-SIM"
   ],
   "deposit_files": 20,
-  "with_v12_draft": 16,
+  "with_v12_draft": 15,
   "drafts_not_in_deposit": [
     {
       "v12_draft": "APGI-Single-Source-of-Truth.md",
-      "v12_sha256": "6f95fc8e274acc0615e66ce4c7a6a93edf359cce942d7d219ae63aa1fe201de8",
+      "v12_sha256": "2cc02b8c4d377066d88e3a19a29fb4c96c1deea95618d0e5650411d25862c9e4",
       "v12_scan": {
         "uncited": 0,
         "cited": 6,
@@ -54,7 +54,7 @@
       "v11_sha256": "00f6509eeef25874ad73cdfc1673024f7dbd6fc8f8c1e07f77895f6057994293",
       "pinned_by": [],
       "v12_draft": "APGI-Advances.md",
-      "v12_sha256": "ac581852404c432dc31af19ba279f088cb9db27635546bce8f3331951564242c",
+      "v12_sha256": "5ff5efa3061efac75132bb823fb4a1db05b2cf43a52bed72a322fe2470a962e8",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -72,7 +72,7 @@
       "v11_sha256": "583c861938f019fb0847e116c2afa4550f670cba90dd75bf56502c9cae886034",
       "pinned_by": [],
       "v12_draft": "APGI-Competing-Theories.md",
-      "v12_sha256": "a517071238105c8783d2e3d5b9c9b1225110f7698f3771315591a9374d2e48f3",
+      "v12_sha256": "4ab189745fe80bdda1d40383f7b98c80c965640eba10a0faa37b47df74d581ee",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -94,7 +94,7 @@
         "SRC-DYN"
       ],
       "v12_draft": "APGI-Dynamical-Formulation.md",
-      "v12_sha256": "d52e50fa07eb366ba19555028e830d7da176ad2e67cccbfe84fdb58ff420b5d4",
+      "v12_sha256": "b62b164dfd7b378326fd2f84f58c78bcd9c18186d5fc9b3cb51627ab74d73599",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -114,7 +114,7 @@
       "v11_sha256": "3a57cc20638fc78babdb76c52362d98cddf921443cb88350d276ab06f7a132b4",
       "pinned_by": [],
       "v12_draft": "APGI-Figures.md",
-      "v12_sha256": "5d49e6976a864a58f16645eb62c05bbceac025efddf28c48b09bd70075d114f4",
+      "v12_sha256": "cceb9b964b988b8104a59c0efa0969f6884d418249900f40b6e1df49e6b886da",
       "v12_scan": {
         "uncited": 0,
         "cited": 6,
@@ -134,7 +134,7 @@
       "v11_sha256": "6e2ffae8875f2a2dcd461b196a5af07671a613e95adb8d553913907400f7b685",
       "pinned_by": [],
       "v12_draft": "APGI-Glossary.md",
-      "v12_sha256": "e7014b256960111559113afac6728566ceb8cf0cb9d67f8cb3724994c72e2ebf",
+      "v12_sha256": "75447a53275f063fa0b07b57f49c3fc225cde4b6ba515dbb225e2d02b43e3f5c",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -154,7 +154,7 @@
         "SRC-MATHSPEC"
       ],
       "v12_draft": "APGI-Mathematical-Specifications.md",
-      "v12_sha256": "302b91f9eaca23f6f37eff3df0a7c4b03d93e7f38a517e8252e58fb82e0115d2",
+      "v12_sha256": "0006af5a8fe391f216a81759076fa85274cbcbb7d5a734409d26f365cb6e1c23",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -178,7 +178,7 @@
         "SRC-NOTATION"
       ],
       "v12_draft": "APGI-Notation-Appendix.md",
-      "v12_sha256": "9bdfb8c8be9d64d193fc8d12e12078dd186b2f03b2e34b968ff946d2eb73531a",
+      "v12_sha256": "2c8a0ba6fa51952ca940d10d0047e1053ff2627f73bf140abae2c3fec8ba9eec",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -222,7 +222,7 @@
         "SRC-PAPER1"
       ],
       "v12_draft": "APGI-Paper1-Thresholds.md",
-      "v12_sha256": "98c64de558d52f8d7430c95c1ce27b9fa7b75038c5b9f19646a54a85522f1472",
+      "v12_sha256": "2067bc0416e2493d7ed0aaa5f2adadaf75eba3f6382acb15ee7bbe19a3761fa3",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -242,7 +242,7 @@
       "v11_sha256": "e15fd1d318c4456ca2b301d5b1f2965ceb385c368aebf21c4257c95bb0720c26",
       "pinned_by": [],
       "v12_draft": "APGI-Paper2-LiquidCortex.md",
-      "v12_sha256": "84f3291f28d73e208b539e5b9562a94d97a54cc72fc701aaabcd0b6df0929e64",
+      "v12_sha256": "a80be3e21025264298815c91c19ca83559bdcd294ab2cb14f78f0041bf4ecf0f",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -262,7 +262,7 @@
       "v11_sha256": "ba3e874466e73b9a92972cc562990243cbb564124ee84031b650b9de81b0d2c2",
       "pinned_by": [],
       "v12_draft": "APGI-Paper3-NestedTimescales.md",
-      "v12_sha256": "9bc9f6d2fe1895a6a0b4c58277b21b22c49144f6de168f754ab4341bcfc6c7ed",
+      "v12_sha256": "01e5e998de5666a6a601cb526ddce302a2e3b9b3a73727c39cd581377112762c",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -283,7 +283,7 @@
       "v11_sha256": "9f853c2930aefff36fe185d0c9dad6cf6a064bd9a79bc701c41d31e69db21a16",
       "pinned_by": [],
       "v12_draft": "APGI-Paper4-EpistemicTiers.md",
-      "v12_sha256": "4abe336ea38d2c71936718d046deef900e776d99eb9aa5f6aac066da1f851ca1",
+      "v12_sha256": "30d257a84f1d0e826e383d8f95a06f74ee8bcf6e943e7bff176a179a0b04c8ae",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -303,7 +303,7 @@
         "SRC-PRED-REG"
       ],
       "v12_draft": "APGI-Protocols.md",
-      "v12_sha256": "17815975160577ed2729c494cf0e910f7a1442fa4900e7d09ae491847b27d7b2",
+      "v12_sha256": "0497176ce7e9a3fe22c6367bba557814112de7598a43453e7220646e26a12203",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -321,7 +321,7 @@
       "v11_sha256": "f240dcfedc3edd639eefcb348bb72b46db64e93aa099652663e1a1738993f38d",
       "pinned_by": [],
       "v12_draft": "APGI-Theoretical-Positioning.md",
-      "v12_sha256": "e66d25d9e1106138da2d3223baefb07c9ba62a3cbbe88d6a2d5b088344daafcc",
+      "v12_sha256": "7df101d6b4b76a1d31074ffcd053ba5a9876424f26a5aab8edda3bea6dd1b48e",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -339,7 +339,7 @@
       "v11_sha256": "082be93cbb1fe4a73dc425190fdd54c5a2f42e33ec0f309a6a8859787c3c86cf",
       "pinned_by": [],
       "v12_draft": "APGI-Thermodynamic-Grounding.md",
-      "v12_sha256": "5d32d4baea994952273068edd21c32716d57e158429b285ef56a7b2251a8d34d",
+      "v12_sha256": "ec098e93afb4c4f0ef6172fe4e474bdd6c691df59884112ad542eab8eea7d150",
       "v12_scan": {
         "uncited": 0,
         "cited": 0,
@@ -356,14 +356,7 @@
       "file": "APGI-Supplementary-Materials.xlsx",
       "v11_sha256": "e1c117f050e8846853bf3a04075cd9e4b9f3d6f578723879e6cc2b8032a2da7c",
       "pinned_by": [],
-      "v12_draft": "APGI-Supplementary-Materials.xlsx",
-      "v12_sha256": "348d6addd0a8e800a76a072b61a2c6c1cdae074ef138f7862d451921e2d88961",
-      "v12_scan": {
-        "uncited": 0,
-        "cited": 0,
-        "uncited_by_pattern": {},
-        "uncited_hits": []
-      },
+      "v12_draft": null,
       "v11_scan": {
         "uncited": 1,
         "cited": 0,

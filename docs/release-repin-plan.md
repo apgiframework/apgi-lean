@@ -17,8 +17,8 @@ A candidate is a symbol match, not a verified statement: at the release, read ea
 - SRC-PRED-REG (3a519edf419e…) → APGI-Protocols.pdf: v1.1 deposit file; re-hash the v1.2 file of the same name
 - SRC-ADVANCES (f27876a798ce…) → —: Not the v1.1 deposit file: this pin is the 23-page v1.0 APGI-Advances; the v1.1 deposit holds a 46-page APGI-Advances.pdf, sha256 00f6509eeef25874ad73cdfc1673024f7dbd6fc8f8c1e07f77895f6057994293. No registry entry cites SRC-ADVANCES. The task-22 sentence (Biological overhead ≈ 1.7 × 10³, p. 13) is in this v1.0 file only; the v1.1 deposit file has no match for it (round 80, F31).
 - SRC-PAPER1 (3c38b1184aa3…) → APGI-Paper1-Thresholds.pdf: v1.1 deposit file; re-hash the v1.2 file of the same name
-- SRC-MATHSPEC-V12D (302b91f9eaca…) → APGI-Mathematical-Specifications.pdf: unpublished draft; published as this deposit file
-- SRC-SSOT-V12D (6f95fc8e274a…) → APGI-Single-Source-of-Truth.pdf: unpublished draft; published as this deposit file
+- SRC-MATHSPEC-V12D (0006af5a8fe3…) → APGI-Mathematical-Specifications.pdf: unpublished draft; published as this deposit file
+- SRC-SSOT-V12D (2cc02b8c4d37…) → APGI-Single-Source-of-Truth.pdf: unpublished draft; published as this deposit file
 
 ## SSOT-only parameter rows
 
@@ -48,8 +48,8 @@ A candidate is a symbol match, not a verified statement: at the release, read ea
 - `kappa_down` (κ_down): re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)
 - `kappa_up` (κ_up): re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)
 - `kappa_nn` (κ_{k,k+1}): re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)
-- `C_down_tau_Pi` (C_down·τ_Π): re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)
-- `C_up_tau_Pi` (C_up·τ_Π): re-source candidate: SRC-NOTATION v1.2 (read value and range in the published file)
+- `C_down_tau_Pi` (C_down·τ_Π): re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)
+- `C_up_tau_Pi` (C_up·τ_Π): re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)
 - `N_res` (N): re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)
 - `a_cusp` (a): re-source candidate: SRC-NOTATION, SRC-MATHSPEC v1.2 (read value and range in the published file)
 - `u_0` (u₀): re-source candidate: SRC-MATHSPEC v1.2 (read value and range in the published file)
