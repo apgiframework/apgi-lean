@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">APGI Lean verification system</title>
+  <desc id="desc">A technical architecture diagram showing the APGI SSOT and pinned sources feeding a machine-readable registry, Lean proofs, Python checks, source extraction, and CI. Outputs include traceability and reports. Formal checks establish properties of the specification, not whether APGI describes the brain.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081321"/><stop offset="1" stop-color="#101f31"/></linearGradient>
+    <linearGradient id="registry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#153c53"/><stop offset="1" stop-color="#132c43"/></linearGradient>
+    <linearGradient id="proof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173f48"/><stop offset="1" stop-color="#132e3d"/></linearGradient>
+    <linearGradient id="outputs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d3424"/><stop offset="1" stop-color="#282b31"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000814" flood-opacity=".45"/></filter>
+    <marker id="arrowCyan" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#63d8df" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#edbd72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#eaf2f7}
+      .title{font-size:42px;font-weight:700;letter-spacing:.2px}.subtitle{font-size:19px;fill:#9db2c3}
+      .section{font-size:14px;font-weight:700;letter-spacing:2px;fill:#79dce1}
+      .boxhead{font-size:21px;font-weight:700}.body{font-size:16px;fill:#bdccd7}.small{font-size:14px;fill:#a9bac7}
+      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;fill:#c7d8e2}
+      .card{stroke:#385267;stroke-width:1.5;rx:18;filter:url(#shadow)}.chip{fill:#0b1b29;stroke:#385267;stroke-width:1;rx:9}
+      .arrow{fill:none;stroke:#63d8df;stroke-width:2.5;marker-end:url(#arrowCyan)}
+      .divider{stroke:#2b4356;stroke-width:1}
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <path d="M0 132H1600" class="divider"/>
+  <text x="72" y="74" class="title">APGI Lean · Verification architecture</text>
+  <text x="74" y="108" class="subtitle">A reproducible chain from the APGI specification to proofs, tests, and release evidence</text>
+
+  <text x="74" y="179" class="section">CANONICAL INPUTS</text>
+  <text x="476" y="179" class="section">MACHINE-CHECKED LAYERS</text>
+  <text x="1210" y="179" class="section">GENERATED EVIDENCE</text>
+
+  <!-- Input cards -->
+  <rect x="72" y="212" width="340" height="206" class="card" fill="#14283a"/>
+  <text x="100" y="253" class="boxhead">APGI SSOT · v1.2</text>
+  <text x="100" y="284" class="body">Definitions, equations, units,</text><text x="100" y="307" class="body">requirements, assumptions, claims</text>
+  <rect x="100" y="334" width="274" height="54" class="chip"/>
+  <text x="118" y="356" class="mono">specification/*.json</text><text x="118" y="377" class="small">registry is the verification source</text>
+
+  <rect x="72" y="458" width="340" height="206" class="card" fill="#14283a"/>
+  <text x="100" y="499" class="boxhead">Pinned source records</text>
+  <text x="100" y="530" class="body">Versioned PDFs and registered</text><text x="100" y="553" class="body">OSF tables, prose, and protocols</text>
+  <rect x="100" y="580" width="274" height="54" class="chip"/>
+  <text x="118" y="602" class="mono">SHA-256 pins · manifest</text><text x="118" y="623" class="small">extraction checks exact evidence</text>
+
+  <!-- Registry hub -->
+  <rect x="476" y="286" width="270" height="308" class="card" fill="url(#registry)" stroke="#3b8290"/>
+  <text x="504" y="329" class="boxhead">Registered model</text>
+  <text x="504" y="360" class="body">One linked record for:</text>
+  <text x="520" y="396" class="body">• parameters and units</text>
+  <text x="520" y="425" class="body">• equations and theorems</text>
+  <text x="520" y="454" class="body">• requirements and tests</text>
+  <text x="520" y="483" class="body">• bridges and hypotheses</text>
+  <path d="M504 509H718" class="divider"/>
+  <text x="504" y="542" class="mono">registry + source manifest</text>
+  <text x="504" y="566" class="small">stable IDs connect each layer</text>
+
+  <!-- verification modules -->
+  <rect x="810" y="212" width="322" height="206" class="card" fill="url(#proof)" stroke="#3b8290"/>
+  <text x="838" y="253" class="boxhead">Lean 4 · Mathlib</text>
+  <text x="838" y="285" class="body">Proves consequences of definitions:</text>
+  <text x="858" y="318" class="body">bounds · invariants · monotonicity</text>
+  <text x="858" y="347" class="body">conditional stability properties</text>
+  <rect x="838" y="369" width="266" height="31" class="chip"/>
+  <text x="853" y="390" class="mono">lake build --wfail</text>
+
+  <rect x="810" y="458" width="322" height="206" class="card" fill="url(#proof)" stroke="#3b8290"/>
+  <text x="838" y="499" class="boxhead">Python · source checks</text>
+  <text x="838" y="531" class="body">Numerical twins · golden vectors</text>
+  <text x="838" y="560" class="body">table extraction · consistency tests</text>
+  <text x="838" y="589" class="body">cross-implementation checks · pytest</text>
+  <text x="838" y="628" class="mono">verification/python/</text>
+
+  <rect x="810" y="704" width="322" height="114" class="card" fill="#172737"/>
+  <text x="838" y="746" class="boxhead">CI and reproducibility</text>
+  <text x="838" y="770" class="body">GitHub Actions runs the Lean build</text><text x="838" y="794" class="body">and the Python suite on every push</text>
+
+  <!-- Output cards -->
+  <rect x="1196" y="212" width="332" height="206" class="card" fill="url(#outputs)" stroke="#92734a"/>
+  <text x="1224" y="253" class="boxhead">Traceability</text>
+  <text x="1224" y="285" class="body">Requirement → registry entry</text>
+  <text x="1224" y="314" class="body">→ theorem and/or test</text>
+  <rect x="1224" y="347" width="274" height="44" class="chip"/>
+  <text x="1240" y="375" class="mono">docs/traceability-matrix.md</text>
+
+  <rect x="1196" y="458" width="332" height="206" class="card" fill="url(#outputs)" stroke="#92734a"/>
+  <text x="1224" y="499" class="boxhead">Audit reports</text>
+  <text x="1224" y="531" class="body">Assumptions · proof status</text>
+  <text x="1224" y="560" class="body">source extraction · release corpus</text>
+  <text x="1224" y="589" class="body">conflicts · manifest · test results</text>
+  <text x="1224" y="628" class="mono">verification/reports/</text>
+
+  <!-- Flow arrows -->
+  <!-- SSOT -> registry -->
+  <path d="M412 314H464" class="arrow"/>
+  <!-- registry -> Lean, registry -> Python -->
+  <path d="M746 354H778V315H800" class="arrow"/>
+  <path d="M746 526H778V560H800" class="arrow"/>
+  <!-- pinned sources are checked against the registry by the Python extraction -->
+  <path d="M242 664V700H780V600H800" class="arrow" stroke-dasharray="7 6"/>
+  <text x="258" y="692" class="small">extraction compares the registry with these pins</text>
+  <!-- registry -> generated traceability -->
+  <path d="M730 286V152H1500V204" class="arrow" style="stroke:#edbd72;marker-end:url(#arrowAmber)"/>
+  <text x="760" y="176" class="small" style="fill:#edbd72">generated from the registry</text>
+  <!-- Lean and Python -> audit reports -->
+  <path d="M1132 392H1160V440H1362V450" class="arrow" style="stroke:#edbd72;marker-end:url(#arrowAmber)"/>
+  <path d="M1132 560H1180" class="arrow" style="stroke:#edbd72;marker-end:url(#arrowAmber)"/>
+  <!-- Python/Lean run in CI -->
+  <path d="M970 664V694" class="arrow" stroke-dasharray="7 6"/>
+
+  <!-- Epistemic boundary -->
+  <rect x="72" y="858" width="1456" height="92" rx="16" fill="#251f1a" stroke="#9b7447" stroke-width="1.5"/>
+  <path d="M108 885L120 908H96Z" fill="none" stroke="#edbd72" stroke-width="2"/>
+  <text x="143" y="894" class="section" style="fill:#edbd72">EPISTEMIC BOUNDARY</text>
+  <text x="143" y="925" class="body">Lean proves mathematical consequences of the registered specification. Tests check implementations and records. Neither establishes that APGI describes the brain.</text>
+</svg>
