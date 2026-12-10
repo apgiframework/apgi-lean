@@ -26,3 +26,6 @@ __pycache__/
 /run_bg.ps1
 /.scratch/
 /verify_all.ps1
+
+# macOS
+.DS_Store

@@ -2281,7 +2281,7 @@ Flagged ⚑: Proposed, Extension, Deprecated, Open or Retired records: the ones 
 
 ## Extension membership (61a, second part)
 
-30 parameters are counted in the CFG-CORE manifest and are core by construction. Of the other 71, 71 carry the membership the author approved (docs/extension-membership-proposal.md: 2026-11-29; λ_allo and τ_allo 2026-11-30, round 94) and 0 still need an assignment.
+30 parameters are counted in the CFG-CORE manifest and are core by construction. Of the other 71, 71 carry the membership the author approved (docs/extension-membership-proposal.md: 2026-11-29; λ_allo and τ_allo 2026-11-30) and 0 still need an assignment.
 
 - **Canonical v1.2 analysis form: Cusp attractor** (2): `a_cusp`, `u_0`
 - **Core** (11): `alpha_EMA`, `beta_DA`, `beta_Sigma`, `c_3`, `gamma_NE`, `gamma_theta`, `lambda`, `ne_subdominance_bound`, `tau_sigma`, `theta_operating_lower`, `theta_operating_upper`

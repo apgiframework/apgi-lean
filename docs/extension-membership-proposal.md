@@ -1,6 +1,6 @@
 # Extension membership of the manifest-free parameters: proposal (task 61a, second part)
 
-Round 88, 2026-11-29. Proposed by Claude for the author's review; nothing is assigned in the registry until the author approves (`approve_records.py`). The 69 parameters are those `docs/record-approval-list.md` lists as counted in no manifest. Each is placed by the SSOT §11 module table (the equation it enters) or, where it is not a model parameter, by its role. Two need a decision the SSOT does not make.
+Proposal of 2026-11-29, for the author's review; nothing is assigned in the registry until the author approves (`approve_records.py`). The 69 parameters are those `docs/record-approval-list.md` lists as counted in no manifest. Each is placed by the SSOT §11 module table (the equation it enters) or, where it is not a model parameter, by its role. Two need a decision the SSOT does not make.
 
 ## Core (minimal core; SSOT §10–§8, counted as derived, label or bound rather than fitted) (11)
 
@@ -116,8 +116,8 @@ Round 88, 2026-11-29. Proposed by Claude for the author's review; nothing is ass
 - `gamma_M_theta` γ_M^θ: EQ-ALLO-R1 reduced allostatic form: a declared reduced form of the core update, or an Extension
 - `gamma_A_theta` γ_A^θ: as γ_M^θ
 
-**Decided 2026-11-29 (round 91):** both are a *declared reduced form of the core threshold update (EQ-ALLO-R1)*, not an Extension (parameters.json `membership`). λ_allo and τ_allo (registered in round 89, after this proposal) remain unassigned: the author has not yet chosen a membership for the θ_slow baseline.
+**Decided 2026-11-29:** both are a *declared reduced form of the core threshold update (EQ-ALLO-R1)*, not an Extension (parameters.json `membership`). λ_allo and τ_allo (registered after this proposal) remain unassigned: the author has not yet chosen a membership for the θ_slow baseline.
 
-**Decided 2026-11-30 (round 94):** λ_allo and τ_allo carry the membership *Descriptive: Glossary and Notation only (no v1.2 equation)* (parameters.json `membership`). No v1.2 equation, SSOT module, Lean theorem or test uses them; they are stated only in the Glossary entry "Allostatic meta-learning" and the Notation Appendix rows they were registered from, so the membership states a checked fact and adds no model claim. No parameter is left without a membership.
+**Decided 2026-11-30:** λ_allo and τ_allo carry the membership *Descriptive: Glossary and Notation only (no v1.2 equation)* (parameters.json `membership`). No v1.2 equation, SSOT module, Lean theorem or test uses them; they are stated only in the Glossary entry "Allostatic meta-learning" and the Notation Appendix rows they were registered from, so the membership states a checked fact and adds no model claim. No parameter is left without a membership.
 
 Total: 69.

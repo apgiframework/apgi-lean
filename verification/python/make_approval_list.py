@@ -69,7 +69,7 @@ def render() -> str:
 
 def extension_question() -> list[str]:
     """61a, second part: parameters counted in the CFG-CORE manifest are core by construction; the rest carry
-    the `membership` the author approved on 2026-11-29 (docs/extension-membership-proposal.md, round 90), and
+    the `membership` the author approved on 2026-11-29 (docs/extension-membership-proposal.md), and
     any parameter still without one is listed for the author to assign."""
     C = {c["id"]: c for c in registry.load("configurations.json")["configurations"]}
     P = registry.params()
@@ -84,7 +84,7 @@ def extension_question() -> list[str]:
     L = ["## Extension membership (61a, second part)", "",
          f"{len(core)} parameters are counted in the CFG-CORE manifest and are core by construction. "
          f"Of the other {len(rest)}, {len(rest) - len(open_)} carry the membership the author approved "
-         f"(docs/extension-membership-proposal.md: 2026-11-29; λ_allo and τ_allo 2026-11-30, round 94) and "
+         f"(docs/extension-membership-proposal.md: 2026-11-29; λ_allo and τ_allo 2026-11-30) and "
          f"{len(open_)} still need an assignment.", ""]
     for mod in sorted(by):
         L.append(f"- **{mod}** ({len(by[mod])}): " + ", ".join(f"`{i}`" for i in by[mod]))
