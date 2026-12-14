@@ -1,0 +1,565 @@
+
+{
+  "schema": "apgi-dependencies/2",
+  "framework_version": "1.2",
+  "record_status": "Proposed",
+  "owner": "Uxod",
+  "approval_date": null,
+  "source": "SRC-SSOT-V12D",
+  "note": "Edges point from a prerequisite to a dependent. Dependency does not imply scientific confirmation. Mathematical dependency, temporal feedback and measurement dependency are different edge types.",
+  "node_types": [
+    "source",
+    "parameter",
+    "equation",
+    "claim",
+    "observable",
+    "evidence",
+    "protocol",
+    "prediction",
+    "configuration",
+    "test",
+    "blocker",
+    "artifact"
+  ],
+  "edge_types": [
+    "defines",
+    "requires",
+    "computes",
+    "formalizes",
+    "measures",
+    "tests",
+    "validates",
+    "constrains",
+    "generates",
+    "blocks",
+    "temporal_feedback",
+    "conditional_dependency"
+  ],
+  "core_commitments": [
+    {
+      "id": "C1",
+      "name": "Discrete suprathreshold ignition",
+      "type": "claim",
+      "equations": [
+        "EQ-IGN-1",
+        "EQ-IGN-2",
+        "EQ-HAZARD-1"
+      ],
+      "empirical_status": "Unresolved",
+      "note": "Binary computational events do not independently establish discontinuous biological access."
+    },
+    {
+      "id": "C2",
+      "name": "Dynamic allostatic threshold",
+      "type": "claim",
+      "equations": [
+        "EQ-COST-1",
+        "EQ-VAL-1",
+        "EQ-ALLO-1"
+      ],
+      "empirical_status": "Unresolved",
+      "note": "Anticipatory allostasis must be distinguished from reactive threshold adaptation."
+    }
+  ],
+  "edges": [
+    {
+      "from": "EQ-ERR-1",
+      "to": "EQ-STD-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-ERR-1",
+      "to": "EQ-EMA-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-ERR-1",
+      "to": "EQ-EMA-2",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-EMA-2",
+      "to": "EQ-PREC-2",
+      "type": "temporal_feedback",
+      "lag_steps": 1
+    },
+    {
+      "from": "EQ-PREC-2",
+      "to": "EQ-PREC-ACH-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-PREC-2",
+      "to": "EQ-PREC-SM-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-NE-1",
+      "to": "EQ-PREC-SM-1",
+      "type": "constrains"
+    },
+    {
+      "from": "EQ-SM-1",
+      "to": "EQ-PREC-SM-1",
+      "type": "conditional_dependency",
+      "condition": "Somatic-marker module enabled"
+    },
+    {
+      "from": "EQ-STD-1",
+      "to": "EQ-DA-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-PREC-ACH-1",
+      "to": "EQ-PREC-REL-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-PREC-SM-1",
+      "to": "EQ-PREC-REL-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-EXCESS-1",
+      "to": "EQ-DRIVE-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-PREC-REL-1",
+      "to": "EQ-DRIVE-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-DA-1",
+      "to": "EQ-DRIVE-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-DRIVE-1",
+      "to": "EQ-LEAK-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-LEAK-1",
+      "to": "EQ-IGN-2",
+      "type": "temporal_feedback",
+      "lag_steps": 1
+    },
+    {
+      "from": "EQ-ALLO-1",
+      "to": "EQ-THEFF-1",
+      "type": "temporal_feedback",
+      "lag_steps": 1
+    },
+    {
+      "from": "EQ-NE-1",
+      "to": "EQ-THEFF-1",
+      "type": "constrains"
+    },
+    {
+      "from": "EQ-REF-1",
+      "to": "EQ-THEFF-1",
+      "type": "temporal_feedback",
+      "lag_steps": 1
+    },
+    {
+      "from": "EQ-URG-1",
+      "to": "EQ-THEFF-1",
+      "type": "conditional_dependency",
+      "condition": "Urgency enabled"
+    },
+    {
+      "from": "EQ-THEFF-1",
+      "to": "EQ-IGN-2",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-IGN-2",
+      "to": "EQ-HAZARD-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-HAZARD-1",
+      "to": "EQ-RESET-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-HAZARD-1",
+      "to": "EQ-ALLO-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-HAZARD-1",
+      "to": "EQ-REF-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-HAZARD-1",
+      "to": "EQ-COST-1",
+      "type": "temporal_feedback",
+      "lag_steps": 1
+    },
+    {
+      "from": "EQ-COST-1",
+      "to": "EQ-ALLO-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-VAL-1",
+      "to": "EQ-ALLO-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-RESET-1",
+      "to": "EQ-LEAK-1",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-PRED-1",
+      "to": "EQ-ERR-1",
+      "type": "temporal_feedback",
+      "lag_steps": 1
+    },
+    {
+      "from": "EQ-IGN-1",
+      "to": "C1",
+      "type": "formalizes"
+    },
+    {
+      "from": "EQ-HAZARD-1",
+      "to": "C1",
+      "type": "formalizes"
+    },
+    {
+      "from": "EQ-ALLO-1",
+      "to": "C2",
+      "type": "formalizes"
+    },
+    {
+      "from": "EQ-ANT-1",
+      "to": "C2",
+      "type": "conditional_dependency",
+      "condition": "Anticipatory allostasis interpretation"
+    },
+    {
+      "from": "EQ-CUSP-1",
+      "to": "EQ-CUSP-2",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-PREC-ODE-1",
+      "to": "CL-26",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-LOOP-1",
+      "to": "CL-26",
+      "type": "constrains"
+    },
+    {
+      "from": "EQ-KUR-2",
+      "to": "EQ-KUR-1",
+      "type": "computes"
+    },
+    {
+      "from": "EQ-KUR-1",
+      "to": "EQ-MS-1",
+      "type": "conditional_dependency",
+      "condition": "Oscillatory gate enabled"
+    },
+    {
+      "from": "EQ-RES-1",
+      "to": "EQ-RES-2",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-RES-2",
+      "to": "EQ-MS-2",
+      "type": "conditional_dependency",
+      "condition": "Reservoir readout enabled"
+    },
+    {
+      "from": "EQ-BR-1",
+      "to": "EQ-BR-2",
+      "type": "requires"
+    },
+    {
+      "from": "EQ-LAND-1",
+      "to": "EQ-BR-3",
+      "type": "requires"
+    },
+    {
+      "from": "OBS-EVENT-ENERGY",
+      "to": "EQ-BR-2",
+      "type": "conditional_dependency",
+      "condition": "Matched event-energy calibration available"
+    },
+    {
+      "from": "OBS-EVENT-INFORMATION",
+      "to": "EQ-BR-2",
+      "type": "conditional_dependency",
+      "condition": "Registered information estimator available"
+    },
+    {
+      "from": "OBS-ERASURE-COUNT",
+      "to": "EQ-BR-3",
+      "type": "conditional_dependency",
+      "condition": "Irreversible erasure mapping justified"
+    },
+    {
+      "from": "P0",
+      "to": "OBS-HEP",
+      "type": "validates"
+    },
+    {
+      "from": "OBS-HEP",
+      "to": "P1",
+      "type": "conditional_dependency",
+      "condition": "HEP-dependent confirmatory predictions"
+    },
+    {
+      "from": "OBS-HEP",
+      "to": "P5",
+      "type": "conditional_dependency",
+      "condition": "HEP-dependent confirmatory predictions"
+    },
+    {
+      "from": "OBS-HEP",
+      "to": "P7",
+      "type": "conditional_dependency",
+      "condition": "HEP-dependent confirmatory predictions"
+    },
+    {
+      "from": "P0",
+      "to": "P3",
+      "type": "conditional_dependency",
+      "condition": "Pred 0.C-dependent regional interpretation"
+    },
+    {
+      "from": "P0",
+      "to": "P4",
+      "type": "conditional_dependency",
+      "condition": "Secondary HEP interpretation only"
+    },
+    {
+      "from": "P1",
+      "to": "C1",
+      "type": "tests",
+      "scope": "Registered access-related predictions"
+    },
+    {
+      "from": "P4",
+      "to": "C2",
+      "type": "tests",
+      "scope": "Metabolic threshold regulation"
+    },
+    {
+      "from": "P6",
+      "to": "EQ-CUSP-1",
+      "type": "tests",
+      "scope": "Biological bifurcation interpretation"
+    },
+    {
+      "from": "TC-08",
+      "to": "P2",
+      "type": "constrains",
+      "condition": "Recovery requirements before decisive model comparison"
+    },
+    {
+      "from": "TC-15",
+      "to": "OBS-CRITERION",
+      "type": "constrains",
+      "scope": "Configuration-dependent model interpretation"
+    }
+  ],
+  "module_constraints": [
+    {
+      "id": "DEP-MOD-001",
+      "type": "mutually_exclusive",
+      "members": ["EQ-PREC-2", "EQ-PREC-ODE-1"],
+      "scope": "Precision estimator for the same modeled channel"
+    },
+    {
+      "id": "DEP-MOD-002",
+      "type": "optional",
+      "module": "Reservoir readout",
+      "equations": ["EQ-RES-1", "EQ-RES-2"],
+      "default_enabled": false
+    },
+    {
+      "id": "DEP-MOD-003",
+      "type": "optional",
+      "module": "Fast refractory dynamics",
+      "equations": ["EQ-REF-1"],
+      "default_enabled": false
+    },
+    {
+      "id": "DEP-MOD-004",
+      "type": "optional",
+      "module": "Divisive channel normalization",
+      "equations": ["EQ-NORM-1"],
+      "default_enabled": false
+    },
+    {
+      "id": "DEP-MOD-005",
+      "type": "non_load_bearing",
+      "module": "Thermodynamic per-bit calibration",
+      "equations": ["EQ-BR-1", "EQ-BR-2", "EQ-BR-3"],
+      "core_requires_module": false
+    },
+    {
+      "id": "DEP-MOD-006",
+      "type": "prohibited_writeback",
+      "readout": "theta_eff",
+      "target_state": "theta",
+      "validation_ids": ["TC-11"]
+    }
+  ],
+  "claim_dependencies": [
+    {
+      "claim": "CL-1",
+      "equations": ["EQ-IGN-1", "EQ-IGN-2"],
+      "validation_ids": ["TC-05"]
+    },
+    {
+      "claim": "CL-10",
+      "equations": ["EQ-HAZARD-1"],
+      "scope": "Fixed propensity or consistently integrated hazard",
+      "validation_ids": ["TC-06", "TC-20"]
+    },
+    {
+      "claim": "CL-12",
+      "equations": ["EQ-LEAK-1"],
+      "validation_ids": ["TC-04", "TC-20"]
+    },
+    {
+      "claim": "CL-13",
+      "equations": ["EQ-NE-1"],
+      "validation_ids": ["TC-10"]
+    },
+    {
+      "claim": "CL-14",
+      "equations": ["EQ-ALLO-1"],
+      "validation_ids": ["TC-11", "TC-12"]
+    },
+    {
+      "claim": "CL-26",
+      "equations": ["EQ-PREC-ODE-1", "EQ-LOOP-1"],
+      "status": "Unresolved",
+      "missing_requirements": [
+        "Closed-loop feedback equation",
+        "Explicit level-specific threshold dynamics",
+        "Bounded-input assumptions",
+        "Event-transition invariance",
+        "Coupled-system stability proof"
+      ]
+    },
+    {
+      "claim": "CL-32",
+      "equations": [
+        "EQ-PIPE-1",
+        "EQ-PREC-2",
+        "EQ-NE-1",
+        "EQ-DRIVE-1",
+        "EQ-LEAK-1"
+      ],
+      "scope": "Canonical single-scale pipeline under theorem preconditions",
+      "validation_ids": ["TC-10", "TC-13", "TC-23"]
+    },
+    {
+      "claim": "CL-33",
+      "equations": ["EQ-PIPE-1", "EQ-STD-1"],
+      "validation_ids": ["TC-17"]
+    },
+    {
+      "claim": "CL-34",
+      "equations": ["EQ-HAZARD-1"],
+      "validation_ids": ["TC-19"]
+    },
+    {
+      "claim": "CL-37",
+      "equations": ["EQ-LOOP-1"],
+      "scope": "Decoupled limit only",
+      "does_not_close": ["CL-26"]
+    },
+    {
+      "claim": "CL-38",
+      "equations": ["EQ-BR-1"],
+      "validation_ids": ["TC-02"]
+    },
+    {
+      "claim": "CL-39",
+      "equations": ["EQ-BR-2"],
+      "validation_ids": ["TC-26"]
+    },
+    {
+      "claim": "CL-40",
+      "equations": ["EQ-STD-1", "EQ-PREC-2"],
+      "validation_ids": ["TC-13", "TC-23"]
+    }
+  ],
+  "artifact_dependencies": [
+    {
+      "artifact": "Apgi/Spec.lean",
+      "inputs": ["parameters.json"],
+      "relation": "Generated definitions"
+    },
+    {
+      "artifact": "Apgi/Dynamics.lean",
+      "inputs": ["Apgi/Spec.lean", "equations.json"],
+      "relation": "Handwritten formal verification"
+    },
+    {
+      "artifact": "verification/python/golden_vectors.json",
+      "inputs": ["parameters.json", "equations.json"],
+      "relation": "Reference numerical fixtures"
+    },
+    {
+      "artifact": "APGI-Single-Source-of-Truth",
+      "inputs": [
+        "parameters.json",
+        "equations.json",
+        "units.json",
+        "epistemic-claims.json",
+        "source-manifest.json",
+        "protocols.json",
+        "observables.json",
+        "evidence.json",
+        "dependencies.json",
+        "validation.json"
+      ],
+      "relation": "Generated registry sections and reviewed narrative"
+    },
+    {
+      "artifact": "APGI Verify",
+      "inputs": [
+        "equations.json",
+        "epistemic-claims.json",
+        "protocols.json",
+        "observables.json",
+        "evidence.json",
+        "validation.json"
+      ],
+      "relation": "Public verification records"
+    }
+  ],
+  "change_impact_policy": {
+    "transitive_dependency_analysis": true,
+    "equation_change_requires_affected_proof_review": true,
+    "parameter_change_requires_precondition_review": true,
+    "measurement_change_requires_protocol_review": true,
+    "registered_prediction_change_requires_amendment": true,
+    "source_change_requires_hash_verification": true,
+    "evidence_change_requires_epistemic_review": true,
+    "generated_artifacts_require_regeneration": true
+  },
+  "graph_validation": {
+    "unique_node_ids": true,
+    "reject_dangling_references": true,
+    "reject_same_step_execution_cycles": true,
+    "allow_explicit_temporal_feedback": true,
+    "require_positive_lag_for_temporal_feedback": true,
+    "reject_circular_source_authority": true,
+    "prevent_empirical_status_inheritance_from_proofs": true
+  }
+}

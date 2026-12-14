@@ -1,0 +1,600 @@
+
+{
+  "schema": "apgi-observables/2",
+  "framework_version": "1.2",
+  "record_status": "Proposed",
+  "owner": "Uxod",
+  "approval_date": null,
+  "source": "SRC-SSOT-V12D",
+  "note": "Latent constructs, direct observations, derived statistics and candidate proxies are distinct. A mathematical theorem does not validate a measurement bridge.",
+  "measurement_statuses": [
+    "Direct observation",
+    "Derived statistic",
+    "Latent construct",
+    "Candidate proxy",
+    "Conditionally validated proxy",
+    "Calibration target",
+    "Exploratory"
+  ],
+  "observables": [
+    {
+      "id": "OBS-SURPRISE",
+      "symbol": "S",
+      "name": "Accumulated surprise",
+      "unit": "AU",
+      "type": "Latent construct",
+      "equations": ["EQ-DRIVE-1", "EQ-LEAK-1"],
+      "measurement": "Model-derived prediction errors and precision-weighted integration",
+      "direct_measurement_available": false,
+      "candidate_proxies": [],
+      "limitations": [
+        "No direct EEG equivalent",
+        "Depends on precision normalization",
+        "Scale and offset degeneracy with threshold"
+      ],
+      "validation_ids": ["TC-08", "TC-07", "TC-15"]
+    },
+    {
+      "id": "OBS-THRESHOLD",
+      "symbol": "theta",
+      "name": "Dynamic ignition threshold",
+      "unit": "AU",
+      "type": "Latent construct",
+      "equations": ["EQ-ALLO-1", "EQ-THEFF-1"],
+      "candidate_proxies": ["OBS-CRITERION"],
+      "direct_measurement_available": false,
+      "limitations": [
+        "Criterion is not a direct threshold measurement",
+        "Gain and observation-model confounding",
+        "Scale and offset degeneracy with surprise"
+      ],
+      "validation_ids": ["TC-08", "TC-15"]
+    },
+    {
+      "id": "OBS-IGNITION-PROPENSITY",
+      "symbol": "B_t",
+      "name": "Ignition propensity",
+      "unit": "dimensionless",
+      "type": "Latent construct",
+      "equations": ["EQ-IGN-2"],
+      "range": [0, 1],
+      "limitations": [
+        "Not a binary ignition event",
+        "Not identical to per-step event probability"
+      ],
+      "validation_ids": ["TC-05", "TC-06"]
+    },
+    {
+      "id": "OBS-IGNITION-EVENT",
+      "symbol": "B(t)",
+      "name": "Sampled ignition event",
+      "unit": "dimensionless",
+      "type": "Latent construct",
+      "values": [0, 1],
+      "equations": ["EQ-HAZARD-1"],
+      "candidate_proxies": ["OBS-REPORT", "OBS-NOREPORT"],
+      "limitations": [
+        "Discrete report does not prove discrete conscious access",
+        "Observation model must be declared"
+      ],
+      "validation_ids": ["TC-06", "TC-12", "TC-19"]
+    },
+    {
+      "id": "OBS-EXTEROCEPTIVE-PRECISION",
+      "symbol": "Pi_e",
+      "name": "Exteroceptive precision",
+      "unit": "AU",
+      "type": "Latent construct",
+      "equations": ["EQ-PREC-2", "EQ-PREC-ACH-1"],
+      "candidate_proxies": ["OBS-DPRIME"],
+      "manipulations": ["Stimulus reliability", "Sensory attention"],
+      "limitations": [
+        "Sensitivity depends on the observation model",
+        "Reliability and decision criterion require separation"
+      ],
+      "validation_ids": ["TC-08", "TC-15"]
+    },
+    {
+      "id": "OBS-INTEROCEPTIVE-PRECISION",
+      "symbol": "Pi_i",
+      "name": "Interoceptive precision",
+      "unit": "AU",
+      "type": "Latent construct",
+      "equations": ["EQ-PREC-2", "EQ-PREC-SM-1"],
+      "candidate_proxies": [
+        "OBS-INTEROCEPTIVE-DPRIME",
+        "OBS-HEP"
+      ],
+      "proxy_validation_protocol": "P0",
+      "limitations": [
+        "HEP is not a direct precision measurement",
+        "NE gain and somatic-marker gain can be non-identifiable",
+        "HRV must not substitute for precision"
+      ],
+      "validation_ids": ["TC-08", "TC-10"]
+    },
+    {
+      "id": "OBS-HEP",
+      "symbol": "HEP",
+      "name": "Heartbeat-evoked potential",
+      "unit": "uV",
+      "type": "Candidate proxy",
+      "construct": "OBS-INTEROCEPTIVE-PRECISION",
+      "protocols": ["P0", "P1", "P3", "P4", "P5", "P7"],
+      "measurement": "EEG response time-locked to ECG R-peaks",
+      "protocol_specific_windows": {
+        "P7.7.G": {
+          "window_ms": [250, 400],
+          "electrode": "Cz",
+          "minimum_epochs": 300
+        }
+      },
+      "confounders": [
+        "Cardiac field artifact",
+        "Interoceptive attention",
+        "Arousal",
+        "ECG morphology",
+        "Preprocessing choices"
+      ],
+      "validation_gate": "P0",
+      "validation_status": "Unresolved",
+      "failure_action": "Apply registered HEP-dependent reclassification rules"
+    },
+    {
+      "id": "OBS-P3B",
+      "symbol": "P3b",
+      "name": "Late positive ERP component",
+      "unit": "uV",
+      "type": "Candidate proxy",
+      "protocols": ["P1", "P4"],
+      "measurement": "Registered stimulus-locked ERP analysis",
+      "limitations": [
+        "Report dependence",
+        "Task relevance",
+        "Working-memory and decision contributions",
+        "Not a unique ignition marker"
+      ]
+    },
+    {
+      "id": "OBS-DPRIME",
+      "symbol": "d_prime",
+      "name": "Signal-detection sensitivity",
+      "unit": "dimensionless",
+      "type": "Derived statistic",
+      "formula": "Phi_inv(hit_rate) - Phi_inv(false_alarm_rate)",
+      "protocols": ["P1", "P4"],
+      "limitations": [
+        "Extreme-rate correction must be declared",
+        "Unequal-variance models may require alternatives",
+        "Not uniquely determined by precision"
+      ],
+      "validation_ids": ["TC-15"]
+    },
+    {
+      "id": "OBS-CRITERION",
+      "symbol": "c",
+      "name": "Signal-detection criterion",
+      "unit": "dimensionless",
+      "type": "Derived statistic",
+      "formula": "-0.5 * (Phi_inv(hit_rate) + Phi_inv(false_alarm_rate))",
+      "protocols": ["P1", "P4"],
+      "limitations": [
+        "Perceptual and decisional bias can produce similar effects",
+        "Threshold interpretation is conditional on the observation model"
+      ],
+      "required_controls": [
+        "Criterion-free discrimination condition or appropriate no-report control"
+      ],
+      "validation_ids": ["TC-15"]
+    },
+    {
+      "id": "OBS-INTEROCEPTIVE-DPRIME",
+      "name": "Interoceptive discrimination sensitivity",
+      "unit": "dimensionless",
+      "type": "Derived statistic",
+      "protocols": ["P0", "P1", "P5"],
+      "measurement": "Registered interoceptive discrimination task",
+      "limitations": [
+        "Task-specific validity",
+        "Potential exteroceptive cues",
+        "Not interchangeable with heartbeat counting"
+      ]
+    },
+    {
+      "id": "OBS-CARDIAC-PHASE",
+      "name": "Cardiac phase",
+      "unit": "dimensionless",
+      "type": "Derived statistic",
+      "protocols": ["P1", "P4"],
+      "measurement": "ECG-derived stimulus timing relative to cardiac cycle",
+      "limitations": [
+        "Phase classification must follow registered timing",
+        "Heart-rate variability affects phase duration"
+      ]
+    },
+    {
+      "id": "OBS-PSYCHOMETRIC-SHAPE",
+      "symbol": "alpha_psy",
+      "name": "Weibull psychometric shape",
+      "unit": "dimensionless",
+      "type": "Derived statistic",
+      "protocols": ["P1"],
+      "measurement": "Registered Weibull fit on linear contrast",
+      "limitations": [
+        "Sensory transducer confounding",
+        "Task-level dependence",
+        "No direct equivalence to gamma_sig"
+      ],
+      "revision": "R10"
+    },
+    {
+      "id": "OBS-REPORT",
+      "name": "Behavioral awareness report",
+      "unit": "dimensionless",
+      "type": "Direct observation",
+      "limitations": [
+        "Report bias",
+        "Motor and memory requirements",
+        "Report and access may dissociate"
+      ]
+    },
+    {
+      "id": "OBS-NOREPORT",
+      "name": "No-report neural access marker",
+      "unit": null,
+      "unit_status": "Depends on selected measurement",
+      "type": "Candidate proxy",
+      "validation_status": "Unresolved",
+      "limitations": [
+        "Requires independent access validation",
+        "Absence of report does not remove all task confounds"
+      ]
+    },
+    {
+      "id": "OBS-SOMATIC-MARKER",
+      "symbol": "M_hat",
+      "name": "Anticipatory somatic-marker estimate",
+      "unit": "dimensionless",
+      "type": "Latent construct",
+      "equations": ["EQ-SM-1", "EQ-PREC-SM-1"],
+      "protocols": ["P2", "P3"],
+      "candidate_proxies": ["OBS-VMPFC-BOLD", "OBS-SCR"],
+      "limitations": [
+        "Anticipatory valuation is not necessarily nonconscious",
+        "Requires a knowledge probe for awareness claims"
+      ],
+      "revision": "R15"
+    },
+    {
+      "id": "OBS-SCR",
+      "name": "Skin conductance response",
+      "unit": "uS",
+      "type": "Direct observation",
+      "limitations": ["Arousal and emotional specificity"]
+    },
+    {
+      "id": "OBS-AINS-BOLD",
+      "name": "Anterior insula BOLD response",
+      "unit": "percent_signal_change",
+      "type": "Derived statistic",
+      "protocols": ["P0", "P3"],
+      "limitations": ["Indirect hemodynamic measure", "Regional specificity"]
+    },
+    {
+      "id": "OBS-PINS-BOLD",
+      "name": "Posterior insula BOLD response",
+      "unit": "percent_signal_change",
+      "type": "Derived statistic",
+      "protocols": ["P3"],
+      "limitations": ["Indirect hemodynamic measure"]
+    },
+    {
+      "id": "OBS-VMPFC-BOLD",
+      "name": "Ventromedial prefrontal BOLD response",
+      "unit": "percent_signal_change",
+      "type": "Derived statistic",
+      "protocols": ["P3"],
+      "limitations": ["Valuation and task-context confounding"]
+    },
+    {
+      "id": "OBS-PPI",
+      "name": "Psychophysiological interaction",
+      "unit": null,
+      "unit_status": "Depends on GLM scaling",
+      "type": "Derived statistic",
+      "protocols": ["P3"],
+      "limitations": [
+        "Functional interaction does not establish causal direction"
+      ]
+    },
+    {
+      "id": "OBS-METABOLIC-COST",
+      "symbol": "C",
+      "name": "Model cost",
+      "unit": "AU",
+      "type": "Latent construct",
+      "equations": ["EQ-COST-1"],
+      "protocols": ["P4"],
+      "limitations": [
+        "Model cost is not directly measured energy",
+        "Physical interpretation requires calibration"
+      ]
+    },
+    {
+      "id": "OBS-INFORMATION-VALUE",
+      "symbol": "V",
+      "name": "Model information value",
+      "unit": "AU",
+      "type": "Latent construct",
+      "equations": ["EQ-VAL-1"],
+      "limitations": [
+        "Not automatically Shannon information",
+        "Not interchangeable with reward or utility"
+      ]
+    },
+    {
+      "id": "OBS-GLUCOSE",
+      "name": "Blood glucose",
+      "unit": "mmol/L",
+      "type": "Direct observation",
+      "protocols": ["P4"],
+      "limitations": ["Not a direct measure of neuronal ATP availability"]
+    },
+    {
+      "id": "OBS-BHB",
+      "name": "Beta-hydroxybutyrate",
+      "unit": "mmol/L",
+      "type": "Direct observation",
+      "protocols": ["P4"],
+      "limitations": ["Systemic metabolic marker"]
+    },
+    {
+      "id": "OBS-AROUSAL",
+      "name": "Arousal state",
+      "unit": null,
+      "unit_status": "Composite or modality-specific",
+      "type": "Latent construct",
+      "candidate_proxies": ["OBS-HRV", "OBS-PUPIL"],
+      "limitations": ["Not equivalent to interoceptive precision"]
+    },
+    {
+      "id": "OBS-HRV",
+      "name": "Heart-rate variability",
+      "metric": "RMSSD",
+      "unit": "ms",
+      "type": "Derived statistic",
+      "role": "Nuisance covariate",
+      "limitations": [
+        "Not a direct vagal activity measurement",
+        "Not a precision index"
+      ]
+    },
+    {
+      "id": "OBS-PUPIL",
+      "name": "Pupil diameter",
+      "unit": "mm",
+      "type": "Candidate proxy",
+      "limitations": [
+        "Luminance",
+        "Cognitive effort",
+        "Multiple neuromodulatory contributions"
+      ]
+    },
+    {
+      "id": "OBS-NE",
+      "name": "Noradrenergic modulation",
+      "unit": "dimensionless",
+      "type": "Latent construct",
+      "equations": ["EQ-NE-1"],
+      "candidate_proxies": ["OBS-PUPIL"],
+      "validation_status": "Unresolved"
+    },
+    {
+      "id": "OBS-ACH",
+      "name": "Cholinergic modulation",
+      "unit": "dimensionless",
+      "type": "Latent construct",
+      "equations": ["EQ-PREC-ACH-1"],
+      "validation_status": "Unresolved"
+    },
+    {
+      "id": "OBS-DA",
+      "name": "Dopaminergic modulation",
+      "unit": "dimensionless",
+      "type": "Latent construct",
+      "equations": ["EQ-DA-1"],
+      "validation_status": "Unresolved"
+    },
+    {
+      "id": "OBS-5HT",
+      "name": "Serotonergic threshold modulation",
+      "unit": "AU",
+      "type": "Latent construct",
+      "equations": ["EQ-THEFF-1"],
+      "validation_status": "Unresolved"
+    },
+    {
+      "id": "OBS-TARGET-ENGAGEMENT",
+      "name": "Intervention target engagement",
+      "unit": null,
+      "unit_status": "Intervention-specific",
+      "type": "Derived statistic",
+      "protocols": ["P0", "P5"],
+      "limitations": [
+        "Intervention delivery alone does not establish target engagement"
+      ]
+    },
+    {
+      "id": "OBS-AC1",
+      "name": "Lag-one autocorrelation",
+      "unit": "dimensionless",
+      "type": "Derived statistic",
+      "range": [-1, 1],
+      "protocols": ["P2", "P6"],
+      "limitations": [
+        "Nonstationarity",
+        "Smoothing",
+        "Threshold-crossing selection bias",
+        "Not unique to critical slowing"
+      ],
+      "revision": "R11"
+    },
+    {
+      "id": "OBS-BIMODALITY",
+      "name": "Bimodality of neural activation",
+      "unit": null,
+      "unit_status": "Test-specific",
+      "type": "Derived statistic",
+      "protocols": ["P6"],
+      "limitations": ["Mixture distributions do not uniquely identify a bifurcation"]
+    },
+    {
+      "id": "OBS-DWELL-TIME",
+      "name": "Intermediate-state dwell time",
+      "unit": "s",
+      "type": "Derived statistic",
+      "protocols": ["P6"]
+    },
+    {
+      "id": "OBS-COHERENCE",
+      "name": "Neural coherence",
+      "unit": "dimensionless",
+      "type": "Derived statistic",
+      "protocols": ["P6"],
+      "limitations": ["Volume conduction", "Common input"]
+    },
+    {
+      "id": "OBS-DFA",
+      "symbol": "alpha_DFA",
+      "name": "Detrended fluctuation exponent",
+      "unit": "dimensionless",
+      "type": "Derived statistic",
+      "limitations": [
+        "Finite sample length",
+        "Nonstationarity",
+        "Scaling is not unique evidence of criticality"
+      ]
+    },
+    {
+      "id": "OBS-PAC",
+      "name": "Phase-amplitude coupling",
+      "unit": "dimensionless",
+      "type": "Derived statistic",
+      "protocols": ["P7"],
+      "limitations": [
+        "Waveform shape",
+        "Filtering artifacts",
+        "Common nonstationary events"
+      ]
+    },
+    {
+      "id": "OBS-PCI",
+      "name": "Perturbational complexity index",
+      "unit": "dimensionless",
+      "type": "Derived statistic",
+      "protocols": ["P5", "P7"],
+      "limitations": [
+        "Not a direct measure of APGI ignition",
+        "Algorithm and stimulation dependence"
+      ]
+    },
+    {
+      "id": "OBS-CRSR",
+      "name": "Coma Recovery Scale-Revised",
+      "unit": "score",
+      "type": "Direct observation",
+      "range": [0, 23],
+      "protocols": ["P7"],
+      "limitations": [
+        "Behavioral fluctuation",
+        "Motor impairment",
+        "Assessment variability"
+      ]
+    },
+    {
+      "id": "OBS-IGT-PERFORMANCE",
+      "name": "Iowa Gambling Task performance",
+      "unit": "score",
+      "type": "Derived statistic",
+      "protocols": ["P2"]
+    },
+    {
+      "id": "OBS-DELTA-BIC",
+      "name": "Bayesian information criterion difference",
+      "unit": "dimensionless",
+      "type": "Derived statistic",
+      "formula": "BIC_best_alternative - BIC_APGI",
+      "protocols": ["P2"]
+    },
+    {
+      "id": "OBS-DELTA-R2",
+      "name": "Incremental explained variance",
+      "unit": "dimensionless",
+      "type": "Derived statistic",
+      "protocols": ["P3", "P7"],
+      "limitations": [
+        "In-sample improvement does not establish generalization",
+        "Model comparison and validation procedure must be declared"
+      ]
+    },
+    {
+      "id": "OBS-EVENT-ENERGY",
+      "symbol": "E_event",
+      "name": "Incremental ignition-event energy",
+      "unit": "J",
+      "type": "Calibration target",
+      "equations": ["EQ-BR-1", "EQ-BR-2"],
+      "validation_status": "Unresolved",
+      "limitations": [
+        "Matched spatial and temporal scope required",
+        "Single-ignition energy measurement not established"
+      ]
+    },
+    {
+      "id": "OBS-EVENT-INFORMATION",
+      "symbol": "N_b",
+      "name": "Event information count",
+      "unit": "bit",
+      "type": "Calibration target",
+      "equations": ["EQ-BR-1", "EQ-BR-2"],
+      "required_estimator_level": [
+        "Synaptic",
+        "Population",
+        "Behavioral"
+      ],
+      "validation_status": "Unresolved"
+    },
+    {
+      "id": "OBS-ERASURE-COUNT",
+      "symbol": "N_erase",
+      "name": "Logically irreversible erasure count",
+      "unit": "bit",
+      "type": "Calibration target",
+      "equations": ["EQ-BR-3", "EQ-LAND-1"],
+      "validation_status": "Unresolved",
+      "limitations": [
+        "Broadcast information cannot substitute for erasure count"
+      ]
+    }
+  ],
+  "prohibited_equivalences": [
+    ["HEP", "Interoceptive precision"],
+    ["P3b", "Conscious access"],
+    ["PCI", "APGI ignition"],
+    ["HRV", "Interoceptive precision"],
+    ["Pupil diameter", "Norepinephrine concentration"],
+    ["Criterion", "Dynamic ignition threshold"],
+    ["AU", "Joule"],
+    ["AU", "Shannon bit"],
+    ["Broadcast bit", "Logically irreversible erasure"],
+    ["Autocorrelation increase", "Saddle-node bifurcation"]
+  ],
+  "validation_policy": {
+    "independent_proxy_validation_required": true,
+    "parameter_recovery_required": true,
+    "measurement_uncertainty_required": true,
+    "confound_reporting_required": true,
+    "direct_observation_does_not_imply_construct_validity": true,
+    "failed_measurement_is_not_core_falsification": true
+  }
+}

@@ -1,0 +1,647 @@
+
+{
+  "schema": "apgi-validation/2",
+  "framework_version": "1.2",
+  "record_status": "Proposed",
+  "owner": "Uxod",
+  "approval_date": null,
+  "source": "SRC-SSOT-V12D",
+  "note": "This registry defines acceptance requirements. A requirement is not a passed test. Execution status must be populated from actual verification artifacts.",
+  "validation_layers": [
+    {
+      "id": "VL-1",
+      "name": "Mathematical verification",
+      "method": "Lean 4 formal proofs",
+      "proves_empirical_validity": false
+    },
+    {
+      "id": "VL-2",
+      "name": "Computational verification",
+      "method": "Unit tests, property tests, golden vectors and cross-implementation checks"
+    },
+    {
+      "id": "VL-3",
+      "name": "Measurement validation",
+      "method": "Proxy validation and parameter identifiability"
+    },
+    {
+      "id": "VL-4",
+      "name": "Scientific evidence review",
+      "method": "Independent claim-level evidence assessment"
+    },
+    {
+      "id": "VL-5",
+      "name": "Empirical validation",
+      "method": "Registered experimental protocols"
+    },
+    {
+      "id": "VL-6",
+      "name": "Comparative validation",
+      "method": "Matched competing-model evaluation"
+    }
+  ],
+  "result_statuses": [
+    "Not run",
+    "Passed",
+    "Failed",
+    "Expected failure",
+    "Skipped",
+    "Blocked",
+    "Not applicable"
+  ],
+  "numeric_policy": {
+    "golden_vector_relative_tolerance": 1e-9,
+    "golden_vector_absolute_tolerance": 1e-12,
+    "reference_decimal_precision": 50,
+    "reference_library": "mpmath",
+    "floating_point_format": "float64",
+    "reject_nan": true,
+    "reject_infinity": true,
+    "stochastic_comparison": "Distributional unless identical RNG algorithm and stream are specified"
+  },
+  "tests": [
+    {
+      "id": "TC-01",
+      "name": "Registry schema validation",
+      "layer": "VL-2",
+      "requirement": "All registry records have required fields, unique IDs, valid references and declared status.",
+      "acceptance": {
+        "schema_errors": 0,
+        "duplicate_ids": 0,
+        "dangling_references": 0
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-02",
+      "name": "Dimensional consistency",
+      "layer": "VL-1",
+      "requirement": "Every additive term is dimensionally compatible and time conversions are explicit.",
+      "acceptance": {
+        "dimension_errors": 0,
+        "unregistered_unit_conversions": 0
+      },
+      "special_rules": [
+        "AU is a separate model dimension",
+        "ATP count is not amount in moles",
+        "Broadcast bits are not irreversible erasures"
+      ],
+      "release_required": true
+    },
+    {
+      "id": "TC-03",
+      "name": "Symbol consistency",
+      "layer": "VL-2",
+      "requirement": "Every active symbol resolves to its canonical definition or explicit namespace.",
+      "acceptance": {
+        "undefined_symbols": 0,
+        "unapproved_symbol_conflicts": 0,
+        "retired_symbols_in_active_equations": 0
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-04",
+      "name": "Equation conformance",
+      "layer": "VL-2",
+      "requirement": "Reference and production implementations agree on canonical equation outputs.",
+      "quantities": [
+        "S",
+        "theta",
+        "theta_eff",
+        "B_t",
+        "state_updates"
+      ],
+      "acceptance": {
+        "relative_tolerance": 1e-9,
+        "absolute_tolerance": 1e-12
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-05",
+      "name": "Ignition boundary behavior",
+      "layer": "VL-1",
+      "equations": ["EQ-IGN-1", "EQ-IGN-2"],
+      "acceptance": {
+        "propensity_at_equal_margin": 0.5,
+        "strict_gate_at_equal_margin": 0,
+        "logistic_limit_negative_margin": 0,
+        "logistic_limit_positive_margin": 1,
+        "logistic_limit_zero_margin": 0.5
+      },
+      "note": "The strict gate is not the pointwise logistic limit at equality.",
+      "release_required": true
+    },
+    {
+      "id": "TC-06",
+      "name": "Hazard timestep invariance",
+      "layer": "VL-1",
+      "equations": ["EQ-HAZARD-1"],
+      "claims": ["CL-10", "CL-34"],
+      "requirement": "For fixed propensity and duration, subdividing the interval preserves cumulative event probability.",
+      "acceptance": {
+        "minimum_step_sizes": 2,
+        "constant_hazard_identity_required": true,
+        "per_step_Bernoulli_counterexample_required": true
+      },
+      "scope_limit": "Does not assert exact timestep invariance of the complete adaptive pipeline.",
+      "release_required": true
+    },
+    {
+      "id": "TC-07",
+      "name": "Null operating point",
+      "layer": "VL-2",
+      "equations": ["EQ-EXCESS-1", "EQ-DRIVE-1"],
+      "requirement": "Test baseline centering under explicitly declared distributional and gain assumptions.",
+      "acceptance": {
+        "standard_normal_reference_required": true,
+        "precision_dependence_reported": true,
+        "baseline_event_rate_reported": true,
+        "sampling_uncertainty_reported": true
+      },
+      "note": "Zero mean is conditional; zero instantaneous error does not imply zero centered drive.",
+      "release_required": true
+    },
+    {
+      "id": "TC-08",
+      "name": "Parameter recovery and identifiability",
+      "layer": "VL-3",
+      "requirement": "Demonstrate synthetic recovery across the intended parameter domain before decisive participant-level fitting.",
+      "registered_target": {
+        "high_recovery_Pearson_r": {
+          "operator": ">",
+          "value": 0.85
+        }
+      },
+      "proposed_gate": {
+        "median_range_scaled_error": {
+          "operator": "<",
+          "value": 0.20
+        },
+        "status": "Pending registration reconciliation"
+      },
+      "subtests": [
+        {
+          "id": "TC-08a",
+          "name": "Common offset degeneracy",
+          "required_handling": "Declare baseline reference and offset anchor"
+        },
+        {
+          "id": "TC-08b",
+          "name": "Multiplicative gain degeneracy",
+          "required_handling": "Separate interventions or composite parameter"
+        },
+        {
+          "id": "TC-08c",
+          "name": "Joint scale degeneracy",
+          "required_handling": "Fix numerical scale and transform dependent bounds"
+        },
+        {
+          "id": "TC-08d",
+          "name": "NE gain and threshold coupling",
+          "required_handling": "Report posterior trade-off"
+        },
+        {
+          "id": "TC-08e",
+          "name": "Adaptation and recovery",
+          "required_handling": "Use informative temporal variation"
+        },
+        {
+          "id": "TC-08f",
+          "name": "Sigmoid and precision scale",
+          "required_handling": "Declare independent scale anchor"
+        },
+        {
+          "id": "TC-08g",
+          "name": "Cost, value and adaptation confounding",
+          "required_handling": "Report structural degeneracy and recovery limits"
+        }
+      ],
+      "required_diagnostics": [
+        "Posterior correlations",
+        "Profile likelihood",
+        "Simulation-based calibration",
+        "Bias",
+        "Interval coverage",
+        "Out-of-sample prediction"
+      ],
+      "failure_action": "Fix, constrain or redesignate unidentified parameters before confirmatory fitting.",
+      "failure_is_falsification": false,
+      "release_required": true
+    },
+    {
+      "id": "TC-09",
+      "name": "Sign symmetry",
+      "layer": "VL-1",
+      "equations": ["EQ-EXCESS-1", "EQ-DRIVE-1", "EQ-PSI-1"],
+      "requirement": "The core assigns equal excess magnitude to equal absolute effective errors of opposite sign.",
+      "scope_limit": "Hold effective gains fixed and exclude asymmetric extensions.",
+      "release_required": true
+    },
+    {
+      "id": "TC-10",
+      "name": "Precision and NE clamps",
+      "layer": "VL-1",
+      "equations": ["EQ-PREC-2", "EQ-NE-1", "EQ-PREC-SM-1"],
+      "claims": ["CL-13", "CL-16", "CL-32"],
+      "acceptance": {
+        "precision_within_registry_bounds": true,
+        "maximum_absolute_NE_product": 0.5,
+        "NE_threshold_factor_range": [0.5, 1.5],
+        "clamp_fraction_reported": true
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-11",
+      "name": "Readout non-interference",
+      "layer": "VL-1",
+      "equations": ["EQ-THEFF-1", "EQ-ALLO-1"],
+      "requirement": "Effective threshold is a readout and is never assigned directly to the threshold state.",
+      "acceptance": {
+        "direct_readout_writebacks": 0
+      },
+      "note": "Indirect influence through sampled ignition is permitted by the canonical model.",
+      "release_required": true
+    },
+    {
+      "id": "TC-12",
+      "name": "Exactly-once event updates",
+      "layer": "VL-2",
+      "equations": ["EQ-RESET-1", "EQ-REF-1", "EQ-ALLO-1"],
+      "acceptance": {
+        "threshold_reset_per_event": 1,
+        "retention_per_event": 1,
+        "refractory_increment_per_event_when_enabled": 1
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-13",
+      "name": "Numerical stability",
+      "layer": "VL-2",
+      "equations": ["EQ-STEP-1", "EQ-PIPE-1"],
+      "claims": ["CL-32", "CL-40"],
+      "acceptance": {
+        "step_rule_satisfied": true,
+        "nan_count": 0,
+        "infinite_value_count": 0,
+        "division_by_zero_count": 0,
+        "numerical_guard_policy_declared": true
+      },
+      "scope_limit": "Numerical stability does not establish full coupled-system dynamical stability.",
+      "release_required": true
+    },
+    {
+      "id": "TC-14",
+      "name": "Soft-threshold operating point",
+      "layer": "VL-2",
+      "equations": ["EQ-FLOOR-1", "EQ-HAZARD-1"],
+      "required_outputs": [
+        "theta_0",
+        "gamma_sig",
+        "r_max",
+        "baseline_propensity",
+        "baseline_hazard",
+        "stimulus_free_event_rate"
+      ],
+      "acceptance": {
+        "operating_point_declared": true,
+        "baseline_rate_justified": true
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-15",
+      "name": "Signal-detection signature",
+      "layer": "VL-2",
+      "revision": "R2",
+      "requirement": "Reproduce the SSOT reference simulation under its declared configuration.",
+      "expected_pattern": [
+        "Threshold manipulation predominantly shifts criterion",
+        "Exteroceptive precision manipulation changes sensitivity",
+        "Additive interoceptive precision has the declared reference effect"
+      ],
+      "scope_limit": "Configuration-specific fixture, not a universal theorem of APGI.",
+      "release_required": true
+    },
+    {
+      "id": "TC-16",
+      "name": "Channel interaction declaration",
+      "layer": "VL-2",
+      "equations": ["EQ-NORM-1", "EQ-DRIVE-1"],
+      "acceptance": {
+        "interaction_form_declared": true,
+        "coupling_assumptions_declared": true,
+        "posthoc_form_switching_allowed": false
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-17",
+      "name": "Estimator and pipeline ordering",
+      "layer": "VL-2",
+      "equations": [
+        "EQ-STD-1",
+        "EQ-EMA-1",
+        "EQ-EMA-2",
+        "EQ-PIPE-1"
+      ],
+      "claims": ["CL-27", "CL-33"],
+      "acceptance": {
+        "current_error_excluded_from_reference_statistics": true,
+        "EMA_uses_previous_mean": true,
+        "separate_standardization_and_precision_estimators": true,
+        "canonical_ignition_before_accumulation": true
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-18",
+      "name": "Golden-vector conformance",
+      "layer": "VL-2",
+      "artifact": "verification/python/golden_vectors.json",
+      "acceptance": {
+        "relative_tolerance": 1e-9,
+        "absolute_tolerance": 1e-12,
+        "reference_decimal_precision": 50,
+        "all_required_vectors_pass": true
+      },
+      "required_families": [
+        "ignition_propensity",
+        "cusp_potential",
+        "cusp_equilibria",
+        "landauer",
+        "euler_step",
+        "decay_step",
+        "hazard_probability",
+        "leaky_integrator",
+        "NE_clamp",
+        "threshold_step",
+        "valence_transform",
+        "effective_precision",
+        "EMA_ordering",
+        "full_pipeline_trajectory"
+      ],
+      "release_required": true
+    },
+    {
+      "id": "TC-19",
+      "name": "Stochastic reproducibility",
+      "layer": "VL-2",
+      "acceptance": {
+        "RNG_algorithm_declared": true,
+        "RNG_streams_declared": true,
+        "seeds_recorded": true,
+        "distributional_tests_required": true
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-20",
+      "name": "Timestep convergence",
+      "layer": "VL-2",
+      "requirement": "Demonstrate numerical refinement behavior using an appropriate weak or strong error metric.",
+      "acceptance": {
+        "refinement_sequence_declared": true,
+        "error_metric_declared": true,
+        "hazard_invariance_tested_separately": true
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-21",
+      "name": "Cross-document drift",
+      "layer": "VL-2",
+      "acceptance": {
+        "unapproved_parameter_conflicts": 0,
+        "unapproved_equation_conflicts": 0,
+        "unapproved_prediction_conflicts": 0,
+        "prohibited_active_corpus_patterns": 0,
+        "generated_table_mismatches": 0
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-22",
+      "name": "Lean formal verification",
+      "layer": "VL-1",
+      "command": "lake build --wfail",
+      "acceptance": {
+        "build_success": true,
+        "sorry_count": 0,
+        "custom_axiom_count": 0,
+        "theorem_axiom_audit_coverage": 1.0
+      },
+      "allowed_standard_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "release_required": true
+    },
+    {
+      "id": "TC-23",
+      "name": "Theorem precondition coverage",
+      "layer": "VL-1",
+      "requirement": "Registry ranges and runtime assumptions satisfy the hypotheses of every theorem claimed to cover them.",
+      "acceptance": {
+        "unacknowledged_precondition_conflicts": 0,
+        "unresolved_required_preconditions": 0
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-24",
+      "name": "Production implementation pins",
+      "layer": "VL-2",
+      "repositories": [
+        "apgiframework/apgi-implementation",
+        "apgiframework/apgi-validation"
+      ],
+      "acceptance": {
+        "immutable_commit_pins_required": true,
+        "unacknowledged_divergences": 0,
+        "strict_expected_failures_only": true,
+        "release_blocking_expected_failures": 0
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-25",
+      "name": "End-to-end conformance",
+      "layer": "VL-2",
+      "requirement": "Verify the supported end-to-end assessment, scoring, validation and API workflow.",
+      "acceptance": {
+        "input_schema_validation": true,
+        "configuration_hash_logged": true,
+        "result_schema_validation": true,
+        "reference_output_agreement": true,
+        "reproducible_execution": true
+      },
+      "release_required": true
+    },
+    {
+      "id": "TC-26",
+      "name": "Registered scientific fidelity",
+      "layer": "VL-5",
+      "source": "SRC-OSF",
+      "acceptance": {
+        "prediction_identity_verified": true,
+        "estimand_fidelity_verified": true,
+        "threshold_fidelity_verified": true,
+        "exclusion_fidelity_verified": true,
+        "decision_rule_fidelity_verified": true,
+        "prospective_amendments_verified": true,
+        "independent_second_reader_required": true
+      },
+      "release_required": true
+    }
+  ],
+  "proposed_additional_tests": [
+    {
+      "id": "TC-27",
+      "name": "Dependency graph integrity",
+      "layer": "VL-2",
+      "acceptance": {
+        "dangling_edges": 0,
+        "unapproved_same_step_cycles": 0,
+        "unclassified_feedback_edges": 0
+      },
+      "record_status": "Proposed"
+    },
+    {
+      "id": "TC-28",
+      "name": "Evidence traceability",
+      "layer": "VL-4",
+      "acceptance": {
+        "approved_claims_without_source": 0,
+        "approved_evidence_without_independent_review": 0,
+        "unlabeled_retracted_evidence": 0
+      },
+      "record_status": "Proposed"
+    },
+    {
+      "id": "TC-29",
+      "name": "Measurement bridge integrity",
+      "layer": "VL-3",
+      "acceptance": {
+        "unvalidated_proxies_reported_as_validated": 0,
+        "missing_measurement_limitations": 0,
+        "unidentified_parameters_reported_as_recovered": 0
+      },
+      "record_status": "Proposed"
+    },
+    {
+      "id": "TC-30",
+      "name": "Comparator fairness",
+      "layer": "VL-6",
+      "acceptance": {
+        "comparator_versions_frozen": true,
+        "shared_observables": true,
+        "shared_data_splits": true,
+        "comparable_likelihoods": true,
+        "complexity_accounted_for": true
+      },
+      "record_status": "Proposed"
+    },
+    {
+      "id": "TC-31",
+      "name": "Coupled multiscale stability",
+      "layer": "VL-1",
+      "claim": "CL-26",
+      "acceptance": {
+        "closed_loop_equations_defined": true,
+        "bounded_input_assumptions_explicit": true,
+        "event_transition_invariance_proved": true,
+        "coupled_stability_proved": true
+      },
+      "status": "Blocked",
+      "release_scope": "Multiscale stability claims only",
+      "record_status": "Proposed"
+    },
+    {
+      "id": "TC-32",
+      "name": "Epistemic status integrity",
+      "layer": "VL-4",
+      "acceptance": {
+        "proofs_mislabeled_as_empirical_evidence": 0,
+        "simulations_mislabeled_as_human_results": 0,
+        "proxy_failure_mislabeled_as_core_falsification": 0,
+        "unapproved_status_upgrades": 0
+      },
+      "record_status": "Proposed"
+    }
+  ],
+  "execution_record_schema": {
+    "required_fields": [
+      "test_id",
+      "status",
+      "commit_sha",
+      "configuration_hash",
+      "environment_hash",
+      "timestamp",
+      "artifact_path",
+      "artifact_sha256",
+      "observed_result",
+      "acceptance_result"
+    ],
+    "optional_fields": [
+      "RNG_seed",
+      "duration_seconds",
+      "failure_reason",
+      "reviewer",
+      "approval_date"
+    ]
+  },
+  "execution_records": [],
+  "release_gates": [
+    {
+      "id": "RG-TECHNICAL",
+      "name": "Technical specification release",
+      "requirements": [
+        "Canonical equations complete",
+        "Registry references valid",
+        "Required technical tests passed",
+        "Formal claims restricted to proved scope",
+        "Release manifest frozen",
+        "Unresolved scientific hypotheses explicitly labeled"
+      ]
+    },
+    {
+      "id": "RG-RESEARCH",
+      "name": "Confirmatory research readiness",
+      "requirements": [
+        "Registered scientific fidelity",
+        "Required prospective amendments",
+        "Measurement admissibility",
+        "Parameter recovery",
+        "Ethics and consent requirements",
+        "Frozen analysis configuration"
+      ]
+    },
+    {
+      "id": "RG-EMPIRICAL",
+      "name": "Empirical support assessment",
+      "requirements": [
+        "Admissible empirical data",
+        "Registered analysis completed",
+        "Independent review",
+        "Applicable falsification rules evaluated",
+        "Negative findings retained",
+        "Scope of supported claims declared"
+      ]
+    }
+  ],
+  "reporting_policy": {
+    "generate_from_actual_artifacts": true,
+    "manual_pass_status_allowed": false,
+    "skipped_tests_count_as_passed": false,
+    "expected_failures_count_as_passed": false,
+    "missing_evidence_counts_as_null_result": false,
+    "proof_coverage_counts_as_empirical_confirmation": false,
+    "publish_numerator_and_denominator": true,
+    "publish_release_blocking_failures": true
+  }
+}

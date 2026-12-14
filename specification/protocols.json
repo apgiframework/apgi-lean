@@ -1,0 +1,565 @@
+
+{
+  "schema": "apgi-protocols/2",
+  "framework_version": "1.2",
+  "record_status": "Proposed",
+  "owner": "Uxod",
+  "approval_date": null,
+  "source": "SRC-OSF",
+  "source_revision": "v1.1, Amendment 1",
+  "source_sha256": "52c5507c8e576b0aee86872cd695b80f819e6af70d9948b2681eb815b56d1769",
+  "registration_url": "https://osf.io/yk29g/",
+  "note": "This registry indexes registered commitments. The locked OSF record governs exact estimands, thresholds, exclusions and decision rules. Proposed amendments do not replace registered rules.",
+  "protocols": [
+    {
+      "id": "P0",
+      "name": "HEP Proxy Validation",
+      "design": "Double-blind placebo-controlled pharmacological crossover with concurrent fMRI-EEG",
+      "purpose": "Establish the validity of HEP as a candidate interoceptive precision proxy.",
+      "hypotheses": ["H2"],
+      "predictions": ["0.A", "0.B", "0.C"],
+      "observables": [
+        "OBS-HEP",
+        "OBS-INTEROCEPTIVE-DPRIME",
+        "OBS-AINS-BOLD"
+      ],
+      "equations": ["EQ-PREC-2", "EQ-PREC-SM-1"],
+      "registered_criteria": {
+        "0.A": {
+          "correlation_target": 0.35,
+          "comparison": ">",
+          "alpha": 0.01
+        },
+        "0.B": {
+          "relative_HEP_increase_min": 0.15,
+          "alpha": 0.05,
+          "BF10_min": 100
+        },
+        "0.C": {
+          "correlation_target": 0.30,
+          "comparison": ">",
+          "alpha": 0.05
+        }
+      },
+      "registered_sample_size": 115,
+      "severity": "A gate",
+      "dependencies": [],
+      "admissibility_gates": [
+        "Valid EEG and fMRI recordings",
+        "Registered preprocessing and exclusions",
+        "Pharmacological target engagement",
+        "Control of cardiac field artifacts",
+        "Control of attention and arousal"
+      ],
+      "failure_rule": {
+        "minimum_failed_retention_criteria": 2,
+        "action": "Suspend HEP-dependent confirmatory claims",
+        "affected_protocols": ["P1", "P3", "P4", "P5", "P7"],
+        "interpretation": "Measurement gate failure, not independent falsification of the minimal core"
+      },
+      "amendments_required": ["R4"],
+      "execution_status": "Not verified",
+      "empirical_status": "Untested",
+      "seed": null,
+      "seed_status": "Use registered Protocol 0 seed",
+      "source": "SRC-OSF",
+      "locator": "Tables 12, 15; Protocol 0",
+      "validation_ids": ["TC-08", "TC-26"],
+      "approval_date": null
+    },
+    {
+      "id": "P1",
+      "name": "Cardiac-EEG / Interoceptive Precision Gating",
+      "design": "Within-subject crossover with registered Bayesian sequential analysis",
+      "purpose": "Test cardiac-phase and interoceptive-attention modulation of conscious access.",
+      "hypotheses": ["H1", "H3", "H4"],
+      "predictions": [
+        "1.A",
+        "1.B",
+        "1.C",
+        "1.D",
+        "1.E",
+        "1.F"
+      ],
+      "observables": [
+        "OBS-HEP",
+        "OBS-P3B",
+        "OBS-DPRIME",
+        "OBS-CRITERION",
+        "OBS-CARDIAC-PHASE",
+        "OBS-PSYCHOMETRIC-SHAPE",
+        "OBS-HRV"
+      ],
+      "equations": [
+        "EQ-PREC-2",
+        "EQ-DRIVE-1",
+        "EQ-LEAK-1",
+        "EQ-IGN-2",
+        "EQ-HAZARD-1"
+      ],
+      "dependencies": [
+        {
+          "protocol": "P0",
+          "type": "Measurement validity",
+          "scope": ["1.A", "1.B", "1.C", "1.D", "1.F"]
+        }
+      ],
+      "sequential_design": {
+        "interim_sample_sizes": [30, 50, 60],
+        "efficacy_BF10_min": 100,
+        "futility_BF10_max": 0.1,
+        "futility_interim_n": 50
+      },
+      "registered_criteria": {
+        "1.C": {
+          "standardized_beta_min": 0.30
+        },
+        "1.D": {
+          "partial_r_min": 0.40,
+          "alpha": 0.0125
+        },
+        "1.E": {
+          "weibull_shape_target": 10,
+          "evidence_against_upper_bound": 5,
+          "delta_AIC_threshold": 10
+        },
+        "1.F": {
+          "standardized_beta_target": 0.36,
+          "alpha": 0.05,
+          "severity_status": "Requires reconciliation against locked registration"
+        }
+      },
+      "admissibility_gates": [
+        "Registered EEG quality requirements",
+        "Cardiac-phase classification validity",
+        "Arousal covariates",
+        "Registered sequential stopping rules",
+        "HEP validity for HEP-dependent predictions"
+      ],
+      "amendments_required": ["R10"],
+      "execution_status": "Not verified",
+      "empirical_status": "Untested",
+      "candidate_seed": 10101,
+      "seed_status": "Proposed; verify against registration",
+      "source": "SRC-OSF",
+      "locator": "Tables 12, 15; Protocol 1",
+      "validation_ids": ["TC-08", "TC-15", "TC-26"],
+      "approval_date": null
+    },
+    {
+      "id": "P2",
+      "name": "Somatic-AgentSim",
+      "design": "Factorial computational simulation with human Iowa Gambling Task calibration",
+      "purpose": "Test whether somatic-marker modulation adds predictive and explanatory value.",
+      "hypotheses": ["H13"],
+      "predictions": [
+        "2.A",
+        "2.B",
+        "2.C",
+        "2.D",
+        "2.E",
+        "2.F",
+        "2.G"
+      ],
+      "observables": [
+        "OBS-SOMATIC-MARKER",
+        "OBS-IGNITION-EVENT",
+        "OBS-IGT-PERFORMANCE",
+        "OBS-DELTA-BIC",
+        "OBS-AC1"
+      ],
+      "equations": [
+        "EQ-PREC-SM-1",
+        "EQ-DRIVE-1",
+        "EQ-IGN-2",
+        "EQ-HAZARD-1",
+        "EQ-PSI-1"
+      ],
+      "dependencies": [],
+      "comparators": ["CMP-10"],
+      "registered_criteria": {
+        "2.A": {
+          "convergence_trials": [50, 80],
+          "p_max": 0.01
+        },
+        "2.B": {
+          "interoceptive_dominance_fraction": [0.70, 0.85]
+        },
+        "2.C": {
+          "kendall_tau_min": 0.30,
+          "required_lag": "Negative"
+        },
+        "2.D": {
+          "permutation_p_max": 0.01
+        },
+        "2.E": {
+          "delta_BIC_support_min": 10,
+          "delta_BIC_falsifier_max": 0
+        }
+      },
+      "exploratory_predictions": ["2.F", "2.G"],
+      "admissibility_gates": [
+        "Frozen APGI configuration",
+        "Frozen comparator implementations",
+        "Identical datasets and likelihoods",
+        "Synthetic parameter recovery",
+        "Knowledge probe for claims of preconscious somatic-marker activity"
+      ],
+      "framework_falsifiers": ["F2"],
+      "execution_status": "Not verified",
+      "empirical_status": "Untested",
+      "candidate_seed": 20202,
+      "seed_status": "Proposed; verify against registration",
+      "source": "SRC-OSF",
+      "locator": "Tables 12, 15, 16; Protocol 2",
+      "validation_ids": ["TC-08", "TC-18", "TC-19", "TC-26"],
+      "approval_date": null
+    },
+    {
+      "id": "P3",
+      "name": "Anticipation-fMRI",
+      "design": "Within-subject event-related fMRI",
+      "purpose": "Test anticipatory somatic-marker retrieval and regional dissociation.",
+      "hypotheses": ["H5"],
+      "predictions": ["3.A", "3.B", "3.C", "3.D"],
+      "observables": [
+        "OBS-SOMATIC-MARKER",
+        "OBS-AINS-BOLD",
+        "OBS-PINS-BOLD",
+        "OBS-VMPFC-BOLD",
+        "OBS-PPI",
+        "OBS-DELTA-R2"
+      ],
+      "equations": ["EQ-PREC-SM-1", "EQ-SM-1", "EQ-ANT-1"],
+      "dependencies": [
+        {
+          "protocol": "P0",
+          "type": "Regional interpretation",
+          "scope": ["0.C"]
+        }
+      ],
+      "registered_criteria": {
+        "3.A": {
+          "delta_R2_min": 0.02
+        },
+        "3.B": {
+          "delta_r_min": 0.30,
+          "posterior_insula_null_BF01_min": 6
+        },
+        "3.C": {
+          "expected_value_p_max": 0.05,
+          "contrast_p_min": 0.20,
+          "correction": "FWE where registered"
+        },
+        "3.D": {
+          "p_max": 0.05,
+          "effect_size_d_min": 0.40
+        }
+      },
+      "admissibility_gates": [
+        "Registered fMRI quality criteria",
+        "Valid foreperiod manipulation",
+        "Anterior/posterior insula distinction",
+        "Registered multiple-comparison correction"
+      ],
+      "execution_status": "Not verified",
+      "empirical_status": "Untested",
+      "candidate_seed": 30303,
+      "seed_status": "Proposed; verify against registration",
+      "source": "SRC-OSF",
+      "locator": "Tables 12, 15; Protocol 3",
+      "validation_ids": ["TC-08", "TC-26"],
+      "approval_date": null
+    },
+    {
+      "id": "P4",
+      "name": "Metabolic-State Crossover",
+      "design": "Block-randomized metabolic depletion/repletion crossover across two laboratories",
+      "purpose": "Test the metabolic regulation of the ignition threshold.",
+      "hypotheses": ["H6"],
+      "predictions": ["4.A", "4.B", "4.C"],
+      "observables": [
+        "OBS-CRITERION",
+        "OBS-DPRIME",
+        "OBS-P3B",
+        "OBS-GLUCOSE",
+        "OBS-BHB",
+        "OBS-AROUSAL"
+      ],
+      "equations": [
+        "EQ-COST-1",
+        "EQ-VAL-1",
+        "EQ-ALLO-1",
+        "EQ-IGN-2"
+      ],
+      "dependencies": [
+        {
+          "protocol": "P0",
+          "type": "Secondary HEP interpretation",
+          "scope": ["HEP-dependent secondary analyses"]
+        }
+      ],
+      "registered_criteria": {
+        "4.A": {
+          "partial_eta_squared_min": 0.06,
+          "alpha": 0.0167,
+          "BF10_min": 100
+        },
+        "4.B": {
+          "P3B_change_uV_min": 1.5,
+          "alpha": 0.0167
+        },
+        "4.C": {
+          "partial_eta_squared_min": 0.06,
+          "alpha": 0.0167,
+          "BF10_min": 100
+        }
+      },
+      "admissibility_gates": [
+        "Registered metabolic manipulation",
+        "Arousal control",
+        "Registered crossover design"
+      ],
+      "proposed_additional_gates": [
+        "Successful metabolic manipulation check",
+        "Glucose and beta-hydroxybutyrate measurement",
+        "Separation of cardiac phase from interoceptive load"
+      ],
+      "known_conflict": "R8: scalar threshold dynamics do not establish the registered selective metabolic effect.",
+      "amendments_required": ["R8"],
+      "execution_status": "Blocked pending scientific reconciliation",
+      "empirical_status": "Untested",
+      "candidate_seed": 40404,
+      "seed_status": "Proposed; verify against registration",
+      "source": "SRC-OSF",
+      "locator": "Tables 12, 15; Protocol 4",
+      "validation_ids": ["TC-08", "TC-15", "TC-26"],
+      "approval_date": null
+    },
+    {
+      "id": "P5",
+      "name": "Causal Insula / Frontoparietal Neuromodulation",
+      "design": "Within-subject Latin-square intervention",
+      "purpose": "Test the causal dissociation of interoceptive precision and ignition capacity.",
+      "hypotheses": ["H11"],
+      "predictions": ["5.A", "5.B", "5.C", "5.D", "5.E"],
+      "observables": [
+        "OBS-HEP",
+        "OBS-PCI",
+        "OBS-TARGET-ENGAGEMENT",
+        "OBS-INTEROCEPTIVE-DPRIME"
+      ],
+      "equations": [
+        "EQ-PREC-2",
+        "EQ-PREC-SM-1",
+        "EQ-IGN-2"
+      ],
+      "dependencies": [
+        {
+          "protocol": "P0",
+          "type": "HEP validity",
+          "scope": ["5.B", "5.D", "5.E"]
+        }
+      ],
+      "registered_criteria": {
+        "5.A-5.C": {
+          "PCI_reduction_fraction": [0.15, 0.25]
+        },
+        "5.D": {
+          "p_max": 0.05,
+          "eta_squared_min": 0.10
+        },
+        "5.E": {
+          "effect_size_ROPE": [-0.15, 0.15],
+          "BF01_min": 6
+        }
+      },
+      "admissibility_gates": [
+        "Target engagement",
+        "Registered intervention and control conditions",
+        "Registered equivalence analysis"
+      ],
+      "additional_specificity_requirement": "Posterior-insula control for anterior-specific claims under R16.",
+      "execution_status": "Not verified",
+      "empirical_status": "Untested",
+      "candidate_seed": 50505,
+      "seed_status": "Proposed; verify against registration",
+      "source": "SRC-OSF",
+      "locator": "Tables 12, 15; Protocol 5",
+      "validation_ids": ["TC-08", "TC-26"],
+      "approval_date": null
+    },
+    {
+      "id": "P6",
+      "name": "Ignition-iEEG",
+      "design": "Intracranial observational study",
+      "purpose": "Test the saddle-node interpretation of conscious ignition.",
+      "hypotheses": ["H12"],
+      "predictions": ["6.A", "6.B", "6.C", "6.D", "6.E"],
+      "observables": [
+        "OBS-BIMODALITY",
+        "OBS-DWELL-TIME",
+        "OBS-AC1",
+        "OBS-COHERENCE",
+        "OBS-DFA"
+      ],
+      "equations": [
+        "EQ-CUSP-1",
+        "EQ-CUSP-2",
+        "EQ-IGN-2",
+        "EQ-KUR-1"
+      ],
+      "dependencies": [],
+      "registered_criteria": {
+        "6.A-6.C": {
+          "required_pattern": [
+            "Bistability",
+            "Limited intermediate dwell",
+            "Critical slowing"
+          ],
+          "critical_slowing_falsifier_kendall_tau_max": 0.20,
+          "critical_slowing_falsifier_BF01_min": 3
+        },
+        "6.D": {
+          "point_biserial_r_min": 0.40,
+          "window_ms": [200, 400]
+        },
+        "6.E": {
+          "minimum_timescale_clusters": 3,
+          "BF10_min": 100
+        }
+      },
+      "admissibility_gates": [
+        "Registered intracranial recording quality",
+        "Valid trial alignment",
+        "Registered preprocessing",
+        "Effective sample-size reporting"
+      ],
+      "required_safeguards": [
+        "R11 canonical-core null simulation before unblinding",
+        "Stationary versus declining-return-rate comparison",
+        "Smoothing and nonstationarity assessment"
+      ],
+      "failure_interpretation": "Evidence against the bifurcation interpretation does not automatically reject the minimal threshold account.",
+      "execution_status": "Not verified",
+      "empirical_status": "Untested",
+      "candidate_seed": 60606,
+      "seed_status": "Proposed; verify against registration",
+      "source": "SRC-OSF",
+      "locator": "Tables 12, 15; Protocol 6",
+      "validation_ids": ["TC-19", "TC-20", "TC-26"],
+      "approval_date": null
+    },
+    {
+      "id": "P7",
+      "name": "Disorders-of-Consciousness Biomarker",
+      "design": "Prospective four-group clinical cohort with longitudinal follow-up",
+      "purpose": "Test joint HEP and PCI prediction of clinical state and recovery.",
+      "hypotheses": ["H14"],
+      "predictions": [
+        "7.A",
+        "7.B",
+        "7.C",
+        "7.D",
+        "7.E",
+        "7.F",
+        "7.G"
+      ],
+      "observables": [
+        "OBS-HEP",
+        "OBS-PCI",
+        "OBS-CRSR",
+        "OBS-DELTA-R2",
+        "OBS-PAC"
+      ],
+      "equations": ["EQ-PREC-2", "EQ-IGN-2"],
+      "dependencies": [
+        {
+          "protocol": "P0",
+          "type": "HEP measurement validity",
+          "scope": ["7.A", "7.B", "7.C", "7.D", "7.G"]
+        }
+      ],
+      "registered_primary_prediction": "7.G",
+      "theoretical_primary_prediction": "7.A",
+      "registered_criteria": {
+        "7.A": {
+          "delta_R2_min": 0.05,
+          "confidence_interval_lower_bound_min": 0,
+          "required_analyses": ["Four-group", "Patient-only"]
+        },
+        "7.G": {
+          "sample_size": 80,
+          "followup_months": 3,
+          "HEP_window_ms": [250, 400],
+          "electrode": "Cz",
+          "minimum_artifact_free_heartbeats": 300,
+          "likelihood_ratio_p_max": 0.048,
+          "SESOI_delta_R2": 0.05,
+          "covariates": ["Age", "Etiology"],
+          "etiology_levels": [
+            "Traumatic",
+            "Hypoxic-ischemic",
+            "Vascular",
+            "Other"
+          ],
+          "missing_data_sensitivity": {
+            "method": "MICE",
+            "imputations": 50,
+            "LOCF_allowed": false
+          }
+        }
+      },
+      "exploratory_predictions": ["7.E", "7.F"],
+      "admissibility_gates": [
+        "Registered clinical inclusion and exclusion criteria",
+        "Valid HEP and PCI recordings",
+        "Clinical outcome assessment",
+        "Registered missing-data handling",
+        "HEP validity for HEP-dependent claims"
+      ],
+      "execution_status": "Not verified",
+      "empirical_status": "Untested",
+      "candidate_seed": 70707,
+      "seed_status": "Proposed; verify against registration",
+      "source": "SRC-OSF",
+      "locator": "Protocol 7; Amendment 1",
+      "validation_ids": ["TC-08", "TC-26"],
+      "approval_date": null
+    }
+  ],
+  "framework_falsifiers": [
+    {
+      "id": "F1",
+      "rule": "Two or more primary protocols independently produce Scenario E results.",
+      "source": "SRC-OSF",
+      "locator": "Table 16",
+      "status": "Registered"
+    },
+    {
+      "id": "F2",
+      "protocol": "P2",
+      "metric": "BIC_best_alternative - BIC_APGI",
+      "operator": "<=",
+      "threshold": 0,
+      "scope": "All registered P2 datasets",
+      "source": "SRC-OSF",
+      "locator": "Table 16",
+      "status": "Registered"
+    }
+  ],
+  "registration_constraints": {
+    "retrospective_changes_allowed": false,
+    "missing_data_is_null_evidence": false,
+    "measurement_failure_is_core_falsification": false,
+    "severity_changes_after_unblinding_allowed": false,
+    "prospective_amendment_required": true
+  },
+  "unresolved": [
+    "Independent verification of every prediction against the locked OSF PDF",
+    "Pred 1.F severity reconciliation",
+    "Exact protocol seed verification",
+    "Complete estimand and exclusion extraction",
+    "Prospective Amendment 2 status verification"
+  ]
+}
