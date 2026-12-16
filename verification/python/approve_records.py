@@ -1,6 +1,6 @@
 """Task 61a: apply the author's approval to registry records (sets approval_date and approved_by).
 
-  python approve_records.py --by Uxod --date YYYY-MM-DD [--all | --ids ID ...] [--except ID ...]
+  python approve_records.py --by APGI --date YYYY-MM-DD [--all | --ids ID ...] [--except ID ...]
 
 Run only on the author's explicit decision. Edits the JSON text in place, line by line, so the files'
 formatting is kept; then re-run generate_lean.py, lake build and the test suite (the registry hash changes).

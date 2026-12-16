@@ -43,7 +43,7 @@ def test_every_answer_is_bound_to_the_locked_words_and_owned():
     assert list(NEW) == [f"A2-E{i}" for i in range(9, 36)]
     assert sorted({e["finding"] for e in NEW.values()}) == ["F46", "F47", "F48", "F49", "F50", "F51", "F52"]
     for e in NEW.values():
-        assert e["decision_owner"] == "Uxod" and e["decision_date"] == "2026-11-29" and "§A2.6" in e["amendment"]
+        assert e["decision_owner"] == "APGI" and e["decision_date"] == "2026-11-29" and "§A2.6" in e["amendment"]
         assert e["record_status"] == "Proposed" and e["approval_date"] is None and "round 87" in e["decided_by"]
         assert e["reason"]
 

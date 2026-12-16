@@ -13,15 +13,15 @@
         "test_production.py::test_default_theta0_is_canonical"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": "2026-11-24",
         "commit": "850c627",
         "decision": "θ clip floor set to 0 (= θ_floor); band and default from the published corpus",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-02",
@@ -33,15 +33,15 @@
         "test_bridges.py::test_kappa_has_no_value"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": "2026-11-24",
         "commit": "1c5e03d",
         "decision": "κ in ATP/bit; no value until matched calibration (OSF H7)",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-03",
@@ -54,15 +54,15 @@
         "test_registry_files.py::test_every_ssot_equation_is_registered"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": "2026-11-25",
         "commit": "5fb2487",
         "decision": "SSOT minimal-core forms registered",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-04",
@@ -74,15 +74,15 @@
         "Lean: Apgi.hazard_n_steps"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": "2026-11-24",
         "commit": "c86d4b5",
         "decision": "dt-invariant hazard sampling",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-05",
@@ -94,15 +94,15 @@
         "test_registry_files.py::test_configurations_counted_and_consistent"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": "2026-11-26",
         "commit": "bba9f0f",
         "decision": "CFG-CORE, CFG-CORE-R, CFG-FULL counted",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-06",
@@ -113,15 +113,15 @@
         "specification/equations.json#EQ-GRAD-1"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": "2026-11-26",
         "commit": "bba9f0f",
         "decision": "levels are sampling points on a continuous gradient",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-07",
@@ -135,15 +135,15 @@
         "Independent review packet (author's private doc, https://claude.ai/artifact/PN6uVT6GuaejCnRHuYA8rP) (second-reader checklist)"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": null,
         "commit": null,
         "decision": "Machine half done for OSF Tables 12, 13 and 15; the OSF tier conflicts decided 2026-11-27, erratum in Amendment 2; second-reader sign-off waived by the author on 2026-12-09 and not performed",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-08",
@@ -154,15 +154,15 @@
         "specification/revisions.json"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": "2026-11-26",
         "commit": "bba9f0f",
         "decision": "the registered rules govern",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-09",
@@ -182,8 +182,8 @@
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-10",
@@ -202,8 +202,8 @@
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-11",
@@ -215,15 +215,15 @@
         "verification/reports/release-manifest.json"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": null,
         "commit": null,
         "decision": "Licenses (MIT) and the release manifest done; SSOT prior-release DOIs corrected (D13: 23551315 is the v1.1 release, 21632263 the concept DOI); the v1.2 tag and DOI follow the release",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-12",
@@ -235,15 +235,15 @@
         "Lean: Apgi.loopGain_scaled_couplings"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": "2026-11-25",
         "commit": "bba9f0f",
         "decision": "couplings scaled to the Paper 3 gains (C_down = 0.1/τ_Π, C_up = 0.05/τ_Π); loop gain 0.02",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-13",
@@ -258,15 +258,15 @@
         "test_ms_event_rate.py"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": "2026-11-30",
         "commit": "dde6cf3",
         "decision": "Declared design operating point OP-V12: γ_sig = 7.5, θ₀ = 0.62 AU, r_max = 10 s⁻¹ (floor 0.0095, stimulus-free hazard 0.095 s⁻¹ before noise); canonical default θ₀ = 0.35 unchanged; r_max to be fitted when data exist. Closed 2026-11-30 at the author's instruction to decide B-13 to fit the series: the v1.2 release is a specification released before any protocol collects data (OSF, Amendment 2 filing), so a fitted r_max cannot be a release condition; the release states OP-V12 with its floor (0.0095) and stimulus-free rates (single level 0.130 s⁻¹, multi-scale 0.092 s⁻¹, ms-event-rate.json, commit dde6cf3), and every prediction reported at OP-V12 names r_max = 10 s⁻¹ as a design value (configurations.json fit_status). The fit remains an open estimation task, recorded in docs/REMAINING-TASKS.md",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-14",
@@ -281,15 +281,15 @@
         "specification/hypotheses.json#errata (A2-E1 to A2-E53)"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": "2026-11-27",
         "commit": null,
         "decision": "R4, R8, R10, the OSF tier errata and the §17 gate and dispositions decided 2026-11-27 and drafted; the A2.6 errata A2-E1 to A2-E41 adopted at the author's instruction 2026-11-29 (A2-E3, the Protocol 4 rule, confirmed by the author 2026-11-29); the four A2.1-A2.4 values accepted by the author 2026-11-29 (the A2.2 atomoxetine values stay subject to the study physician and the IND/CTA). Author, 2026-12-09: Amendment 2 filed at osf.io/yk29g; no Protocol 0, 1 or 4 data have been collected before filing. B-14 closes when the author gives the amendment DOI",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-15",
@@ -309,8 +309,8 @@
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-16",
@@ -326,15 +326,15 @@
         "docs/v1.2-release-corpus.md (the task-22 sentence, 'Biological overhead ≈ 1.7 × 10³', is in the 23-page v1.0 APGI-Advances that SRC-ADVANCES pins and absent from the v1.1 deposit's APGI-Advances.pdf, sha256 00f6509e…)"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": "2026-11-30",
         "commit": null,
         "decision": "Task 44 applied; task 22 decided (remove the κ overhead sentence in the next APGI-Advances release) and satisfied: author confirmation 2026-11-29 that the v1.1 deposit APGI-Advances.pdf, which lacks the sentence, meets it; task 23 decided and done 2026-11-30: the v1.2 deposit keeps the v1.1 deposit names (APGI-<Document>.pdf, no version in the name; the version is in each file's version line and the Zenodo record), and every source pin that is byte-identical to a deposit file now names it (older corpus names kept as corpus_file); task 25 decided 2026-11-30 and planned by release_repin.py: at the release every pin is re-hashed to the v1.2 file of the same name, the 34 SSOT-only parameter rows whose symbol the v1.2 Notation Appendix or Mathematical Specification writes are re-sourced after their value and range are read in the published file, and the 10 rows neither document states keep the SSOT, published at v1.2 (B-11)",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-17",
@@ -345,15 +345,15 @@
         "Independent review packet (author's private doc, https://claude.ai/artifact/PN6uVT6GuaejCnRHuYA8rP)"
       ],
       "gate": {
-        "decision_owner": "Uxod",
+        "decision_owner": "APGI",
         "date": null,
         "commit": null,
         "decision": "Review packet prepared 2026-11-27; the author waived independent review for release v1.2 on 2026-12-09 and it was not performed",
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "B-18",
@@ -373,8 +373,8 @@
         "independent_reviewer": null
       },
       "record_status": "Proposed",
-      "owner": "Uxod",
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "owner": "APGI",
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     }
   ]
 }

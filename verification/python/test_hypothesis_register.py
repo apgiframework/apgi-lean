@@ -32,7 +32,7 @@ SSOT = registry.ROOT / "docs" / "apgi-v-1-2" / "APGI-Single-Source-of-Truth.md"
 CODES = {"H1": ["1.C"], "H2": ["0.A", "0.B", "0.C"], "H3": ["1.E"], "H4": ["1.F"],
          "H5": ["3.A", "3.B", "3.C", "3.D"], "H6": ["4.A"], "H8": ["MS-H1"], "H9": ["MS-H2"], "H11": ["5.B"],
          "H12": ["6.A", "6.B", "6.C"], "H13": [], "H14": ["7.A", "7.G"], "H7": [], "H10": [], "H15": []}
-# Acknowledged tier disagreements between Table 12 and Table 15 (known-conflicts.json, owner Uxod).
+# Acknowledged tier disagreements between Table 12 and Table 15 (known-conflicts.json, owner APGI).
 TIER_CONFLICTS = {"1.F": "KC-OSF-TIER-1F", "3.C": "KC-OSF-TIER-H5", "3.D": "KC-OSF-TIER-H5"}
 
 

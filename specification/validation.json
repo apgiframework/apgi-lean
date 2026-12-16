@@ -3,7 +3,7 @@
   "schema": "apgi-validation/2",
   "framework_version": "1.2",
   "record_status": "Proposed",
-  "owner": "Uxod",
+  "owner": "APGI",
   "approval_date": null,
   "source": "SRC-SSOT-V12D",
   "note": "This registry defines acceptance requirements. A requirement is not a passed test. Execution status must be populated from actual verification artifacts.",

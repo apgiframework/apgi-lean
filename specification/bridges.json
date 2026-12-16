@@ -12,7 +12,7 @@
     {
       "id": "BR-T3-T2",
       "record_status": "Open",
-      "owner": "Uxod",
+      "owner": "APGI",
       "tiers": [
         "Tier 3",
         "Tier 2"
@@ -42,12 +42,12 @@
           "quote": "AU-to-nat scaling alone (λ_AU) does not supply a bit count."
         }
       ],
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "BR-KAPPA-SYN",
       "record_status": "Registered",
-      "owner": "Uxod",
+      "owner": "APGI",
       "tiers": [
         "Tier 1",
         "Tier 2"
@@ -94,12 +94,12 @@
           "quote": "The registered retirement band applies to κ_syn."
         }
       ],
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "BR-LANDAUER",
       "record_status": "Registered",
-      "owner": "Uxod",
+      "owner": "APGI",
       "tiers": [
         "Tier 1",
         "Tier 2"
@@ -126,12 +126,12 @@
           "quote": "it is never a falsifier and never a measured neural efficiency"
         }
       ],
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "BR-SDT-DV",
       "record_status": "Registered",
-      "owner": "Uxod",
+      "owner": "APGI",
       "tiers": [
         "Tier 3"
       ],
@@ -154,14 +154,14 @@
           "quote": "Changing a registered dependent variable requires a prospective amendment."
         }
       ],
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     }
   ],
   "observables": [
     {
       "id": "OBS-S",
       "record_status": "Canonical v1.2",
-      "owner": "Uxod",
+      "owner": "APGI",
       "construct": "S",
       "candidate": "Latent; stimulus evidence and model-derived error",
       "limitation": "No direct EEG equivalent",
@@ -175,12 +175,12 @@
           "quote": "Latent; stimulus evidence and model-derived error"
         }
       ],
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "OBS-THETA",
       "record_status": "Canonical v1.2",
-      "owner": "Uxod",
+      "owner": "APGI",
       "construct": "θ",
       "candidate": "Latent; criterion c and psychometric threshold",
       "limitation": "Conditional on gain, noise and criterion",
@@ -194,12 +194,12 @@
           "quote": "Conditional on gain, noise and criterion"
         }
       ],
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "OBS-B",
       "record_status": "Canonical v1.2",
-      "owner": "Uxod",
+      "owner": "APGI",
       "construct": "B",
       "candidate": "Explicit report or a validated no-report bifurcation marker",
       "limitation": "Report and access can dissociate",
@@ -213,12 +213,12 @@
           "quote": "Report and access can dissociate"
         }
       ],
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     },
     {
       "id": "OBS-PI-I",
       "record_status": "Canonical v1.2",
-      "owner": "Uxod",
+      "owner": "APGI",
       "construct": "Πⁱ",
       "candidate": "Heartbeat discrimination d′; HEP as secondary index",
       "limitation": "HEP is not a direct precision meter (P0 gate)",
@@ -232,7 +232,7 @@
           "quote": "HEP is not a direct precision meter (P0 gate)"
         }
       ],
-      "approval_date": "2026-11-29", "approved_by": "Uxod"
+      "approval_date": "2026-11-29", "approved_by": "APGI"
     }
   ]
 }

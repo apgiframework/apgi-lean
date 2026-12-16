@@ -318,7 +318,7 @@ def test_every_finding_f40_to_f45_has_an_answer_bound_to_the_locked_text():
     for k, e in ERR.items():
         n = int(k.split("E")[1])
         day = "2026-12-03" if n >= 53 else "2026-11-30" if n >= 42 else "2026-11-29"   # r92: A2-E42 on; r102: A2-E53
-        assert e["decision_owner"] == "Uxod" and e["decision_date"] == day and "§A2.6" in e["amendment"]
+        assert e["decision_owner"] == "APGI" and e["decision_date"] == day and "§A2.6" in e["amendment"]
         assert e["record_status"] == "Proposed" and e["approval_date"] is None
 
 

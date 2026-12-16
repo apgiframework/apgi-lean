@@ -36,7 +36,7 @@ def test_every_answer_is_bound_and_owned():
     assert list(NEW) == [f"A2-E{i}" for i in range(42, 52)]
     assert {e["finding"] for e in NEW.values()} == {"F57", "F58", "F59", "F60"}
     for e in NEW.values():
-        assert e["decision_owner"] == "Uxod" and e["decision_date"] == "2026-11-30" and "§A2.6" in e["amendment"]
+        assert e["decision_owner"] == "APGI" and e["decision_date"] == "2026-11-30" and "§A2.6" in e["amendment"]
         assert e["record_status"] == "Proposed" and e["approval_date"] is None and "round 92" in e["decided_by"]
         assert e["kind"] == "erratum" and e["reason"]
         # each registered phrase occurs once in its locked cell, so the erratum names one place

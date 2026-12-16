@@ -1,4 +1,4 @@
-# APGI verification system
+# APGI verification in Lean
 
 Machine-checked consistency, proofs, and numerical tests for the APGI (Allostatic Precision-Gated Ignition) specification, measured against the APGI Single Source of Truth (SSOT), framework v1.2.
 

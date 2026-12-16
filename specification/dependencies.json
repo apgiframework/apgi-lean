@@ -3,7 +3,7 @@
   "schema": "apgi-dependencies/2",
   "framework_version": "1.2",
   "record_status": "Proposed",
-  "owner": "Uxod",
+  "owner": "APGI",
   "approval_date": null,
   "source": "SRC-SSOT-V12D",
   "note": "Edges point from a prerequisite to a dependent. Dependency does not imply scientific confirmation. Mathematical dependency, temporal feedback and measurement dependency are different edge types.",
