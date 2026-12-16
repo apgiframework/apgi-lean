@@ -240,11 +240,11 @@ def test_broadcast_interface(designated, ignition, content):
     assert len({g for r, g in enumerate(got) if designated[r]}) <= 1
 
 
-def test_broadcast_is_proposed_and_unapproved():
-    """The interface is a proposed architectural extension, not a canonical equation, and the
-    registry does not record an approval the author has not given."""
+def test_broadcast_is_proposed_extension():
+    """The interface is a proposed architectural extension, not a canonical equation (author
+    approval of the record, 2026-12-16, does not change its record status)."""
     e = EQ["EQ-BCAST-1"]
-    assert e["record_status"] == "Proposed" and e["approval_date"] is None
+    assert e["record_status"] == "Proposed" and e["approved_by"]
 
 
 # ------------------------------------------------------------------ CL-26 decomposition ----

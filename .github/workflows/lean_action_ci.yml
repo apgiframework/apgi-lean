@@ -17,10 +17,15 @@ jobs:
       # --wfail turns every warning (including `declaration uses sorry`) into a
       # failure. The #guard_msgs axiom audit in Apgi/Pilot.lean raises a hard
       # error on any sorryAx, custom axiom, or change in a theorem's axioms.
+      # axiom-audit (leanprover-community/axiom-audit, pinned by lean-action) is an independent
+      # second check: every declaration under `Apgi` must depend only on the standard three
+      # axioms. It complements, and does not replace, the per-theorem #guard_msgs pins.
       - uses: leanprover/lean-action@v1
         with:
           build-args: "--wfail"
           use-github-cache: true
+          axiom-audit: true
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
       # docgen-action removed until GitHub Pages is configured.
 
   python:

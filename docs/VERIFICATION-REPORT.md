@@ -20,9 +20,9 @@ layers are publication-quality for a v1.2 verification preprint.** The framework
 on three author steps: the Zenodo publication and tag (B-11), the close of the Amendment 2 filing record (B-14), and the re-pin of
 the sources to the published v1.2 files (B-16).
 
-- Every proof builds with `lake build --wfail`. Each of the 253 theorems has a pinned axiom
+- Every proof builds with `lake build --wfail`. Each of the 293 theorems has a pinned axiom
   list within [propext, Classical.choice, Quot.sound]. The library has no sorry, admit or axiom
-  declaration.
+  declaration. CI also runs the independent `axiom-audit` (lean-action) over every `Apgi` declaration.
 - CI (GitHub Actions, "APGI verification") passed on `main` at 5261f7c.
 - 13 of the 18 SSOT release blockers are closed. B-07 and B-17 (external review) were waived by
   the author on 2026-12-09 and not performed. B-11, B-14 and B-16 are the author's release steps.

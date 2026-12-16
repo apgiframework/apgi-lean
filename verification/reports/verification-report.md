@@ -1,9 +1,9 @@
 # APGI Verification Report
 
-- Generated: 2026-12-04T05:12:20+00:00
-- Spec version: 0.7.0 · registry hash `eaa7b99c589ce5b3…`
+- Generated: 2026-12-16T12:15:42+00:00
+- Spec version: 0.7.0 · registry hash `4e15e74da72b4cd6…`
 - Lean build (`lake build --wfail`): **passed**
-- Python test functions: **549 passed, 0 failed** of 550 (parametrised cases collapsed)
+- Python test functions: **477 passed, 0 failed** of 512 (parametrised cases collapsed)
 - Pilot criteria met: **6 of 7**
 
 > A Lean proof establishes a consequence of a definition. It is not evidence that APGI describes the brain.
@@ -12,8 +12,8 @@
 
 - ✅ **Every canonical parameter has a source identifier, unit, version, and documented range** — all parameters complete
 - ✅ **Known discrepancies produce explicit failures** — 7 open conflicts tracked; seeded suite passed
-- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 253/253 theorems axiom-audited via #guard_msgs
-- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry eaa7b99c589c
+- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 293/293 theorems axiom-audited via #guard_msgs
+- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry 4e15e74da72b
 - ✅ **Python tests pass the APGI numerical tolerances (1e-9)** — 15/15 golden-vector tests passed
 - ❌ **Continuous integration produces a reproducible verification report** — generated locally (CI run required)
 - ✅ **No mathematical proof is described as empirical confirmation of APGI** — no claim cites a Lean theorem as empirical evidence
@@ -63,8 +63,12 @@
 - **CL-44** TC-08b: with γ_NE = 0, g_NE, β_SM and M̂ enter the whole pipeline only through g_NE·exp(β_SM·M̂); distinct settings with the same product give identical trajectories for every input and draw sequence. — `Apgi.pipeStep_gain_product` (passed), `Apgi.traj_gain_product` (passed), `Apgi.gain_product_not_injective` (passed)
 - **CL-45** TC-08g: EQ-ALLO-1 sees η_θ and the cost and value weights c₁, c₂, v₁, v₂ only through the products η_θ·c₁, η_θ·c₂, η_θ·v₁, η_θ·v₂: scaling η_θ by a ≠ 0 and the four weights by 1/a gives the identical trajectory for every input and draw sequence, and with η_θ = 0 the weights do not enter at all. — `Apgi.pipeStep_scaleAllo` (passed), `Apgi.traj_scaleAllo` (passed), `Apgi.scaleAllo_not_injective` (passed), `Apgi.pipeStep_weights_eta_zero` (passed), `Apgi.traj_weights_eta_zero` (passed)
 - **CL-46** Recovery bound used by the full-pipeline study (task 62b): a behavioral report (EQ-OBS-1/2) is a parameter-free randomized function of the every-step event sequence B(t), so the Fisher information it carries about any pipeline parameter is at most that of B(t) (data-processing inequality for Fisher information). A parameter unidentified from B(t) is therefore unidentified from reports. Proved for finite outcome sets (every finite-horizon B(t) sequence; the binary report of EQ-OBS-2), for a kernel that does not depend on the parameter (r_max, g and λ_lapse held fixed) and a family in which every sequence has probability > 0, in every direction of parameter space (Loewner order). — `Apgi.fisherFin_nonneg` (passed), `Apgi.pushK_hasDerivAt` (passed), `Apgi.fisher_dpi_fin` (passed), `Apgi.fisher_dpi_quad` (passed), `Apgi.fisher_dpi_unidentified` (passed)
-- **CL-47** A2-E52 (F63): between events with NE off, the registered OSF §1.5 threshold rate is EQ-ALLO-C1 under c_θ·C = η_θ·c₂·B(t−1) and Δ_info·V_info = η_θ·V; with the floor inactive, the registered per-event increment c_θ reproduces the v1.2 pair δ_reset·B(t), η_θ·c₂·B(t−1) from the second step after the event exactly when c_θ = e^{−dt/τ_θ}·δ_reset + η_θ·c₂; the additive NE rate and the multiplicative read-out give the same stationary threshold exactly when τ_θ·γ_NE^θ·NE = θ*·γ_NE·g_NE and then differ at every finite time after NE onset by τ_θ·k·e^{−t/τ_θ}. Mathematics of the mapping only; it says nothing about which form describes the brain. — `Apgi.osfThetaRate_eq_allo` (passed), `Apgi.osfPath_hasDerivAt` (passed), `Apgi.osfThetaRate_eq_zero_iff` (passed), `Apgi.alloPath_tendsto` (passed), `Apgi.osf_ne_stationary_shift` (passed), `Apgi.osf_ne_stationary_agree_iff` (passed), `Apgi.osf_ne_transient_gap` (passed), `Apgi.osf_ne_transient_ne` (passed), `Apgi.allostatic_two_step_event` (passed), `Apgi.reset_cost_two_step` (passed), `Apgi.reset_cost_two_step_eq` (passed), `Apgi.osf_cost_matches_v12_iff` (passed)
+- **CL-47** A2-E52: between events with NE off, the registered OSF §1.5 threshold rate is EQ-ALLO-C1 under c_θ·C = η_θ·c₂·B(t−1) and Δ_info·V_info = η_θ·V; with the floor inactive, the registered per-event increment c_θ reproduces the v1.2 pair δ_reset·B(t), η_θ·c₂·B(t−1) from the second step after the event exactly when c_θ = e^{−dt/τ_θ}·δ_reset + η_θ·c₂; the additive NE rate and the multiplicative read-out give the same stationary threshold exactly when τ_θ·γ_NE^θ·NE = θ*·γ_NE·g_NE and then differ at every finite time after NE onset by τ_θ·k·e^{−t/τ_θ}. Mathematics of the mapping only; it says nothing about which form describes the brain. — `Apgi.osfThetaRate_eq_allo` (passed), `Apgi.osfPath_hasDerivAt` (passed), `Apgi.osfThetaRate_eq_zero_iff` (passed), `Apgi.alloPath_tendsto` (passed), `Apgi.osf_ne_stationary_shift` (passed), `Apgi.osf_ne_stationary_agree_iff` (passed), `Apgi.osf_ne_transient_gap` (passed), `Apgi.osf_ne_transient_ne` (passed), `Apgi.allostatic_two_step_event` (passed), `Apgi.reset_cost_two_step` (passed), `Apgi.reset_cost_two_step_eq` (passed), `Apgi.osf_cost_matches_v12_iff` (passed)
 - **CL-48** EQ-PREC-ODE-1 as the SSOT states it is open loop: no SSOT equation makes ε_ℓ or z_{ℓ−1} depend on Π (SSOT §12.5; EQ-STD-1), so α_Π|ε_ℓ| + C_up·ψ(z_{ℓ−1}) is an input. Unclamped, with per-level τ_Π,ℓ and C_down,ℓ ≥ 0 and the top level coupled to an exogenous input or uncoupled (the SSOT does not say which), two solutions driven by the same inputs satisfy W(t) ≤ W(0)·e^{−2λt}, W = Σ_ℓ(Π_ℓ − Π′_ℓ)², whenever λ ≤ 1/τ_Π,ℓ + (C_down,ℓ − C_down,ℓ−1)/2 at every level (C_down,−1 = 0); with constant inputs a solution approaches an equilibrium Π* at that rate. With one τ_Π and one C_down this gives λ = 1/τ_Π for every C_down ≥ 0 when the top input is exogenous, so the precision part of the §12.5 bound holds at every loop gain G ≥ 0 and EQ-LOOP-1 plays no role in it, and λ = 1/τ_Π − C_down/2 when the top level is uncoupled, which meets the §12.5 rate when C_down·τ_Π ≤ 1/2. One forward-Euler step followed by the clamp brings each level's difference within (1 − dt/τ_Π,ℓ)·max_k|Π_k − Π′_k| whenever dt·(1/τ_Π,ℓ + C_down,ℓ) ≤ 1, which dt ≤ τ_Π,ℓ/10 and C_down,ℓ·τ_Π,ℓ ≤ 1/2 give at every level, the registered per-level setting included (the SSOT fixes the step rule and the clamp, not the integrator). Says nothing about θ or a closed loop (CL-26). — `Apgi.precField_eq_precOdeRate` (passed), `Apgi.precUp_sub` (passed), `Apgi.precUp_weighted_sq_sum` (passed), `Apgi.precField_contract` (passed), `Apgi.precField_contract_traj` (passed), `Apgi.precPi_equilibrium_decay` (passed), `Apgi.precLevel_uniform` (passed), `Apgi.precLevel_bounded` (passed), `Apgi.clampPi_lipschitz` (passed), `Apgi.precStepClamp_contract` (passed), `Apgi.precStep_condition_of_ssot` (passed), `Apgi.precPi_meets_conjectured_rate` (passed), `Apgi.precPi_meets_conjectured_rate_topFree` (passed)
+- **CL-49** CL-26 obligation (component boundedness): each core component stays bounded under explicitly bounded inputs — the threshold within max(|θ₀' − θ₀|, qM/(1 − q)) of θ₀ under bounded allostatic forcing |η(C − V) + δB| ≤ M, the refractory term in [0, max(r₀, δ_ref/(1 − e^{−Δt/τ_ref}))] under binary events, the reservoir state in (−1, 1)ⁿ with 0 ≤ S_res ≤ Σ|w_i|, every multi-scale integrator in its admissible interval, and the predictions in the observation interval when η·Π_max ≤ 1. — `Apgi.bounded_forcing_recurrence` (passed), `Apgi.bounded_forcing_le_max` (passed), `Apgi.thresholdTraj_bounded` (passed), `Apgi.refractoryTraj_le` (passed), `Apgi.resReadout_step_bounded` (passed), `Apgi.msAllLevels_invariant` (passed), `Apgi.msAgg_box_bounded` (passed), `Apgi.predictionStep_mem_Icc` (passed)
+- **CL-50** CL-26 obligation (deterministic transition invariance): with no ignition (B = 0) the core step maps the compact box K = [L, U] × [θ₀ − R_θ, θ₀ + R_θ] × [0, R_r] into itself whenever S_inst ∈ [L, U], L ≤ 0 ≤ U, ρ, λ ∈ [0, 1], θ_floor ≤ θ₀, q·M ≤ (1 − q)·R_θ and δ_ref ≤ (1 − q_ref)·R_r. — `Apgi.coreStep_preserves_compact_invariant` (passed), `Apgi.coreBox_isCompact` (passed), `Apgi.coreInv_mem_box` (passed), `Apgi.retain_leak_mem_Icc` (passed)
+- **CL-51** CL-26 obligation (ignition reset invariance): under the same conditions the ignition transition (B = 1: retention S ← ρS, δ_reset added before decay, δ_ref added to r; in multi-scale mode the Level-1 reset G₁ ← ρG₁ with 0 in the Level-1 interval) also maps K, respectively the multi-scale box, into itself. — `Apgi.coreStep_preserves_compact_invariant` (passed), `Apgi.refractoryStep_bounded` (passed), `Apgi.msReset_preserves_bounds` (passed), `Apgi.msStepL1_preserves_bounds` (passed)
+- **CL-52** CL-26 obligation (bounded-input stability, conditional): along every trajectory of the 15-step pipeline and every sequence of uniform draws, if the observations stay in [a, b] per channel, the reference mean stays bounded, η_pred·Π_max ≤ 1 and the parameter budget of PipeStableAdmissible holds, then X₀ ∈ K implies Xₜ ∈ K for all t, and eventually |θₜ − θ₀| ≤ qM/(1 − q) + ε. Under the row-sum condition maxᵢ Σⱼ|Wᵢⱼ| < 1 the reservoir forgets its initial state at rate qᵗ. The bounds scale with 1/ε_stab and are finite but loose at CFG-CORE. — `Apgi.pipeline_bounded_input_stability` (passed), `Apgi.pipeline_theta_eventually` (passed), `Apgi.pipeStep_preserves_stableInv` (passed), `Apgi.bounded_forcing_eventually` (passed), `Apgi.resStep_initial_state_decay` (passed), `Apgi.resTraj_echo_state` (passed)
 
 ### Assumed
 - **CL-8** κ (ATP per bit of ignition-event information) has no canonical value; published sensitivity calculations span 3 × 10³ to 10⁹ ATP/bit. — no evidence registered
@@ -73,6 +77,9 @@
 - **CL-7** APGI's hysteresis prediction (Innovation 4) holds in human data. — no evidence registered
 - **CL-26** Lyapunov conjecture (SSOT §12.5): V = Σ_ℓ[(Π_ℓ − Π_ℓ*)² + (θ_ℓ − θ_ℓ*)²] satisfies V̇ ≤ −λV with λ ≥ min(1/τ_Π, 1/τ_θ)·(1 − loop gain). Not proved; needs the closed-loop linearization. — no evidence registered
 - **CL-36** OSF H10: τ_int,ℓ > τ_ign,ℓ > τ_θ,ℓ for ℓ ≥ 2. A registered empirical hypothesis, stated in Lean as the hypothesis Apgi.H10Ordering and never proved; it constrains nothing at L0–L1 (Apgi.H10Ordering.silent_below_two). — no evidence registered
+- **CL-53** CL-26 obligation (full nonlinear feedback stability): asymptotic stability of the closed loop in which precision, threshold and prediction errors feed back on each other. Open: the SSOT states no equation for the unresolved interactions (see CL-26 note). — no evidence registered
+- **CL-54** CL-26 obligation (stochastic stability with unbounded noise): stability in probability or in moments when observations or reservoir noise ξ_t are unbounded. Open: every bound of CL-49–CL-52 assumes bounded inputs. — no evidence registered
+- **CL-55** CL-26 obligation (coupled L0–L4 stability): stability of the five-level hierarchy with the inter-level couplings of EQ-MS-4 and EQ-PREC-ODE-1 active. Open: CL-49 and CL-51 give interval invariance of the integrators under admissible inputs only, not convergence of the coupled system. — no evidence registered
 
 ## Theorems
 
@@ -83,17 +90,29 @@
 - `Apgi.L2_point_vs_bands` — EQ-GEO-1 — axiom audit: pinned
 - `Apgi.a2e53_agree_inside_clamp` — EQ-PREC-SM-1 — axiom audit: pinned
 - `Apgi.a2e53_product_inside_clamp` — EQ-PREC-SM-1 — axiom audit: pinned
+- `Apgi.abs_tanh_sub_le` — EQ-RES-1 — axiom audit: pinned
 - `Apgi.alloPath_hasDerivAt` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.alloPath_tendsto` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.alloReduced_hasDerivAt` — EQ-ALLO-R1 — axiom audit: pinned
 - `Apgi.allostatic_two_step_event` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.anticipated_zero` — EQ-ANT-1 — axiom audit: pinned
 - `Apgi.au_quantity_tier3_only` — EQ-BR-1 — axiom audit: pinned
+- `Apgi.bounded_forcing_eventually` — EQ-ALLO-1 — axiom audit: pinned
+- `Apgi.bounded_forcing_le_max` — EQ-ALLO-1 — axiom audit: pinned
+- `Apgi.bounded_forcing_recurrence` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.bridge_quantities_cross_tiers` — EQ-BR-1 — axiom audit: pinned
+- `Apgi.broadcast_content_consistency` — EQ-BCAST-1 — axiom audit: pinned
+- `Apgi.broadcast_ignition_dependency` — EQ-BCAST-1 — axiom audit: pinned
+- `Apgi.broadcast_off` — EQ-BCAST-1 — axiom audit: pinned
+- `Apgi.broadcast_on` — EQ-BCAST-1 — axiom audit: pinned
 - `Apgi.calibration_constant_au` — EQ-BR-1 — axiom audit: pinned
 - `Apgi.clampPi_lipschitz` — EQ-PREC-ODE-1 — axiom audit: pinned
 - `Apgi.clampedUpdate_floor` — EQ-THR-1 — axiom audit: pinned
 - `Apgi.convex_update_mem_Icc` — EQ-UPD-1 — axiom audit: pinned
+- `Apgi.coreBox_isCompact` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.coreInv_mem_box` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.coreStep_preserves_compact_invariant` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.coreStep_r_eq` — EQ-REF-1 — axiom audit: pinned
 - `Apgi.coreStep_readout_noninterference` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.coreStep_refractory_exactly_once` — EQ-REF-1 — axiom audit: pinned
 - `Apgi.coreStep_retention_exactly_once` — EQ-RESET-1 — axiom audit: pinned
@@ -110,6 +129,7 @@
 - `Apgi.cusp_two_equilibria_witness` — EQ-CUSP-1 — axiom audit: pinned
 - `Apgi.cusp_unique_equilibrium` — EQ-CUSP-1 — axiom audit: pinned
 - `Apgi.da_salience_iff` — EQ-DA-1 — axiom audit: pinned
+- `Apgi.decayFactor_lt_one` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.decayGain_mem_Icc` — EQ-DECAY-1 — axiom audit: pinned
 - `Apgi.decayStep_monotone` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.decay_allostatic_exactly_once` — EQ-ALLO-1 — axiom audit: pinned
@@ -187,7 +207,10 @@
 - `Apgi.loopGain_scaled_couplings` — EQ-LOOP-1 — axiom audit: pinned
 - `Apgi.lyapunov_decoupled` — EQ-LOOP-1 — axiom audit: pinned
 - `Apgi.meanAbsStdNormal_eq` — EQ-EXCESS-1 — axiom audit: pinned
+- `Apgi.msAgg_bounded` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.msAgg_box_bounded` — EQ-MS-3 — axiom audit: pinned
 - `Apgi.msAgg_resetL1` — EQ-RESET-2 — axiom audit: pinned
+- `Apgi.msAllLevels_invariant` — EQ-MS-3 — axiom audit: pinned
 - `Apgi.msDrive_gate_monotone` — EQ-MS-1 — axiom audit: pinned
 - `Apgi.msDrive_gate_one` — EQ-MS-1 — axiom audit: pinned
 - `Apgi.msDrive_sign_symmetric` — EQ-MS-1 — axiom audit: pinned
@@ -198,10 +221,14 @@
 - `Apgi.msLevelStep_agg_of_common_rate` — EQ-MS-3 — axiom audit: pinned
 - `Apgi.msLevelStep_fixed` — EQ-MS-5 — axiom audit: pinned
 - `Apgi.msLevelStep_ne_singleLeak` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.msLevelStep_preserves_bounds` — EQ-MS-3 — axiom audit: pinned
 - `Apgi.msResetAll_iterate` — EQ-RESET-2 — axiom audit: pinned
 - `Apgi.msResetL1_higher` — EQ-RESET-2 — axiom audit: pinned
+- `Apgi.msReset_preserves_bounds` — EQ-RESET-2 — axiom audit: pinned
 - `Apgi.msStepL1_higher_indep` — EQ-RESET-2 — axiom audit: pinned
+- `Apgi.msStepL1_preserves_bounds` — EQ-RESET-2 — axiom audit: pinned
 - `Apgi.msTarget_band` — EQ-MS-4 — axiom audit: pinned
+- `Apgi.msTraj_invariant` — EQ-MS-3 — axiom audit: pinned
 - `Apgi.ms_stationary_agree` — EQ-MS-5 — axiom audit: pinned
 - `Apgi.ms_stationary_agree_iff` — EQ-MS-5 — axiom audit: pinned
 - `Apgi.neClamp_bound` — EQ-NE-1 — axiom audit: pinned
@@ -234,11 +261,13 @@
 - `Apgi.osf_ne_transient_ne` — EQ-NE-1 — axiom audit: pinned
 - `Apgi.pReport_mem_Icc` — EQ-OBS-2 — axiom audit: pinned
 - `Apgi.pReport_monotone` — EQ-OBS-2 — axiom audit: pinned
+- `Apgi.pipeBroadcast_isSome_iff` — EQ-BCAST-1 — axiom audit: pinned
 - `Apgi.pipeInv_step` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.pipeLog_B_cases` — EQ-HAZARD-1 — axiom audit: pinned
 - `Apgi.pipeLog_B_eq_one_iff` — EQ-HAZARD-1 — axiom audit: pinned
 - `Apgi.pipeLog_Sinst_ge` — EQ-DRIVE-1 — axiom audit: pinned
 - `Apgi.pipeLog_Sinst_le` — EQ-DRIVE-1 — axiom audit: pinned
+- `Apgi.pipeLog_bounded` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.pipeLog_estimators_separate` — EQ-STD-1 — axiom audit: pinned
 - `Apgi.pipeLog_ignition_measure` — EQ-HAZARD-1 — axiom audit: pinned
 - `Apgi.pipeLog_ne_bound` — EQ-NE-1 — axiom audit: pinned
@@ -247,12 +276,15 @@
 - `Apgi.pipeStep_decision_input_independent` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.pipeStep_exactly_once` — EQ-RESET-1 — axiom audit: pinned
 - `Apgi.pipeStep_gain_product` — EQ-PREC-SM-1 — axiom audit: pinned
+- `Apgi.pipeStep_preserves_stableInv` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.pipeStep_readout_noninterference` — EQ-THEFF-1 — axiom audit: pinned
 - `Apgi.pipeStep_reference_excludes_current` — EQ-STD-1 — axiom audit: pinned
 - `Apgi.pipeStep_scaleAllo` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.pipeStep_theta_from_state` — EQ-THEFF-1 — axiom audit: pinned
 - `Apgi.pipeStep_variance_uses_preupdate_mean` — EQ-EMA-1 — axiom audit: pinned
 - `Apgi.pipeStep_weights_eta_zero` — EQ-ALLO-1 — axiom audit: pinned
+- `Apgi.pipeline_bounded_input_stability` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.pipeline_theta_eventually` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.precClamp_eq_self` — EQ-PREC-SM-1 — axiom audit: pinned
 - `Apgi.precClamp_mem_Icc` — EQ-PREC-SM-1, EQ-PREC-ACH-1, EQ-SM-1 — axiom audit: pinned
 - `Apgi.precEff_eq_osfSomatic_product` — EQ-PREC-SM-1 — axiom audit: pinned
@@ -278,8 +310,10 @@
 - `Apgi.precUp_weighted_sq_sum` — EQ-PREC-ODE-1 — axiom audit: pinned
 - `Apgi.predError_antisymm` — EQ-ERR-1 — axiom audit: pinned
 - `Apgi.predError_self` — EQ-ERR-1 — axiom audit: pinned
+- `Apgi.predError_sub_mean_le` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.pred_contraction` — EQ-PRED-1 — axiom audit: pinned
 - `Apgi.pred_error_update` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.predictionStep_mem_Icc` — EQ-PRED-1 — axiom audit: pinned
 - `Apgi.propensity_path_rescale` — EQ-IGN-2 — axiom audit: pinned
 - `Apgi.psiSmall_abs_lt` — EQ-PSI-SMALL-1 — axiom audit: pinned
 - `Apgi.psiSmall_odd` — EQ-PSI-SMALL-1 — axiom audit: pinned
@@ -292,11 +326,21 @@
 - `Apgi.reduced_cusp_bistable_iff` — EQ-CUSP-1 — axiom audit: pinned
 - `Apgi.reduced_cusp_negative_equilibrium` — EQ-CUSP-1 — axiom audit: pinned
 - `Apgi.reduced_cusp_tilt` — EQ-CUSP-1 — axiom audit: pinned
+- `Apgi.refractoryStep_bounded` — EQ-REF-1 — axiom audit: pinned
+- `Apgi.refractoryTraj_le` — EQ-REF-1 — axiom audit: pinned
+- `Apgi.resReadout_bounded` — EQ-RES-2 — axiom audit: pinned
 - `Apgi.resReadout_nonneg` — EQ-RES-2 — axiom audit: pinned
+- `Apgi.resReadout_step_bounded` — EQ-RES-2 — axiom audit: pinned
 - `Apgi.resStep_abs_lt` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.resStep_contraction` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.resStep_initial_state_decay` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.resStep_lipschitz` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.resStep_unique_fixedPoint` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.resTraj_echo_state` — EQ-RES-1 — axiom audit: pinned
 - `Apgi.reset_cost_two_step` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.reset_cost_two_step_eq` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.retain_leak_ge` — EQ-LEAK-1 — axiom audit: pinned
+- `Apgi.retain_leak_mem_Icc` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.sampler_volume` — EQ-HAZARD-1 — axiom audit: pinned
 - `Apgi.scaleAllo_not_injective` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.standardize_abs_le` — EQ-STD-1 — axiom audit: pinned
@@ -305,14 +349,17 @@
 - `Apgi.standardize_monotone` — EQ-STD-1 — axiom audit: pinned
 - `Apgi.standardize_odd` — EQ-STD-1 — axiom audit: pinned
 - `Apgi.stepRule_gain_le` — EQ-STEP-1 — axiom audit: pinned
+- `Apgi.tanh_hasDerivAt` — EQ-RES-1 — axiom audit: pinned
 - `Apgi.tauPiLevel_ge_one` — EQ-STEP-1 — axiom audit: pinned
 - `Apgi.tauPiLevel_step_rule` — EQ-STEP-1 — axiom audit: pinned
 - `Apgi.thresholdStep_antitone_value` — EQ-VAL-1 — axiom audit: pinned
+- `Apgi.thresholdStep_bounded` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.thresholdStep_eta_zero` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.thresholdStep_floor` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.thresholdStep_monotone_drive` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.thresholdStep_monotone_ignition` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.thresholdStep_scale` — EQ-ALLO-1 — axiom audit: pinned
+- `Apgi.thresholdTraj_bounded` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.tier_examples` — EQ-BR-1 — axiom audit: pinned
 - `Apgi.tier_exit_needs_au_inverse` — EQ-BR-1 — axiom audit: pinned
 - `Apgi.traj_S_le` — EQ-LEAK-1 — axiom audit: pinned

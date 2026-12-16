@@ -38,7 +38,10 @@ def main() -> int:
         for rid in sorted(ids):
             if rid in a.exclude or (want is not None and rid not in want):
                 continue
-            pat = re.compile(r'("id": "' + re.escape(rid) + r'"(?:(?!"id": ").)*?"approval_date": )null', re.S)
+            # An explicit `"approved_by": null` directly after the date is replaced, not duplicated:
+            # a duplicate key would silently keep the null on load.
+            pat = re.compile(r'("id": "' + re.escape(rid) + r'"(?:(?!"id": ").)*?"approval_date": )null'
+                             r'(?:, "approved_by": null)?', re.S)
             text, n = pat.subn(lambda m: m.group(1) + json.dumps(a.date) + ', "approved_by": ' + json.dumps(a.by), text, count=1)
             done += n
         after = json.loads(text)

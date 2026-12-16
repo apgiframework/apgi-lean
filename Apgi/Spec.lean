@@ -18,7 +18,7 @@ namespace Apgi
 def specVersion : String := "0.7.0"
 
 /-- SHA-256 of the specification files this file was generated from. -/
-def specHash : String := "8a214b942f3704a959c3d88d52a57ab0868842b2266ef197253180f5fb06c7fa"
+def specHash : String := "4e15e74da72b4cd6c30b70f38d7590b07275a3388b11aff12c3ec4b02c73abac"
 
 /-- `theta_floor` (AU) — SRC-MATHSPEC, role: state_invariant. -/
 noncomputable def θ_floor : ℝ := 0
