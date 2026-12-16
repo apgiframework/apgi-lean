@@ -1,9 +1,9 @@
 # APGI Verification Report
 
-- Generated: 2026-12-16T12:15:42+00:00
-- Spec version: 0.7.0 · registry hash `4e15e74da72b4cd6…`
+- Generated: 2026-12-16T14:38:51+00:00
+- Spec version: 0.7.0 · registry hash `d049244c386bced8…`
 - Lean build (`lake build --wfail`): **passed**
-- Python test functions: **477 passed, 0 failed** of 512 (parametrised cases collapsed)
+- Python test functions: **512 passed, 1 failed** of 548 (parametrised cases collapsed)
 - Pilot criteria met: **6 of 7**
 
 > A Lean proof establishes a consequence of a definition. It is not evidence that APGI describes the brain.
@@ -12,8 +12,8 @@
 
 - ✅ **Every canonical parameter has a source identifier, unit, version, and documented range** — all parameters complete
 - ✅ **Known discrepancies produce explicit failures** — 7 open conflicts tracked; seeded suite passed
-- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 293/293 theorems axiom-audited via #guard_msgs
-- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry 4e15e74da72b
+- ✅ **Lean theorems compile without sorry or unapproved axioms** — lake build --wfail: passed; 463/463 theorems axiom-audited via #guard_msgs
+- ✅ **Mathematical results are linked to exact specification revisions** — Spec.lean hash matches registry d049244c386b
 - ✅ **Python tests pass the APGI numerical tolerances (1e-9)** — 15/15 golden-vector tests passed
 - ❌ **Continuous integration produces a reproducible verification report** — generated locally (CI run required)
 - ✅ **No mathematical proof is described as empirical confirmation of APGI** — no claim cites a Lean theorem as empirical evidence
@@ -69,6 +69,13 @@
 - **CL-50** CL-26 obligation (deterministic transition invariance): with no ignition (B = 0) the core step maps the compact box K = [L, U] × [θ₀ − R_θ, θ₀ + R_θ] × [0, R_r] into itself whenever S_inst ∈ [L, U], L ≤ 0 ≤ U, ρ, λ ∈ [0, 1], θ_floor ≤ θ₀, q·M ≤ (1 − q)·R_θ and δ_ref ≤ (1 − q_ref)·R_r. — `Apgi.coreStep_preserves_compact_invariant` (passed), `Apgi.coreBox_isCompact` (passed), `Apgi.coreInv_mem_box` (passed), `Apgi.retain_leak_mem_Icc` (passed)
 - **CL-51** CL-26 obligation (ignition reset invariance): under the same conditions the ignition transition (B = 1: retention S ← ρS, δ_reset added before decay, δ_ref added to r; in multi-scale mode the Level-1 reset G₁ ← ρG₁ with 0 in the Level-1 interval) also maps K, respectively the multi-scale box, into itself. — `Apgi.coreStep_preserves_compact_invariant` (passed), `Apgi.refractoryStep_bounded` (passed), `Apgi.msReset_preserves_bounds` (passed), `Apgi.msStepL1_preserves_bounds` (passed)
 - **CL-52** CL-26 obligation (bounded-input stability, conditional): along every trajectory of the 15-step pipeline and every sequence of uniform draws, if the observations stay in [a, b] per channel, the reference mean stays bounded, η_pred·Π_max ≤ 1 and the parameter budget of PipeStableAdmissible holds, then X₀ ∈ K implies Xₜ ∈ K for all t, and eventually |θₜ − θ₀| ≤ qM/(1 − q) + ε. Under the row-sum condition maxᵢ Σⱼ|Wᵢⱼ| < 1 the reservoir forgets its initial state at rate qᵗ. The bounds scale with 1/ε_stab and are finite but loose at CFG-CORE. — `Apgi.pipeline_bounded_input_stability` (passed), `Apgi.pipeline_theta_eventually` (passed), `Apgi.pipeStep_preserves_stableInv` (passed), `Apgi.bounded_forcing_eventually` (passed), `Apgi.resStep_initial_state_decay` (passed), `Apgi.resTraj_echo_state` (passed)
+- **CL-56** CL-53 partial result (conditional; proposed feedback law): a non-negative gain matrix A with A·w ≤ q·w for some w > 0 and q < 1 makes any system with the componentwise increment bound |Δxᵢ'| ≤ Σⱼ Aᵢⱼ|Δxⱼ| a q-contraction in the weighted max norm, with exponential decay and bounded-input bounded-state gain. The proposed feedback law EQ-FB-1 satisfies it with q = 1 − g_min. For the hazard-switched hybrid transition, if both modes are L-Lipschitz, the jump between them is at most J and the ignition probability is L_p-Lipschitz (σ is γ/4-Lipschitz, the hazard r·dt-Lipschitz), the expected distance after one coupled step is at most (L + J·L_p)·d. This does not establish the CL-26 Lyapunov rate, global convergence of the SSOT closed loop or any statement about the bistable cusp regime; the SSOT's own feedback equation is still unspecified (CL-53 stays open). — `Apgi.small_gain_contraction` (passed), `Apgi.small_gain_exponential_decay` (passed), `Apgi.small_gain_bounded_input` (passed), `Apgi.apgi_feedback_gain_certificate` (passed), `Apgi.apgi_feedback_contraction` (passed), `Apgi.ignitionProb_lipschitz` (passed), `Apgi.hazard_probability_lipschitz` (passed), `Apgi.coupled_ignition_mismatch_probability` (passed), `Apgi.expected_transition_contraction` (passed), `Apgi.hybrid_feedback_stability` (passed)
+- **CL-57** CL-54 partial result (three noise regimes, each with its distributional assumption): (i) bounded noise — every pathwise invariant of the calibrated pipeline holds for every draw, and the noisy reservoir stays in (−1, 1)ⁿ; (ii) finite second moment — for a Markov chain whose one-step conditional expectation of a Lyapunov function V satisfies E[V(X')|X] ≤ a·V(X) + b with a < 1, sup_t E V(X_t) ≤ max(E V(X₀), b/(1 − a)) and P(V(X_t) ≥ c) ≤ that bound / c (bounded in probability); the prediction update with E(ξ − c)² ≤ σ² has E(x̂' − c)² ≤ (1 − g)(x̂ − c)² + gσ², and the threshold has E(θ_t − θ₀)² ≤ qᵗE(θ₀' − θ₀)² + q²M₂/(1 − q)² when E F² ≤ M₂; (iii) heavy tails — if E(ξ − c)² = ∞ the prediction's second moment is infinite after one step, so no moment bound of type (ii) can hold. No stability is claimed for noise without such assumptions (CL-54 stays open for the full pipeline with unbounded observations). — `Apgi.pipeline_bounded_noise_stability` (passed), `Apgi.noisy_resStep_abs_lt` (passed), `Apgi.noisy_reservoir_second_moment_bounded` (passed), `Apgi.conditional_drift_to_recurrence` (passed), `Apgi.expected_state_uniform_bound` (passed), `Apgi.stochastic_tail_bound` (passed), `Apgi.pipeline_bounded_in_probability` (passed), `Apgi.pipeline_moment_stability` (passed), `Apgi.prediction_L2_drift` (passed), `Apgi.prediction_L2_stability` (passed), `Apgi.threshold_L2_bounded` (passed), `Apgi.prediction_heavy_tail_unbounded` (passed)
+- **CL-58** CL-55 partial result (bottom-up cascade; L0 boundary semantics kept): thresholds and ignition index exactly L1–L4 and never L0. In the cascade where L0 integrates the external input and level ℓ ≥ 1 integrates c_ℓ·G_{ℓ−1}, compatible boxes are invariant under synchronous and asynchronous updates, the difference dynamics have a non-negative lower-bidiagonal gain matrix, and geometric weights K^ℓ give a small-gain certificate with q = max_ℓ(1 − λ_ℓ + λ_ℓ|c_ℓ|/K) < 1 whenever every λ_ℓ > 0, so two cascades under the same input converge geometrically. Under the proposed EQ-MS-6 every threshold stays within θ₀/2 + qM/(1 − q) of θ₀. Top-down precision coupling (EQ-LOOP-1) is not covered; CL-55 stays open for it. — `Apgi.strataBoundary_wellDefined` (passed), `Apgi.coupledStrataStep_preserves_bounds` (passed), `Apgi.strata_async_invariant` (passed), `Apgi.strata_small_gain_certificate` (passed), `Apgi.strata_cascade_certificate_exists` (passed), `Apgi.strata_epoch_contraction` (passed), `Apgi.hierarchical_threshold_bounded` (passed), `Apgi.coupled_L0_L4_stability` (passed)
+- **CL-59** Reservoir (EQ-RES-1/2), conditional on a certificate: each of the weighted row-sum, ‖W‖₂, ‖DWD⁻¹‖₂ and k-step product certificates implies contraction, the echo-state property and fading memory (input perturbations bounded by Δ keep trajectories within max(‖x₀ − y₀‖, pΔ/(1 − q)); inputs that agree from s on give states within 2qᵏ after s + k steps); the read-out is Σ|wᵢ|-Lipschitz; and the total linear memory capacity of N state signals is Σₖ Cₖ ≤ N (Bessel). The registered dense reservoir meets none of certificates 1–3 at any ρ_res in [0.7, 0.95] (reservoir_certificates.py); ρ(W) < 1 is not a proof, and its echo-state property is not established here. — `Apgi.resStep_weighted_contraction` (passed), `Apgi.resStep_weighted_l2_contraction` (passed), `Apgi.resStep_diff_diag` (passed), `Apgi.reservoir_multistep_contraction` (passed), `Apgi.reservoir_multistep_echo_state` (passed), `Apgi.reservoir_input_perturbation_bound` (passed), `Apgi.reservoir_fading_memory` (passed), `Apgi.reservoir_readout_lipschitz` (passed), `Apgi.reservoir_configuration_certified` (passed), `Apgi.memory_capacity_bound` (passed), `Apgi.memory_capacity_le_card` (passed)
+- **CL-60** Broadcast over a finite communication graph (EQ-BCAST-2, an abstract architecture): without ignition nothing is delivered at any time; a recipient is reached within t hops iff a walk of length ≤ t leads to it; flooding saturates by n − 1 hops, so a reachable designated recipient holds the content from step n − 1 on and an unreachable one never does; relays deliver the source content unchanged; with an edge from the source to every node the model equals EQ-BCAST-1. Properties of the definitions, not findings about neural pathways. — `Apgi.graph_no_ignition_no_delivery` (passed), `Apgi.mem_reachSet_iff_walk` (passed), `Apgi.reachSet_saturates` (passed), `Apgi.delivery_time_bound` (passed), `Apgi.reachable_recipient` (passed), `Apgi.unreachable_recipient` (passed), `Apgi.global_reachability` (passed), `Apgi.content_integrity` (passed), `Apgi.graphBroadcast_star` (passed)
+- **CL-61** Information value of a broadcast message (EQ-BCAST-3, finite H, M, Y, log loss in nats): E[L_without] − E[L_with] = I(Y; M | H); I ≥ 0 (Gibbs); I = 0 when M is conditionally independent of Y given H, and for a constant message, in particular the `none` delivered without ignition; I ≤ log |M|; I(Y; f(M) | H) ≤ I(Y; M | H) for every recipient-side map f (conditional data processing); the posterior is optimal, so the benefit of any predictor is at most I. Nothing here converts nats to energy or to κ. — `Apgi.Joint.info_value_eq_condMI` (passed), `Apgi.Joint.condMI_nonneg` (passed), `Apgi.Joint.condMI_zero_of_condIndep` (passed), `Apgi.Joint.condMI_le_log_card` (passed), `Apgi.Joint.condMI_push_le` (passed), `Apgi.Joint.condMI_push_const` (passed), `Apgi.Joint.posterior_optimal` (passed), `Apgi.Joint.benefit_le_condMI` (passed), `Apgi.broadcast_off_no_information` (passed), `Apgi.entropy_le_log_card` (passed), `Apgi.gibbs_inequality` (passed)
+- **CL-62** Concrete estimator and certificates (CL-52 strengthened, still conditional): with the concrete sliding window of EQ-STD-1 (capacity per channel, current sample excluded) the window statistics obey |μ| ≤ E, 0 ≤ σ ≤ max(1, E), and σ can be 0, so no positive lower SD is guaranteed; |z| ≤ |ε − μ|/(σ_min + ε_stab) holds under σ ≥ σ_min. The learning gain g = η·Π splits into contracting (0 < g < 2, error ×|1 − g|), overshooting (g > 1) and non-contracting (g ≥ 2) regimes; for 0 ≤ g < 2 a ball of radius 2r/(2 − g) is invariant, which covers the whole registered η_pred range (0, 0.2) at Π_max = 10 without changing it. Under these budgets explicit constants (K, B) fixed before the inputs bound every trajectory of CFG-CORE and CFG-CORE-R for every bounded input and draw sequence. Boundedness, not convergence; CL-26 stays open. — `Apgi.refWindow_mean_bounded` (passed), `Apgi.refWindow_sd_bounded` (passed), `Apgi.refWindow_sd_zero` (passed), `Apgi.standardize_sharp_bound` (passed), `Apgi.learning_regime_contracting` (passed), `Apgi.learning_regime_unstable` (passed), `Apgi.learning_regime_overshoot` (passed), `Apgi.prediction_ball_radius` (passed), `Apgi.pipeline_stability_concrete_estimator` (passed), `Apgi.pipeline_calibrated_stability` (passed), `Apgi.stability_certificate_exists` (passed), `Apgi.cfgCore_learning_gain_bounded` (passed), `Apgi.cfgCore_bounded_input_stability` (passed), `Apgi.cfgCoreR_bounded_input_stability` (passed)
 
 ### Assumed
 - **CL-8** κ (ATP per bit of ignition-event information) has no canonical value; published sensitivity calculations span 3 × 10³ to 10⁹ ATP/bit. — no evidence registered
@@ -85,18 +92,45 @@
 
 - `Apgi.H10Ordering.recovery_lt_integration` — EQ-GEO-1 — axiom audit: pinned
 - `Apgi.H10Ordering.silent_below_two` — EQ-GEO-1 — axiom audit: pinned
+- `Apgi.Joint.benefit_le_condMI` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.condMI_le_log_card` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.condMI_nonneg` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.condMI_push_const` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.condMI_push_le` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.condMI_zero_of_condIndep` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.info_value_eq_condMI` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.le_pHM` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.le_pHY` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.le_push_p` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.pHM_le_pH` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.pHM_nonneg` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.pHY_nonneg` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.pH_nonneg` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.posterior_optimal` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.push_pH` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.push_pHY` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.sum_comp_push` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.sum_pH` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.sum_pHM` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.Joint.sum_pHY` — EQ-BCAST-3 — axiom audit: pinned
 - `Apgi.L0_outside_ignition_model` — EQ-GEO-1 — axiom audit: pinned
 - `Apgi.L1_point_outside_band` — EQ-GEO-1 — axiom audit: pinned
 - `Apgi.L2_point_vs_bands` — EQ-GEO-1 — axiom audit: pinned
 - `Apgi.a2e53_agree_inside_clamp` — EQ-PREC-SM-1 — axiom audit: pinned
 - `Apgi.a2e53_product_inside_clamp` — EQ-PREC-SM-1 — axiom audit: pinned
+- `Apgi.abs_exp_neg_sub_le` — EQ-HAZARD-1 — axiom audit: pinned
+- `Apgi.abs_logistic_sub_le` — EQ-IGN-2 — axiom audit: pinned
 - `Apgi.abs_tanh_sub_le` — EQ-RES-1 — axiom audit: pinned
 - `Apgi.alloPath_hasDerivAt` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.alloPath_tendsto` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.alloReduced_hasDerivAt` — EQ-ALLO-R1 — axiom audit: pinned
+- `Apgi.allostatic_forcing_interval_bound` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.allostatic_two_step_event` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.anticipated_zero` — EQ-ANT-1 — axiom audit: pinned
+- `Apgi.apgi_feedback_contraction` — EQ-FB-1 — axiom audit: pinned
+- `Apgi.apgi_feedback_gain_certificate` — EQ-FB-1 — axiom audit: pinned
 - `Apgi.au_quantity_tier3_only` — EQ-BR-1 — axiom audit: pinned
+- `Apgi.ballBudget_mono` — EQ-PRED-1 — axiom audit: pinned
 - `Apgi.bounded_forcing_eventually` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.bounded_forcing_le_max` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.bounded_forcing_recurrence` — EQ-ALLO-1 — axiom audit: pinned
@@ -104,10 +138,21 @@
 - `Apgi.broadcast_content_consistency` — EQ-BCAST-1 — axiom audit: pinned
 - `Apgi.broadcast_ignition_dependency` — EQ-BCAST-1 — axiom audit: pinned
 - `Apgi.broadcast_off` — EQ-BCAST-1 — axiom audit: pinned
+- `Apgi.broadcast_off_no_information` — EQ-BCAST-3 — axiom audit: pinned
 - `Apgi.broadcast_on` — EQ-BCAST-1 — axiom audit: pinned
 - `Apgi.calibration_constant_au` — EQ-BR-1 — axiom audit: pinned
+- `Apgi.card_reachSet_of_growing` — EQ-BCAST-2 — axiom audit: pinned
+- `Apgi.certRadius_ball` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.cfgCoreR_bounded_input_stability` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.cfgCore_admissible_certified` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.cfgCore_bounded_input_stability` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.cfgCore_learning_gain_bounded` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.cfgCore_refractory_radius_exists` — EQ-REF-1 — axiom audit: pinned
+- `Apgi.cfgCore_threshold_radius_exists` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.clampPi_lipschitz` — EQ-PREC-ODE-1 — axiom audit: pinned
 - `Apgi.clampedUpdate_floor` — EQ-THR-1 — axiom audit: pinned
+- `Apgi.conditional_drift_to_recurrence` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.content_integrity` — EQ-BCAST-2 — axiom audit: pinned
 - `Apgi.convex_update_mem_Icc` — EQ-UPD-1 — axiom audit: pinned
 - `Apgi.coreBox_isCompact` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.coreInv_mem_box` — EQ-PIPE-1 — axiom audit: pinned
@@ -119,6 +164,10 @@
 - `Apgi.coreStep_theta_from_state` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.costC_div` — EQ-COST-1 — axiom audit: pinned
 - `Apgi.costC_monotone_ignition` — EQ-COST-1 — axiom audit: pinned
+- `Apgi.coupledStrataStep_gain_inequality` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.coupledStrataStep_preserves_bounds` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.coupled_L0_L4_stability` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.coupled_ignition_mismatch_probability` — EQ-HAZARD-1 — axiom audit: pinned
 - `Apgi.cuspV_hasDerivAt` — EQ-CUSP-1 — axiom audit: pinned
 - `Apgi.cusp_discriminant_iff_fold` — EQ-CUSP-2 — axiom audit: pinned
 - `Apgi.cusp_monostable_of_extinction` — EQ-CUSP-2 — axiom audit: pinned
@@ -135,6 +184,8 @@
 - `Apgi.decay_allostatic_exactly_once` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.decay_step_mem_Icc` — EQ-DECAY-1 — axiom audit: pinned
 - `Apgi.decideAfterAccumulation_strictMono_drive` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.delivery_time_bound` — EQ-BCAST-2 — axiom audit: pinned
+- `Apgi.drawEvent_mismatch_iff` — EQ-HAZARD-1 — axiom audit: pinned
 - `Apgi.driveLower_nonpos` — EQ-DRIVE-1 — axiom audit: pinned
 - `Apgi.driveTerm_ge` — EQ-DRIVE-1 — axiom audit: pinned
 - `Apgi.driveTerm_le` — EQ-DRIVE-1 — axiom audit: pinned
@@ -146,9 +197,15 @@
 - `Apgi.emaMean_mem_Icc` — EQ-EMA-2 — axiom audit: pinned
 - `Apgi.emaVar_at_mean` — EQ-EMA-1 — axiom audit: pinned
 - `Apgi.emaVar_nonneg` — EQ-EMA-1 — axiom audit: pinned
+- `Apgi.ennreal_drift_recurrence` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.entropy_le_log_card` — EQ-BCAST-3 — axiom audit: pinned
 - `Apgi.erasureRatio_ge_one_iff` — EQ-BR-3 — axiom audit: pinned
 - `Apgi.euler_step_mem_Icc` — EQ-EULER-1 — axiom audit: pinned
 - `Apgi.euler_step_mem_Icc_of_stepRule` — EQ-STEP-1 — axiom audit: pinned
+- `Apgi.expected_state_uniform_bound` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.expected_transition_contraction` — EQ-FB-1 — axiom audit: pinned
+- `Apgi.fbStep_gain_inequality` — EQ-FB-1 — axiom audit: pinned
+- `Apgi.feedback_interval_preserving` — EQ-FB-1 — axiom audit: pinned
 - `Apgi.fisherFin_nonneg` — EQ-OBS-2 — axiom audit: pinned
 - `Apgi.fisher_dpi_fin` — EQ-OBS-2 — axiom audit: pinned
 - `Apgi.fisher_dpi_quad` — EQ-OBS-2 — axiom audit: pinned
@@ -156,11 +213,19 @@
 - `Apgi.five_levels_boundary` — EQ-GEO-1 — axiom audit: pinned
 - `Apgi.floor_le_iff` — EQ-FLOOR-1 — axiom audit: pinned
 - `Apgi.floor_le_one_percent_iff` — EQ-FLOOR-1 — axiom audit: pinned
+- `Apgi.forcingBound_eq_Z` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.forcing_le_of_z_bounds` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.gainStep_eq_channel` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.gain_matrix_certificate` — EQ-FB-1 — axiom audit: pinned
 - `Apgi.gain_product_not_injective` — EQ-PREC-SM-1 — axiom audit: pinned
 - `Apgi.geoTau_succ` — EQ-GEO-1 — axiom audit: pinned
+- `Apgi.gibbs_inequality` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.global_reachability` — EQ-BCAST-2 — axiom audit: pinned
 - `Apgi.gradTau_monotone` — EQ-GRAD-1 — axiom audit: pinned
 - `Apgi.gradTau_one` — EQ-GRAD-1 — axiom audit: pinned
 - `Apgi.gradTau_zero` — EQ-GRAD-1 — axiom audit: pinned
+- `Apgi.graphBroadcast_star` — EQ-BCAST-2 — axiom audit: pinned
+- `Apgi.graph_no_ignition_no_delivery` — EQ-BCAST-2 — axiom audit: pinned
 - `Apgi.hazardLik_not_injective` — EQ-HAZARD-1 — axiom audit: pinned
 - `Apgi.hazardLik_rescale` — EQ-HAZARD-1 — axiom audit: pinned
 - `Apgi.hazardLik_shift` — EQ-HAZARD-1 — axiom audit: pinned
@@ -168,20 +233,27 @@
 - `Apgi.hazardProb_monotone_propensity` — EQ-HAZARD-1 — axiom audit: pinned
 - `Apgi.hazard_antitone_threshold` — EQ-HAZARD-1 — axiom audit: pinned
 - `Apgi.hazard_n_steps` — EQ-HAZARD-1 — axiom audit: pinned
+- `Apgi.hazard_probability_lipschitz` — EQ-HAZARD-1 — axiom audit: pinned
 - `Apgi.hazard_survival_add` — EQ-HAZARD-1, EQ-OBS-1 — axiom audit: pinned
 - `Apgi.hazard_two_steps` — EQ-HAZARD-1 — axiom audit: pinned
+- `Apgi.hierThetaStep_bound` — EQ-MS-6 — axiom audit: pinned
+- `Apgi.hierarchical_threshold_bounded` — EQ-MS-6 — axiom audit: pinned
+- `Apgi.hybrid_feedback_stability` — EQ-FB-1 — axiom audit: pinned
 - `Apgi.idx_injective` — EQ-GEO-1 — axiom audit: pinned
 - `Apgi.ignites_antitone_threshold` — EQ-IGN-1 — axiom audit: pinned
 - `Apgi.ignites_drive_monotone_precision` — EQ-DRIVE-1 — axiom audit: pinned
 - `Apgi.ignites_monotone_precision` — EQ-PREC-1 — axiom audit: pinned
 - `Apgi.ignitionProb_antitone_threshold` — EQ-IGN-2 — axiom audit: pinned
 - `Apgi.ignitionProb_at_threshold` — EQ-IGN-2 — axiom audit: pinned
+- `Apgi.ignitionProb_eq_logistic` — EQ-IGN-2 — axiom audit: pinned
+- `Apgi.ignitionProb_lipschitz` — EQ-IGN-2 — axiom audit: pinned
 - `Apgi.ignitionProb_rescale` — EQ-IGN-2 — axiom audit: pinned
 - `Apgi.ignitionProb_shift` — EQ-IGN-2 — axiom audit: pinned
 - `Apgi.ignitionProb_strictMono_S` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.ignitionProb_tendsto_one` — EQ-IGN-2 — axiom audit: pinned
 - `Apgi.ignitionProb_tendsto_zero` — EQ-IGN-2 — axiom audit: pinned
 - `Apgi.ignition_levels` — EQ-GEO-1 — axiom audit: pinned
+- `Apgi.ignition_modes_difference_bound` — EQ-IGN-2 — axiom audit: pinned
 - `Apgi.integral_Ioi_mul_exp_neg_half_sq` — EQ-EXCESS-1 — axiom audit: pinned
 - `Apgi.integral_abs_mul_exp_neg_half_sq` — EQ-EXCESS-1 — axiom audit: pinned
 - `Apgi.kappaATP_nonneg` — EQ-BR-2 — axiom audit: pinned
@@ -197,16 +269,34 @@
 - `Apgi.landauerE_pos` — EQ-LAND-1 — axiom audit: pinned
 - `Apgi.landauer_300K_below` — EQ-LAND-1 — axiom audit: pinned
 - `Apgi.landauer_310K_within_tolerance` — EQ-LAND-1 — axiom audit: pinned
+- `Apgi.lawSeq_isProbability` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.lawSeq_lintegral` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.leakGain_mem_Ioo` — EQ-LEAK-1 — axiom audit: pinned
 - `Apgi.leak_step_mem_Icc` — EQ-LEAK-1 — axiom audit: pinned
 - `Apgi.leak_two_steps` — EQ-LEAK-1 — axiom audit: pinned
+- `Apgi.learning_regime_contracting` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.learning_regime_error` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.learning_regime_interval` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.learning_regime_overshoot` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.learning_regime_strict_growth` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.learning_regime_unstable` — EQ-PRED-1 — axiom audit: pinned
 - `Apgi.levelTau_strictMono` — EQ-GEO-1 — axiom audit: pinned
 - `Apgi.levelTau_values` — EQ-GEO-1 — axiom audit: pinned
+- `Apgi.list_abs_sum_le` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.list_sum_sq_le` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.list_sum_sq_sub` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.logistic_hasDerivAt` — EQ-IGN-2 — axiom audit: pinned
 - `Apgi.loopGain_lt_one_of_paper3` — EQ-LOOP-1 — axiom audit: pinned
 - `Apgi.loopGain_production_defaults` — EQ-LOOP-1 — axiom audit: pinned
 - `Apgi.loopGain_scaled_couplings` — EQ-LOOP-1 — axiom audit: pinned
 - `Apgi.lyapunov_decoupled` — EQ-LOOP-1 — axiom audit: pinned
 - `Apgi.meanAbsStdNormal_eq` — EQ-EXCESS-1 — axiom audit: pinned
+- `Apgi.measurable_predKernel` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.measurable_sqDev` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.mem_box_iff` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.mem_reachSet_iff_walk` — EQ-BCAST-2 — axiom audit: pinned
+- `Apgi.memory_capacity_bound` — EQ-RES-2 — axiom audit: pinned
+- `Apgi.memory_capacity_le_card` — EQ-RES-2 — axiom audit: pinned
 - `Apgi.msAgg_bounded` — EQ-MS-3 — axiom audit: pinned
 - `Apgi.msAgg_box_bounded` — EQ-MS-3 — axiom audit: pinned
 - `Apgi.msAgg_resetL1` — EQ-RESET-2 — axiom audit: pinned
@@ -238,9 +328,14 @@
 - `Apgi.neFactor_band` — EQ-NE-1 — axiom audit: pinned
 - `Apgi.neFactor_mem_Icc` — EQ-NE-1 — axiom audit: pinned
 - `Apgi.neThreshold_pos` — EQ-NE-1 — axiom audit: pinned
+- `Apgi.noisy_resReadout_bounded` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.noisy_resStep_abs_lt` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.noisy_resStep_shared_noise_contraction` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.noisy_reservoir_second_moment_bounded` — EQ-RES-1 — axiom audit: pinned
 - `Apgi.normGain_antitone_other` — EQ-NORM-1 — axiom audit: pinned
 - `Apgi.normGain_budget` — EQ-NORM-1 — axiom audit: pinned
 - `Apgi.normGain_equal` — EQ-NORM-1 — axiom audit: pinned
+- `Apgi.one_sub_exp_neg_ge` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.opV12_baseline_hazard_le` — EQ-FLOOR-1 — axiom audit: pinned
 - `Apgi.opV12_floor_le_one_percent` — EQ-FLOOR-1 — axiom audit: pinned
 - `Apgi.operatingRange_invariant_of_target` — EQ-THR-1 — axiom audit: pinned
@@ -276,6 +371,7 @@
 - `Apgi.pipeStep_decision_input_independent` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.pipeStep_exactly_once` — EQ-RESET-1 — axiom audit: pinned
 - `Apgi.pipeStep_gain_product` — EQ-PREC-SM-1 — axiom audit: pinned
+- `Apgi.pipeStep_preserves_calInv` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.pipeStep_preserves_stableInv` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.pipeStep_readout_noninterference` — EQ-THEFF-1 — axiom audit: pinned
 - `Apgi.pipeStep_reference_excludes_current` — EQ-STD-1 — axiom audit: pinned
@@ -283,8 +379,16 @@
 - `Apgi.pipeStep_theta_from_state` — EQ-THEFF-1 — axiom audit: pinned
 - `Apgi.pipeStep_variance_uses_preupdate_mean` — EQ-EMA-1 — axiom audit: pinned
 - `Apgi.pipeStep_weights_eta_zero` — EQ-ALLO-1 — axiom audit: pinned
+- `Apgi.pipeline_bounded_in_probability` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.pipeline_bounded_input_stability` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.pipeline_bounded_noise_stability` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.pipeline_calibrated_stability` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.pipeline_contracting_regime_stability` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.pipeline_moment_stability` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.pipeline_stability_concrete_estimator` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.pipeline_stability_empty_windows` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.pipeline_theta_eventually` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.pipeline_theta_eventually_concrete` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.precClamp_eq_self` — EQ-PREC-SM-1 — axiom audit: pinned
 - `Apgi.precClamp_mem_Icc` — EQ-PREC-SM-1, EQ-PREC-ACH-1, EQ-SM-1 — axiom audit: pinned
 - `Apgi.precEff_eq_osfSomatic_product` — EQ-PREC-SM-1 — axiom audit: pinned
@@ -308,12 +412,18 @@
 - `Apgi.precStep_condition_of_ssot` — EQ-STEP-1, EQ-PREC-ODE-1 — axiom audit: pinned
 - `Apgi.precUp_sub` — EQ-PREC-ODE-1 — axiom audit: pinned
 - `Apgi.precUp_weighted_sq_sum` — EQ-PREC-ODE-1 — axiom audit: pinned
+- `Apgi.predError_abs_le_width` — EQ-STD-1 — axiom audit: pinned
 - `Apgi.predError_antisymm` — EQ-ERR-1 — axiom audit: pinned
 - `Apgi.predError_self` — EQ-ERR-1 — axiom audit: pinned
 - `Apgi.predError_sub_mean_le` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.pred_contraction` — EQ-PRED-1 — axiom audit: pinned
 - `Apgi.pred_error_update` — EQ-PRED-1 — axiom audit: pinned
 - `Apgi.predictionStep_mem_Icc` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.prediction_L2_drift` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.prediction_L2_stability` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.prediction_ball_radius` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.prediction_ball_step` — EQ-PRED-1 — axiom audit: pinned
+- `Apgi.prediction_heavy_tail_unbounded` — EQ-PRED-1 — axiom audit: pinned
 - `Apgi.propensity_path_rescale` — EQ-IGN-2 — axiom audit: pinned
 - `Apgi.psiSmall_abs_lt` — EQ-PSI-SMALL-1 — axiom audit: pinned
 - `Apgi.psiSmall_odd` — EQ-PSI-SMALL-1 — axiom audit: pinned
@@ -322,44 +432,104 @@
 - `Apgi.psi_odd_of_symmetric` — EQ-PSI-1 — axiom audit: pinned
 - `Apgi.psi_symmetric` — EQ-PSI-1 — axiom audit: pinned
 - `Apgi.pushK_hasDerivAt` — EQ-OBS-2 — axiom audit: pinned
+- `Apgi.reachSet_mono` — EQ-BCAST-2 — axiom audit: pinned
+- `Apgi.reachSet_saturates` — EQ-BCAST-2 — axiom audit: pinned
+- `Apgi.reachSet_stable` — EQ-BCAST-2 — axiom audit: pinned
+- `Apgi.reachSet_succ_subset` — EQ-BCAST-2 — axiom audit: pinned
+- `Apgi.reachable_of_walk` — EQ-BCAST-2 — axiom audit: pinned
+- `Apgi.reachable_recipient` — EQ-BCAST-2 — axiom audit: pinned
 - `Apgi.reducedCuspU_eq_cuspV` — EQ-CUSP-1 — axiom audit: pinned
 - `Apgi.reduced_cusp_bistable_iff` — EQ-CUSP-1 — axiom audit: pinned
 - `Apgi.reduced_cusp_negative_equilibrium` — EQ-CUSP-1 — axiom audit: pinned
 - `Apgi.reduced_cusp_tilt` — EQ-CUSP-1 — axiom audit: pinned
+- `Apgi.refPush_eq_append` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.refPush_length` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.refWindow_excludes_current` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.refWindow_mean_bounded` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.refWindow_push_preserves_bounds` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.refWindow_sdNonneg` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.refWindow_sd_bounded` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.refWindow_sd_zero` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.refWindow_traj_invariant` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.refWindow_variance_le` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.refWindow_variance_nonneg` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.reference_estimator_L2_bound` — EQ-STD-1 — axiom audit: pinned
 - `Apgi.refractoryStep_bounded` — EQ-REF-1 — axiom audit: pinned
 - `Apgi.refractoryTraj_le` — EQ-REF-1 — axiom audit: pinned
 - `Apgi.resReadout_bounded` — EQ-RES-2 — axiom audit: pinned
 - `Apgi.resReadout_nonneg` — EQ-RES-2 — axiom audit: pinned
 - `Apgi.resReadout_step_bounded` — EQ-RES-2 — axiom audit: pinned
 - `Apgi.resStep_abs_lt` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.resStep_component_bound` — EQ-RES-1 — axiom audit: pinned
 - `Apgi.resStep_contraction` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.resStep_diff_diag` — EQ-RES-1 — axiom audit: pinned
 - `Apgi.resStep_initial_state_decay` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.resStep_input_lipschitz` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.resStep_joint_lipschitz` — EQ-RES-1 — axiom audit: pinned
 - `Apgi.resStep_lipschitz` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.resStep_noise_lipschitz` — EQ-RES-1 — axiom audit: pinned
 - `Apgi.resStep_unique_fixedPoint` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.resStep_weighted_contraction` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.resStep_weighted_l2_contraction` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.resTraj_diff_chain` — EQ-RES-1 — axiom audit: pinned
 - `Apgi.resTraj_echo_state` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.reservoir_configuration_certified` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.reservoir_fading_memory` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.reservoir_input_perturbation_bound` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.reservoir_multistep_contraction` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.reservoir_multistep_echo_state` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.reservoir_readout_lipschitz` — EQ-RES-2 — axiom audit: pinned
 - `Apgi.reset_cost_two_step` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.reset_cost_two_step_eq` — EQ-ALLO-C1 — axiom audit: pinned
 - `Apgi.retain_leak_ge` — EQ-LEAK-1 — axiom audit: pinned
 - `Apgi.retain_leak_mem_Icc` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.rowSum_multiStepCert` — EQ-RES-1 — axiom audit: pinned
 - `Apgi.sampler_volume` — EQ-HAZARD-1 — axiom audit: pinned
 - `Apgi.scaleAllo_not_injective` — EQ-ALLO-1 — axiom audit: pinned
+- `Apgi.small_gain_bounded_input` — EQ-FB-1 — axiom audit: pinned
+- `Apgi.small_gain_contraction` — EQ-FB-1 — axiom audit: pinned
+- `Apgi.small_gain_exponential_decay` — EQ-FB-1 — axiom audit: pinned
+- `Apgi.small_gain_step` — EQ-FB-1 — axiom audit: pinned
+- `Apgi.sq_affine_le` — EQ-ALLO-1 — axiom audit: pinned
+- `Apgi.src_mem_reachSet` — EQ-BCAST-2 — axiom audit: pinned
+- `Apgi.stability_certificate` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.stability_certificate_exists` — EQ-PIPE-1 — axiom audit: pinned
 - `Apgi.standardize_abs_le` — EQ-STD-1 — axiom audit: pinned
 - `Apgi.standardize_after_update_shrinks` — EQ-STD-1 — axiom audit: pinned
 - `Apgi.standardize_at_mean` — EQ-STD-1 — axiom audit: pinned
 - `Apgi.standardize_monotone` — EQ-STD-1 — axiom audit: pinned
 - `Apgi.standardize_odd` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.standardize_sharp_bound` — EQ-STD-1 — axiom audit: pinned
 - `Apgi.stepRule_gain_le` — EQ-STEP-1 — axiom audit: pinned
+- `Apgi.stochastic_mem_Icc` — EQ-FB-1 — axiom audit: pinned
+- `Apgi.stochastic_tail_bound` — EQ-PIPE-1 — axiom audit: pinned
+- `Apgi.strataBoundary_wellDefined` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.strataCompat_symmetric` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.strataGain_sum` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.strataInput_mem` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.strata_async_invariant` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.strata_cascade_certificate_exists` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.strata_epoch_contraction` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.strata_gain_matrix_nonneg` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.strata_small_gain_certificate` — EQ-MS-3 — axiom audit: pinned
+- `Apgi.sub_le_mul_log_div` — EQ-BCAST-3 — axiom audit: pinned
+- `Apgi.surprise_state_dependent_bound` — EQ-DRIVE-1 — axiom audit: pinned
 - `Apgi.tanh_hasDerivAt` — EQ-RES-1 — axiom audit: pinned
+- `Apgi.tanh_sub_eq_mul` — EQ-RES-1 — axiom audit: pinned
 - `Apgi.tauPiLevel_ge_one` — EQ-STEP-1 — axiom audit: pinned
 - `Apgi.tauPiLevel_step_rule` — EQ-STEP-1 — axiom audit: pinned
+- `Apgi.thresholdStep_affine_bound` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.thresholdStep_antitone_value` — EQ-VAL-1 — axiom audit: pinned
 - `Apgi.thresholdStep_bounded` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.thresholdStep_eta_zero` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.thresholdStep_floor` — EQ-ALLO-1 — axiom audit: pinned
+- `Apgi.thresholdStep_mem_interval` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.thresholdStep_monotone_drive` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.thresholdStep_monotone_ignition` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.thresholdStep_scale` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.thresholdTraj_bounded` — EQ-ALLO-1 — axiom audit: pinned
+- `Apgi.threshold_L2_bounded` — EQ-ALLO-1 — axiom audit: pinned
+- `Apgi.threshold_invariant_interval_sharp` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.tier_examples` — EQ-BR-1 — axiom audit: pinned
 - `Apgi.tier_exit_needs_au_inverse` — EQ-BR-1 — axiom audit: pinned
 - `Apgi.traj_S_le` — EQ-LEAK-1 — axiom audit: pinned
@@ -371,11 +541,18 @@
 - `Apgi.traj_prec_mem_Icc` — EQ-PREC-2 — axiom audit: pinned
 - `Apgi.traj_scaleAllo` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.traj_weights_eta_zero` — EQ-ALLO-1 — axiom audit: pinned
+- `Apgi.traj_window_cap` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.unreachable_recipient` — EQ-BCAST-2 — axiom audit: pinned
 - `Apgi.urgency_monotone` — EQ-URG-1 — axiom audit: pinned
 - `Apgi.urgency_nonneg` — EQ-URG-1 — axiom audit: pinned
 - `Apgi.urgency_off` — EQ-URG-1 — axiom audit: pinned
 - `Apgi.valueV_div` — EQ-VAL-1 — axiom audit: pinned
+- `Apgi.valueV_mem_Icc` — EQ-ALLO-1 — axiom audit: pinned
 - `Apgi.valueV_nonneg` — EQ-VAL-1 — axiom audit: pinned
+- `Apgi.walk_of_reachable` — EQ-BCAST-2 — axiom audit: pinned
+- `Apgi.weighted_max_norm` — EQ-FB-1 — axiom audit: pinned
+- `Apgi.winTraj_empty_length` — EQ-STD-1 — axiom audit: pinned
+- `Apgi.wnorm_nonneg` — EQ-FB-1 — axiom audit: pinned
 
 ## Open specification conflicts
 

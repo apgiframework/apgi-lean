@@ -28,6 +28,7 @@ Run "traceability" { python verification\python\make_traceability.py }
 Run "approval-list" { python verification\python\make_approval_list.py }   # 61a review list; test_record_approval_list_is_current needs it (round 79)
 Run "recovery" { python verification\python\make_recovery_report.py }   # TC-08d-g study, about 3 min (task 62b)
 Run "ms-event-rate" { python verification\python\ms_event_rate.py }   # SSOT 9.5 / TC-14: multi-scale stimulus-free event rate at OP-V12, about 30 s (round 91)
+Run "reservoir-certificates" { python verification\python\reservoir_certificates.py }   # EQ-RES-1/2: certificates 1–5 for the registered reservoir and memory capacity, about 60 s
 Run "osf-crosscheck" { python verification\python\osf_crosscheck.py }   # round 91: OSF Tables 5-11, 19 vs 12, 17, numbers per code
 Run "references" { python verification\python\references_check.py --corpus C:\Claude\Projects\Neuro-Brain\Neuro-Input --bib C:\Claude\Projects\Neuro-Brain\APGI-References.bib }   # round 91: OSF record references vs the bib
 Run "release-repin" { python verification\python\release_repin.py }   # round 92: B-16 tasks 23 and 25 (deposit file names, v1.2 re-pin and re-source plan)

@@ -20,9 +20,18 @@ reviewer can start without reading the whole repository.
      Gaussian reservoir at that radius fails the condition
      (`test_registered_reservoir_does_not_meet_row_sum_condition`). Is the scope note on EQ-RES-1
      sufficient to stop the theorem being cited for the registered reservoir?
-3. **Broadcast interface** (`Apgi/Broadcast.lean`, EQ-BCAST-1). Confirm that no text presents these
-   definitional properties as results about neural communication.
-4. **Thermodynamic bridges** (EQ-LAND-1, EQ-BR-1–3; `Apgi/Coverage.lean`). Check that the unit and
+3. **Broadcast interface** (`Apgi/Broadcast.lean`, `BroadcastGraph.lean`, `InformationValue.lean`;
+   EQ-BCAST-1–3, CL-60, CL-61). Confirm that no text presents these definitional properties as
+   results about neural communication. Check that I(Y;M|H) in nats is never converted to κ.
+4. **Round-102 partial results** (CL-56–CL-62). For each, check that the hypotheses are
+   stated in the claim text and that the text does not claim more than the theorem proves:
+   - the small-gain certificate and the proposed laws EQ-FB-1 and EQ-MS-6 (`SmallGain.lean`,
+     `CoupledStrata.lean`);
+   - the noise regimes (`StochasticStability.lean`), in particular the drift hypothesis of
+     `conditional_drift_to_recurrence`;
+   - the reservoir certificates (`ReservoirMemory.lean`), against
+     `verification/reports/reservoir-certificates.json`.
+5. **Thermodynamic bridges** (EQ-LAND-1, EQ-BR-1–3; `Apgi/Coverage.lean`). Check that the unit and
    κ conventions match the physics they cite.
 
 ## How to reproduce

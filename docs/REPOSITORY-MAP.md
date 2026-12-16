@@ -33,8 +33,18 @@ apgi-lean/
 │   ├── Epistemic.lean        tier currencies, Tier-3 exit rule, κ calibration rule
 │   ├── Stability.lean        TC-13: no division by zero on any trajectory, explicit drive bound,
 │   │                         two-sided bound on S, EQ-STEP-1 gain bound
-│   └── Identifiability.lean  TC-08a–c and TC-08g: margin, joint-scale, gain-product and
-│                             η_θ-weight degeneracies of the event likelihood and the pipeline
+│   ├── Identifiability.lean  TC-08a–c and TC-08g: margin, joint-scale, gain-product and
+│   │                         η_θ-weight degeneracies of the event likelihood and the pipeline
+│   ├── BoundedStability.lean CL-49–CL-52: bounded forcing, compact invariants, reservoir row sum
+│   ├── Broadcast.lean        EQ-BCAST-1 access interface (proposed)
+│   ├── ReferenceEstimator.lean  concrete sliding-window estimator (EQ-STD-1)
+│   ├── Certificates.lean     learning regimes, sharp bounds, explicit CFG-CORE certificates
+│   ├── SmallGain.lean        weighted small gain, EQ-FB-1 (proposed), hybrid ignition (CL-56)
+│   ├── StochasticStability.lean  three noise regimes, moment and tail bounds (CL-57)
+│   ├── CoupledStrata.lean    L0–L4 cascade, EQ-MS-6 (proposed) (CL-58)
+│   ├── ReservoirMemory.lean  reservoir certificates, fading memory, capacity (CL-59)
+│   ├── BroadcastGraph.lean   EQ-BCAST-2 routing graph (proposed) (CL-60)
+│   └── InformationValue.lean EQ-BCAST-3 information value, conditional DPI (CL-61)
 ├── docs/                     REPRODUCIBILITY.md, VERIFICATION-REPORT.md, VERIFICATION-LEDGER.md,
 │                             REPOSITORY-MAP.md, REMAINING-TASKS.md; generated: traceability-matrix.md,
 │                             assumption-inventory.md, record-approval-list.md, v1.2-*.md, ...
