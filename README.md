@@ -26,15 +26,11 @@ Every statement in the registry carries a status: proved, conditional, tested, l
 
 ## Status and scope
 
-State as of 2026-12-10, for APGI v1.2.
+State as of 2026-12-16, for APGI v1.2.
 
-- **Lean work is complete for this SSOT.** Every registry claim with a Lean target is proved, except CL-26, which needs an equation the SSOT does not state. CL-26 is split into independently verifiable obligations: four are proved conditionally (CL-49–CL-52, `Apgi/BoundedStability.lean`) and three stay open (CL-53–CL-55); none of them closes CL-26. Round 102 adds conditional partial results for each open obligation and for the reservoir and broadcast extensions (CL-56–CL-62; modules `ReferenceEstimator`, `Certificates`, `SmallGain`, `StochasticStability`, `CoupledStrata`, `ReservoirMemory`, `BroadcastGraph`, `InformationValue`). They are Proposed records awaiting the author's approval, and CL-26, CL-53, CL-54 and CL-55 stay unresolved.
+- **Lean work is complete for this SSOT.** Every registry claim with a Lean target is proved, except CL-26, which needs an equation the SSOT does not state.
 - **CI passes on `main`.** The workflow runs `lake build --wfail` and the Python suite.
-- **The v1.2 release is in progress.** The OSF Amendment 2 update was filed on 2026-12-09 (registration DOI unchanged, 10.17605/OSF.IO/YK29G). The Zenodo v1.2 DOI 10.5281/zenodo.25024109 is reserved; the record is not yet published. After publication the sources are re-pinned to the published v1.2 files (release blocker B-16; steps in `docs/REMAINING-TASKS.md`).
 - **Out of scope:** empirical data, analysis code and the application layer (comparing analysis code with the pre-registration, TC-25) live with the protocols, not here.
-
-## Highlights
-
 - **What Lean checks.** Bounds, monotonicity, invariance and conditional properties of the registered definitions, including bounded-state invariants of the full 15-step pipeline along every trajectory. `lake build --wfail` fails on any `sorry` or warning, and every theorem's axiom list is pinned to `propext`, `Classical.choice` and `Quot.sound`.
 - **What the Python tests check.** Float64 twins of the theorems, golden vectors at 50 digits, timestep refinement, NaN and overflow handling, the parameter-recovery gate on synthetic data, and cross-checks of the pinned reference implementation. Known production divergences are strict expected failures, so a fix fails CI until it is recorded.
 - **What stays an assumption or an empirical question.** Bridges between tiers, registered hypotheses and the claims that carry an explicit extra hypothesis. They are stated as hypotheses and never proved.
