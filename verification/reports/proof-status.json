@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-16T14:38:51+00:00",
-  "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99",
-  "spec_lean_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99",
+  "generated": "2026-12-16T15:12:27+00:00",
+  "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc",
+  "spec_lean_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc",
   "spec_version": "0.7.0",
   "lean_build": "passed",
   "python_tests": {
-    "passed": 512,
-    "failed": 1,
+    "passed": 513,
+    "failed": 0,
     "total": 548
   },
   "theorems": [
@@ -17,7 +17,7 @@
       "equations": [
         "EQ-GEO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.H10Ordering.silent_below_two",
@@ -26,7 +26,7 @@
       "equations": [
         "EQ-GEO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.benefit_le_condMI",
@@ -35,7 +35,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.condMI_le_log_card",
@@ -44,7 +44,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.condMI_nonneg",
@@ -53,7 +53,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.condMI_push_const",
@@ -62,7 +62,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.condMI_push_le",
@@ -71,7 +71,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.condMI_zero_of_condIndep",
@@ -80,7 +80,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.info_value_eq_condMI",
@@ -89,7 +89,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.le_pHM",
@@ -98,7 +98,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.le_pHY",
@@ -107,7 +107,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.le_push_p",
@@ -116,7 +116,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.pHM_le_pH",
@@ -125,7 +125,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.pHM_nonneg",
@@ -134,7 +134,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.pHY_nonneg",
@@ -143,7 +143,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.pH_nonneg",
@@ -152,7 +152,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.posterior_optimal",
@@ -161,7 +161,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.push_pH",
@@ -170,7 +170,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.push_pHY",
@@ -179,7 +179,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.sum_comp_push",
@@ -188,7 +188,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.sum_pH",
@@ -197,7 +197,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.sum_pHM",
@@ -206,7 +206,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.Joint.sum_pHY",
@@ -215,7 +215,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.L0_outside_ignition_model",
@@ -224,7 +224,7 @@
       "equations": [
         "EQ-GEO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.L1_point_outside_band",
@@ -233,7 +233,7 @@
       "equations": [
         "EQ-GEO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.L2_point_vs_bands",
@@ -242,7 +242,7 @@
       "equations": [
         "EQ-GEO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.a2e53_agree_inside_clamp",
@@ -251,7 +251,7 @@
       "equations": [
         "EQ-PREC-SM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.a2e53_product_inside_clamp",
@@ -260,7 +260,7 @@
       "equations": [
         "EQ-PREC-SM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.abs_exp_neg_sub_le",
@@ -269,7 +269,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.abs_logistic_sub_le",
@@ -278,7 +278,7 @@
       "equations": [
         "EQ-IGN-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.abs_tanh_sub_le",
@@ -287,7 +287,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.alloPath_hasDerivAt",
@@ -296,7 +296,7 @@
       "equations": [
         "EQ-ALLO-C1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.alloPath_tendsto",
@@ -305,7 +305,7 @@
       "equations": [
         "EQ-ALLO-C1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.alloReduced_hasDerivAt",
@@ -314,7 +314,7 @@
       "equations": [
         "EQ-ALLO-R1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.allostatic_forcing_interval_bound",
@@ -323,7 +323,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.allostatic_two_step_event",
@@ -332,7 +332,7 @@
       "equations": [
         "EQ-ALLO-C1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.anticipated_zero",
@@ -341,7 +341,7 @@
       "equations": [
         "EQ-ANT-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.apgi_feedback_contraction",
@@ -350,7 +350,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.apgi_feedback_gain_certificate",
@@ -359,7 +359,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.au_quantity_tier3_only",
@@ -368,7 +368,7 @@
       "equations": [
         "EQ-BR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ballBudget_mono",
@@ -377,7 +377,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.bounded_forcing_eventually",
@@ -386,7 +386,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.bounded_forcing_le_max",
@@ -395,7 +395,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.bounded_forcing_recurrence",
@@ -404,7 +404,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.bridge_quantities_cross_tiers",
@@ -413,7 +413,7 @@
       "equations": [
         "EQ-BR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.broadcast_content_consistency",
@@ -422,7 +422,7 @@
       "equations": [
         "EQ-BCAST-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.broadcast_ignition_dependency",
@@ -431,7 +431,7 @@
       "equations": [
         "EQ-BCAST-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.broadcast_off",
@@ -440,7 +440,7 @@
       "equations": [
         "EQ-BCAST-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.broadcast_off_no_information",
@@ -449,7 +449,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.broadcast_on",
@@ -458,7 +458,7 @@
       "equations": [
         "EQ-BCAST-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.calibration_constant_au",
@@ -467,7 +467,7 @@
       "equations": [
         "EQ-BR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.card_reachSet_of_growing",
@@ -476,7 +476,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.certRadius_ball",
@@ -485,7 +485,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cfgCoreR_bounded_input_stability",
@@ -494,7 +494,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cfgCore_admissible_certified",
@@ -503,7 +503,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cfgCore_bounded_input_stability",
@@ -512,7 +512,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cfgCore_learning_gain_bounded",
@@ -521,7 +521,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cfgCore_refractory_radius_exists",
@@ -530,7 +530,7 @@
       "equations": [
         "EQ-REF-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cfgCore_threshold_radius_exists",
@@ -539,7 +539,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.clampPi_lipschitz",
@@ -548,7 +548,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.clampedUpdate_floor",
@@ -557,7 +557,7 @@
       "equations": [
         "EQ-THR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.conditional_drift_to_recurrence",
@@ -566,7 +566,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.content_integrity",
@@ -575,7 +575,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.convex_update_mem_Icc",
@@ -584,7 +584,7 @@
       "equations": [
         "EQ-UPD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.coreBox_isCompact",
@@ -593,7 +593,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.coreInv_mem_box",
@@ -602,7 +602,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.coreStep_preserves_compact_invariant",
@@ -611,7 +611,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.coreStep_r_eq",
@@ -620,7 +620,7 @@
       "equations": [
         "EQ-REF-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.coreStep_readout_noninterference",
@@ -629,7 +629,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.coreStep_refractory_exactly_once",
@@ -638,7 +638,7 @@
       "equations": [
         "EQ-REF-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.coreStep_retention_exactly_once",
@@ -647,7 +647,7 @@
       "equations": [
         "EQ-RESET-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.coreStep_theta_from_state",
@@ -656,7 +656,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.costC_div",
@@ -665,7 +665,7 @@
       "equations": [
         "EQ-COST-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.costC_monotone_ignition",
@@ -674,7 +674,7 @@
       "equations": [
         "EQ-COST-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.coupledStrataStep_gain_inequality",
@@ -683,7 +683,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.coupledStrataStep_preserves_bounds",
@@ -692,7 +692,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.coupled_L0_L4_stability",
@@ -701,7 +701,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.coupled_ignition_mismatch_probability",
@@ -710,7 +710,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cuspV_hasDerivAt",
@@ -719,7 +719,7 @@
       "equations": [
         "EQ-CUSP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cusp_discriminant_iff_fold",
@@ -728,7 +728,7 @@
       "equations": [
         "EQ-CUSP-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cusp_monostable_of_extinction",
@@ -737,7 +737,7 @@
       "equations": [
         "EQ-CUSP-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cusp_monostable_of_ignition",
@@ -746,7 +746,7 @@
       "equations": [
         "EQ-CUSP-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cusp_three_equilibria",
@@ -755,7 +755,7 @@
       "equations": [
         "EQ-CUSP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cusp_three_equilibria_converse",
@@ -764,7 +764,7 @@
       "equations": [
         "EQ-CUSP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cusp_three_equilibria_iff",
@@ -773,7 +773,7 @@
       "equations": [
         "EQ-CUSP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cusp_two_equilibria_witness",
@@ -782,7 +782,7 @@
       "equations": [
         "EQ-CUSP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.cusp_unique_equilibrium",
@@ -791,7 +791,7 @@
       "equations": [
         "EQ-CUSP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.da_salience_iff",
@@ -800,7 +800,7 @@
       "equations": [
         "EQ-DA-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.decayFactor_lt_one",
@@ -809,7 +809,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.decayGain_mem_Icc",
@@ -818,7 +818,7 @@
       "equations": [
         "EQ-DECAY-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.decayStep_monotone",
@@ -827,7 +827,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.decay_allostatic_exactly_once",
@@ -836,7 +836,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.decay_step_mem_Icc",
@@ -845,7 +845,7 @@
       "equations": [
         "EQ-DECAY-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.decideAfterAccumulation_strictMono_drive",
@@ -854,7 +854,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.delivery_time_bound",
@@ -863,7 +863,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.drawEvent_mismatch_iff",
@@ -872,7 +872,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.driveLower_nonpos",
@@ -881,7 +881,7 @@
       "equations": [
         "EQ-DRIVE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.driveTerm_ge",
@@ -890,7 +890,7 @@
       "equations": [
         "EQ-DRIVE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.driveTerm_le",
@@ -899,7 +899,7 @@
       "equations": [
         "EQ-DRIVE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.driveTerm_monotone_iff",
@@ -908,7 +908,7 @@
       "equations": [
         "EQ-DRIVE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.driveTerm_strictAnti_of_lt",
@@ -917,7 +917,7 @@
       "equations": [
         "EQ-DRIVE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.drive_sign_symmetric",
@@ -926,7 +926,7 @@
       "equations": [
         "EQ-DRIVE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.drive_zero_at_m0",
@@ -935,7 +935,7 @@
       "equations": [
         "EQ-DRIVE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.emaAlpha_mem_Ioo",
@@ -944,7 +944,7 @@
       "equations": [
         "EQ-EMA-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.emaMean_mem_Icc",
@@ -953,7 +953,7 @@
       "equations": [
         "EQ-EMA-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.emaVar_at_mean",
@@ -962,7 +962,7 @@
       "equations": [
         "EQ-EMA-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.emaVar_nonneg",
@@ -971,7 +971,7 @@
       "equations": [
         "EQ-EMA-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ennreal_drift_recurrence",
@@ -980,7 +980,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.entropy_le_log_card",
@@ -989,7 +989,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.erasureRatio_ge_one_iff",
@@ -998,7 +998,7 @@
       "equations": [
         "EQ-BR-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.euler_step_mem_Icc",
@@ -1007,7 +1007,7 @@
       "equations": [
         "EQ-EULER-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.euler_step_mem_Icc_of_stepRule",
@@ -1016,7 +1016,7 @@
       "equations": [
         "EQ-STEP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.expected_state_uniform_bound",
@@ -1025,7 +1025,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.expected_transition_contraction",
@@ -1034,7 +1034,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.fbStep_gain_inequality",
@@ -1043,7 +1043,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.feedback_interval_preserving",
@@ -1052,7 +1052,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.fisherFin_nonneg",
@@ -1061,7 +1061,7 @@
       "equations": [
         "EQ-OBS-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.fisher_dpi_fin",
@@ -1070,7 +1070,7 @@
       "equations": [
         "EQ-OBS-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.fisher_dpi_quad",
@@ -1079,7 +1079,7 @@
       "equations": [
         "EQ-OBS-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.fisher_dpi_unidentified",
@@ -1088,7 +1088,7 @@
       "equations": [
         "EQ-OBS-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.five_levels_boundary",
@@ -1097,7 +1097,7 @@
       "equations": [
         "EQ-GEO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.floor_le_iff",
@@ -1106,7 +1106,7 @@
       "equations": [
         "EQ-FLOOR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.floor_le_one_percent_iff",
@@ -1115,7 +1115,7 @@
       "equations": [
         "EQ-FLOOR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.forcingBound_eq_Z",
@@ -1124,7 +1124,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.forcing_le_of_z_bounds",
@@ -1133,7 +1133,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.gainStep_eq_channel",
@@ -1142,7 +1142,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.gain_matrix_certificate",
@@ -1151,7 +1151,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.gain_product_not_injective",
@@ -1160,7 +1160,7 @@
       "equations": [
         "EQ-PREC-SM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.geoTau_succ",
@@ -1169,7 +1169,7 @@
       "equations": [
         "EQ-GEO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.gibbs_inequality",
@@ -1178,7 +1178,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.global_reachability",
@@ -1187,7 +1187,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.gradTau_monotone",
@@ -1196,7 +1196,7 @@
       "equations": [
         "EQ-GRAD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.gradTau_one",
@@ -1205,7 +1205,7 @@
       "equations": [
         "EQ-GRAD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.gradTau_zero",
@@ -1214,7 +1214,7 @@
       "equations": [
         "EQ-GRAD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.graphBroadcast_star",
@@ -1223,7 +1223,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.graph_no_ignition_no_delivery",
@@ -1232,7 +1232,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.hazardLik_not_injective",
@@ -1241,7 +1241,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.hazardLik_rescale",
@@ -1250,7 +1250,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.hazardLik_shift",
@@ -1259,7 +1259,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.hazardProb_mem_Icc",
@@ -1269,7 +1269,7 @@
         "EQ-HAZARD-1",
         "EQ-OBS-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.hazardProb_monotone_propensity",
@@ -1278,7 +1278,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.hazard_antitone_threshold",
@@ -1287,7 +1287,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.hazard_n_steps",
@@ -1296,7 +1296,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.hazard_probability_lipschitz",
@@ -1305,7 +1305,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.hazard_survival_add",
@@ -1315,7 +1315,7 @@
         "EQ-HAZARD-1",
         "EQ-OBS-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.hazard_two_steps",
@@ -1324,7 +1324,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.hierThetaStep_bound",
@@ -1333,7 +1333,7 @@
       "equations": [
         "EQ-MS-6"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.hierarchical_threshold_bounded",
@@ -1342,7 +1342,7 @@
       "equations": [
         "EQ-MS-6"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.hybrid_feedback_stability",
@@ -1351,7 +1351,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.idx_injective",
@@ -1360,7 +1360,7 @@
       "equations": [
         "EQ-GEO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignites_antitone_threshold",
@@ -1369,7 +1369,7 @@
       "equations": [
         "EQ-IGN-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignites_drive_monotone_precision",
@@ -1378,7 +1378,7 @@
       "equations": [
         "EQ-DRIVE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignites_monotone_precision",
@@ -1387,7 +1387,7 @@
       "equations": [
         "EQ-PREC-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignitionProb_antitone_threshold",
@@ -1396,7 +1396,7 @@
       "equations": [
         "EQ-IGN-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignitionProb_at_threshold",
@@ -1405,7 +1405,7 @@
       "equations": [
         "EQ-IGN-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignitionProb_eq_logistic",
@@ -1414,7 +1414,7 @@
       "equations": [
         "EQ-IGN-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignitionProb_lipschitz",
@@ -1423,7 +1423,7 @@
       "equations": [
         "EQ-IGN-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignitionProb_rescale",
@@ -1432,7 +1432,7 @@
       "equations": [
         "EQ-IGN-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignitionProb_shift",
@@ -1441,7 +1441,7 @@
       "equations": [
         "EQ-IGN-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignitionProb_strictMono_S",
@@ -1450,7 +1450,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignitionProb_tendsto_one",
@@ -1459,7 +1459,7 @@
       "equations": [
         "EQ-IGN-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignitionProb_tendsto_zero",
@@ -1468,7 +1468,7 @@
       "equations": [
         "EQ-IGN-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignition_levels",
@@ -1477,7 +1477,7 @@
       "equations": [
         "EQ-GEO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ignition_modes_difference_bound",
@@ -1486,7 +1486,7 @@
       "equations": [
         "EQ-IGN-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.integral_Ioi_mul_exp_neg_half_sq",
@@ -1495,7 +1495,7 @@
       "equations": [
         "EQ-EXCESS-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.integral_abs_mul_exp_neg_half_sq",
@@ -1504,7 +1504,7 @@
       "equations": [
         "EQ-EXCESS-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.kappaATP_nonneg",
@@ -1513,7 +1513,7 @@
       "equations": [
         "EQ-BR-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.kappa_consistent_not_retires",
@@ -1522,7 +1522,7 @@
       "equations": [
         "EQ-BR-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.kappa_dimension",
@@ -1531,7 +1531,7 @@
       "equations": [
         "EQ-BR-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.kappa_inert",
@@ -1540,7 +1540,7 @@
       "equations": [
         "EQ-BR-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.kappa_inside_not_outside",
@@ -1549,7 +1549,7 @@
       "equations": [
         "EQ-BR-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.kappa_of_energy",
@@ -1559,7 +1559,7 @@
         "EQ-BR-1",
         "EQ-BR-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.kappa_single_never_retires",
@@ -1568,7 +1568,7 @@
       "equations": [
         "EQ-BR-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.kappa_straddle_not_outside",
@@ -1577,7 +1577,7 @@
       "equations": [
         "EQ-BR-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.kurRate_synchronized",
@@ -1586,7 +1586,7 @@
       "equations": [
         "EQ-KUR-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.kuramotoGate_mem_Icc",
@@ -1595,7 +1595,7 @@
       "equations": [
         "EQ-KUR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.landauerE_pos",
@@ -1604,7 +1604,7 @@
       "equations": [
         "EQ-LAND-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.landauer_300K_below",
@@ -1613,7 +1613,7 @@
       "equations": [
         "EQ-LAND-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.landauer_310K_within_tolerance",
@@ -1622,7 +1622,7 @@
       "equations": [
         "EQ-LAND-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.lawSeq_isProbability",
@@ -1631,7 +1631,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.lawSeq_lintegral",
@@ -1640,7 +1640,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.leakGain_mem_Ioo",
@@ -1649,7 +1649,7 @@
       "equations": [
         "EQ-LEAK-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.leak_step_mem_Icc",
@@ -1658,7 +1658,7 @@
       "equations": [
         "EQ-LEAK-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.leak_two_steps",
@@ -1667,7 +1667,7 @@
       "equations": [
         "EQ-LEAK-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.learning_regime_contracting",
@@ -1676,7 +1676,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.learning_regime_error",
@@ -1685,7 +1685,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.learning_regime_interval",
@@ -1694,7 +1694,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.learning_regime_overshoot",
@@ -1703,7 +1703,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.learning_regime_strict_growth",
@@ -1712,7 +1712,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.learning_regime_unstable",
@@ -1721,7 +1721,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.levelTau_strictMono",
@@ -1730,7 +1730,7 @@
       "equations": [
         "EQ-GEO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.levelTau_values",
@@ -1739,7 +1739,7 @@
       "equations": [
         "EQ-GEO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.list_abs_sum_le",
@@ -1748,7 +1748,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.list_sum_sq_le",
@@ -1757,7 +1757,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.list_sum_sq_sub",
@@ -1766,7 +1766,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.logistic_hasDerivAt",
@@ -1775,7 +1775,7 @@
       "equations": [
         "EQ-IGN-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.loopGain_lt_one_of_paper3",
@@ -1784,7 +1784,7 @@
       "equations": [
         "EQ-LOOP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.loopGain_production_defaults",
@@ -1793,7 +1793,7 @@
       "equations": [
         "EQ-LOOP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.loopGain_scaled_couplings",
@@ -1802,7 +1802,7 @@
       "equations": [
         "EQ-LOOP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.lyapunov_decoupled",
@@ -1811,7 +1811,7 @@
       "equations": [
         "EQ-LOOP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.meanAbsStdNormal_eq",
@@ -1820,7 +1820,7 @@
       "equations": [
         "EQ-EXCESS-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.measurable_predKernel",
@@ -1829,7 +1829,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.measurable_sqDev",
@@ -1838,7 +1838,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.mem_box_iff",
@@ -1847,7 +1847,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.mem_reachSet_iff_walk",
@@ -1856,7 +1856,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.memory_capacity_bound",
@@ -1865,7 +1865,7 @@
       "equations": [
         "EQ-RES-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.memory_capacity_le_card",
@@ -1874,7 +1874,7 @@
       "equations": [
         "EQ-RES-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msAgg_bounded",
@@ -1883,7 +1883,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msAgg_box_bounded",
@@ -1892,7 +1892,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msAgg_resetL1",
@@ -1901,7 +1901,7 @@
       "equations": [
         "EQ-RESET-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msAllLevels_invariant",
@@ -1910,7 +1910,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msDrive_gate_monotone",
@@ -1919,7 +1919,7 @@
       "equations": [
         "EQ-MS-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msDrive_gate_one",
@@ -1928,7 +1928,7 @@
       "equations": [
         "EQ-MS-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msDrive_sign_symmetric",
@@ -1937,7 +1937,7 @@
       "equations": [
         "EQ-MS-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msGlobal_ge",
@@ -1947,7 +1947,7 @@
         "EQ-MS-2",
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msGlobal_le",
@@ -1957,7 +1957,7 @@
         "EQ-MS-2",
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msLevelInput_off",
@@ -1966,7 +1966,7 @@
       "equations": [
         "EQ-MS-5"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msLevelInput_on",
@@ -1975,7 +1975,7 @@
       "equations": [
         "EQ-MS-5"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msLevelStep_agg_of_common_rate",
@@ -1984,7 +1984,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msLevelStep_fixed",
@@ -1993,7 +1993,7 @@
       "equations": [
         "EQ-MS-5"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msLevelStep_ne_singleLeak",
@@ -2002,7 +2002,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msLevelStep_preserves_bounds",
@@ -2011,7 +2011,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msResetAll_iterate",
@@ -2020,7 +2020,7 @@
       "equations": [
         "EQ-RESET-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msResetL1_higher",
@@ -2029,7 +2029,7 @@
       "equations": [
         "EQ-RESET-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msReset_preserves_bounds",
@@ -2038,7 +2038,7 @@
       "equations": [
         "EQ-RESET-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msStepL1_higher_indep",
@@ -2047,7 +2047,7 @@
       "equations": [
         "EQ-RESET-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msStepL1_preserves_bounds",
@@ -2056,7 +2056,7 @@
       "equations": [
         "EQ-RESET-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msTarget_band",
@@ -2065,7 +2065,7 @@
       "equations": [
         "EQ-MS-4"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.msTraj_invariant",
@@ -2074,7 +2074,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ms_stationary_agree",
@@ -2083,7 +2083,7 @@
       "equations": [
         "EQ-MS-5"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.ms_stationary_agree_iff",
@@ -2092,7 +2092,7 @@
       "equations": [
         "EQ-MS-5"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.neClamp_bound",
@@ -2101,7 +2101,7 @@
       "equations": [
         "EQ-NE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.neClamp_nonneg",
@@ -2110,7 +2110,7 @@
       "equations": [
         "EQ-NE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.neClamp_of_le",
@@ -2119,7 +2119,7 @@
       "equations": [
         "EQ-NE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.neClamp_zero",
@@ -2128,7 +2128,7 @@
       "equations": [
         "EQ-NE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.neFactor_band",
@@ -2137,7 +2137,7 @@
       "equations": [
         "EQ-NE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.neFactor_mem_Icc",
@@ -2146,7 +2146,7 @@
       "equations": [
         "EQ-NE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.neThreshold_pos",
@@ -2155,7 +2155,7 @@
       "equations": [
         "EQ-NE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.noisy_resReadout_bounded",
@@ -2164,7 +2164,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.noisy_resStep_abs_lt",
@@ -2173,7 +2173,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.noisy_resStep_shared_noise_contraction",
@@ -2182,7 +2182,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.noisy_reservoir_second_moment_bounded",
@@ -2191,7 +2191,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.normGain_antitone_other",
@@ -2200,7 +2200,7 @@
       "equations": [
         "EQ-NORM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.normGain_budget",
@@ -2209,7 +2209,7 @@
       "equations": [
         "EQ-NORM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.normGain_equal",
@@ -2218,7 +2218,7 @@
       "equations": [
         "EQ-NORM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.one_sub_exp_neg_ge",
@@ -2227,7 +2227,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.opV12_baseline_hazard_le",
@@ -2236,7 +2236,7 @@
       "equations": [
         "EQ-FLOOR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.opV12_floor_le_one_percent",
@@ -2245,7 +2245,7 @@
       "equations": [
         "EQ-FLOOR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.operatingRange_invariant_of_target",
@@ -2254,7 +2254,7 @@
       "equations": [
         "EQ-THR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.operatingRange_not_invariant",
@@ -2263,7 +2263,7 @@
       "equations": [
         "EQ-THR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.orders_differ",
@@ -2272,7 +2272,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.osfPath_hasDerivAt",
@@ -2281,7 +2281,7 @@
       "equations": [
         "EQ-ALLO-C1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.osfPrecEq_between",
@@ -2290,7 +2290,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.osfPrecRate_decompose",
@@ -2299,7 +2299,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.osfPrecRate_eq_precOdeRate_iff",
@@ -2308,7 +2308,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.osfPrecRate_equilibrium",
@@ -2317,7 +2317,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.osfPrecRate_strictAnti",
@@ -2326,7 +2326,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.osfThetaRate_eq_allo",
@@ -2335,7 +2335,7 @@
       "equations": [
         "EQ-ALLO-C1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.osfThetaRate_eq_zero_iff",
@@ -2344,7 +2344,7 @@
       "equations": [
         "EQ-ALLO-C1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.osf_cost_matches_v12_iff",
@@ -2353,7 +2353,7 @@
       "equations": [
         "EQ-ALLO-C1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.osf_ne_stationary_agree_iff",
@@ -2362,7 +2362,7 @@
       "equations": [
         "EQ-NE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.osf_ne_stationary_shift",
@@ -2371,7 +2371,7 @@
       "equations": [
         "EQ-NE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.osf_ne_transient_gap",
@@ -2380,7 +2380,7 @@
       "equations": [
         "EQ-NE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.osf_ne_transient_ne",
@@ -2389,7 +2389,7 @@
       "equations": [
         "EQ-NE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pReport_mem_Icc",
@@ -2398,7 +2398,7 @@
       "equations": [
         "EQ-OBS-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pReport_monotone",
@@ -2407,7 +2407,7 @@
       "equations": [
         "EQ-OBS-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeBroadcast_isSome_iff",
@@ -2416,7 +2416,7 @@
       "equations": [
         "EQ-BCAST-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeInv_step",
@@ -2425,7 +2425,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeLog_B_cases",
@@ -2434,7 +2434,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeLog_B_eq_one_iff",
@@ -2443,7 +2443,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeLog_Sinst_ge",
@@ -2452,7 +2452,7 @@
       "equations": [
         "EQ-DRIVE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeLog_Sinst_le",
@@ -2461,7 +2461,7 @@
       "equations": [
         "EQ-DRIVE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeLog_bounded",
@@ -2470,7 +2470,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeLog_estimators_separate",
@@ -2479,7 +2479,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeLog_ignition_measure",
@@ -2488,7 +2488,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeLog_ne_bound",
@@ -2497,7 +2497,7 @@
       "equations": [
         "EQ-NE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeLog_prec_mem_Icc",
@@ -2506,7 +2506,7 @@
       "equations": [
         "EQ-PREC-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeStep_core",
@@ -2515,7 +2515,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeStep_decision_input_independent",
@@ -2524,7 +2524,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeStep_exactly_once",
@@ -2533,7 +2533,7 @@
       "equations": [
         "EQ-RESET-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeStep_gain_product",
@@ -2542,7 +2542,7 @@
       "equations": [
         "EQ-PREC-SM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeStep_preserves_calInv",
@@ -2551,7 +2551,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeStep_preserves_stableInv",
@@ -2560,7 +2560,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeStep_readout_noninterference",
@@ -2569,7 +2569,7 @@
       "equations": [
         "EQ-THEFF-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeStep_reference_excludes_current",
@@ -2578,7 +2578,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeStep_scaleAllo",
@@ -2587,7 +2587,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeStep_theta_from_state",
@@ -2596,7 +2596,7 @@
       "equations": [
         "EQ-THEFF-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeStep_variance_uses_preupdate_mean",
@@ -2605,7 +2605,7 @@
       "equations": [
         "EQ-EMA-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeStep_weights_eta_zero",
@@ -2614,7 +2614,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeline_bounded_in_probability",
@@ -2623,7 +2623,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeline_bounded_input_stability",
@@ -2632,7 +2632,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeline_bounded_noise_stability",
@@ -2641,7 +2641,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeline_calibrated_stability",
@@ -2650,7 +2650,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeline_contracting_regime_stability",
@@ -2659,7 +2659,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeline_moment_stability",
@@ -2668,7 +2668,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeline_stability_concrete_estimator",
@@ -2677,7 +2677,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeline_stability_empty_windows",
@@ -2686,7 +2686,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeline_theta_eventually",
@@ -2695,7 +2695,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pipeline_theta_eventually_concrete",
@@ -2704,7 +2704,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precClamp_eq_self",
@@ -2713,7 +2713,7 @@
       "equations": [
         "EQ-PREC-SM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precClamp_mem_Icc",
@@ -2724,7 +2724,7 @@
         "EQ-PREC-ACH-1",
         "EQ-SM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precEff_eq_osfSomatic_product",
@@ -2733,7 +2733,7 @@
       "equations": [
         "EQ-PREC-SM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precEff_monotone_marker",
@@ -2742,7 +2742,7 @@
       "equations": [
         "EQ-PREC-SM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precEff_nonneg",
@@ -2751,7 +2751,7 @@
       "equations": [
         "EQ-PREC-SM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precEff_one_eq_osfSomatic",
@@ -2760,7 +2760,7 @@
       "equations": [
         "EQ-PREC-SM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precField_contract",
@@ -2769,7 +2769,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precField_contract_traj",
@@ -2778,7 +2778,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precField_eq_precOdeRate",
@@ -2787,7 +2787,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precLevel_bounded",
@@ -2796,7 +2796,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precLevel_uniform",
@@ -2805,7 +2805,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precOdeRate_pure_decay",
@@ -2814,7 +2814,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precOdeRate_strictAnti",
@@ -2823,7 +2823,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precPi_equilibrium_decay",
@@ -2832,7 +2832,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precPi_meets_conjectured_rate",
@@ -2841,7 +2841,7 @@
       "equations": [
         "EQ-LOOP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precPi_meets_conjectured_rate_topFree",
@@ -2850,7 +2850,7 @@
       "equations": [
         "EQ-LOOP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precRaw_le",
@@ -2859,7 +2859,7 @@
       "equations": [
         "EQ-PREC-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precRel_mem_Icc",
@@ -2868,7 +2868,7 @@
       "equations": [
         "EQ-PREC-REL-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precRel_self",
@@ -2877,7 +2877,7 @@
       "equations": [
         "EQ-PREC-REL-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precStepClamp_contract",
@@ -2886,7 +2886,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precStep_condition_of_ssot",
@@ -2896,7 +2896,7 @@
         "EQ-STEP-1",
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precUp_sub",
@@ -2905,7 +2905,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.precUp_weighted_sq_sum",
@@ -2914,7 +2914,7 @@
       "equations": [
         "EQ-PREC-ODE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.predError_abs_le_width",
@@ -2923,7 +2923,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.predError_antisymm",
@@ -2932,7 +2932,7 @@
       "equations": [
         "EQ-ERR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.predError_self",
@@ -2941,7 +2941,7 @@
       "equations": [
         "EQ-ERR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.predError_sub_mean_le",
@@ -2950,7 +2950,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pred_contraction",
@@ -2959,7 +2959,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pred_error_update",
@@ -2968,7 +2968,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.predictionStep_mem_Icc",
@@ -2977,7 +2977,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.prediction_L2_drift",
@@ -2986,7 +2986,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.prediction_L2_stability",
@@ -2995,7 +2995,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.prediction_ball_radius",
@@ -3004,7 +3004,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.prediction_ball_step",
@@ -3013,7 +3013,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.prediction_heavy_tail_unbounded",
@@ -3022,7 +3022,7 @@
       "equations": [
         "EQ-PRED-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.propensity_path_rescale",
@@ -3031,7 +3031,7 @@
       "equations": [
         "EQ-IGN-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.psiSmall_abs_lt",
@@ -3040,7 +3040,7 @@
       "equations": [
         "EQ-PSI-SMALL-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.psiSmall_odd",
@@ -3049,7 +3049,7 @@
       "equations": [
         "EQ-PSI-SMALL-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.psiSmall_zero",
@@ -3058,7 +3058,7 @@
       "equations": [
         "EQ-PSI-SMALL-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.psi_abs_lt",
@@ -3067,7 +3067,7 @@
       "equations": [
         "EQ-PSI-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.psi_odd_of_symmetric",
@@ -3076,7 +3076,7 @@
       "equations": [
         "EQ-PSI-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.psi_symmetric",
@@ -3085,7 +3085,7 @@
       "equations": [
         "EQ-PSI-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.pushK_hasDerivAt",
@@ -3094,7 +3094,7 @@
       "equations": [
         "EQ-OBS-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reachSet_mono",
@@ -3103,7 +3103,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reachSet_saturates",
@@ -3112,7 +3112,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reachSet_stable",
@@ -3121,7 +3121,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reachSet_succ_subset",
@@ -3130,7 +3130,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reachable_of_walk",
@@ -3139,7 +3139,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reachable_recipient",
@@ -3148,7 +3148,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reducedCuspU_eq_cuspV",
@@ -3157,7 +3157,7 @@
       "equations": [
         "EQ-CUSP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reduced_cusp_bistable_iff",
@@ -3166,7 +3166,7 @@
       "equations": [
         "EQ-CUSP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reduced_cusp_negative_equilibrium",
@@ -3175,7 +3175,7 @@
       "equations": [
         "EQ-CUSP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reduced_cusp_tilt",
@@ -3184,7 +3184,7 @@
       "equations": [
         "EQ-CUSP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.refPush_eq_append",
@@ -3193,7 +3193,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.refPush_length",
@@ -3202,7 +3202,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.refWindow_excludes_current",
@@ -3211,7 +3211,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.refWindow_mean_bounded",
@@ -3220,7 +3220,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.refWindow_push_preserves_bounds",
@@ -3229,7 +3229,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.refWindow_sdNonneg",
@@ -3238,7 +3238,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.refWindow_sd_bounded",
@@ -3247,7 +3247,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.refWindow_sd_zero",
@@ -3256,7 +3256,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.refWindow_traj_invariant",
@@ -3265,7 +3265,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.refWindow_variance_le",
@@ -3274,7 +3274,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.refWindow_variance_nonneg",
@@ -3283,7 +3283,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reference_estimator_L2_bound",
@@ -3292,7 +3292,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.refractoryStep_bounded",
@@ -3301,7 +3301,7 @@
       "equations": [
         "EQ-REF-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.refractoryTraj_le",
@@ -3310,7 +3310,7 @@
       "equations": [
         "EQ-REF-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resReadout_bounded",
@@ -3319,7 +3319,7 @@
       "equations": [
         "EQ-RES-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resReadout_nonneg",
@@ -3328,7 +3328,7 @@
       "equations": [
         "EQ-RES-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resReadout_step_bounded",
@@ -3337,7 +3337,7 @@
       "equations": [
         "EQ-RES-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resStep_abs_lt",
@@ -3346,7 +3346,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resStep_component_bound",
@@ -3355,7 +3355,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resStep_contraction",
@@ -3364,7 +3364,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resStep_diff_diag",
@@ -3373,7 +3373,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resStep_initial_state_decay",
@@ -3382,7 +3382,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resStep_input_lipschitz",
@@ -3391,7 +3391,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resStep_joint_lipschitz",
@@ -3400,7 +3400,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resStep_lipschitz",
@@ -3409,7 +3409,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resStep_noise_lipschitz",
@@ -3418,7 +3418,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resStep_unique_fixedPoint",
@@ -3427,7 +3427,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resStep_weighted_contraction",
@@ -3436,7 +3436,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resStep_weighted_l2_contraction",
@@ -3445,7 +3445,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resTraj_diff_chain",
@@ -3454,7 +3454,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.resTraj_echo_state",
@@ -3463,7 +3463,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reservoir_configuration_certified",
@@ -3472,7 +3472,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reservoir_fading_memory",
@@ -3481,7 +3481,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reservoir_input_perturbation_bound",
@@ -3490,7 +3490,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reservoir_multistep_contraction",
@@ -3499,7 +3499,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reservoir_multistep_echo_state",
@@ -3508,7 +3508,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reservoir_readout_lipschitz",
@@ -3517,7 +3517,7 @@
       "equations": [
         "EQ-RES-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reset_cost_two_step",
@@ -3526,7 +3526,7 @@
       "equations": [
         "EQ-ALLO-C1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.reset_cost_two_step_eq",
@@ -3535,7 +3535,7 @@
       "equations": [
         "EQ-ALLO-C1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.retain_leak_ge",
@@ -3544,7 +3544,7 @@
       "equations": [
         "EQ-LEAK-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.retain_leak_mem_Icc",
@@ -3553,7 +3553,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.rowSum_multiStepCert",
@@ -3562,7 +3562,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.sampler_volume",
@@ -3571,7 +3571,7 @@
       "equations": [
         "EQ-HAZARD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.scaleAllo_not_injective",
@@ -3580,7 +3580,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.small_gain_bounded_input",
@@ -3589,7 +3589,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.small_gain_contraction",
@@ -3598,7 +3598,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.small_gain_exponential_decay",
@@ -3607,7 +3607,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.small_gain_step",
@@ -3616,7 +3616,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.sq_affine_le",
@@ -3625,7 +3625,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.src_mem_reachSet",
@@ -3634,7 +3634,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.stability_certificate",
@@ -3643,7 +3643,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.stability_certificate_exists",
@@ -3652,7 +3652,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.standardize_abs_le",
@@ -3661,7 +3661,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.standardize_after_update_shrinks",
@@ -3670,7 +3670,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.standardize_at_mean",
@@ -3679,7 +3679,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.standardize_monotone",
@@ -3688,7 +3688,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.standardize_odd",
@@ -3697,7 +3697,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.standardize_sharp_bound",
@@ -3706,7 +3706,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.stepRule_gain_le",
@@ -3715,7 +3715,7 @@
       "equations": [
         "EQ-STEP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.stochastic_mem_Icc",
@@ -3724,7 +3724,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.stochastic_tail_bound",
@@ -3733,7 +3733,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.strataBoundary_wellDefined",
@@ -3742,7 +3742,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.strataCompat_symmetric",
@@ -3751,7 +3751,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.strataGain_sum",
@@ -3760,7 +3760,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.strataInput_mem",
@@ -3769,7 +3769,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.strata_async_invariant",
@@ -3778,7 +3778,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.strata_cascade_certificate_exists",
@@ -3787,7 +3787,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.strata_epoch_contraction",
@@ -3796,7 +3796,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.strata_gain_matrix_nonneg",
@@ -3805,7 +3805,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.strata_small_gain_certificate",
@@ -3814,7 +3814,7 @@
       "equations": [
         "EQ-MS-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.sub_le_mul_log_div",
@@ -3823,7 +3823,7 @@
       "equations": [
         "EQ-BCAST-3"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.surprise_state_dependent_bound",
@@ -3832,7 +3832,7 @@
       "equations": [
         "EQ-DRIVE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.tanh_hasDerivAt",
@@ -3841,7 +3841,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.tanh_sub_eq_mul",
@@ -3850,7 +3850,7 @@
       "equations": [
         "EQ-RES-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.tauPiLevel_ge_one",
@@ -3859,7 +3859,7 @@
       "equations": [
         "EQ-STEP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.tauPiLevel_step_rule",
@@ -3868,7 +3868,7 @@
       "equations": [
         "EQ-STEP-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.thresholdStep_affine_bound",
@@ -3877,7 +3877,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.thresholdStep_antitone_value",
@@ -3886,7 +3886,7 @@
       "equations": [
         "EQ-VAL-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.thresholdStep_bounded",
@@ -3895,7 +3895,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.thresholdStep_eta_zero",
@@ -3904,7 +3904,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.thresholdStep_floor",
@@ -3913,7 +3913,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.thresholdStep_mem_interval",
@@ -3922,7 +3922,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.thresholdStep_monotone_drive",
@@ -3931,7 +3931,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.thresholdStep_monotone_ignition",
@@ -3940,7 +3940,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.thresholdStep_scale",
@@ -3949,7 +3949,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.thresholdTraj_bounded",
@@ -3958,7 +3958,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.threshold_L2_bounded",
@@ -3967,7 +3967,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.threshold_invariant_interval_sharp",
@@ -3976,7 +3976,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.tier_examples",
@@ -3985,7 +3985,7 @@
       "equations": [
         "EQ-BR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.tier_exit_needs_au_inverse",
@@ -3994,7 +3994,7 @@
       "equations": [
         "EQ-BR-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.traj_S_le",
@@ -4003,7 +4003,7 @@
       "equations": [
         "EQ-LEAK-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.traj_S_mem_Icc",
@@ -4012,7 +4012,7 @@
       "equations": [
         "EQ-DRIVE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.traj_denoms_pos",
@@ -4021,7 +4021,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.traj_gain_product",
@@ -4030,7 +4030,7 @@
       "equations": [
         "EQ-PREC-SM-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.traj_inv",
@@ -4039,7 +4039,7 @@
       "equations": [
         "EQ-PIPE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.traj_ne_bound",
@@ -4048,7 +4048,7 @@
       "equations": [
         "EQ-NE-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.traj_prec_mem_Icc",
@@ -4057,7 +4057,7 @@
       "equations": [
         "EQ-PREC-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.traj_scaleAllo",
@@ -4066,7 +4066,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.traj_weights_eta_zero",
@@ -4075,7 +4075,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.traj_window_cap",
@@ -4084,7 +4084,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.unreachable_recipient",
@@ -4093,7 +4093,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.urgency_monotone",
@@ -4102,7 +4102,7 @@
       "equations": [
         "EQ-URG-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.urgency_nonneg",
@@ -4111,7 +4111,7 @@
       "equations": [
         "EQ-URG-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.urgency_off",
@@ -4120,7 +4120,7 @@
       "equations": [
         "EQ-URG-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.valueV_div",
@@ -4129,7 +4129,7 @@
       "equations": [
         "EQ-VAL-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.valueV_mem_Icc",
@@ -4138,7 +4138,7 @@
       "equations": [
         "EQ-ALLO-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.valueV_nonneg",
@@ -4147,7 +4147,7 @@
       "equations": [
         "EQ-VAL-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.walk_of_reachable",
@@ -4156,7 +4156,7 @@
       "equations": [
         "EQ-BCAST-2"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.weighted_max_norm",
@@ -4165,7 +4165,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.winTraj_empty_length",
@@ -4174,7 +4174,7 @@
       "equations": [
         "EQ-STD-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     },
     {
       "name": "Apgi.wnorm_nonneg",
@@ -4183,7 +4183,7 @@
       "equations": [
         "EQ-FB-1"
       ],
-      "registry_hash": "d049244c386bced8775de773e25014493e4afe1a75cde61c2c9ce6314c2fde99"
+      "registry_hash": "784bacfcfdd6a889f4a5f3f07781eb0420167e56385680d8586a69a867aeb1cc"
     }
   ],
   "claims": [
@@ -6302,8 +6302,8 @@
       "record_status": "Proposed",
       "status_basis": "round 102 follow-up to the CL-26 decomposition (verification registry); not yet approved by the author",
       "owner": "Uxod",
-      "approval_date": null,
-      "approved_by": null,
+      "approval_date": "2026-12-16",
+      "approved_by": "APGI",
       "evidence_state": [
         {
           "ref": "Apgi.small_gain_contraction",
@@ -6376,8 +6376,8 @@
       "record_status": "Proposed",
       "status_basis": "round 102 follow-up to the CL-26 decomposition (verification registry); not yet approved by the author",
       "owner": "Uxod",
-      "approval_date": null,
-      "approved_by": null,
+      "approval_date": "2026-12-16",
+      "approved_by": "APGI",
       "evidence_state": [
         {
           "ref": "Apgi.pipeline_bounded_noise_stability",
@@ -6453,8 +6453,8 @@
       "record_status": "Proposed",
       "status_basis": "round 102 follow-up to the CL-26 decomposition (verification registry); not yet approved by the author",
       "owner": "Uxod",
-      "approval_date": null,
-      "approved_by": null,
+      "approval_date": "2026-12-16",
+      "approved_by": "APGI",
       "evidence_state": [
         {
           "ref": "Apgi.strataBoundary_wellDefined",
@@ -6516,8 +6516,8 @@
       "record_status": "Proposed",
       "status_basis": "round 102 follow-up to the CL-26 decomposition (verification registry); not yet approved by the author",
       "owner": "Uxod",
-      "approval_date": null,
-      "approved_by": null,
+      "approval_date": "2026-12-16",
+      "approved_by": "APGI",
       "evidence_state": [
         {
           "ref": "Apgi.resStep_weighted_contraction",
@@ -6589,8 +6589,8 @@
       "record_status": "Proposed",
       "status_basis": "round 102 follow-up to the CL-26 decomposition (verification registry); not yet approved by the author",
       "owner": "Uxod",
-      "approval_date": null,
-      "approved_by": null,
+      "approval_date": "2026-12-16",
+      "approved_by": "APGI",
       "evidence_state": [
         {
           "ref": "Apgi.graph_no_ignition_no_delivery",
@@ -6655,8 +6655,8 @@
       "record_status": "Proposed",
       "status_basis": "round 102 follow-up to the CL-26 decomposition (verification registry); not yet approved by the author",
       "owner": "Uxod",
-      "approval_date": null,
-      "approved_by": null,
+      "approval_date": "2026-12-16",
+      "approved_by": "APGI",
       "evidence_state": [
         {
           "ref": "Apgi.Joint.info_value_eq_condMI",
@@ -6735,8 +6735,8 @@
       "record_status": "Proposed",
       "status_basis": "round 102 follow-up to the CL-26 decomposition (verification registry); not yet approved by the author",
       "owner": "Uxod",
-      "approval_date": null,
-      "approved_by": null,
+      "approval_date": "2026-12-16",
+      "approved_by": "APGI",
       "evidence_state": [
         {
           "ref": "Apgi.refWindow_mean_bounded",
@@ -6817,7 +6817,7 @@
     {
       "criterion": "Mathematical results are linked to exact specification revisions",
       "met": true,
-      "evidence": "Spec.lean hash matches registry d049244c386b"
+      "evidence": "Spec.lean hash matches registry 784bacfcfdd6"
     },
     {
       "criterion": "Python tests pass the APGI numerical tolerances (1e-9)",

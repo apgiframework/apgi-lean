@@ -79,11 +79,14 @@ def test_cfg_res_cert_meets_row_sum_certificate(report):
 
 
 def test_cfg_res_cert_is_optional_and_proposed():
-    """CFG-RES-CERT is a proposed optional configuration; it does not alter the canonical one."""
+    """CFG-RES-CERT is a proposed optional configuration; it does not alter the canonical one.
+    Approving the record (an author decision) does not change its status: it stays Proposed and
+    outside the canonical configuration list."""
     c = CFG["CFG-RES-CERT"]
-    assert c["record_status"].startswith("Proposed")
-    assert c.get("approval_date") is None
+    assert c["record_status"].startswith("Proposed") and c["status"].startswith("Proposed")
     assert "canonical" in c["note"].lower()
+    canonical = {x["id"] for x in registry.load("configurations.json")["configurations"]}
+    assert "CFG-RES-CERT" not in canonical
 
 
 def test_capacity_in_report_is_bounded(report):
