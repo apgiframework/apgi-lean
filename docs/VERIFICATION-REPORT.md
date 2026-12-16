@@ -20,7 +20,7 @@ layers are publication-quality for a v1.2 verification preprint.** The framework
 on three author steps: the Zenodo publication and tag (B-11), the close of the Amendment 2 filing record (B-14), and the re-pin of
 the sources to the published v1.2 files (B-16).
 
-- Every proof builds with `lake build --wfail`. Each of the 293 theorems has a pinned axiom
+- Every proof builds with `lake build --wfail`. Each of the 465 theorems has a pinned axiom
   list within [propext, Classical.choice, Quot.sound]. The library has no sorry, admit or axiom
   declaration. CI also runs the independent `axiom-audit` (lean-action) over every `Apgi` declaration.
 - CI (GitHub Actions, "APGI verification") passed on `main` at 5261f7c.
@@ -33,21 +33,29 @@ the sources to the published v1.2 files (B-16).
 
 ## 2. Coverage
 
-- Theorems: 293 in 12 proof modules, all axiom-audited.
-- Registered equations with a Lean-backed statement: 62 of 62 (EQ-BCAST-1 is a proposed
-  extension).
-- Claims: 55 (48 proved, 1 assumed, 6 unresolved).
+- Theorems: 465 in 21 proof modules, all axiom-audited.
+- Registered equations with a Lean-backed statement: 66 of 66 (EQ-BCAST-1, EQ-BCAST-2,
+  EQ-BCAST-3, EQ-FB-1 and EQ-MS-6 are proposed extensions).
+- Claims: 62 (55 proved, 1 assumed, 6 unresolved).
   - Unresolved: CL-26 (blocked by the SSOT) and its open obligations CL-53 (closed-loop
     feedback), CL-54 (unbounded noise), CL-55 (coupled L0–L4); CL-36 (H10, empirical), CL-7
     (human hysteresis, empirical).
   - Proved CL-26 obligations (conditional on stated bounds): CL-49 component boundedness,
     CL-50 deterministic transition invariance, CL-51 ignition reset invariance, CL-52
     bounded-input stability.
+  - Round 102 partial results, Proposed and awaiting approval, each conditional on its stated
+    hypotheses: CL-56 small-gain certificate, proposed feedback law EQ-FB-1 and hybrid
+    ignition; CL-57 three noise regimes with an explicit heavy-tail counterexample; CL-58
+    bottom-up L0–L4 cascade and proposed per-level threshold law EQ-MS-6; CL-59 reservoir
+    certificates and memory capacity; CL-60 routing over the broadcast graph; CL-61
+    information value I(Y;M|H) of the broadcast message; CL-62 concrete reference estimator,
+    learning-gain regimes and explicit CFG-CORE certificates. The canonical dense reservoir
+    meets none of the reservoir certificates 1–3 (`reservoir-certificates.json`).
   - Assumed: CL-8 (κ has no canonical value, a literature fact).
 - Requirements: 44 (39 pass, 1 partial, 3 open, 1 not implemented).
 - Parameters: 101, each with verified evidence or a computed rule. Membership: 30 in CFG-CORE,
   71 assigned, 0 unassigned.
-- Records: 2,206, all approved. Errata: 53.
+- Records: 2,228; 2,216 approved, 12 round-102 records awaiting the author. Errata: 53.
 - Known conflicts: 3 open entries, 7 detections, all acknowledged. Corpus patterns: 17.
 
 ## 3. What the Lean work establishes

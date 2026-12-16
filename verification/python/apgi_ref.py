@@ -579,6 +579,218 @@ def reservoir_row_sum_norm(W_res) -> float:
     return float(np.max(np.sum(np.abs(np.asarray(W_res)), axis=1)))
 
 
+def reservoir_spectral_norm(W_res) -> float:
+    """‖W‖₂, the largest singular value. ‖W‖₂ < 1 is certificate 3 of Apgi/ReservoirMemory.lean
+    (resStep_weighted_l2_contraction with D = I)."""
+    return float(np.linalg.norm(np.asarray(W_res), 2))
+
+
+def reservoir_weighted_row_sum(W_res, d) -> float:
+    """maxᵢ Σⱼ|Wᵢⱼ|dⱼ/dᵢ for d > 0: the smallest q of a GainCert for |W| with weights d
+    (certificate 2, Apgi.resStep_weighted_contraction)."""
+    A, d = np.abs(np.asarray(W_res)), np.asarray(d, dtype=float)
+    return float(np.max((A @ d) / d))
+
+
+def reservoir_perron_bound(W_res) -> tuple[float, np.ndarray]:
+    """ρ(|W|) and a Perron vector. By Collatz–Wielandt, inf over d > 0 of the weighted row sum
+    equals ρ(|W|) for irreducible |W|: certificate 2 exists for some d iff ρ(|W|) < 1."""
+    A = np.abs(np.asarray(W_res))
+    vals, vecs = np.linalg.eig(A)
+    k = int(np.argmax(np.abs(vals)))
+    v = np.abs(np.real(vecs[:, k]))
+    return float(np.abs(vals[k])), v
+
+
+def reservoir_diag_l2_search(W_res, iters: int = 40, step: float = 0.05) -> float:
+    """Heuristic search for min over positive diagonal D of ‖DWD⁻¹‖₂ (certificate 4), by
+    normalised gradient steps on log d (∂σ/∂ log dᵢ = σ(uᵢ² − vᵢ²)). Returns the best value
+    seen. An upper bound on the minimum, never a proof that no D works."""
+    A = np.asarray(W_res, dtype=float)
+    ld, best = np.zeros(A.shape[0]), reservoir_spectral_norm(A)
+    for _ in range(iters):
+        d = np.exp(ld)
+        U, S, Vt = np.linalg.svd((d[:, None] * A) / d[None, :])
+        best = min(best, float(S[0]))
+        g = S[0] * (U[:, 0] ** 2 - Vt[0] ** 2)
+        n = np.linalg.norm(g)
+        if n == 0:
+            break
+        ld -= step * g / n
+    return best
+
+
+def reservoir_chain_matrix(W_res, deltas) -> np.ndarray:
+    """Δ_k W ⋯ Δ₁ W for diagonals given as vectors (deltas[0] is applied last, as in the Lean
+    list head). Apgi.diagChain applied to the identity."""
+    A = np.asarray(W_res, dtype=float)
+    P = np.eye(A.shape[0])
+    for d in reversed(list(deltas)):
+        P = np.asarray(d)[:, None] * (A @ P)
+    return P
+
+
+def reservoir_chain_adversary(W_res, k: int, rows: int = 5) -> float:
+    """A lower bound on sup over Δ ∈ [0, 1]ⁿ of ‖Δ_k W ⋯ Δ₁ W‖_∞ (the MultiStepCert constant),
+    from a greedy choice of 0/1 diagonals that keeps the coordinates aligned with the sign of
+    the running row. A value above 1 is a witness that no k-step certificate below 1 exists."""
+    A = np.asarray(W_res, dtype=float)
+    best = 0.0
+    for i in range(min(rows, A.shape[0])):
+        r = np.zeros(A.shape[0])
+        r[i] = 1.0
+        for _ in range(k):
+            v = r @ A
+            for _it in range(3):
+                keep = (r * (A @ np.sign(v)) > 0).astype(float)
+                v = (r * keep) @ A
+            r = v
+        best = max(best, float(np.abs(r).sum()))
+    return best
+
+
+def simple_cycle_reservoir(n: int, r: float) -> np.ndarray:
+    """W with W[(i+1) mod n, i] = r (the simple cycle reservoir of Rodan & Tiňo 2011). Row sum
+    and spectral radius are both r, so r < 1 meets the row-sum certificate exactly."""
+    W = np.zeros((n, n))
+    for i in range(n):
+        W[(i + 1) % n, i] = r
+    return W
+
+
+def reservoir_states(W_res, W_in, u, x0=None) -> np.ndarray:
+    """States x₁, …, x_T of EQ-RES-1 driven by the scalar input sequence u (rows of the result)."""
+    W, Win = np.asarray(W_res, dtype=float), np.asarray(W_in, dtype=float).reshape(-1, 1)
+    x = np.zeros(W.shape[0]) if x0 is None else np.asarray(x0, dtype=float)
+    out = []
+    for ut in u:
+        x = reservoir_step(x, W, Win, np.array([ut]))
+        out.append(x)
+    return np.array(out)
+
+
+def memory_capacity(X, u, kmax: int, washout: int = 100, orthonormal: bool = False) -> np.ndarray:
+    """Cₖ = R² of the least-squares linear read-out of u_{t−k} from the states X (no intercept),
+    k = 1..kmax: Cₖ = ‖P_K eₖ‖²/‖eₖ‖² with K the column span of X in the sample inner product.
+    With orthonormal=True the targets are first Gram–Schmidt orthonormalised, which is the
+    exact setting of Apgi.memory_capacity_bound (Σₖ Cₖ ≤ rank X ≤ N)."""
+    X, u = np.asarray(X, dtype=float), np.asarray(u, dtype=float)
+    T = len(u)
+    rows = np.arange(washout, T)
+    K = X[rows]
+    Q, _ = np.linalg.qr(K)
+    rank = np.linalg.matrix_rank(K)
+    Q = Q[:, :rank]
+    E = np.stack([u[rows - k] for k in range(1, kmax + 1)], axis=1)
+    if orthonormal:
+        E, _ = np.linalg.qr(E)
+    proj = Q.T @ E
+    return np.sum(proj ** 2, axis=0) / np.sum(E ** 2, axis=0)
+
+
+def ref_push(cap: int, window: list, eps: float) -> list:
+    """EQ-STD-1 window push: append ε and keep the last `cap` entries (Lean: Apgi.refPush,
+    (w ++ [ε]).drop(len w + 1 − N)). core_step does this with cap = max(2, round(T/dt))."""
+    w = list(window) + [eps]
+    return w[max(0, len(w) - cap):]
+
+
+def gain_step(xhat: float, x: float, g: float) -> float:
+    """EQ-PRED-1 with g = η·Π: x̂' = x̂ + g(x − x̂) (Lean: Apgi.gainStep)."""
+    return xhat + g * (x - xhat)
+
+
+def fb_step(g, h, P, x, xhat) -> np.ndarray:
+    """EQ-FB-1 (proposed): x̂ᵢ' = (1 − gᵢ − hᵢ)x̂ᵢ + gᵢxᵢ + hᵢΣⱼPᵢⱼx̂ⱼ (Lean: Apgi.fbStep)."""
+    g, h, P, x, xhat = (np.asarray(v, dtype=float) for v in (g, h, P, x, xhat))
+    return (1 - g - h) * xhat + g * x + h * (P @ xhat)
+
+
+def fb_gain(g, h, P) -> np.ndarray:
+    """EQ-FB-1 gain matrix Aᵢⱼ = (1 − gᵢ − hᵢ)[i = j] + hᵢPᵢⱼ (Lean: Apgi.fbGain)."""
+    g, h, P = (np.asarray(v, dtype=float) for v in (g, h, P))
+    return np.diag(1 - g - h) + h[:, None] * P
+
+
+def coupled_strata_step(lam, c, x0: float, G) -> np.ndarray:
+    """Bottom-up L0–L4 cascade (EQ-MS-3 leak, coupled inputs): level 0 integrates x₀, level ℓ ≥ 1
+    integrates cₗ·G_{ℓ−1} (Lean: Apgi.coupledStrataStep)."""
+    lam, c, G = (np.asarray(v, dtype=float) for v in (lam, c, G))
+    inp = np.concatenate([[x0], c[1:] * G[:-1]])
+    return (1 - lam) * G + lam * inp
+
+
+def hier_theta_step(theta0: float, kappa: float, q: float, theta: float, rho: float, phi: float,
+                    F: float, floor: float = THETA_FLOOR) -> float:
+    """EQ-MS-6 (proposed): θ' = max(θ_floor, T + q(θ − T) + qF), T the EQ-MS-4 target
+    θ₀·clip(1 + κρ cos φ, 1/2, 3/2) (Lean: Apgi.hierThetaStep)."""
+    T = theta0 * max(0.5, min(1.5, 1.0 + kappa * rho * math.cos(phi)))
+    return max(floor, T + q * (theta - T) + q * F)
+
+
+def reach_set(adj, src: int, t: int) -> set:
+    """EQ-BCAST-2 (proposed): nodes within t hops of src along adj[i][j] (Lean: Apgi.reachSet)."""
+    R = {src}
+    n = len(adj)
+    for _ in range(t):
+        R = R | {j for j in range(n) if any(adj[i][j] for i in R)}
+    return R
+
+
+def graph_broadcast(adj, src: int, designated, ignition: bool, content, t: int, r: int):
+    """EQ-BCAST-2 (proposed): r holds the content at hop t iff ignition, r designated and
+    r ∈ reach_set (Lean: Apgi.graphBroadcast). An abstract architecture, not anatomy."""
+    return content if (ignition and designated[r] and r in reach_set(adj, src, t)) else None
+
+
+def _xlogy_ratio(a, b):
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    out = np.zeros(np.broadcast(a, b).shape)
+    m = np.broadcast_to(a > 0, out.shape)
+    out[m] = (np.broadcast_to(a, out.shape)[m]
+              * np.log(np.broadcast_to(a, out.shape)[m] / np.broadcast_to(b, out.shape)[m]))
+    return out
+
+
+def cond_mutual_info(p) -> float:
+    """EQ-BCAST-3 (proposed): I(Y; M | H) in nats for a joint pmf p[h, m, y]
+    (Lean: Apgi.Joint.condMI)."""
+    p = np.asarray(p, dtype=float)
+    pHM, pHY, pH = p.sum(2), p.sum(1), p.sum((1, 2))
+    r = pHM[:, :, None] * pHY[:, None, :] / np.where(pH > 0, pH, 1.0)[:, None, None]
+    return float(_xlogy_ratio(p, r).sum())
+
+
+def log_loss(p, q) -> float:
+    """Expected log loss −Σ p log q of predictor q[h, m, y] (Lean: Apgi.Joint.lossOf)."""
+    p, q = np.asarray(p, dtype=float), np.asarray(q, dtype=float)
+    m = p > 0
+    return float(-(p[m] * np.log(q[m])).sum())
+
+
+def posterior_with(p) -> np.ndarray:
+    """p(y | h, m) (Lean: Apgi.Joint.lossWith)."""
+    p = np.asarray(p, dtype=float)
+    pHM = p.sum(2, keepdims=True)
+    return p / np.where(pHM > 0, pHM, 1.0)
+
+
+def posterior_without(p) -> np.ndarray:
+    """p(y | h), broadcast over m (Lean: Apgi.Joint.lossWithout)."""
+    p = np.asarray(p, dtype=float)
+    pHY, pH = p.sum(1, keepdims=True), p.sum((1, 2), keepdims=True)
+    return np.broadcast_to(pHY / np.where(pH > 0, pH, 1.0), p.shape)
+
+
+def push_message(p, f, n_out: int) -> np.ndarray:
+    """Joint law of (H, f(M), Y) for f: range(|M|) → range(n_out) (Lean: Apgi.Joint.push)."""
+    p = np.asarray(p, dtype=float)
+    out = np.zeros((p.shape[0], n_out, p.shape[2]))
+    for m in range(p.shape[1]):
+        out[:, f(m), :] += p[:, m, :]
+    return out
+
+
 def broadcast(designated, ignition: bool, content, recipient: int):
     """EQ-BCAST-1 (proposed): the abstract access interface. Recipient r receives `content` exactly
     when ignition occurred and r is designated; otherwise None. Not a neural routing mechanism."""

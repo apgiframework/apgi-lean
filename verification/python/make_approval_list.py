@@ -28,6 +28,7 @@ def groups() -> dict[str, list[dict]]:
         "hypotheses.json": H["predictions"] + [r for g in H.get("registers", []) for r in g["rows"]],
         "blockers.json": registry.load("blockers.json")["blockers"],
         "configurations.json (operating points)": registry.load("configurations.json").get("operating_points", []),
+        "configurations.json (proposed variants)": registry.load("configurations.json").get("proposed_variants", []),
     }
 
 

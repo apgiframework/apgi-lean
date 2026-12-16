@@ -249,11 +249,13 @@ def test_broadcast_is_proposed_extension():
 
 # ------------------------------------------------------------------ CL-26 decomposition ----
 def test_cl26_split_into_obligations():
-    """CL-26 stays unresolved; the provable obligations are separate proved claims, and the
-    three open obligations are recorded as unresolved."""
+    """CL-26 stays unresolved; the provable obligations are separate proved claims (CL-49–52,
+    and the round-102 partial results CL-56–62), and the three open obligations CL-53–55 are
+    recorded as unresolved."""
     assert CL["CL-26"]["status"] == "unresolved"
     proved = [c for c in CL.values() if c.get("splits") == "CL-26" and c["status"] == "proved"]
     open_ = [c for c in CL.values() if c.get("splits") == "CL-26" and c["status"] == "unresolved"]
-    assert len(proved) == 4 and len(open_) == 3
+    assert len(proved) == 11 and len(open_) == 3
+    assert {c["id"] for c in open_} == {"CL-53", "CL-54", "CL-55"}
     for c in proved:
         assert c["evidence"]

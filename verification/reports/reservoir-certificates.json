@@ -1,0 +1,235 @@
+{
+  "study": "reservoir contraction certificates (Apgi/ReservoirMemory.lean) and memory capacity",
+  "design": {
+    "seed": 20261216,
+    "n_res": 1000,
+    "rho_res": [
+      0.7,
+      0.8,
+      0.9,
+      0.95
+    ],
+    "diag_search_iters": 40,
+    "diag_search_step": 0.05,
+    "chain_k": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "adversary_rows": 5,
+    "capacity_n": 50,
+    "capacity_T": 4000,
+    "capacity_washout": 200,
+    "capacity_kmax": 120,
+    "capacity_rho": 0.9,
+    "capacity_input": "i.i.d. uniform on [-0.5, 0.5], scalar, W_in i.i.d. uniform on [-0.1, 0.1]"
+  },
+  "design_sha256": "a38c9b6d643c5b8310ddaffbbdd80ff5f13d3b2769ac3a1bb4048e5f9aa54d9d",
+  "source_sha256": "6086f04e54d076103af1586edf06047a4edf3d658e64b3d8face6f6bc783105d",
+  "canonical_dense": {
+    "0.7": {
+      "spectral_radius": 0.7,
+      "row_sum": 18.6656875,
+      "perron_abs": 17.480707108,
+      "spectral_norm": 1.39004043,
+      "diag_l2_best_found": 1.350608721,
+      "power_inf_norm": {
+        "1": 18.6656875,
+        "2": 13.579745297,
+        "5": 4.725770983,
+        "10": 0.784695525,
+        "20": 0.020857157,
+        "40": 1.5729e-05
+      },
+      "chain_adversary_lower_bound": {
+        "1": 18.344799469,
+        "2": 14.524625597,
+        "5": 6.699879524,
+        "10": 1.776655814,
+        "20": 0.129711687,
+        "40": 0.000659347
+      },
+      "certificate_1_row_sum": false,
+      "certificate_2_weighted_row_sum": false,
+      "certificate_3_spectral_norm": false,
+      "multistep_refuted_for_k": [
+        1,
+        2,
+        5,
+        10
+      ]
+    },
+    "0.8": {
+      "spectral_radius": 0.8,
+      "row_sum": 21.332214285,
+      "perron_abs": 19.977950981,
+      "spectral_norm": 1.588617635,
+      "diag_l2_best_found": 1.543552824,
+      "power_inf_norm": {
+        "1": 21.332214285,
+        "2": 17.736810184,
+        "5": 9.213664757,
+        "10": 2.98277604,
+        "20": 0.301365865,
+        "40": 0.00328374
+      },
+      "chain_adversary_lower_bound": {
+        "1": 20.965485107,
+        "2": 18.970939555,
+        "5": 13.062512777,
+        "10": 6.753404629,
+        "20": 1.874209121,
+        "40": 0.13765498
+      },
+      "certificate_1_row_sum": false,
+      "certificate_2_weighted_row_sum": false,
+      "certificate_3_spectral_norm": false,
+      "multistep_refuted_for_k": [
+        1,
+        2,
+        5,
+        10,
+        20
+      ]
+    },
+    "0.9": {
+      "spectral_radius": 0.9,
+      "row_sum": 23.998741071,
+      "perron_abs": 22.475194853,
+      "spectral_norm": 1.787194839,
+      "diag_l2_best_found": 1.736496927,
+      "power_inf_norm": {
+        "1": 23.998741071,
+        "2": 22.448150389,
+        "5": 16.603323066,
+        "10": 9.686031349,
+        "20": 3.177931332,
+        "40": 0.365148593
+      },
+      "chain_adversary_lower_bound": {
+        "1": 23.586170745,
+        "2": 24.010095374,
+        "5": 23.539072173,
+        "10": 21.930472847,
+        "20": 19.76371106,
+        "40": 15.307096726
+      },
+      "certificate_1_row_sum": false,
+      "certificate_2_weighted_row_sum": false,
+      "certificate_3_spectral_norm": false,
+      "multistep_refuted_for_k": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        40
+      ]
+    },
+    "0.95": {
+      "spectral_radius": 0.95,
+      "row_sum": 25.332004464,
+      "perron_abs": 23.72381679,
+      "spectral_norm": 1.886483441,
+      "diag_l2_best_found": 1.832968978,
+      "power_inf_norm": {
+        "1": 25.332004464,
+        "2": 25.011673736,
+        "5": 21.757074442,
+        "10": 16.632473065,
+        "20": 9.370578987,
+        "40": 3.174778754
+      },
+      "chain_adversary_lower_bound": {
+        "1": 24.896513564,
+        "2": 26.751988982,
+        "5": 30.845713448,
+        "10": 37.658147675,
+        "20": 58.276091027,
+        "40": 133.087314117
+      },
+      "certificate_1_row_sum": false,
+      "certificate_2_weighted_row_sum": false,
+      "certificate_3_spectral_norm": false,
+      "multistep_refuted_for_k": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        40
+      ]
+    }
+  },
+  "cfg_res_cert_simple_cycle": {
+    "0.7": {
+      "row_sum": 0.7,
+      "spectral_norm": 0.7,
+      "certificate_1_row_sum": true
+    },
+    "0.8": {
+      "row_sum": 0.8,
+      "spectral_norm": 0.8,
+      "certificate_1_row_sum": true
+    },
+    "0.9": {
+      "row_sum": 0.9,
+      "spectral_norm": 0.9,
+      "certificate_1_row_sum": true
+    },
+    "0.95": {
+      "row_sum": 0.95,
+      "spectral_norm": 0.95,
+      "certificate_1_row_sum": true
+    }
+  },
+  "memory_capacity": {
+    "dense": {
+      "n": 50,
+      "total": 26.924679973,
+      "total_orthonormal_targets": 26.284293342,
+      "first_10": [
+        0.999999695,
+        0.999999079,
+        0.999997813,
+        0.99999444,
+        0.999992143,
+        0.999986212,
+        0.999974644,
+        0.999953414,
+        0.999891911,
+        0.999692456
+      ],
+      "bound_N": 50
+    },
+    "simple_cycle": {
+      "n": 50,
+      "total": 47.877021607,
+      "total_orthonormal_targets": 46.81445517,
+      "first_10": [
+        0.999957549,
+        0.999950536,
+        0.999944601,
+        0.999935906,
+        0.999927376,
+        0.999918059,
+        0.999907598,
+        0.99989504,
+        0.999879607,
+        0.999858982
+      ],
+      "bound_N": 50
+    }
+  },
+  "conclusion": [
+    "The registered dense reservoir fails certificates 1, 2 and 3 at every ρ_res studied: row sum and ρ(|W|) are far above 1, and ‖W‖₂ > 1.",
+    "The diagonal search for certificate 4 found no D with ‖DWD⁻¹‖₂ < 1 (heuristic: not a proof that none exists).",
+    "Certificate 5 is refuted at the listed k by an explicit chain with norm above 1; at the other k it is undecided (only lower bounds are computed).",
+    "The echo-state property of the canonical dense reservoir is therefore not established by any proof in this repository; the theorems are conditional on a certificate.",
+    "CFG-RES-CERT (simple cycle, r = ρ_res) meets certificate 1 inside the registered range; it is an optional proposed configuration and does not replace the canonical reservoir.",
+    "Memory capacity: Σₖ Cₖ ≤ N holds in every run (Apgi.memory_capacity_bound)."
+  ]
+}
