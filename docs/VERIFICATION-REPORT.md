@@ -14,7 +14,8 @@ describes the brain. An approval records an author's decision, not a truth.
 ## 1. Verdict
 
 **Lean work: complete for this SSOT.** Every registry claim with a Lean target is proved,
-except CL-26, which is blocked by a missing SSOT equation. **The formal and computational
+except CL-26, which is blocked by a missing SSOT equation, and its three open obligations
+(CL-53–CL-55). **The formal and computational
 layers are publication-quality for a v1.2 verification preprint.** The framework release waits
 on three author steps: the Zenodo publication and tag (B-11), the close of the Amendment 2 filing record (B-14), and the re-pin of
 the sources to the published v1.2 files (B-16).
@@ -32,11 +33,16 @@ the sources to the published v1.2 files (B-16).
 
 ## 2. Coverage
 
-- Theorems: 253 in 10 proof modules, all axiom-audited.
-- Registered equations with a Lean-backed statement: 61 of 61.
-- Claims: 48 (44 proved, 1 assumed, 3 unresolved).
-  - Unresolved: CL-26 (blocked by the SSOT), CL-36 (H10, empirical), CL-7 (human
-    hysteresis, empirical).
+- Theorems: 293 in 12 proof modules, all axiom-audited.
+- Registered equations with a Lean-backed statement: 62 of 62 (EQ-BCAST-1 is a proposed
+  extension).
+- Claims: 55 (48 proved, 1 assumed, 6 unresolved).
+  - Unresolved: CL-26 (blocked by the SSOT) and its open obligations CL-53 (closed-loop
+    feedback), CL-54 (unbounded noise), CL-55 (coupled L0–L4); CL-36 (H10, empirical), CL-7
+    (human hysteresis, empirical).
+  - Proved CL-26 obligations (conditional on stated bounds): CL-49 component boundedness,
+    CL-50 deterministic transition invariance, CL-51 ignition reset invariance, CL-52
+    bounded-input stability.
   - Assumed: CL-8 (κ has no canonical value, a literature fact).
 - Requirements: 44 (39 pass, 1 partial, 3 open, 1 not implemented).
 - Parameters: 101, each with verified evidence or a computed rule. Membership: 30 in CFG-CORE,
@@ -76,6 +82,14 @@ the sources to the published v1.2 files (B-16).
 
 The full list is generated in docs/assumption-inventory.md. The main items:
 - CL-26 (blocked by the SSOT), CL-36 and CL-7 (empirical), CL-8 (literature).
+- CL-49–CL-52 are conditional: bounded observations, a bounded reference mean, η_pred·Π_max ≤ 1
+  and the radius budgets of `PipeStableAdmissible`. The bounds scale with 1/ε_stab and are
+  finite but loose at CFG-CORE (ε_stab = 10⁻⁸).
+- The reservoir contraction theorems assume maxᵢ Σⱼ|W_res,ij| < 1. The registered ρ_res is a
+  spectral radius and does not imply it; a dense Gaussian W_res at N_res = 1000 fails it
+  (`test_registered_reservoir_does_not_meet_row_sum_condition`).
+- EQ-BCAST-1 is an interface: its theorems follow from the definition and say nothing about
+  neural communication. Functional broadcast (ΔL_broadcast on held-out data) is not formalized.
 - CL-48 covers the unclamped ODE and forward Euler. The SSOT fixes the step rule and the
   clamp, not the integrator.
 - Trajectory theorems assume `PipeAdmissible`. The Tier-3 → Tier-2 bridge is unresolved, and κ
