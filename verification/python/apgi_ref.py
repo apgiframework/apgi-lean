@@ -573,6 +573,18 @@ def reservoir_readout(W_out, x) -> float:
     return max(0.0, float(np.dot(W_out, x)))
 
 
+def reservoir_row_sum_norm(W_res) -> float:
+    """q = maxᵢ Σⱼ|Wᵢⱼ| (induced ∞-norm). q < 1 is the sufficient contraction condition of
+    Apgi.resStep_contraction; it is stronger than a spectral radius below 1."""
+    return float(np.max(np.sum(np.abs(np.asarray(W_res)), axis=1)))
+
+
+def broadcast(designated, ignition: bool, content, recipient: int):
+    """EQ-BCAST-1 (proposed): the abstract access interface. Recipient r receives `content` exactly
+    when ignition occurred and r is designated; otherwise None. Not a neural routing mechanism."""
+    return content if (ignition and designated[recipient]) else None
+
+
 def energy_per_bit(E_event: float, N_b: float) -> float:
     """EQ-BR-1: e_bit = E_event/N_b, J/bit."""
     return E_event / N_b

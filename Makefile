@@ -19,7 +19,7 @@ PIP          = $(VENV_BIN)/pip
 LAKE         = lake
 OUTPUT_DIR   = verification/reports
 
-.PHONY: help build cache python-install python-check test verify clean clean-all
+.PHONY: help build cache python-install python-check test reports verify clean clean-all
 
 ## Default target
 help:
@@ -34,6 +34,7 @@ help:
 	@echo "  make python-install     set up Python venv"
 	@echo "  make python-check       run consistency checks"
 	@echo "  make test               run full test suite"
+	@echo "  make reports            regenerate committed verification reports"
 	@echo ""
 	@echo "Combined:"
 	@echo "  make verify             full verification"
@@ -62,6 +63,17 @@ python-check: $(VENV_DIR)
 
 test: $(VENV_DIR)
 	$(PYTHON_VENV) -m pytest -q verification/python
+
+## Regenerate the committed reports (test_report_freshness.py fails when they are stale).
+## The CI-reproducibility pilot criterion is met only by the copy CI generates.
+reports: $(VENV_DIR)
+	$(PYTHON_VENV) verification/python/generate_lean.py
+	$(PYTHON_VENV) verification/python/make_traceability.py
+	$(LAKE) build --wfail
+	cd verification/python && ../../$(PYTHON_VENV) make_release_manifest.py
+	$(PYTHON_VENV) verification/python/make_report.py --lean-ok
+	cd verification/python && ../../$(PYTHON_VENV) -m pytest -q -p no:cacheprovider --junitxml=../reports/junit.xml || true
+	$(PYTHON_VENV) verification/python/make_report.py --junit verification/reports/junit.xml --lean-ok
 
 ## Combined verification
 verify: build python-check test

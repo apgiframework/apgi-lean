@@ -9,3 +9,5 @@ import Apgi.Strata
 import Apgi.Epistemic
 import Apgi.Stability
 import Apgi.Identifiability
+import Apgi.BoundedStability
+import Apgi.Broadcast

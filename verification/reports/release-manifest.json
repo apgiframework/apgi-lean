@@ -2,7 +2,7 @@
   "schema": "apgi-release-manifest/1",
   "framework_version": "APGI v1.2 (working draft)",
   "spec_version": "0.7.0",
-  "registry_hash": "33a20d904bac03b18d7b73838b645ec944306720d7ed693d4ce2f64329c0c94f",
+  "registry_hash": "4e15e74da72b4cd6c30b70f38d7590b07275a3388b11aff12c3ec4b02c73abac",
   "release": {
     "tag": null,
     "doi": null,
@@ -56,9 +56,9 @@
   "toolchain": "leanprover/lean4:v4.36.0",
   "files": {
     "specification/parameters.json": "a013e5375ba2a6f736b56d41b76d99b5e027250b4468a54fb15b14e2e5808724",
-    "specification/equations.json": "06894b725a38a4946b797dcb1ae78513effb43de458ed41588dba3492339683a",
+    "specification/equations.json": "636fe0c11143dd0783b52e4788ca3e16d703d75840fb2f586be18bffb659d366",
     "specification/units.json": "124d6593aa41de2a2570d0193ec54b080fac3a5b57ec2bb79533321e15bae7a0",
-    "specification/epistemic-claims.json": "0bf59c1a415c566483274b8a5854c4185285bee7f5b3d4cbc86a66940f5cf3e7",
+    "specification/epistemic-claims.json": "925bd2b58ceb47f3b74de12bd8d7bfc521cbc5653c1260723c72ccfdc39e1a30",
     "specification/source-manifest.json": "73973396fadd0e7df72271c63cd0a084deaa9bdd43f4638aff66c5ec5ddfb57d",
     "specification/known-conflicts.json": "a540e32bfefd45fe02bb96a48ecff2d6e16691de7f3392d1c59ff7c14b865237",
     "specification/symbols.json": "6254a5513deb55578c42ba9855d0d1a92c3ccc75e671e85a0e44fa13959745c7",
@@ -69,6 +69,8 @@
     "specification/hypotheses.json": "963912bb8bb9936ec1ff5d2b5603d25f448a3e49c8ff563b33b35d7ce4677e9d",
     "specification/blockers.json": "126b43c065ce2cf67ed32ba3d020792c36298a58781d8bfc9c82a93fa99b20a9",
     "Apgi/Basic.lean": "a88fef4d3efa63c9f9f5c948dd5ba1de3ea09d828ce8388ee83fa3d039e734a4",
+    "Apgi/BoundedStability.lean": "05c543a4bd5e5aa06af1b9e3a5b8ef5a38bfd3c33ed18ee7152313c0ad665a23",
+    "Apgi/Broadcast.lean": "e857bac000d9dfb782c4a451cd98b93f8200630d44b21fa25fc584c772004bd9",
     "Apgi/Core.lean": "b5b151444f36f87d694eea7192080d4a0df985d14d2d69647e8ddfedb451654b",
     "Apgi/Coverage.lean": "60768e8332cba52fb998449498194bca3cced5ca985e9aaf2fb05c9f9353fdae",
     "Apgi/Dynamics.lean": "cc1e0059ec11e03bbba8a5bd384342da9c81a3babc36ee1a643f521cc0cb7fd5",
@@ -77,10 +79,10 @@
     "Apgi/Identifiability.lean": "46424fb1b8fedbdb864bf4e0785bb26d7b6306e57bd772e626be6c98be3de454",
     "Apgi/Pilot.lean": "77133e3067f129d519123cd23cfbc03cbaa6c935d0ef8bda55fc8045cdf9d3be",
     "Apgi/Pipeline.lean": "5010ecbc67064f08648b30c6636851817c68b7557de64de0db03c7a5d89d8ecd",
-    "Apgi/Spec.lean": "e37620aa551dcab24d136b031d1845469b9f98a35d83d929961e90719e2a003d",
+    "Apgi/Spec.lean": "46972fc2767de463227fedc362f707475d22035300bdae4ffaf2b3b228208f67",
     "Apgi/Stability.lean": "b5762645ebebef74ddface9104c1cc0e069152c28f9bcd4ad780bf19ca028967",
     "Apgi/Strata.lean": "47b7fd87d57a99f4b1f5d3531cc2c0c8d48fbb7b75921963e0892469c85d87ba",
-    "Apgi.lean": "4c69689a8ec732fb26a461ebd75db500e9153175ab6e8278da821ccf44f21264",
+    "Apgi.lean": "7d18b2f04240e42376937e0fe2391fb3dfd0a6781632144cf154fba9d6df9062",
     "verification/python/golden_vectors.json": "a1b12ce04ea7c8122987492ad1854b8d6a45ef4b7f7a777a16450bcccf310ecb"
   }
 }
