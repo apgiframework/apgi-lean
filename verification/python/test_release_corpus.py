@@ -21,28 +21,37 @@ def test_deposit_manifest_is_the_v11_release():
             "README.txt", "CHANGELOG.txt"} <= set(sums)
     assert "APGI-Single-Source-of-Truth.pdf" not in sums   # the SSOT was never part of the v1.1 deposit
     assert REPORT["sums_sha256"] == R.sha256(R.SUMS)
-    rel = registry.load("source-manifest.json")["release"]
+    rel = registry.load("source-manifest.json")["prior_release"]
     assert rel["sha256sums_sha256"] == R.sha256(R.SUMS)
     assert (rel["doi"], rel["concept_doi"]) == ("10.5281/zenodo.23551315", "10.5281/zenodo.21632263")   # F33
 
 
+def test_v12_deposit_manifest_is_the_pinned_release():
+    sums = R.deposit_v12()
+    assert len(sums) == 22 and "APGI-Single-Source-of-Truth.pdf" in sums
+    rel = registry.load("source-manifest.json")["release"]
+    assert rel["sha256sums_sha256"] == R.sha256(R.SUMS_V12)
+    assert (rel["doi"], rel["concept_doi"]) == ("10.5281/zenodo.25024109", "10.5281/zenodo.21632263")
+
+
 def test_published_source_pins_are_deposit_files():
-    """Runs in CI: every PDF source pin is a v1.1 deposit file or says why not (SRC-ADVANCES pins a v1.0 file)."""
-    assert R.pin_problems(registry.load("source-manifest.json"), R.deposit()) == []
-    by_sha = {v: k for k, v in R.deposit().items()}
+    """Runs in CI: every PDF source pin is a v1.2 deposit file (task 25)."""
+    assert R.pin_problems(registry.load("source-manifest.json"), R.deposit_v12()) == []
+    by_sha = {v: k for k, v in R.deposit_v12().items()}
     pins = {s["id"]: by_sha.get(s.get("sha256")) for s in registry.load("source-manifest.json")["sources"]}
     assert pins["SRC-OSF"] == "APGI-OSF-Preregistration.pdf"
     assert pins["SRC-NOTATION"] == "APGI-Notation-Appendix.pdf"
     assert pins["SRC-PRED-REG"] == "APGI-Protocols.pdf"
+    assert pins["SRC-SSOT-V12D"] == "APGI-Single-Source-of-Truth.pdf"
 
 
 def test_pin_check_catches_an_undeclared_foreign_pin():
     m = {"sources": [{"id": "SRC-X", "kind": "pdf", "sha256": "0" * 64}]}
-    assert R.pin_problems(m, R.deposit())
+    assert R.pin_problems(m, R.deposit_v12())
     m["sources"][0]["deposit"] = "v1.0 file"
-    assert R.pin_problems(m, R.deposit()) == []
-    m["sources"][0]["sha256"] = R.deposit()["APGI-Glossary.pdf"]   # a note on a real deposit pin is an error
-    assert R.pin_problems(m, R.deposit())
+    assert R.pin_problems(m, R.deposit_v12()) == []
+    m["sources"][0]["sha256"] = R.deposit_v12()["APGI-Glossary.pdf"]   # a note on a real deposit pin is an error
+    assert R.pin_problems(m, R.deposit_v12())
 
 
 @pytest.mark.parametrize("text, pid, cited", [

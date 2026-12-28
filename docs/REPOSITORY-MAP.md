@@ -50,7 +50,7 @@ apgi-lean/
 │                             assumption-inventory.md, record-approval-list.md, v1.2-*.md, ...
 └── verification/
     ├── python/               reference implementation, generator, checker, extractor, tests
-    ├── data/                 zenodo-v1.1-SHA256SUMS.txt (the published v1.1 deposit manifest, verbatim)
+    ├── data/                 zenodo-v1.1- and zenodo-v1.2-SHA256SUMS.txt (the published deposit manifests, verbatim)
     ├── reports/              conflicts, extraction, proof status, release manifest, traceability.csv,
     │                         v12-release-corpus.json (v1.1 deposit vs v1.2 drafts, TC-21 scan),
     │                         recovery-pipeline.json (TC-08d–g study),

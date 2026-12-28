@@ -49,19 +49,19 @@ APGI_VALIDATION_PATH=/path/to/apgi-validation python -m pytest -q -rxs test_prod
 ```
 
 On Windows, `verification/verify_all.ps1` runs the whole routine, including the SSOT
-regeneration (`make_ssot_tables.py`, which re-pins SRC-SSOT-V12D), the release-corpus scan
+regeneration (`make_ssot_tables.py`, which re-pins the SRC-SSOT-V12D draft), the release-corpus scan
 (`release_corpus.py --zenodo DIR --write`, which needs the v1.1 deposit folder and exits 1 while an
 uncited corpus-pattern hit remains in the v1.2 drafts) and source extraction, and writes
 `.verify.log`. To check a PDF export of the SSOT before depositing it:
 `python verification/python/release_corpus.py --export FILE.pdf` (it must state the current
 registry version, carry every section title and equation ID of the committed section index and state
-"SSOT draft sha256 <hash>" equal to the SRC-SSOT-V12D pin). The v1.2 draft of a deposit file is
+"SSOT draft sha256 <hash>" equal to the `draft_sha256` of SRC-SSOT-V12D). The v1.2 draft of a deposit file is
 `docs/apgi-v-1-2/<stem>.md`, or, for a deposit file that is not a PDF (the Supplementary Materials .xlsx),
 a file of the same name there.
 
 ## 3. Source pins (needs the corpus)
 
-The v1.1 PDFs and the v1.2 drafts are not in this public repository. `source-manifest.json`
+The published v1.2 PDFs (DOI 10.5281/zenodo.25024109) and the drafts are not in this public repository. `source-manifest.json`
 pins each by sha256; `extract_sources.py --corpus DIR --write` locates the files by hash and
 re-verifies every evidence quote of `parameters.json` and `bridges.json` and every row of
 the registered tables (`hypotheses.json`: OSF Table 15, pp. 53–58, Tables 12 and 13,

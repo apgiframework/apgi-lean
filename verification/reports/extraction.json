@@ -1,19 +1,19 @@
 {
-  "generated": "2026-12-10T01:52:37+00:00",
+  "generated": "2026-12-28T03:53:09+00:00",
   "tool": "extract_sources.py --corpus",
   "source_pins": {
     "SRC-NOTATION": {
-      "sha256": "14394d5371776696bfa50acd89874f25d6cc3bf0aaf3b7b384e8272e4c8199d8",
+      "sha256": "a31a2748b056b201465963e3e6028bede89ccbb88eb8fc5af48860b1756f03f7",
       "found": true,
       "file": "APGI-Notation-Appendix.pdf"
     },
     "SRC-MATHSPEC": {
-      "sha256": "619e602a8d465aae40d92c199db2402011d5a1577ae6d28e304c25fa00fdf8ab",
+      "sha256": "c914cdecf51ef84377e7b40fd9020fa9b6f3cb30762c9cfc2fbab443cd984090",
       "found": true,
       "file": "APGI-Mathematical-Specifications.pdf"
     },
     "SRC-DYN": {
-      "sha256": "10a964187ead4b440d4a14c2e7ae02cec7207e367ac9dfe63e38f75151e4dcbb",
+      "sha256": "46f5301668733f3a1ecbcda3bcb76e2449d88af7153a81d5b811032ce7b60fd9",
       "found": true,
       "file": "APGI-Dynamical-Formulation.pdf"
     },
@@ -23,29 +23,29 @@
       "file": "APGI-OSF-Preregistration.pdf"
     },
     "SRC-PRED-REG": {
-      "sha256": "3a519edf419e477e414e55589ffb657e94554467028edcbf85ea6407ec0048cd",
+      "sha256": "2ea6f1fd7dbfde3c253dc635be55ea830e2757f90bd2a3d769ef6fe41bbd3043",
       "found": true,
       "file": "APGI-Protocols.pdf"
     },
     "SRC-ADVANCES": {
-      "sha256": "f27876a798cebbf4e0dcea8a305e277aeaaab502f6c0303233160abacc50725f",
-      "found": false,
-      "file": null
+      "sha256": "1d4fef0a5cc1bd8f60e369cb6141fb2f7b2f5c1b6db0caa2e0f1c27164366428",
+      "found": true,
+      "file": "APGI-Advances.pdf"
     },
     "SRC-PAPER1": {
-      "sha256": "3c38b1184aa3638e00f528d05a120678346b1fb78d26edd266255f11623a9d08",
+      "sha256": "21555d5389ad4963e9c74a5b653f5e44335014e836febb7d0a4b85aab3251e3a",
       "found": true,
       "file": "APGI-Paper1-Thresholds.pdf"
     },
     "SRC-MATHSPEC-V12D": {
-      "sha256": "0006af5a8fe391f216a81759076fa85274cbcbb7d5a734409d26f365cb6e1c23",
+      "sha256": "c914cdecf51ef84377e7b40fd9020fa9b6f3cb30762c9cfc2fbab443cd984090",
       "found": true,
-      "file": "APGI-Mathematical-Specifications.md"
+      "file": "APGI-Mathematical-Specifications.pdf"
     },
     "SRC-SSOT-V12D": {
-      "sha256": "2cc02b8c4d377066d88e3a19a29fb4c96c1deea95618d0e5650411d25862c9e4",
+      "sha256": "d87d43d138531e1db922e67f246a0c767ebd3c126f8b73b5d11810928197e0a7",
       "found": true,
-      "file": "APGI-Single-Source-of-Truth.md"
+      "file": "APGI-Single-Source-of-Truth.pdf"
     }
   },
   "parameters": {
@@ -172,12 +172,12 @@
     },
     "kappa": {
       "status": "verified",
-      "param_hash": "43f17b80c1795a1df1fcc34643fd6f8d63e7f437419940696ae92b6f83a4ae20",
+      "param_hash": "276ea6413f1df1dd01166ea8769aa78253a17d8213475b06f3e2c8c198855237",
       "evidence": [
         {
           "source": "SRC-NOTATION",
-          "page": 22,
-          "quote": "Sensitivity calculations span 3 × 10³ ATP/bit (whole-neocortex synaptic storage) to 10⁹ ATP/bit (spike coding)",
+          "page": 21,
+          "quote": "Sensitivity calculations span ~3 × 10³ ATP/bit (whole-neocortex synaptic storage) to ~10⁹ ATP/bit (spike coding)",
           "status": "found",
           "values": [
             {
@@ -196,7 +196,7 @@
         },
         {
           "source": "SRC-NOTATION",
-          "page": 22,
+          "page": 21,
           "quote": "No canonical value is adopted",
           "status": "found",
           "values": []
@@ -251,11 +251,11 @@
     },
     "beta_SM": {
       "status": "verified",
-      "param_hash": "7e974e4c5d551c9266f3e489b80efaff5f7dcb5460be76d1c304a0b4da6b05fe",
+      "param_hash": "c464622af4c0a84f35971b4b821cabb8fd5bb27198b7a731c933ca1077625970",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 9,
+          "page": 8,
           "quote": "β_SM Somatic-marker exponential gain (distinct from β_somatic) [0.1, 1.2]",
           "status": "found",
           "values": [
@@ -275,7 +275,7 @@
         },
         {
           "source": "SRC-NOTATION",
-          "page": 9,
+          "page": 8,
           "quote": "waking sub-band [0.3, 0.8]",
           "status": "found",
           "values": []
@@ -284,11 +284,11 @@
     },
     "beta_somatic": {
       "status": "verified",
-      "param_hash": "cbf77bfe41c3ca51cba61bdb6ac6ce1ce748ed54a2f34c950941636a851cf894",
+      "param_hash": "f018e1ae3943b14a07345535a43c9bc2f74ce1b4137d6e48e6f080f4ff0af940",
       "evidence": [
         {
           "source": "SRC-NOTATION",
-          "page": 9,
+          "page": 8,
           "quote": "A distinct parameter from β_SM; the two ranges are never merged [0.5, 2.5]",
           "status": "found",
           "values": [
@@ -343,12 +343,12 @@
     },
     "lambda": {
       "status": "verified",
-      "param_hash": "647a8c77e137b33954e49d19a948dd28f0fe1d6d19d87a6e3e557ea441559c41",
+      "param_hash": "246e4ec321090df9dff1b28f636b936b546722c7360b7c2f1f18083985d112af",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
           "page": 18,
-          "quote": "where λ ∈ (0, 1) is the integration rate",
+          "quote": "where λ (0, 1) is the integration rate",
           "status": "found",
           "values": [
             {
@@ -376,7 +376,7 @@
     },
     "tau_theta": {
       "status": "verified",
-      "param_hash": "3fdac0ea7d92c11e9c998adb30d8f6a8d1fceacc6e975b21e67b7b5b7f40badf",
+      "param_hash": "6fa57294da99b83ff2264fd82d8a4a6a7b6866f6760bc307cec5c9a60ce35459",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
@@ -394,7 +394,7 @@
         },
         {
           "source": "SRC-DYN",
-          "page": 15,
+          "page": 16,
           "quote": "the threshold adapts slowly (τ_θ ≈ 10–30 s)",
           "status": "found",
           "values": [
@@ -416,7 +416,7 @@
     },
     "tau_S": {
       "status": "verified",
-      "param_hash": "30eb62bf65081d4aa8dadf6068765cc4b3de031f031b6ec28e6f3e2c348af8f5",
+      "param_hash": "f8c9dcca1e5c06caa37a72eb7a3727b7f6be52add16d218238cc0763576c654b",
       "evidence": [
         {
           "source": "SRC-NOTATION",
@@ -434,7 +434,7 @@
         },
         {
           "source": "SRC-DYN",
-          "page": 15,
+          "page": 16,
           "quote": "Surprise accumulates rapidly (τ_S ≈ 200–500 ms",
           "status": "found",
           "values": [
@@ -456,12 +456,12 @@
     },
     "dt": {
       "status": "verified",
-      "param_hash": "abaeb833c87d3086788e6ff53a58f8a7dbecf1725bab74aeb366a80574882b94",
+      "param_hash": "5a43859df20ed880cb1794d956b19c64f8e8a556c97696ccc98fecbb08e52a87",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 1,
-          "quote": "worked numbers here use dt = 10 ms, which is also the reference step dt₀",
+          "page": 51,
+          "quote": "Worked numbers use dt = 10 ms, which is also the reference step dt₀",
           "status": "found",
           "values": [
             {
@@ -474,14 +474,14 @@
         },
         {
           "source": "SRC-MATHSPEC",
-          "page": 43,
+          "page": 47,
           "quote": "dt ≤ min(τ_S, τ_θ, τ_Π, τ_res)/10",
           "status": "found",
           "values": []
         },
         {
           "source": "SRC-NOTATION",
-          "page": 16,
+          "page": 15,
           "quote": "dt ≤ min(τ_S, τ_θ, τ_Π)/10; ≤ min(τ_S, τ_θ, τ_Π, τ_res)/10 when the reservoir is active",
           "status": "found",
           "values": []
@@ -490,11 +490,11 @@
     },
     "gamma_sig": {
       "status": "verified",
-      "param_hash": "a4da41bb06d09dbf46e799c2b683f8488134cad2bfce377d4b2cc8ceae66db04",
+      "param_hash": "b5b5d5249d7c7f9f78718d569424434d8c0fc7e9e8079182a46df3b2cc0fa0dd",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 4,
+          "page": 3,
           "quote": "canonical waking band [2, 7.5]",
           "status": "found",
           "values": [
@@ -569,11 +569,11 @@
     },
     "T_body": {
       "status": "verified",
-      "param_hash": "5b00b1e907972118cbbb251fd9e1d92ab18d7b3920e6af90c85ec9fe12092d07",
+      "param_hash": "ca611fbf771faa44f902afc768810a899664d742eb25a891817e7b5f2e466774",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 34,
+          "page": 37,
           "quote": "k_B·T_env·ln 2 = 2.97 × 10⁻²¹ J at T_env = 310 K",
           "status": "found",
           "values": [
@@ -589,11 +589,11 @@
     },
     "landauer_310K": {
       "status": "verified",
-      "param_hash": "ac621f6748e6e3b659ff171ed72911fb82c7198b36e24b304988a17768e9d698",
+      "param_hash": "db0c13165c1e07913359615883e780aa8c6275303c26eb3050502ef7b92fcbb6",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 34,
+          "page": 37,
           "quote": "k_B·T_env·ln 2 = 2.97 × 10⁻²¹ J at T_env = 310 K",
           "status": "found",
           "values": [
@@ -609,18 +609,18 @@
     },
     "r_max": {
       "status": "verified",
-      "param_hash": "009e5c89a25002724be5df9035d55559443e0fd1e67a2fd6c615fa1ccca3b275",
+      "param_hash": "57412edfd7963605e7e766354bcbc466cef18c6cf25c18a6851c52dc67739c25",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 22,
-          "quote": "with r_max the maximal event rate in s⁻¹",
+          "page": 23,
+          "quote": "r_max the maximal event rate (s⁻¹)",
           "status": "found",
           "values": []
         },
         {
           "source": "SRC-NOTATION",
-          "page": 13,
+          "page": 12,
           "quote": "r_max Maximal ignition rate in the dt-invariant per-step hazard (§2) s⁻¹, fitted",
           "status": "found",
           "values": []
@@ -682,7 +682,7 @@
     },
     "ne_subdominance_bound": {
       "status": "verified",
-      "param_hash": "c3c9bc77345332d7853ca76e53b8b3d558480ca4fabd665b1c1be50de249b6a2",
+      "param_hash": "b41c652c62a55339141cbefa65f3fd572912bb432e97ed0fbaf3bf00a848cc85",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
@@ -701,7 +701,7 @@
         {
           "source": "SRC-NOTATION",
           "page": 9,
-          "quote": "If |γ_NE|·g_NE(t) > 0.5, rescale g_NE(t) ← 0.5/|γ_NE| before θ_eff,ₜ is computed, which keeps 1 + γ_NE·g_NE ∈ [0.5, 1.5]",
+          "quote": "If |γ_NE|·g_NE(t) > 0.5, rescale g_NE(t) ← 0.5/|γ_NE| before Πⁱ_eff or θ_eff,ₜ is computed, so that both pathways use the same clamped gain",
           "status": "found",
           "values": [
             {
@@ -716,11 +716,11 @@
     },
     "tau_Pi": {
       "status": "verified",
-      "param_hash": "2d8b316b65d3a5d3c78e5c9d3e69efe4af21328b6f835d9b7d77681b33842cdd",
+      "param_hash": "1534a5d9e91fab81604a1674e1062fe61668aa859e9663247ad25a281f787a03",
       "evidence": [
         {
           "source": "SRC-MATHSPEC-V12D",
-          "page": 1,
+          "page": 16,
           "quote": "v1.2 fixes the design lower bound τ_Π ≥ 1 s",
           "status": "found",
           "values": [
@@ -734,15 +734,15 @@
         },
         {
           "source": "SRC-MATHSPEC",
-          "page": 6,
-          "quote": "τ_Π Precision decay timescale > 0 (s)",
+          "page": 5,
+          "quote": "τ_Π Precision decay timescale ≥ 1 (s); design lower bound, uncalibrated",
           "status": "found",
           "values": []
         },
         {
           "source": "SRC-NOTATION",
-          "page": 16,
-          "quote": "τ_Π Precision decay timescale in the Π ODE s",
+          "page": 15,
+          "quote": "τ_Π Precision decay timescale in the Π ODE. Uncalibrated; design lower bound τ_Π ≥ 1 s",
           "status": "found",
           "values": []
         }
@@ -750,7 +750,7 @@
     },
     "tau_res": {
       "status": "verified",
-      "param_hash": "46fe6bbb1835aa4bf5db4e9522f13fd85f1dd4e486d2a002da0c86623c7c1e76",
+      "param_hash": "3782e13a18c8f2ca00646807db144ec08e3565943ac018a52de8020fb10295fd",
       "evidence": [
         {
           "source": "SRC-NOTATION",
@@ -781,7 +781,7 @@
         },
         {
           "source": "SRC-MATHSPEC",
-          "page": 26,
+          "page": 27,
           "quote": "with the reservoir active τ_res down to 10 ms this means dt ≤ 1 ms",
           "status": "found",
           "values": [
@@ -797,11 +797,11 @@
     },
     "dt_reservoir": {
       "status": "verified",
-      "param_hash": "f0cf3b9147e357035e1c1983d9c8fff9f9e3ec532b8c8b97935e8c81b7958967",
+      "param_hash": "37572a4e86eb50db2910c651defdc6db6268b79c2ebf1e4bb0f07c86d65e79e3",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 26,
+          "page": 27,
           "quote": "with the reservoir active τ_res down to 10 ms this means dt ≤ 1 ms",
           "status": "found",
           "values": [
@@ -817,11 +817,11 @@
     },
     "alpha_Pi": {
       "status": "verified",
-      "param_hash": "981d2e4293951292f6da61a2a0aad04f9ceb2911afa33cdddbed4711bc504911",
+      "param_hash": "afbc86218feacc6bf576315f07fa9ecd8e80e8b8a96cb4b067cc428c2f08184d",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 6,
+          "page": 5,
           "quote": "α_Π Precision drive coefficient from |ε| ≥ 0 (s⁻¹)",
           "status": "found",
           "values": [
@@ -835,7 +835,7 @@
         },
         {
           "source": "SRC-MATHSPEC-V12D",
-          "page": 1,
+          "page": 16,
           "quote": "where α_Π ≥ 0 [s⁻¹] is the precision error-sensitivity gain",
           "status": "found",
           "values": [
@@ -851,11 +851,11 @@
     },
     "C_down": {
       "status": "verified",
-      "param_hash": "a7765216fc7d95a7d1bb15106f5ff40fa44ee7c90d7b8c975ef7458467dc7afe",
+      "param_hash": "1cc010ef57d3dfe4052aa567b2e6606425f4a97b6504f3539ef7718d134f73b9",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 6,
+          "page": 5,
           "quote": "C_down, C_up Cross-level coupling strengths (precision ODE) ≥ 0 (s⁻¹)",
           "status": "found",
           "values": [
@@ -869,7 +869,7 @@
         },
         {
           "source": "SRC-NOTATION",
-          "page": 32,
+          "page": 31,
           "quote": "C_down/C_up are precision rates in s⁻¹",
           "status": "found",
           "values": []
@@ -878,11 +878,11 @@
     },
     "C_up": {
       "status": "verified",
-      "param_hash": "95296bd8a1c64da69a2b9f4caafff352b3b85eda02616fccb7ce3a3c496f1de0",
+      "param_hash": "0052dde5f99191717cb86a1b6cfbc3754543824915171f62837a4e7be9cb2ce6",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 6,
+          "page": 5,
           "quote": "C_down, C_up Cross-level coupling strengths (precision ODE) ≥ 0 (s⁻¹)",
           "status": "found",
           "values": [
@@ -896,7 +896,7 @@
         },
         {
           "source": "SRC-NOTATION",
-          "page": 32,
+          "page": 31,
           "quote": "C_down/C_up are precision rates in s⁻¹",
           "status": "found",
           "values": []
@@ -905,11 +905,11 @@
     },
     "alpha_plus": {
       "status": "verified",
-      "param_hash": "acb2c4ec73849b948b2bfd096007e88e2a2337ad007ed6fa4fc3a7e34b911344",
+      "param_hash": "063c264a29784de2d074b236fc8de8474b5545073b423f9825d2b3710306ee8a",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 9,
+          "page": 8,
           "quote": "α⁺, α⁻ Positive- / negative-valence amplitude gains for Ψ [0.5, 2.0]",
           "status": "found",
           "values": [
@@ -929,8 +929,8 @@
         },
         {
           "source": "SRC-MATHSPEC",
-          "page": 17,
-          "quote": "α⁺, α⁻ ∈ [0.5, 2.0] valence-specific amplitude gain",
+          "page": 18,
+          "quote": "α⁺, α⁻ [0.5, 2.0]: valence-specific amplitude gain",
           "status": "found",
           "values": [
             {
@@ -951,11 +951,11 @@
     },
     "alpha_minus": {
       "status": "verified",
-      "param_hash": "c548a9b0929192a1b51ebf9d0ba135e47f4ab730f64bf404101ec48efd9c3a93",
+      "param_hash": "5810c0e2239536aad7eef6a4f70f70b023fcb385329e1ad27fc42a1d2d34b64a",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 9,
+          "page": 8,
           "quote": "α⁺, α⁻ Positive- / negative-valence amplitude gains for Ψ [0.5, 2.0]",
           "status": "found",
           "values": [
@@ -977,11 +977,11 @@
     },
     "gamma_plus": {
       "status": "verified",
-      "param_hash": "aa983ce3a7a3c657bd9ebd3de5313a010df566013897287e800e2a19d444a072",
+      "param_hash": "d2be1bdce4f58f97235c096d3f955cff65b2a4236d61ac2c05390834b32eb500",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 9,
+          "page": 8,
           "quote": "γ⁺, γ⁻ Positive- / negative-valence saturation steepness [1.0, 5.0]",
           "status": "found",
           "values": [
@@ -1002,7 +1002,7 @@
         {
           "source": "SRC-MATHSPEC",
           "page": 18,
-          "quote": "γ⁺, γ⁻ ∈ [1.0, 5.0] saturation steepness",
+          "quote": "γ⁺, γ⁻ [1.0, 5.0]: saturation steepness",
           "status": "found",
           "values": [
             {
@@ -1023,11 +1023,11 @@
     },
     "gamma_minus": {
       "status": "verified",
-      "param_hash": "927d391048e5d6f731899b4f80bc4e5a78a27476a5e53e647d87a3cfe7de323d",
+      "param_hash": "7d9a9edf198509519e2d602bbe452a671fba02de1079f7156b878078c3461dd7",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 9,
+          "page": 8,
           "quote": "γ⁺, γ⁻ Positive- / negative-valence saturation steepness [1.0, 5.0]",
           "status": "found",
           "values": [
@@ -1049,26 +1049,26 @@
     },
     "beta_DA": {
       "status": "verified",
-      "param_hash": "1677f39d4f1999b6309b4d53183cb6082450221b3d9f6ae450b434417aff9cec",
+      "param_hash": "d0dedcbaa19e535f154a4b28871aa76d4df9f89b4a22261c5cc2fb28d6a46fa2",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
-          "page": 3,
+          "page": 2,
           "quote": "β_DA(t) Dopaminergic additive bias on interoceptive error ℝ",
           "status": "found",
           "values": []
         },
         {
           "source": "SRC-NOTATION",
-          "page": 9,
+          "page": 8,
           "quote": "Dopaminergic additive bias on the interoceptive error. Additive, never a precision multiplier",
           "status": "found",
           "values": []
         },
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Dopaminergic additive bias on zⁱ | — | 0 | ℝ",
+          "page": 11,
+          "quote": "Dopaminergic additive bias on zⁱ — 0 ℝ",
           "status": "found",
           "values": [
             {
@@ -1123,7 +1123,7 @@
     },
     "v_1": {
       "status": "verified",
-      "param_hash": "50213ec309a815e0cc647e0d841a9bb663a0e3a4ee415c6c6109b0053035b2ba",
+      "param_hash": "18156b1e66d2e679981af24374b59ef16a017718c3b68b20f1f52ce18d9cd368",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
@@ -1141,7 +1141,7 @@
         },
         {
           "source": "SRC-NOTATION",
-          "page": 13,
+          "page": 12,
           "quote": "V(t) = v₁·|zᵉ| + v₂·|zⁱ_eff|",
           "status": "found",
           "values": []
@@ -1150,7 +1150,7 @@
     },
     "v_2": {
       "status": "verified",
-      "param_hash": "361b9692fb63c0e97bfc33252c2b8affb281157e5c6f1e3a3ffd2353c6bf8edb",
+      "param_hash": "f4d05da3fbf96b621ee6a712fbc9755ba27937737054326a4eb95299de0445d3",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
@@ -1168,7 +1168,7 @@
         },
         {
           "source": "SRC-NOTATION",
-          "page": 13,
+          "page": 12,
           "quote": "V(t) = v₁·|zᵉ| + v₂·|zⁱ_eff|",
           "status": "found",
           "values": []
@@ -1177,7 +1177,7 @@
     },
     "M_hat": {
       "status": "verified",
-      "param_hash": "ab5432cb14fa58bf2cdf4dfac4c5457483789be96ec0b07a279b2e9b15e2be5c",
+      "param_hash": "12bde7994ba4ddc7c372e12e9b898667e16793651feed65ea1227e97468287e2",
       "evidence": [
         {
           "source": "SRC-MATHSPEC",
@@ -1189,7 +1189,7 @@
         {
           "source": "SRC-MATHSPEC",
           "page": 9,
-          "quote": "Π_i^eff = g_NE·Π_i·exp(β_SM·M̂(c,a)) [−2, 2]",
+          "quote": "(c,a)) [−2, +2]",
           "status": "found",
           "values": [
             {
@@ -1210,11 +1210,11 @@
     },
     "m0": {
       "status": "verified",
-      "param_hash": "96b86322b9fa46a8a001538b3b3139d70dcf7f24606ab497856facaceea954b7",
+      "param_hash": "e3235957cefa029f0c2974b1b1d2d3dc9efa3a0f3f1133082aeeb5cf92ccb9b6",
       "evidence": [
         {
           "source": "SRC-MATHSPEC-V12D",
-          "page": 1,
+          "page": 13,
           "quote": "m₀ = √(2/π) ≈ 0.80, the stimulus-free mean of |z|",
           "status": "found",
           "values": []
@@ -1223,11 +1223,11 @@
     },
     "pi_min": {
       "status": "verified",
-      "param_hash": "7179b940ef77945f5f8ec3a5b818137cf0f62b4fc563d6ef663fa60a45867a6d",
+      "param_hash": "d7d7960210c397b5ea2527c98e5f2041f001dbbc532d2483f3f58b3572ba7665",
       "evidence": [
         {
           "source": "SRC-MATHSPEC-V12D",
-          "page": 1,
+          "page": 14,
           "quote": "Bounds: Π_min = 0.1, Π_max = 10",
           "status": "found",
           "values": [
@@ -1243,11 +1243,11 @@
     },
     "pi_max": {
       "status": "verified",
-      "param_hash": "9b52719d6a46e018537a4b3132e5947929c87b257df8dffcdd3b709fd2844f19",
+      "param_hash": "bbd27321fb08379041ef32d1c83b37d1d798119cc719751537efb22cc505455f",
       "evidence": [
         {
           "source": "SRC-MATHSPEC-V12D",
-          "page": 1,
+          "page": 14,
           "quote": "Π_max = 10, matching the canonical precision range",
           "status": "found",
           "values": [
@@ -1263,11 +1263,11 @@
     },
     "eps_stab": {
       "status": "verified",
-      "param_hash": "4543bd8ebd32ec46718c2c5f81836febc3e16f6c3c357641270833c253982023",
+      "param_hash": "05b36600032b8b054f53f7bd10fa78c516b0b7909033ac729397ad70ad6d9fb4",
       "evidence": [
         {
           "source": "SRC-MATHSPEC-V12D",
-          "page": 1,
+          "page": 12,
           "quote": "Canonical ε_stab = 10⁻⁸",
           "status": "found",
           "values": [
@@ -1283,11 +1283,11 @@
     },
     "T_window_e": {
       "status": "verified",
-      "param_hash": "800f1ac93a22693a38f755551c1e64056670c59a78f1bea68d1ed604d9bc4e38",
+      "param_hash": "08467d449a126b5e49e1b6abb057f777cfc75a4f4467a83c3228b1222d50aa32",
       "evidence": [
         {
           "source": "SRC-MATHSPEC-V12D",
-          "page": 1,
+          "page": 13,
           "quote": "running reference windows (5 s exteroceptive, 10 s interoceptive) that exclude the current sample",
           "status": "found",
           "values": [
@@ -1303,11 +1303,11 @@
     },
     "T_window_i": {
       "status": "verified",
-      "param_hash": "2231c4de9ed8c961765c19cc02fd621bc3871f9071122b8ce69a305b2dd034d7",
+      "param_hash": "45aa052e95501d3fc149d9c52e215f845946515a51f18ea727dfcaea8cdca117",
       "evidence": [
         {
           "source": "SRC-MATHSPEC-V12D",
-          "page": 1,
+          "page": 13,
           "quote": "running reference windows (5 s exteroceptive, 10 s interoceptive) that exclude the current sample",
           "status": "found",
           "values": [
@@ -1323,11 +1323,11 @@
     },
     "g_NE": {
       "status": "verified",
-      "param_hash": "494adc0e1f4e2408dc796156c28384b331446b7f7a8322f7e2bfcae3ce9d8afc",
+      "param_hash": "464f4304d3dbd08a54721a6a900e33aecc54d2d307b4e442bf21993e5b2de1c9",
       "evidence": [
         {
           "source": "SRC-MATHSPEC-V12D",
-          "page": 1,
+          "page": 43,
           "quote": "With g_NE = 1 (neutral precision gain), γ_NE = 0 (no NE threshold route), β_5HT = 0",
           "status": "found",
           "values": [
@@ -1343,11 +1343,11 @@
     },
     "gamma_NE": {
       "status": "verified",
-      "param_hash": "3661beb779a83913bf18a4ba562840cbbf991145a233d8f9088e6826189120f4",
+      "param_hash": "efd489361453ef4cb1685e99a8d5b8d7513e51a76e9cacef7c8cdc7f9a209859",
       "evidence": [
         {
           "source": "SRC-MATHSPEC-V12D",
-          "page": 1,
+          "page": 21,
           "quote": "so the sign of γ_NE is estimated, not fixed",
           "status": "found",
           "values": []
@@ -1356,11 +1356,11 @@
     },
     "beta_5HT": {
       "status": "verified",
-      "param_hash": "9a13f80f7847df74d27f516546c7877221f7ddb0fa05a9ee2887c9746b1e4fd3",
+      "param_hash": "a45fb308d861f021d520c514613b93731ba2c79cb78bf15ec5f2966bbbc297f7",
       "evidence": [
         {
           "source": "SRC-MATHSPEC-V12D",
-          "page": 1,
+          "page": 15,
           "quote": "The default value is β_5HT = 0 (no serotonergic modulation)",
           "status": "found",
           "values": [
@@ -1376,12 +1376,12 @@
     },
     "mu_0": {
       "status": "verified",
-      "param_hash": "4d1d75231e66462b240519702c4b87a34313a4c342b2890a048ccec3c5d467e3",
+      "param_hash": "bf61cbebfb54be2332a8e3850e6ecacefefb8d0903eb1aa9d5cfadb3e3a8d891",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "EMA initial mean and variance | channel | 0, 1 | fixed",
+          "source": "SRC-NOTATION",
+          "page": 6,
+          "quote": "Initialize μ(0) = 0, σ²(0) = 1 for both channels",
           "status": "found",
           "values": [
             {
@@ -1396,12 +1396,12 @@
     },
     "Sigma_0": {
       "status": "verified",
-      "param_hash": "2aad94e20d8367ac017088633c26600085db6aaf1689e07e2285e646e75cba46",
+      "param_hash": "1b066b91e250500e333100f17e545932ca64b5de7d5bb039bbd6a0274ac9582c",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "EMA initial mean and variance | channel | 0, 1 | fixed",
+          "page": 10,
+          "quote": "EMA initial mean and variance channel 0, 1 fixed",
           "status": "found",
           "values": [
             {
@@ -1416,12 +1416,12 @@
     },
     "Pi_bar": {
       "status": "verified",
-      "param_hash": "9e2858b830b244184659dd317886326922aca623bb64bfdf8f6b473b80524606",
+      "param_hash": "6f2cf16709ed5a935fea498c621e8be5e9f8303a0ae0cc12aea73fa77879867e",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Mean clamped precision (calibration block or declared causal window) | AU | measured | > 0",
+          "page": 10,
+          "quote": "Mean clamped precision (calibration block or declared causal window) AU measured > 0",
           "status": "found",
           "values": [
             {
@@ -1436,25 +1436,32 @@
     },
     "eta_pred": {
       "status": "verified",
-      "param_hash": "4cb90971d12b24248eb416b9f5dc2c65317ae30c9b73615d01263cb9ad787859",
+      "param_hash": "b4a7d981c2593d05197ceb84ab651db2c4906b5eb54450a1a834e59ddb706e4c",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Prediction learning rates | — | fitted | η_pred·Π_max < 2",
+          "source": "SRC-MATHSPEC",
+          "page": 6,
+          "quote": "prediction-learning rates > 0, dimensionless step size; stability requires η_pred·Π_max < 2",
           "status": "found",
-          "values": []
+          "values": [
+            {
+              "field": "range.lo",
+              "document": "0",
+              "registry": "0",
+              "match": true
+            }
+          ]
         }
       ]
     },
     "g_ACh": {
       "status": "verified",
-      "param_hash": "8b2582a30ba72832826d230ec37b70038664cda2ac15fae81be6e7adf8e908af",
+      "param_hash": "e6dc8fe388a92edbb0cf312d3ed56d254667edc751d836b8f74b4370d7783ee2",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Exteroceptive cholinergic gain | — | 1 | ≥ 0",
+          "source": "SRC-NOTATION",
+          "page": 3,
+          "quote": "Canonical, neuromodulator-free drive (g_ACh = 1, β_DA = 0)",
           "status": "found",
           "values": [
             {
@@ -1464,17 +1471,31 @@
               "match": true
             }
           ]
+        },
+        {
+          "source": "SRC-NOTATION",
+          "page": 8,
+          "quote": "g_ACh(t) Cholinergic gain on exteroceptive precision: Πᵉ_eff = g_ACh·Πᵉ ≥ 0",
+          "status": "found",
+          "values": [
+            {
+              "field": "range.lo",
+              "document": "0",
+              "registry": "0",
+              "match": true
+            }
+          ]
         }
       ]
     },
     "gamma_V": {
       "status": "verified",
-      "param_hash": "13048a8c76f008ccfafd474e6229d5986a40bbb5ee153e30779bf4943639dafb",
+      "param_hash": "7eb4872c3134b6214f8e4e90ac537fd1aebb743c7b14b3c9a63d94a6fcbf343a",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "BOLD and SCR weights in M̂ | — | fitted | standardized inputs",
+          "source": "SRC-NOTATION",
+          "page": 8,
+          "quote": "γ_V Weight on the vmPFC-BOLD term in the M",
           "status": "found",
           "values": []
         }
@@ -1482,12 +1503,12 @@
     },
     "gamma_A_M": {
       "status": "verified",
-      "param_hash": "4f0c05cb7b1c9369c34f30551ca2140400f8987f2a4fb36cf11734057440a91e",
+      "param_hash": "1c575ef72e0e2fcdedd0f758a02396e5043f91ebd96793cb279933dc79353032",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "BOLD and SCR weights in M̂ | — | fitted | standardized inputs",
+          "source": "SRC-NOTATION",
+          "page": 8,
+          "quote": "γ_A^M Weight on the SCR term in the M",
           "status": "found",
           "values": []
         }
@@ -1495,12 +1516,12 @@
     },
     "c_1": {
       "status": "verified",
-      "param_hash": "c2ae645223181608eb297377acfa5a054df033322b9f5eb5a8dca6c12e1bc594",
+      "param_hash": "5686a3e188bf5083ca0033f4e7072cb9555c712414b18d4d3c0dd023e518ef0f",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Cost weights (S, previous ignition, action) | AU | fitted | c₂ ≥ 0",
+          "page": 12,
+          "quote": "Cost weights (S, previous ignition, action) AU fitted c₂ ≥ 0",
           "status": "found",
           "values": []
         }
@@ -1508,12 +1529,12 @@
     },
     "c_2": {
       "status": "verified",
-      "param_hash": "e274b6ec84c72225ab63530c7689a802f63fe8befa5a984a22ce46f6b285f777",
+      "param_hash": "467cbe7d2eb754360008ea321730f42d80bdbb6d9c97d172054a01b706e13dbb",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Cost weights (S, previous ignition, action) | AU | fitted | c₂ ≥ 0",
+          "source": "SRC-NOTATION",
+          "page": 12,
+          "quote": "c₁, c₂, c₃ Cost coefficients on signal accumulation, prior-ignition refractoriness and action execution ≥ 0",
           "status": "found",
           "values": [
             {
@@ -1528,12 +1549,12 @@
     },
     "c_3": {
       "status": "verified",
-      "param_hash": "cc0d76a02dbd305a151da9c9479b6172a514641d4a0b78ba3bd2ea69c6850cf6",
+      "param_hash": "109c71e20f069ab190513610ba53a844c11977d51fcd94bbb0b575f971878cef",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Cost weights (S, previous ignition, action) | AU | fitted | c₂ ≥ 0",
+          "page": 12,
+          "quote": "Cost weights (S, previous ignition, action) AU fitted c₂ ≥ 0",
           "status": "found",
           "values": []
         }
@@ -1541,12 +1562,12 @@
     },
     "gamma_M_theta": {
       "status": "verified",
-      "param_hash": "797554cc0b23a0730568db9908f3a3a18a40ccbde04568371861bce8a35741e1",
+      "param_hash": "f6aace34cbd2ab16e0b65b06107112959afccb0792cd59366eb60c0b6a4d1847",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Reduced-form metabolic and arousal coefficients | AU s⁻¹ | fitted",
+          "page": 12,
+          "quote": "Reduced-form metabolic and arousal coefficients AU s⁻¹ fitted",
           "status": "found",
           "values": []
         }
@@ -1554,12 +1575,12 @@
     },
     "gamma_A_theta": {
       "status": "verified",
-      "param_hash": "557ee296b848045df36f8bc261d65e11f2a7a5316386c607464730854a1b2bd7",
+      "param_hash": "1cfe37428b37ae14a3256c548d3e57ddfe4d3a64a9aacc9d480943736fa1bac8",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Reduced-form metabolic and arousal coefficients | AU s⁻¹ | fitted",
+          "page": 12,
+          "quote": "Reduced-form metabolic and arousal coefficients AU s⁻¹ fitted",
           "status": "found",
           "values": []
         }
@@ -1567,12 +1588,12 @@
     },
     "T_ant": {
       "status": "verified",
-      "param_hash": "cc57593f54d2be1012375afd684040ea39c5b68c3ec18120b0e87f7a5da056ae",
+      "param_hash": "e701d89dcda47da23b80e439dac9873aabc2ce08939f3ec16e932ecc1717d99f",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Anticipation horizon | s | 0 (reactive) | ≥ 0; estimated",
+          "page": 12,
+          "quote": "Anticipation horizon s 0 (reactive) ≥ 0; estimated",
           "status": "found",
           "values": [
             {
@@ -1593,12 +1614,12 @@
     },
     "u_max": {
       "status": "verified",
-      "param_hash": "726d418d3bb49bebf9418757152799df58a0d79177fc52b3f7eea76c942d721e",
+      "param_hash": "7f314ccf86666ab5aa2cf86fdd8aa2ddb5e1393cdfe694dcc87b6b008689c80b",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Urgency amplitude and rise time | AU, s | 0, — | u_max = 0 recovers core",
+          "page": 12,
+          "quote": "Urgency amplitude and rise time AU, s 0, — u_max = 0 recovers core",
           "status": "found",
           "values": [
             {
@@ -1613,12 +1634,12 @@
     },
     "tau_u": {
       "status": "verified",
-      "param_hash": "eae6fe45b4f010586aafeef5599a1871167910f25a8d117273dc489a72b0bcaf",
+      "param_hash": "6226ad81ac74bb6b7d747cb337c82b0b8c0e0b56eaf98b1f9694d07fd776607f",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Urgency amplitude and rise time | AU, s | 0, — | u_max = 0 recovers core",
+          "page": 12,
+          "quote": "Urgency amplitude and rise time AU, s 0, — u_max = 0 recovers core",
           "status": "found",
           "values": []
         }
@@ -1626,12 +1647,12 @@
     },
     "tau_ref": {
       "status": "verified",
-      "param_hash": "83e8865362cdb1b18fd987e3f44935b53941ed7fb5d62d6b7555af7ae24d4fec",
+      "param_hash": "f44eac848a90f2e509d7135ee86390dccd0591203f44a7af8fe495ce9e8e6f82",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Refractory decay time | s | 0.3 | [0.2, 0.5]",
+          "page": 12,
+          "quote": "Refractory decay time s 0.3 [0.2, 0.5]",
           "status": "found",
           "values": [
             {
@@ -1658,12 +1679,12 @@
     },
     "delta_ref": {
       "status": "verified",
-      "param_hash": "9fd99c667434c7e51646f32637da9d536ea8462376c5c919019384f029151b4e",
+      "param_hash": "c69b512073ef2be6d7093ffa25131da77d8505a6409a3f4d131ee9a10b87d7ac",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Refractory increment per event | AU | 0 (off) | [0.1, 0.5] when on (provisional)",
+          "page": 12,
+          "quote": "Refractory increment per event AU 0 (off) [0.1, 0.5] when on (provisional)",
           "status": "found",
           "values": [
             {
@@ -1690,12 +1711,12 @@
     },
     "tau_fac": {
       "status": "verified",
-      "param_hash": "0f63e84e3ef74ad5c1f719dc94fb60e0c998b5ad0d8a1f964dc634db8fb442d5",
+      "param_hash": "7f1b0bfe066120540d2e3b2b6666575da07109adb5ef18d1a18cba1c5043014f",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Biphasic refractory facilitation | s | — | ≈ 0.1 when declared",
+          "page": 12,
+          "quote": "Biphasic refractory facilitation s — ≈ 0.1 when declared",
           "status": "found",
           "values": [
             {
@@ -1710,17 +1731,17 @@
     },
     "tau_0_geo": {
       "status": "verified",
-      "param_hash": "acb1646888cc5586f0c7f98da73f918e13911be0390001b5081484ab2fff969c",
+      "param_hash": "88c4711ae791b9012b1f9030da3d2f934c29a860342512fef11230c3160daaa7",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Base scale and coarse-graining ratio of τ_ℓ = τ₀·k^ℓ | s, — | 0.05, ≈ 133",
+          "source": "SRC-NOTATION",
+          "page": 14,
+          "quote": "τ₀ Shortest (base) hierarchy timescale 50 ms",
           "status": "found",
           "values": [
             {
               "field": "value",
-              "document": "0.05",
+              "document": "50 ms",
               "registry": "0.05",
               "match": true
             }
@@ -1730,12 +1751,12 @@
     },
     "k_geo": {
       "status": "verified",
-      "param_hash": "2bf4b8208077f197c4d9146e662fe4858e2a00f7d7155520f7b97367b2feb4b4",
+      "param_hash": "bae9e9cb972a4b7df2d92ed4d8c7bbebe489f89686fb954829d3ec77d6835131",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Base scale and coarse-graining ratio of τ_ℓ = τ₀·k^ℓ | s, — | 0.05, ≈ 133",
+          "source": "SRC-NOTATION",
+          "page": 14,
+          "quote": "Inter-level coarse-graining ratio. k ≈ 133",
           "status": "found",
           "values": [
             {
@@ -1750,12 +1771,12 @@
     },
     "h_hier": {
       "status": "verified",
-      "param_hash": "d68e5b6d5109e798c3b603f011b48891872843f052f4d00026c646b8fb547c7f",
+      "param_hash": "9a5846ba7d02791c82a2ea0071edc20cf2edc8a30bf06bf47f4553970eeb7526",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Continuous-gradient endpoints and hierarchy coordinate | s, s, — | participant-estimated | h ∈ [0, 1]",
+          "page": 13,
+          "quote": "hierarchy coordinate s, s, — participant- estimated h [0, 1]",
           "status": "found",
           "values": [
             {
@@ -1776,12 +1797,12 @@
     },
     "w_level": {
       "status": "verified",
-      "param_hash": "fe31676b7af4665fda48d9957cd1409c087084623ce911c79a0aa2e4cf402f05",
+      "param_hash": "fc9eff37b6fe54763042f84b9cb49cbd34234cb7ca5dab47dd6eab7c7b6c34c1",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Level and reservoir weights | — | uniform at init | ≥ 0, sum to 1",
+          "source": "SRC-NOTATION",
+          "page": 4,
+          "quote": "w_ℓ Level weight in the global salience sum ≥ 0; Σ_ℓ w_ℓ + w_res = 1",
           "status": "found",
           "values": [
             {
@@ -1796,12 +1817,12 @@
     },
     "gamma_psi": {
       "status": "verified",
-      "param_hash": "9aad288896f006c1018a090c6b793c2f490148e1e43cb6fff3c682727535e09f",
+      "param_hash": "296baabc4fb83be2aa32d527a444de9487283322232561e4bc87432af15a3fff",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Cross-level influence steepness | — | 2 | [1, 3]",
+          "page": 13,
+          "quote": "Cross-level influence steepness — 2 [1, 3]",
           "status": "found",
           "values": [
             {
@@ -1828,12 +1849,12 @@
     },
     "kappa_down": {
       "status": "verified",
-      "param_hash": "ebafb2dd58563f4777c7f0a8d38f4525539b4f3083ad6dff8835e135706e85b6",
+      "param_hash": "dab42f14af341059f0479f1ddc566af24bc573f37341aaa299491334aa44748b",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Cross-level threshold modulation | — | — | [0.1, 0.5], [0.05, 0.2]",
+          "source": "SRC-MATHSPEC",
+          "page": 6,
+          "quote": "Cross-level threshold modulation strengths [0, 1); κ_down canonical [0.1, 0.5]",
           "status": "found",
           "values": [
             {
@@ -1854,12 +1875,12 @@
     },
     "kappa_up": {
       "status": "verified",
-      "param_hash": "66b60109b3000ee3a8cd1d5b6ad14961ad92de48a08e0787da4afa4f2b492de7",
+      "param_hash": "2a625305cb76ef0941dc8075773aa46b0dd9eff9e9855835bc990b2e2286124f",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Cross-level threshold modulation | — | — | [0.1, 0.5], [0.05, 0.2]",
+          "page": 13,
+          "quote": "Cross-level threshold modulation — — [0.1, 0.5], [0.05, 0.2]",
           "status": "found",
           "values": [
             {
@@ -1880,12 +1901,12 @@
     },
     "kappa_nn": {
       "status": "verified",
-      "param_hash": "54a2fa287c7bf2481150568f733ddb30bfff1b21effaa2e12eb95c20917be98e",
+      "param_hash": "f18f775af587743d37ba98b4344af7c6d535b9c7bb210ea31e8d85cec607a564",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Nearest-neighbor coupling constant | — | — | [0, 1)",
+          "source": "SRC-NOTATION",
+          "page": 18,
+          "quote": "Nearest-neighbor cross-level threshold modulation strength [0, 1)",
           "status": "found",
           "values": [
             {
@@ -1906,12 +1927,12 @@
     },
     "C_down_tau_Pi": {
       "status": "verified",
-      "param_hash": "ec579a79b1633ff2338b2fc2236892571f3d51de241d7e718b0621f582b19bf5",
+      "param_hash": "c93a5149ca59c09d2680659f85cd5647fd9c9432033390c5aa5f2a5e718cd90c",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "C_down·τ_Π ∈ [0.1, 0.5]",
+          "page": 13,
+          "quote": "C_down·τ_Π [0.1, 0.5]",
           "status": "found",
           "values": [
             {
@@ -1932,12 +1953,12 @@
     },
     "C_up_tau_Pi": {
       "status": "verified",
-      "param_hash": "5bc3136c4980f9fe4e30be2104b6ada1a6c0b4e9edd2c9297e3aec54eefdd046",
+      "param_hash": "dd718696924941f7fe57b48e8797812d05686300bab9cbcbc5c01f805ad95a0b",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "C_up·τ_Π ∈ [0.05, 0.2]",
+          "page": 13,
+          "quote": "C_up·τ_Π [0.05, 0.2]",
           "status": "found",
           "values": [
             {
@@ -1958,12 +1979,12 @@
     },
     "N_res": {
       "status": "verified",
-      "param_hash": "0392357918527671f763b2f27b70347198010242c342882c10f18d8be7a651c3",
+      "param_hash": "489d98216f4da1820fa724d3e72d5461e013041d3bcc461cf049246c36ca1afb",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Reservoir size | units | ≈ 10³ | ≥ 10³ for quantitative claims",
+          "page": 14,
+          "quote": "Reservoir size units ≈ 10³ ≥ 10³ for quantitative claims",
           "status": "found",
           "values": [
             {
@@ -1984,12 +2005,12 @@
     },
     "a_cusp": {
       "status": "verified",
-      "param_hash": "36693c0dae3ba29a3be3ef3e1b0d4178e85e3ef682305329eb461ac04783e3bc",
+      "param_hash": "dfc75af2f512242c51090e4bd6bb83332a6990aa630231604b8184f2e393f4c1",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Cusp splitting factor and scale | —, AU | — | a < 0 needed for bistability",
+          "source": "SRC-MATHSPEC",
+          "page": 29,
+          "quote": "A negative splitting factor, a < 0, is therefore necessary",
           "status": "found",
           "values": [
             {
@@ -2004,12 +2025,12 @@
     },
     "u_0": {
       "status": "verified",
-      "param_hash": "293ad91978e2fa0a2a80f19dc37ec82ef9004c970541c954c068e86e90ae708f",
+      "param_hash": "6518895cddd273871b4e8df8278bed2969ccb1698eb3a5ac3d17d1dc196afc7d",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Cusp splitting factor and scale | —, AU | — | a < 0 needed for bistability",
+          "page": 14,
+          "quote": "Cusp splitting factor and scale —, AU — a < 0 needed for bistability",
           "status": "found",
           "values": []
         }
@@ -2017,11 +2038,11 @@
     },
     "kappa_syn": {
       "status": "verified",
-      "param_hash": "0c611c352461e53bfe9bf175f67f01171a0ea259b383c224ce1d4a2b830633ab",
+      "param_hash": "cdc3b9f0a036bbdfb5a835eae529a8f83b7bdc6f4b966f46091a109b5a3fd06c",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 14,
           "quote": "retirement band [10, 10⁴] for κ_syn",
           "status": "found",
           "values": [
@@ -2043,12 +2064,12 @@
     },
     "alpha_psy": {
       "status": "verified",
-      "param_hash": "cf7da852c6b11c854dbc5818dffb147265bca8a1b08582879d0576c38e1b4604",
+      "param_hash": "40ac2069c32eed63eb82bbf7c40dc0c9adf66655a0eb67380659eeb7d938857b",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "confirm: HDI lower ≥ 10 and ΔAIC > 10",
+          "source": "SRC-MATHSPEC",
+          "page": 4,
+          "quote": "lower bound of the population 95% HDI ≥ 10 and ΔAIC > 10 favoring the Weibull model",
           "status": "found",
           "values": [
             {
@@ -2063,12 +2084,12 @@
     },
     "lambda_lapse": {
       "status": "verified",
-      "param_hash": "248aa9cba2d42fe1198fe6b065c73d39b9b860ffa2fde2343fd57a7f8cf95238",
+      "param_hash": "22c05c78bd600abd07d13e3daa6fe4d2b3fdd9eba681cdc4e35b9cc302b960a4",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "λ_lapse ∈ [0, 0.05]",
+          "page": 15,
+          "quote": "λ_lapse [0, 0.05]",
           "status": "found",
           "values": [
             {
@@ -2089,12 +2110,12 @@
     },
     "r_HIGH": {
       "status": "verified",
-      "param_hash": "6e42b121bbcb6eb8fde9b1a36395ca2c5223f25de278270d4b41bd2aa5d3b3bd",
+      "param_hash": "2e19f6c8a18493e40d63c6cf360878c66cd0a1258bb448955ece3e4f36aababa",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "HIGH-tier recovery target | Pearson r > 0.85",
+          "page": 15,
+          "quote": "HIGH-tier recovery target Pearson r > 0.85",
           "status": "found",
           "values": [
             {
@@ -2109,12 +2130,12 @@
     },
     "alpha_DFA": {
       "status": "verified",
-      "param_hash": "367a07bfc93ccb6d24e99fc13b0b3c69504cf8b14917a258ab6cbe9390be68dd",
+      "param_hash": "4140c8770ab0b83d6fe95207862c772caed6d580998868322580fba806420f43",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "DFA exponent, fGn convention | 0.85–0.95 broadband; falsifier < 0.70",
+          "source": "SRC-MATHSPEC",
+          "page": 7,
+          "quote": "Predicted α_DFA ≈ 0.85–0.95 (fGn",
           "status": "found",
           "values": [
             {
@@ -2135,12 +2156,12 @@
     },
     "err_gate": {
       "status": "verified",
-      "param_hash": "2373b83c98f15960bad043852f2e1ee98b0714e69a0caa432234dcb76e1cf5c0",
+      "param_hash": "b0abedaed3bfc38db0e898acb0d549de63a3c6e9f06af138a0c29a5e93013cc4",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Decisive-comparison gate | median range-scaled error < 20%",
+          "page": 15,
+          "quote": "Decisive-comparison gate median range-scaled error < 20%",
           "status": "found",
           "values": []
         }
@@ -2148,11 +2169,11 @@
     },
     "alpha_EMA": {
       "status": "verified",
-      "param_hash": "0da867971f58d8907f3c8455d6dfc5bda60c0bb3db841e8f7606b15e3223d42e",
+      "param_hash": "dd6551e42eb4288391355ac527438d615e5b45e68dff65fbc8b2702d9dc1e7b5",
       "evidence": [
         {
           "source": "SRC-NOTATION",
-          "page": 7,
+          "page": 6,
           "quote": "with α_ EMA = 1 − exp(−dt/T_window) 0, 1",
           "status": "found",
           "values": [
@@ -2194,11 +2215,11 @@
     },
     "beta_Sigma": {
       "status": "verified",
-      "param_hash": "729102b65ba4424e0823cc797a0d623b6878707fc44dcfd36460c3455e93cf80",
+      "param_hash": "e9474f128705dacc3fd5bac086f875faf6a00152880e6119c6f26a730d44d44f",
       "evidence": [
         {
           "source": "SRC-NOTATION",
-          "page": 7,
+          "page": 6,
           "quote": "β_Σ EMA retention weight, β_Σ = 1 − α_ EMA",
           "status": "found",
           "values": []
@@ -2214,12 +2235,12 @@
     },
     "tau_min": {
       "status": "verified",
-      "param_hash": "df19420e45fd1a516d1f4ad8f514fce1f6813e5e3f8aa969a967560a0745c481",
+      "param_hash": "7f77247f86b970e1046f102f069e3f30fa8193438c1ae74f285b975c8d021b56",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Continuous-gradient endpoints and hierarchy coordinate | s, s, — | participant-estimated",
+          "page": 13,
+          "quote": "Continuous-gradient endpoints and hierarchy coordinate s, s, — participant-estimated",
           "status": "found",
           "values": []
         }
@@ -2227,12 +2248,12 @@
     },
     "tau_max": {
       "status": "verified",
-      "param_hash": "76abb9d36617f5d36f02cd9b938f0862ddad8ad373a232648ade19e2a4c6012b",
+      "param_hash": "72f5985458e246033c6a81054e961706655dacc189d1397d1878cd01d7a437d2",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Continuous-gradient endpoints and hierarchy coordinate | s, s, — | participant-estimated",
+          "page": 13,
+          "quote": "Continuous-gradient endpoints and hierarchy coordinate s, s, — participant-estimated",
           "status": "found",
           "values": []
         }
@@ -2240,12 +2261,12 @@
     },
     "m_Psi": {
       "status": "verified",
-      "param_hash": "e1a408f26a51950ac1b8b2662cc230d50a08f38d5e139eb442d1bb5daae9d9dd",
+      "param_hash": "80993ab548f178cbbdfe207ab5e4bcb137de4ad77a3ae02cc9d041e10074336e",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Stimulus-free mean of |Ψ(z)| | — | computed",
+          "source": "SRC-NOTATION",
+          "page": 2,
+          "quote": "m_Ψ is the corresponding stimulus-free mean of |Ψ(z)|",
           "status": "found",
           "values": []
         }
@@ -2253,11 +2274,11 @@
     },
     "K_ell": {
       "status": "verified",
-      "param_hash": "be45e2fa80f530c5b22ea846c3ea59bb8e0a36c3f6c095e43f4ce1c3b190646e",
+      "param_hash": "8cbba718f3249fe3030921a5101e79869b3cf3df413897b24a6ec4d444a1f076",
       "evidence": [
         {
           "source": "SRC-NOTATION",
-          "page": 19,
+          "page": 18,
           "quote": "K_ℓ Within-level Kuramoto coupling strength n/a",
           "status": "found",
           "values": []
@@ -2266,11 +2287,11 @@
     },
     "K_ell_m": {
       "status": "verified",
-      "param_hash": "7221bc945ca73649ae52f4fe98bb7f318bf82099c989584d2964faaafc2f9d2f",
+      "param_hash": "e94a13ea48cafbbb65a95a16156b699df9757202ef9db87c92c90892c7351774",
       "evidence": [
         {
           "source": "SRC-NOTATION",
-          "page": 19,
+          "page": 18,
           "quote": "K_ℓm Inter-level Kuramoto coupling",
           "status": "found",
           "values": []
@@ -2279,11 +2300,11 @@
     },
     "R_L": {
       "status": "verified",
-      "param_hash": "b02b7ee7e03f6b82fd16db6ec1b9212e4ce3897e4a7aa7e44d503b601454c532",
+      "param_hash": "6d122b0b16b48cbda90f3e7c7b639818c0994f12c4b1219609fd93354cfa662e",
       "evidence": [
         {
           "source": "SRC-NOTATION",
-          "page": 22,
+          "page": 21,
           "quote": "R_L Landauer erasure-consistency ratio: R_L = E_event / N_erase · k_B · T_env · ln 2. Not a function of κ.",
           "status": "found",
           "values": []
@@ -2292,11 +2313,11 @@
     },
     "kappa_pop": {
       "status": "verified",
-      "param_hash": "52d9f83ca745766e739fe7937127c416cb6312fcdd2efacf1ab3fcd07499cd64",
+      "param_hash": "e26b6bd248c98147de79a1c8011ae8de36bf26a75ae0074765992cc87f2f64da",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 35,
           "quote": "A separate band for κ_pop or κ_beh needs a prospective amendment",
           "status": "found",
           "values": []
@@ -2305,11 +2326,11 @@
     },
     "kappa_beh": {
       "status": "verified",
-      "param_hash": "87891d5444a485a3e3d9b148070a269a36f3ac65c0c62d3e4bcc99225296e8dd",
+      "param_hash": "87df643989f829290811f04c85698ac8e62f6096be30068feac03eaca10b9c10",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 35,
           "quote": "A separate band for κ_pop or κ_beh needs a prospective amendment",
           "status": "found",
           "values": []
@@ -2318,12 +2339,12 @@
     },
     "alpha_psy_log": {
       "status": "verified",
-      "param_hash": "74ca87dcf620326582b14685cad3a9adf8b50ab48bfb690fd2261c976f88f549",
+      "param_hash": "8b5031df9dbe27ed6cb642a5d5bc6a13c12c31871ca8d3a057e94b7cc1b8f85f",
       "evidence": [
         {
-          "source": "SRC-SSOT-V12D",
-          "page": 1,
-          "quote": "Logistic descriptive slope (≈ 3.19·k at threshold, log₁₀ axis) | no decision weight",
+          "source": "SRC-MATHSPEC",
+          "page": 4,
+          "quote": "α_psy,log ≈ 3.19·k at threshold, with no decision weight",
           "status": "found",
           "values": []
         }
@@ -2331,18 +2352,18 @@
     },
     "g_guess": {
       "status": "verified",
-      "param_hash": "0e1c6d47d528a7daccccbf832e3865391c2dcfb2393e496704483fd5d7de3b68",
+      "param_hash": "5613a5a7c9cde9b3a4a40e7a789cd1b25095d9bc14367ab2450e1aeeea5e4c8f",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 15,
           "quote": "g = catch-trial false-alarm rate",
           "status": "found",
           "values": []
         },
         {
           "source": "SRC-MATHSPEC",
-          "page": 41,
+          "page": 45,
           "quote": "guesses and lapses enter through a stated observation model, e.g., P(report) = g + 1 − g − λ_ lapse)·P(hit)",
           "status": "found",
           "values": []
@@ -2351,11 +2372,11 @@
     },
     "protocol_seeds": {
       "status": "verified",
-      "param_hash": "76e1ee4e12852eee28ea6d2bd4fb4d3f929acb65e570b9c0abb7d4d386e767e0",
+      "param_hash": "6b4890372243ab8da3ca2a06f2d7ce470104561b3686c38d50a03e5bfd05d1d8",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 15,
           "quote": "1 = 10101 … 7 = 70707; Protocol 0 registered separately",
           "status": "found",
           "values": []
@@ -2364,18 +2385,18 @@
     },
     "lambda_allo": {
       "status": "verified",
-      "param_hash": "7fac94580e507fadd0ad69e515ade47df021552e6ba0aeaa5135394977826ec1",
+      "param_hash": "d804165344836c725a75805cefac726abf60446d31c3c2ff79699281b192fdb4",
       "evidence": [
         {
           "source": "SRC-NOTATION",
-          "page": 14,
+          "page": 13,
           "quote": "Allostatic threshold-adaptation rate, = 1/τ_ allo with τ_ allo = 616 h. Distinct from τ_θ",
           "status": "found",
           "values": []
         },
         {
           "source": "SRC-NOTATION",
-          "page": 38,
+          "page": 37,
           "quote": "λ_ allo Allostatic adaptation rate",
           "status": "found",
           "values": []
@@ -2384,11 +2405,11 @@
     },
     "tau_allo": {
       "status": "verified",
-      "param_hash": "809c162de30ef92066a2b63bf3ff096a8fdf1f7e7ed5aeafec8cc4eb940e3d2d",
+      "param_hash": "d2549787c98c24e098e93abc80672f73df9df46067b9e463667e03e5f9ca29e7",
       "evidence": [
         {
           "source": "SRC-NOTATION",
-          "page": 14,
+          "page": 13,
           "quote": "Allostatic threshold-adaptation rate, = 1/τ_ allo with τ_ allo = 616 h. Distinct from τ_θ",
           "status": "found",
           "values": [
@@ -2426,17 +2447,17 @@
   "records": {
     "BR-T3-T2": {
       "status": "verified",
-      "record_hash": "05c4087e21db9d5696864c2107e144e864747762f095b36a767d6be4f94aea61",
+      "record_hash": "ef31784195db4fdb7f2f8a8bca316daad2f8808037cefdaa6a9dacc5c07896db",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 7,
           "quote": "Mapping from Tier-3 surprise (AU) to Tier-2 broadcast information (bits) is unresolved.",
           "status": "found"
         },
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 7,
           "quote": "AU-to-nat scaling alone (λ_AU) does not supply a bit count.",
           "status": "found"
         }
@@ -2444,29 +2465,29 @@
     },
     "BR-KAPPA-SYN": {
       "status": "verified",
-      "record_hash": "2cf1375edbf4db36b31d05f2ae06b90f9819f0e2c79504b9dfc28e68686b86b2",
+      "record_hash": "6fbeb478a6aea7268980fa73d8c451f5c9d565141ffbe19d79c3e65370d46b38",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 35,
           "quote": "κ has no registered point estimate and no canonical value.",
           "status": "found"
         },
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 35,
           "quote": "Calibrated 95% intervals wholly outside [10, 10⁴] ATP/bit in ≥ 2 independent datasets or paradigms retire the per-bit bridge",
           "status": "found"
         },
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 35,
           "quote": "The rule is inert until both legs exist",
           "status": "found"
         },
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 35,
           "quote": "The registered retirement band applies to κ_syn.",
           "status": "found"
         }
@@ -2474,11 +2495,11 @@
     },
     "BR-LANDAUER": {
       "status": "verified",
-      "record_hash": "4489a0917986e281e5928e4b0e14a81880750abe76253be3f22abf01606daa0f",
+      "record_hash": "98a2849f84c91f9af00babe6176caeb8b089c36416db925b39fd04fef8315f5d",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 35,
           "quote": "it is never a falsifier and never a measured neural efficiency",
           "status": "found"
         }
@@ -2486,11 +2507,11 @@
     },
     "BR-SDT-DV": {
       "status": "verified",
-      "record_hash": "6326b6bb07dd85d359bb8acb9b4e07f51a06b62f9ff7ed7e8139f9f38dcfcb7b",
+      "record_hash": "cd015a9b19c5f7bff49d40a9a7957c6f60434888f5ef482102c04cdd5ca64779",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 38,
           "quote": "Changing a registered dependent variable requires a prospective amendment.",
           "status": "found"
         }
@@ -2498,11 +2519,11 @@
     },
     "OBS-S": {
       "status": "verified",
-      "record_hash": "b08fad79c3147ed1be292a605dbf2674c4076a38f06d60e34ed66e5cc875c0f3",
+      "record_hash": "f7d19388da3e524c4afde27d21ff5e71303cacf1ecf88bf188532d641136d9ea",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 36,
           "quote": "Latent; stimulus evidence and model-derived error",
           "status": "found"
         }
@@ -2510,11 +2531,11 @@
     },
     "OBS-THETA": {
       "status": "verified",
-      "record_hash": "54a3a2ad82d8d72291dd7444c648324c14ef027c45c1f7589143fa4d7b9df61b",
+      "record_hash": "159a34d3270c869c3bc7eea18bc39d04b71a2b274f3505959ef7a892e7c11b23",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 36,
           "quote": "Conditional on gain, noise and criterion",
           "status": "found"
         }
@@ -2522,11 +2543,11 @@
     },
     "OBS-B": {
       "status": "verified",
-      "record_hash": "257fea9ceed4e619a582ff10841183a15cda286cf7f9e17c84366b3e4070b3b9",
+      "record_hash": "bef1e8556e89ea292dcd6033d5a0a5b4fa8a91aabafb41896d2989f2b95c4a2a",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 36,
           "quote": "Report and access can dissociate",
           "status": "found"
         }
@@ -2534,11 +2555,11 @@
     },
     "OBS-PI-I": {
       "status": "verified",
-      "record_hash": "e137297040d3195fc8a9644bc4110d52f8fd6d2facbc46ed37e44b161a77c97d",
+      "record_hash": "7471ecc8500ffc45c05e3edb008720e09e083d596db9aac669c7123a7e846eba",
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 36,
           "quote": "HEP is not a direct precision meter (P0 gate)",
           "status": "found"
         }

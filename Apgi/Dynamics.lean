@@ -256,7 +256,7 @@ theorem psi_symmetric (α γ z : ℝ) : psi α α γ γ z = α * Real.tanh (γ *
   unfold psi
   split_ifs <;> rfl
 
-/-- The symmetric form is odd in z (Math Spec p17: the signed transform is odd,
+/-- The symmetric form is odd in z (Math Spec p18: the signed transform is odd,
     so opposite-signed channels can cancel). -/
 theorem psi_odd_of_symmetric (α γ z : ℝ) : psi α α γ γ (-z) = -psi α α γ γ z := by
   rw [psi_symmetric, psi_symmetric, mul_neg, Real.tanh_neg, mul_neg]

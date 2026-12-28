@@ -212,20 +212,20 @@ def _pin_entry():
 def pin_current(path: Path) -> bool:
     import hashlib
 
-    return _pin_entry()[2]["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    return _pin_entry()[2]["draft_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def repin(path: Path) -> None:
-    """Move the SRC-SSOT-V12D sha256 pin in source-manifest.json to the rewritten draft, so that
-    extraction keeps finding it. The SSOT holds no registry hash, so this does not loop."""
+    """Move the draft_sha256 of SRC-SSOT-V12D in source-manifest.json to the rewritten draft. The published
+    PDF pin (sha256) never moves here. The SSOT holds no registry hash, so this does not loop."""
     import hashlib
 
     man, text, entry = _pin_entry()
     new = hashlib.sha256(path.read_bytes()).hexdigest()
-    if entry["sha256"] != new:
-        assert text.count(entry["sha256"]) == 1
-        man.write_text(text.replace(entry["sha256"], new), encoding="utf-8", newline="")
-        print(f"re-pinned SRC-SSOT-V12D {entry['sha256'][:12]}… -> {new[:12]}…")
+    if entry["draft_sha256"] != new:
+        assert text.count(entry["draft_sha256"]) == 1
+        man.write_text(text.replace(entry["draft_sha256"], new), encoding="utf-8", newline="")
+        print(f"re-pinned the SRC-SSOT-V12D draft {entry['draft_sha256'][:12]}… -> {new[:12]}…")
 
 
 def markers_present(text: str) -> set[str]:

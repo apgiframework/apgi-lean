@@ -90,9 +90,7 @@
     {
       "file": "APGI-Dynamical-Formulation.pdf",
       "v11_sha256": "10a964187ead4b440d4a14c2e7ae02cec7207e367ac9dfe63e38f75151e4dcbb",
-      "pinned_by": [
-        "SRC-DYN"
-      ],
+      "pinned_by": [],
       "v12_draft": "APGI-Dynamical-Formulation.md",
       "v12_sha256": "b62b164dfd7b378326fd2f84f58c78bcd9c18186d5fc9b3cb51627ab74d73599",
       "v12_scan": {
@@ -150,9 +148,7 @@
     {
       "file": "APGI-Mathematical-Specifications.pdf",
       "v11_sha256": "619e602a8d465aae40d92c199db2402011d5a1577ae6d28e304c25fa00fdf8ab",
-      "pinned_by": [
-        "SRC-MATHSPEC"
-      ],
+      "pinned_by": [],
       "v12_draft": "APGI-Mathematical-Specifications.md",
       "v12_sha256": "0006af5a8fe391f216a81759076fa85274cbcbb7d5a734409d26f365cb6e1c23",
       "v12_scan": {
@@ -174,9 +170,7 @@
     {
       "file": "APGI-Notation-Appendix.pdf",
       "v11_sha256": "14394d5371776696bfa50acd89874f25d6cc3bf0aaf3b7b384e8272e4c8199d8",
-      "pinned_by": [
-        "SRC-NOTATION"
-      ],
+      "pinned_by": [],
       "v12_draft": "APGI-Notation-Appendix.md",
       "v12_sha256": "2c8a0ba6fa51952ca940d10d0047e1053ff2627f73bf140abae2c3fec8ba9eec",
       "v12_scan": {
@@ -218,9 +212,7 @@
     {
       "file": "APGI-Paper1-Thresholds.pdf",
       "v11_sha256": "3c38b1184aa3638e00f528d05a120678346b1fb78d26edd266255f11623a9d08",
-      "pinned_by": [
-        "SRC-PAPER1"
-      ],
+      "pinned_by": [],
       "v12_draft": "APGI-Paper1-Thresholds.md",
       "v12_sha256": "2067bc0416e2493d7ed0aaa5f2adadaf75eba3f6382acb15ee7bbe19a3761fa3",
       "v12_scan": {
@@ -299,9 +291,7 @@
     {
       "file": "APGI-Protocols.pdf",
       "v11_sha256": "3a519edf419e477e414e55589ffb657e94554467028edcbf85ea6407ec0048cd",
-      "pinned_by": [
-        "SRC-PRED-REG"
-      ],
+      "pinned_by": [],
       "v12_draft": "APGI-Protocols.md",
       "v12_sha256": "0497176ce7e9a3fe22c6367bba557814112de7598a43453e7220646e26a12203",
       "v12_scan": {

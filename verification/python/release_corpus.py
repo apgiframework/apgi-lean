@@ -6,8 +6,9 @@ working drafts live in docs/apgi-v-1-2/ (git-ignored). This tool reports, per de
 
   * whether a v1.2 working draft exists (same base name, .md; for a deposit file that is not a PDF, the same
     file name is also accepted, e.g. an edited .xlsx, round 81), and its sha256;
-  * which source-manifest record pins the v1.1 file (a published-source pin that is not a deposit file must say
-    so in its 'deposit' field);
+  * which source-manifest record pins the v1.1 file (since the task-25 re-pin only the unchanged OSF record), and
+    pin problems: a published-source pin that is not a v1.2 deposit file (zenodo-v1.2-SHA256SUMS.txt) must say so
+    in its 'deposit' field;
   * corpus-pattern hits (known-conflicts.json) in the v1.2 draft, split into uncited hits (defects: TC-21 wants
     zero in the release corpus) and cited hits, where the pattern's own ID is written within CITE_WINDOW characters
     of the match, i.e. the text names the retired form in order to forbid it;
@@ -15,7 +16,7 @@ working drafts live in docs/apgi-v-1-2/ (git-ignored). This tool reports, per de
 
 --export PDF checks a PDF export of the SSOT against the committed section index (ssot-index.json): it must state
 the current registry version, carry every numbered section title and every registered equation ID, and state
-"SSOT draft sha256 <64 hex>" equal to the SRC-SSOT-V12D pin (render with that line in the title). A stale
+"SSOT draft sha256 <64 hex>" equal to the draft_sha256 of SRC-SSOT-V12D (render with that line in the title). A stale
 export (an older draft rendered to PDF) fails.
 
   python release_corpus.py                      print the report from the live drafts (exit 1 on a problem)
@@ -37,6 +38,7 @@ import registry
 
 ROOT = registry.ROOT
 SUMS = ROOT / "verification" / "data" / "zenodo-v1.1-SHA256SUMS.txt"
+SUMS_V12 = ROOT / "verification" / "data" / "zenodo-v1.2-SHA256SUMS.txt"   # the published v1.2 deposit (task 25)
 DRAFTS = ROOT / "docs" / "apgi-v-1-2"
 REPORT = ROOT / "verification" / "reports" / "v12-release-corpus.json"
 DOC = ROOT / "docs" / "v1.2-release-corpus.md"
@@ -63,6 +65,10 @@ def parse_sums(text: str) -> dict[str, str]:
 
 def deposit() -> dict[str, str]:
     return parse_sums(SUMS.read_text(encoding="utf-8"))
+
+
+def deposit_v12() -> dict[str, str]:
+    return parse_sums(SUMS_V12.read_text(encoding="utf-8"))
 
 
 # ------------------------------------------------------------------ scanning --
@@ -120,14 +126,14 @@ def summarise(hits: list[dict]) -> dict:
 
 # --------------------------------------------------------------------- pins --
 def pin_problems(manifest: dict, sums: dict[str, str]) -> list[str]:
-    """A published (PDF) source pin must be a file of the v1.1 deposit, or say in 'deposit' why it is not."""
+    """A published (PDF) source pin must be a file of the v1.2 deposit, or say in 'deposit' why it is not."""
     by_sha = {v: k for k, v in sums.items()}
     out = []
     for s in manifest["sources"]:
         if s.get("kind") != "pdf" or not s.get("sha256"):
             continue
         if s["sha256"] not in by_sha and not s.get("deposit"):
-            out.append(f"{s['id']}: pinned file {s['sha256'][:12]}… is not in the v1.1 deposit and has no 'deposit' note")
+            out.append(f"{s['id']}: pinned file {s['sha256'][:12]}… is not in the v1.2 deposit and has no 'deposit' note")
         if s["sha256"] in by_sha and s.get("deposit"):
             out.append(f"{s['id']}: carries a 'deposit' note but its pin is the deposit file {by_sha[s['sha256']]}")
     return out
@@ -222,7 +228,7 @@ def build(zenodo: Path | None) -> dict:
         "with_v12_draft": sum(1 for r in files if r["v12_draft"]),
         "drafts_not_in_deposit": extra_rows,
         "v12_uncited_hits": unc,
-        "pin_problems": pin_problems(manifest, sums),
+        "pin_problems": pin_problems(manifest, deposit_v12()),
         "files": files,
     }
 

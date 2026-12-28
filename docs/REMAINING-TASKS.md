@@ -5,9 +5,9 @@ State as of 2026-12-10. apgi-lean `main` is at 5261f7c; the GitHub Actions workf
 ## Where the release stands
 
 - **OSF:** Amendment 2 was filed on 2026-12-09 as an update to the registration osf.io/yk29g. The registration DOI is unchanged (10.17605/OSF.IO/YK29G). The v1.2 Protocols PDF and the Amendment 2 text are hosted on the project osf.io/t5hcq.
-- **Zenodo v1.2:** DOI 10.5281/zenodo.25024109 is reserved and the deposit folder (22 files and the SHA-256 list) is assembled. Publication is pending; update this line when the record is published.
+- **Zenodo v1.2:** DOI 10.5281/zenodo.25024109 was published on 2026-12-25 (22 files and the SHA-256 list, committed as `verification/data/zenodo-v1.2-SHA256SUMS.txt`).
 - **Registry and proofs:** 463 theorems in 21 proof modules, each with an axiom pin to [propext, Classical.choice, Quot.sound]; no sorry, admit or axiom declaration. Equations: 66 of 66 with a Lean-backed statement. Claims: 62 (55 proved, 1 assumed, 6 unresolved). Parameters: 101 (71 with an approved `membership`, 30 counted in CFG-CORE). Requirements: 44 (39 pass, 1 partial, 3 open, 1 not implemented). Records: 2,228, all approved. Errata: 53 (A2-E1 to A2-E53).
-- **Extraction against the v1.1 deposit and the v1.2 drafts:** 2,140 verified, 0 failed. Release corpus: 15 of 20 deposit files have a v1.2 draft, 0 uncited hits, 0 pin problems.
+- **Extraction against the published v1.2 deposit (2026-12-28):** 2,140 verified, 0 failed. Release corpus: 15 of 20 deposit files have a v1.2 draft, 0 uncited hits, 0 pin problems.
 - **Independent review (B-07, B-17):** waived; `docs/independent-review-brief.md` lists what a reviewer should check first (CL-49–CL-55, the reservoir condition, the broadcast scope, the thermodynamic bridges).
 - **Round 102 (Proposed records, approved 2026-12-16):** 12 new records: EQ-FB-1, EQ-MS-6, EQ-BCAST-2, EQ-BCAST-3, CL-56–CL-62 and the optional configuration CFG-RES-CERT. They carry 170 new theorems in eight modules (`ReferenceEstimator`, `Certificates`, `SmallGain`, `StochasticStability`, `CoupledStrata`, `ReservoirMemory`, `BroadcastGraph`, `InformationValue`). Approval records the decision; the records keep record_status Proposed.
 - **Lean:** complete for this SSOT. Every registry claim with a Lean target is proved except CL-26, which needs an equation the SSOT does not state. Its decomposition (CL-49–CL-55) proves component boundedness, transition and reset invariance and conditional bounded-input stability, and leaves full nonlinear feedback, unbounded-noise and coupled L0–L4 stability open. Round 102 proves a partial result for each, under hypotheses stated in the record:
@@ -17,22 +17,28 @@ State as of 2026-12-10. apgi-lean `main` is at 5261f7c; the GitHub Actions workf
   - CL-59 to CL-62: reservoir certificates and memory capacity, routing over the broadcast graph, the information value of the broadcast, and a concrete reference estimator. The estimator result covers the whole registered η_pred range.
 
   None of them closes CL-26 or the obligations CL-53–CL-55. The canonical dense reservoir meets none of the reservoir certificates 1–3 (`verification/reports/reservoir-certificates.json`), so its echo-state property remains an assumption. The eight records CL-49–CL-55 and EQ-BCAST-1 were approved by the author on 2026-12-16. CL-7 and CL-36 are empirical hypotheses and CL-8 is an assumption about the literature; none of the three is a Lean target.
-- **Release blockers (SSOT §30.1, from `specification/blockers.json`):** 13 of 18 closed. B-07 (second reader) and B-17 (external reviewers) were waived by the author on 2026-12-09 and not performed; the waiver is recorded in the SSOT. B-11 (tag and Zenodo DOI), B-14 (Amendment 2 filing; filed, closes at the release) and B-16 (re-pin at the release) remain open until the Zenodo record is published.
+- **Release blockers (SSOT §30.1, from `specification/blockers.json`):** 13 of 18 closed. B-07 (second reader) and B-17 (external reviewers) were waived by the author on 2026-12-09 and not performed; the waiver is recorded in the SSOT. B-11 (tag and Zenodo DOI), B-14 (Amendment 2 filing; filed, closes at the release) and B-16 (re-pin; applied 2026-12-28, awaiting the author) remain open until the author closes them.
 - **Submission readiness:** held by B-11, B-14 and B-16 (`docs/v1.2-submission-readiness.md`).
 
 ## Remaining tasks
 
 ### At the Zenodo release (author)
 
-1. Publish the Zenodo record for DOI 10.5281/zenodo.25024109.
+1. Done 2026-12-25: the Zenodo record for DOI 10.5281/zenodo.25024109 is published.
 2. Tag `apgiframework/apgi-implementation` at the pinned commit 7ec63136638d9b8ed04c8e61aa530a38e2e4c490, and tag `apgiframework/apgi-lean` at the re-pin commit after it is pushed. Do not create GitHub Releases: with the Zenodo GitHub integration on, a Release would mint a separate software DOI. `apgiframework/apgi-framework` keeps tag v1.1.0.
-3. Record `release.tag` and `release.doi` in the release manifest (`make_release_manifest.py`).
+3. Record `release.tag` in the release manifest (`make_release_manifest.py`); `release.doi` is recorded.
 
-### B-16: re-pin and re-source (author, after publication)
+### B-16: re-pin and re-source (applied 2026-12-28)
 
-1. Run `release_repin.py --release <v1.2 deposit folder>`. It lists every pin whose sha256 changes. Update those pins in `specification/source-manifest.json` to the published v1.2 files.
-2. Re-source the 34 candidate parameter rows by reading each row's value and range in the published file (`docs/release-repin-plan.md` lists them; 10 further rows keep the SSOT as their source).
-3. Run the routine below. Then close B-11, B-14 and B-16 in `specification/blockers.json`; the generated blocker tables in the SSOT come from that file.
+All 9 document pins are files of the published v1.2 deposit, and all 2,140 extraction checks pass against them. Of the 44 rows that rested only on the unpublished SSOT draft, 16 now cite the Notation Appendix or the Mathematical Specification and 28 keep the published SSOT v1.2, each with a reason in `docs/release-repin-plan.md`. No registry value was changed.
+
+Left for the author:
+
+1. Decide three differences between the published v1.2 documents. The registry follows the SSOT in each.
+   - c₁ and c₃: the Notation Appendix (p. 12) states ≥ 0; the SSOT states no bound.
+   - γ_M^θ and γ_A^θ: the Notation Appendix (p. 13) states positive scalars; the SSOT states no bound.
+   - τ_min and τ_max: the Notation Appendix (p. 17) and the Mathematical Specification (p. 30) give 50 ms and about 6 months; the SSOT says participant-estimated.
+2. Close B-11, B-14 and B-16 in `specification/blockers.json`, then run the routine below.
 
 ### Optional
 
@@ -50,10 +56,10 @@ State as of 2026-12-10. apgi-lean `main` is at 5261f7c; the GitHub Actions workf
 ```powershell
 cd <apgi-lean checkout>
 # or: verification\verify_all.ps1 -Impl <apgi-implementation checkout at the pinned commit>
-python verification\python\make_ssot_tables.py   # D10: SSOT registry-derived parts; re-pins SRC-SSOT-V12D
+python verification\python\make_ssot_tables.py   # D10: SSOT registry-derived parts; re-pins the SRC-SSOT-V12D draft
 python verification\python\ssot_locators.py --write   # F26: section index for CI; lists any unresolved SSOT locator
 python verification\python\release_corpus.py --zenodo <v1.1 deposit folder> --write   # v1.1 deposit vs v1.2 drafts (TC-21); exit 1 while an uncited hit remains
-python verification\python\extract_sources.py --corpus <corpus folder> --corpus <apgi-lean checkout>\docs\apgi-v-1-2 --write
+python verification\python\extract_sources.py --corpus <v1.2 deposit folder> --write
 python verification\python\generate_lean.py
 lake build --wfail
 python verification\python\check_consistency.py
@@ -64,7 +70,7 @@ python verification\python\make_recovery_report.py   # TC-08d–g study, about 2
 python verification\python\ms_event_rate.py   # SSOT §9.5 / TC-14 multi-scale stimulus-free event rate at OP-V12, about 30 s
 python verification\python\osf_crosscheck.py   # OSF Tables 5–11, 19 vs 12, 17 (fails the test on an unreviewed flag)
 python verification\python\references_check.py --corpus <corpus folder> --bib <APGI-References.bib>   # OSF references vs the bib
-python verification\python\release_repin.py   # B-16 tasks 23 and 25 (deposit file names; v1.2 re-pin and re-source plan); at the release: --release <v1.2 folder>
+python verification\python\release_repin.py   # B-16 tasks 23 and 25 (record of the v1.2 re-pin); --release <v1.2 folder> checks a download
 $env:APGI_IMPL_PATH = "<apgi-implementation checkout>"; python verification\python\production_report.py; Remove-Item Env:APGI_IMPL_PATH   # TC-10/TC-14 report (task 61b)
 cd verification\python
 $env:APGI_IMPL_PATH = "<apgi-implementation checkout>"   # main must contain the pinned commit

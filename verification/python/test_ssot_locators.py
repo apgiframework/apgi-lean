@@ -20,10 +20,11 @@ def test_ssot_index_is_current():
 
 
 def test_committed_index_describes_the_pinned_draft():
-    """Runs in CI too: the committed index was built from the draft that SRC-SSOT-V12D pins."""
+    """Runs in CI too: the committed index was built from the draft that SRC-SSOT-V12D records
+    as the source of the published PDF (draft_sha256)."""
     src = next(s for s in registry.load("source-manifest.json")["sources"] if s["id"] == "SRC-SSOT-V12D")
     index = json.loads(L.INDEX_PATH.read_text(encoding="utf-8"))
-    assert index["ssot_sha256"] == src["sha256"], "index and SRC-SSOT-V12D pin describe different drafts"
+    assert index["ssot_sha256"] == src["draft_sha256"], "index and SRC-SSOT-V12D describe different drafts"
 
 
 def test_index_sees_the_numbered_ssot():

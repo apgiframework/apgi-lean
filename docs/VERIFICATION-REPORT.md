@@ -17,8 +17,8 @@ describes the brain. An approval records an author's decision, not a truth.
 except CL-26, which is blocked by a missing SSOT equation, and its three open obligations
 (CL-53–CL-55). **The formal and computational
 layers are publication-quality for a v1.2 verification preprint.** The framework release waits
-on three author steps: the Zenodo publication and tag (B-11), the close of the Amendment 2 filing record (B-14), and the re-pin of
-the sources to the published v1.2 files (B-16).
+on three author steps: the release tag (B-11), the close of the Amendment 2 filing record (B-14), and the
+acceptance of the source re-pin to the published v1.2 files, applied on 2026-12-28 (B-16).
 
 - Every proof builds with `lake build --wfail`. Each of the 463 theorems has a pinned axiom
   list within [propext, Classical.choice, Quot.sound]. The library has no sorry, admit or axiom
@@ -28,7 +28,7 @@ the sources to the published v1.2 files (B-16).
   the author on 2026-12-09 and not performed. B-11, B-14 and B-16 are the author's release steps.
 - Release corpus: 15 of the 20 v1.1 deposit files have a v1.2 draft, with 0 uncited
   corpus-pattern hits and 0 pin problems.
-- Extraction against the v1.1 deposit and the v1.2 drafts: 2,140 verified, 0 failed.
+- Extraction against the published v1.2 deposit (2026-12-28): 2,140 verified, 0 failed.
 - Conformance: 24 of 26 pass. TC-21 is partial and TC-25 is not implemented (application layer).
 
 ## 2. Coverage
@@ -108,9 +108,9 @@ The full list is generated in docs/assumption-inventory.md. The main items:
 
 ## 5. Open items
 
-- **Author, at the Zenodo release:** publish the record (DOI 10.5281/zenodo.25024109), tag
-  apgi-implementation and apgi-lean (no GitHub Releases), record the tag and DOI in the release
-  manifest, then re-pin the 7 changed sources and re-source the 34 candidate parameter rows (B-16).
+- **Author:** the Zenodo record is published (DOI 10.5281/zenodo.25024109). Tag
+  apgi-implementation and apgi-lean (no GitHub Releases), record the tag in the release
+  manifest, and decide the three document differences found by the re-pin (B-16).
   The procedure is in docs/REMAINING-TASKS.md.
 - **Limits of this verification:** the same toolchain made the changes and ran the checks; a clean-clone
   run on a second machine and an independent human review (waived under B-07 and B-17) would add

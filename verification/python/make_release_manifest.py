@@ -2,7 +2,7 @@
 
 Records the three repositories with their pinned commits and licenses, the text/record license,
 and SHA-256 of every registry file, Lean module and golden-vector file in this repository.
-The v1.2 DOI and the release tag are filled in when the Zenodo release is minted (task 25)."""
+The DOI is that of the published v1.2 corpus (task 25); the release tag is filled in when it exists."""
 import hashlib
 import json
 from pathlib import Path
@@ -21,10 +21,12 @@ def main() -> None:
     files += sorted((ROOT / "Apgi").glob("*.lean")) + [ROOT / "Apgi.lean", ROOT / "verification" / "python" / "golden_vectors.json"]
     m = {
         "schema": "apgi-release-manifest/1",
-        "framework_version": "APGI v1.2 (working draft)",
+        "framework_version": "APGI v1.2",
         "spec_version": params["spec_version"],
         "registry_hash": registry_hash(),
-        "release": {"tag": None, "doi": None, "note": "Filled in when the v1.2 Zenodo release is minted (task 25, B-11).",
+        "release": {"tag": None, "doi": "10.5281/zenodo.25024109",
+                    "note": "DOI of the published v1.2 corpus, to which the sources are pinned (task 25). The tag is "
+                            "filled in when it is created (B-11).",
                     # F62, decided by Claude at the author's instruction of 2026-12-03 (round 102b): which code v1.2 cites.
                     "code_citations": [
                         {"repository": "apgiframework/apgi-implementation", "tag": "v1.2.0",

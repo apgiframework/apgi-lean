@@ -197,6 +197,6 @@ def test_v12_draft_pins_are_the_live_drafts():
     if not drafts.exists():
         pytest.skip("v1.2 drafts not present (untracked; local check)")
     for s in pins:
-        f = drafts / s["file"]
+        f = drafts / s["draft_file"]
         assert f.exists(), s["id"]
-        assert hashlib.sha256(f.read_bytes()).hexdigest() == s["sha256"], f"{s['id']}: pin is stale"
+        assert hashlib.sha256(f.read_bytes()).hexdigest() == s["draft_sha256"], f"{s['id']}: draft pin is stale"

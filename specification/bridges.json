@@ -33,12 +33,12 @@
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 7,
           "quote": "Mapping from Tier-3 surprise (AU) to Tier-2 broadcast information (bits) is unresolved."
         },
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 7,
           "quote": "AU-to-nat scaling alone (λ_AU) does not supply a bit count."
         }
       ],
@@ -75,22 +75,22 @@
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 35,
           "quote": "κ has no registered point estimate and no canonical value."
         },
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 35,
           "quote": "Calibrated 95% intervals wholly outside [10, 10⁴] ATP/bit in ≥ 2 independent datasets or paradigms retire the per-bit bridge"
         },
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 35,
           "quote": "The rule is inert until both legs exist"
         },
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 35,
           "quote": "The registered retirement band applies to κ_syn."
         }
       ],
@@ -122,7 +122,7 @@
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 35,
           "quote": "it is never a falsifier and never a measured neural efficiency"
         }
       ],
@@ -150,7 +150,7 @@
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 38,
           "quote": "Changing a registered dependent variable requires a prospective amendment."
         }
       ],
@@ -171,7 +171,7 @@
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 36,
           "quote": "Latent; stimulus evidence and model-derived error"
         }
       ],
@@ -190,7 +190,7 @@
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 36,
           "quote": "Conditional on gain, noise and criterion"
         }
       ],
@@ -209,7 +209,7 @@
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 36,
           "quote": "Report and access can dissociate"
         }
       ],
@@ -228,7 +228,7 @@
       "evidence": [
         {
           "source": "SRC-SSOT-V12D",
-          "page": 1,
+          "page": 36,
           "quote": "HEP is not a direct precision meter (P0 gate)"
         }
       ],
