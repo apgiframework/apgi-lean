@@ -3,7 +3,7 @@
 Inputs (all optional; missing inputs are reported as 'not run', never as pass):
   --junit PATH      pytest --junitxml output
   --lean-log PATH   log of `lake build --wfail`; pass --lean-ok if it exited 0
-Every pilot criterion is computed from artefacts, not asserted.
+Every pilot criterion is computed from artifacts, not asserted.
 """
 from __future__ import annotations
 
