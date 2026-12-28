@@ -3,12 +3,11 @@
   "release_gates": {
     "B-11": "Open (author: tag and Zenodo DOI)",
     "B-14": "Open (author: filed on OSF, osf.io/yk29g, 2026-12-09; closes at the Zenodo v1.2 release)",
-    "B-16": "Open (author: accept the task-25 re-pin of 2026-12-28 and close; tasks 22, 23 and 44 done)"
+    "B-16": "Closed"
   },
   "open_release_gates": [
     "B-11",
-    "B-14",
-    "B-16"
+    "B-14"
   ],
   "drafts_present": true,
   "counts": {
@@ -224,5 +223,5 @@
       "disposition": "internal working document, not deposited (author decision 2026-11-30, round 94)"
     }
   ],
-  "verdict": "not ready to submit: release gates open (B-11, B-14, B-16)"
+  "verdict": "not ready to submit: release gates open (B-11, B-14)"
 }

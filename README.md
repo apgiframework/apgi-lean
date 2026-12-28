@@ -46,7 +46,7 @@ Every statement in the registry carries a status: proved, conditional, tested, l
 - **Outstanding obligations:** CL-26 waits for an equation that the SSOT does not state, together with its open obligations CL-53, CL-54 and CL-55. CL-7 and CL-36 are empirical questions, and CL-8 is assumed from the literature.
 - **Assumptions and traceability:** see the [assumption inventory](docs/assumption-inventory.md) and the [traceability matrix](docs/traceability-matrix.md).
 - **Golden vectors:** apgi-framework, apgi-validation, apgi-system and apgi-hardware test their cores against vectors generated here at 50-digit precision, and each records the source commit or file hashes.
-- **Release blockers:** 13 of 18 are closed. B-07 and B-17 were waived and not performed; B-11, B-14 and B-16 are author steps.
+- **Release blockers:** 14 of 18 are closed. B-07 and B-17 were waived and not performed; B-11 and B-14 are author steps.
 
 Counts are from the [verification report](docs/VERIFICATION-REPORT.md) of 10 December 2026.
 

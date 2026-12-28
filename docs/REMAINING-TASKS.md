@@ -17,8 +17,8 @@ State as of 2026-12-10. apgi-lean `main` is at 5261f7c; the GitHub Actions workf
   - CL-59 to CL-62: reservoir certificates and memory capacity, routing over the broadcast graph, the information value of the broadcast, and a concrete reference estimator. The estimator result covers the whole registered η_pred range.
 
   None of them closes CL-26 or the obligations CL-53–CL-55. The canonical dense reservoir meets none of the reservoir certificates 1–3 (`verification/reports/reservoir-certificates.json`), so its echo-state property remains an assumption. The eight records CL-49–CL-55 and EQ-BCAST-1 were approved by the author on 2026-12-16. CL-7 and CL-36 are empirical hypotheses and CL-8 is an assumption about the literature; none of the three is a Lean target.
-- **Release blockers (SSOT §30.1, from `specification/blockers.json`):** 13 of 18 closed. B-07 (second reader) and B-17 (external reviewers) were waived by the author on 2026-12-09 and not performed; the waiver is recorded in the SSOT. B-11 (tag and Zenodo DOI), B-14 (Amendment 2 filing; filed, closes at the release) and B-16 (re-pin; applied 2026-12-28, awaiting the author) remain open until the author closes them.
-- **Submission readiness:** held by B-11, B-14 and B-16 (`docs/v1.2-submission-readiness.md`).
+- **Release blockers (SSOT §30.1, from `specification/blockers.json`):** 14 of 18 closed. B-07 (second reader) and B-17 (external reviewers) were waived by the author on 2026-12-09 and not performed; the waiver is recorded in the SSOT. B-11 (tag and Zenodo DOI) and B-14 (Amendment 2 filing; filed, closes at the release) remain open until the author closes them. B-16 (re-pin) was closed on 2026-12-28.
+- **Submission readiness:** held by B-11 and B-14 (`docs/v1.2-submission-readiness.md`).
 
 ## Remaining tasks
 
@@ -28,7 +28,7 @@ State as of 2026-12-10. apgi-lean `main` is at 5261f7c; the GitHub Actions workf
 2. Tag `apgiframework/apgi-implementation` at the pinned commit 7ec63136638d9b8ed04c8e61aa530a38e2e4c490, and tag `apgiframework/apgi-lean` at the re-pin commit after it is pushed. Do not create GitHub Releases: with the Zenodo GitHub integration on, a Release would mint a separate software DOI. `apgiframework/apgi-framework` keeps tag v1.1.0.
 3. Record `release.tag` in the release manifest (`make_release_manifest.py`); `release.doi` is recorded.
 
-### B-16: re-pin and re-source (applied 2026-12-28)
+### B-16: re-pin and re-source (closed 2026-12-28)
 
 All 9 document pins are files of the published v1.2 deposit, and all 2,140 extraction checks pass against them. Of the 44 rows that rested only on the unpublished SSOT draft, 16 now cite the Notation Appendix or the Mathematical Specification and 28 keep the published SSOT v1.2, each with a reason in `docs/release-repin-plan.md`. No registry value was changed.
 
@@ -38,7 +38,7 @@ Left for the author:
    - c₁ and c₃: the Notation Appendix (p. 12) states ≥ 0; the SSOT states no bound.
    - γ_M^θ and γ_A^θ: the Notation Appendix (p. 13) states positive scalars; the SSOT states no bound.
    - τ_min and τ_max: the Notation Appendix (p. 17) and the Mathematical Specification (p. 30) give 50 ms and about 6 months; the SSOT says participant-estimated.
-2. Close B-11, B-14 and B-16 in `specification/blockers.json`, then run the routine below.
+2. Close B-11 and B-14 in `specification/blockers.json`, then run the routine below.
 
 ### Optional
 
