@@ -2,7 +2,7 @@
 
 Records the three repositories with their pinned commits and licenses, the text/record license,
 and SHA-256 of every registry file, Lean module and golden-vector file in this repository.
-The DOI is that of the published v1.2 corpus (task 25); the release tag is filled in when it exists."""
+The DOI is that of the published v1.2 corpus (task 25); the release tag is v1.2.0 (B-11)."""
 import hashlib
 import json
 from pathlib import Path
@@ -24,16 +24,16 @@ def main() -> None:
         "framework_version": "APGI v1.2",
         "spec_version": params["spec_version"],
         "registry_hash": registry_hash(),
-        "release": {"tag": None, "doi": "10.5281/zenodo.25024109",
-                    "note": "DOI of the published v1.2 corpus, to which the sources are pinned (task 25). The tag is "
-                            "filled in when it is created (B-11).",
+        "release": {"tag": "v1.2.0", "tag_commit": "3319abe5795a32da3a0ef4e3cca2a3ae82cce9eb", "doi": "10.5281/zenodo.25024109",
+                    "note": "DOI of the published v1.2 corpus, to which the sources are pinned (task 25). The tag "
+                            "was pushed by the author on 2026-12-28 (B-11); commits after it only record the closure.",
                     # F62, decided by Claude at the author's instruction of 2026-12-03 (round 102b): which code v1.2 cites.
                     "code_citations": [
                         {"repository": "apgiframework/apgi-implementation", "tag": "v1.2.0",
                          "commit": kc["production"]["commit"],
                          "role": "reference implementation of the SSOT v1.2 core; the commit the verification pins"},
                         {"repository": "apgiframework/apgi-lean", "tag": "v1.2.0",
-                         "commit": "the release commit, after the task-25 re-pin",
+                         "commit": "3319abe5795a32da3a0ef4e3cca2a3ae82cce9eb",
                          "role": "formal verification (Lean 4) and the machine-readable registry of v1.2"},
                         {"repository": "apgiframework/apgi-framework", "tag": "v1.1.0", "commit": "existing tag",
                          "role": "figure and simulation scripts the documents cite; unchanged in v1.2, so no new tag"},
@@ -56,7 +56,7 @@ def main() -> None:
         },
         "licenses": {"text_and_records": "CC-BY-4.0", "data": "consent-compatible access terms (per dataset)"},
         "repositories": [
-            {"name": "apgiframework/apgi-lean", "commit": "HEAD of main at release", "license": "MIT", "license_file": "LICENSE"},
+            {"name": "apgiframework/apgi-lean", "commit": "3319abe5795a32da3a0ef4e3cca2a3ae82cce9eb", "license": "MIT", "license_file": "LICENSE"},
             {"name": kc["production"]["repository"], "commit": kc["production"]["commit"], "license": "MIT", "license_file": "LICENSE"},
             {"name": kc["production_secondary"]["repository"], "commit": kc["production_secondary"]["commit"], "license": "MIT", "license_file": "LICENSE"},
         ],

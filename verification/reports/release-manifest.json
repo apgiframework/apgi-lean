@@ -2,11 +2,12 @@
   "schema": "apgi-release-manifest/1",
   "framework_version": "APGI v1.2",
   "spec_version": "0.7.0",
-  "registry_hash": "45535cd9976f25f1932069736981888f13cf5ebb45c9f1b1b0bf530b4e3d6067",
+  "registry_hash": "7145acba91507eb736eccb60137e31ad054ff390c30a7948ef1f55136c689660",
   "release": {
-    "tag": null,
+    "tag": "v1.2.0",
+    "tag_commit": "3319abe5795a32da3a0ef4e3cca2a3ae82cce9eb",
     "doi": "10.5281/zenodo.25024109",
-    "note": "DOI of the published v1.2 corpus, to which the sources are pinned (task 25). The tag is filled in when it is created (B-11).",
+    "note": "DOI of the published v1.2 corpus, to which the sources are pinned (task 25). The tag was pushed by the author on 2026-12-28 (B-11); commits after it only record the closure.",
     "code_citations": [
       {
         "repository": "apgiframework/apgi-implementation",
@@ -17,7 +18,7 @@
       {
         "repository": "apgiframework/apgi-lean",
         "tag": "v1.2.0",
-        "commit": "the release commit, after the task-25 re-pin",
+        "commit": "3319abe5795a32da3a0ef4e3cca2a3ae82cce9eb",
         "role": "formal verification (Lean 4) and the machine-readable registry of v1.2"
       },
       {
@@ -50,7 +51,7 @@
   "repositories": [
     {
       "name": "apgiframework/apgi-lean",
-      "commit": "HEAD of main at release",
+      "commit": "3319abe5795a32da3a0ef4e3cca2a3ae82cce9eb",
       "license": "MIT",
       "license_file": "LICENSE"
     },
@@ -81,7 +82,7 @@
     "specification/bridges.json": "3c8e9d9775551bcad41101c9a007bfc146316744f23c5a0069bebc0f470f6dcb",
     "specification/requirements.json": "f811e6690ae5414b5a2884570d17326aa8b145d76f33ff012608cca1d6461467",
     "specification/hypotheses.json": "10fa4acc904b1e77c3de0049d891dd5940b8994e17f44975a3f248e24fbdb1cc",
-    "specification/blockers.json": "e29df276d6b970378160b3cd24110080ee0fc18d9f32e267d5171c7e9266f9eb",
+    "specification/blockers.json": "0285f97682bc30af50b5aac39acf8595a08ca2219584d005ec9075a3f157843c",
     "Apgi/Basic.lean": "a88fef4d3efa63c9f9f5c948dd5ba1de3ea09d828ce8388ee83fa3d039e734a4",
     "Apgi/BoundedStability.lean": "05c543a4bd5e5aa06af1b9e3a5b8ef5a38bfd3c33ed18ee7152313c0ad665a23",
     "Apgi/Broadcast.lean": "e857bac000d9dfb782c4a451cd98b93f8200630d44b21fa25fc584c772004bd9",
@@ -100,7 +101,7 @@
     "Apgi/ReferenceEstimator.lean": "5323610f89c9cf5b9b081cf5c5d919bdfd3022c34a734db93e86c765590e3446",
     "Apgi/ReservoirMemory.lean": "fe204b7cbf8c560a880167234c0e88c458ccad07eb1a10e120e606cb9841a699",
     "Apgi/SmallGain.lean": "2c4143c40ee1180e3992049e0bde0b73297a64a25e487ef1ab33019668e97aea",
-    "Apgi/Spec.lean": "627816b81e0a359a7e348b6bced3adcbbf574d45b933c8dbed00ef86ef1a2542",
+    "Apgi/Spec.lean": "e7f15f707cb8c53f6cacf97d78f967ad44eb8d5cfcb5d504085d28f88089c965",
     "Apgi/Stability.lean": "b5762645ebebef74ddface9104c1cc0e069152c28f9bcd4ad780bf19ca028967",
     "Apgi/StochasticStability.lean": "1d9abf123561d0c0faebf205f91f377c81c3099e0a9c91ad843e2790ce77a04c",
     "Apgi/Strata.lean": "47b7fd87d57a99f4b1f5d3531cc2c0c8d48fbb7b75921963e0892469c85d87ba",
