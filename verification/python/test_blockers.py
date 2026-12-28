@@ -58,7 +58,7 @@ def test_no_independent_reviewer_is_invented():
 
 
 def test_closed_count_matches_the_record():
-    assert sum(b["status"].startswith("Closed") for b in B) == 14   # 2026-12-28: B-16
+    assert sum(b["status"].startswith("Closed") for b in B) == 15   # 2026-12-28: B-14, B-16
 
 
 def test_gate_commits_exist_in_history():

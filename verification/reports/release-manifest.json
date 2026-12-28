@@ -2,7 +2,7 @@
   "schema": "apgi-release-manifest/1",
   "framework_version": "APGI v1.2",
   "spec_version": "0.7.0",
-  "registry_hash": "1cbe238afdf39e025f2bdf71ba21e50ceb9ee90394894d766c3c438e494613a2",
+  "registry_hash": "45535cd9976f25f1932069736981888f13cf5ebb45c9f1b1b0bf530b4e3d6067",
   "release": {
     "tag": null,
     "doi": "10.5281/zenodo.25024109",
@@ -28,6 +28,20 @@
       }
     ],
     "code_citation_rule": "A document cites the tag of the code that produced the statement: figure scripts stay at apgi-framework v1.1.0; the v1.2 core and its verification are cited at their v1.2.0 tags. apgi-validation is not cited (application layer, TC-25)."
+  },
+  "osf_amendment_2": {
+    "registration": "https://osf.io/yk29g",
+    "doi": "10.17605/OSF.IO/YK29G",
+    "filed": "2026-12-09",
+    "document": "APGI-OSF-Amendment-2.pdf",
+    "pages": 16,
+    "sha256": "267f4b890219ce34e4dcbcef892b1e99087c023da827f70cf8e0b83bd531033d",
+    "supplied_by": "the author, 2026-12-28 (PDF created 2026-12-10T00:45:11Z)",
+    "checks": [
+      "corrected text of errata A2-E1 to A2-E53 equals specification/hypotheses.json",
+      "DataCite record of the DOI updated 2026-12-09T23:10:07Z"
+    ],
+    "limitation": "The digest is of the amendment document. The OSF page was not captured (OSF refuses automated access), so the document was not compared with the file OSF holds. The PDF was created 95 minutes after the last DataCite update of the DOI."
   },
   "licenses": {
     "text_and_records": "CC-BY-4.0",
@@ -63,11 +77,11 @@
     "specification/known-conflicts.json": "aab1d289f8c48f4923086d70e18c4f4aff1891fdb3b33b61f3f6127567abc970",
     "specification/symbols.json": "6254a5513deb55578c42ba9855d0d1a92c3ccc75e671e85a0e44fa13959745c7",
     "specification/configurations.json": "991ad9ae4edae571eac09fcedbc6f60937b163ad8c1d7b750490702ca7e524fd",
-    "specification/revisions.json": "120b79e9022b1f1b9569dbba59d060af3b6653621730e2d4c2ef530507bfc3fe",
+    "specification/revisions.json": "c4ce2bb1730dcc6e27162f14235c68c771cf2fa05291d87d6cb3a4458dca00ca",
     "specification/bridges.json": "3c8e9d9775551bcad41101c9a007bfc146316744f23c5a0069bebc0f470f6dcb",
     "specification/requirements.json": "f811e6690ae5414b5a2884570d17326aa8b145d76f33ff012608cca1d6461467",
     "specification/hypotheses.json": "10fa4acc904b1e77c3de0049d891dd5940b8994e17f44975a3f248e24fbdb1cc",
-    "specification/blockers.json": "9b064f76948402c5720c38572acf115a21ec7d1e1a8aa592aaa19269cff29e84",
+    "specification/blockers.json": "e29df276d6b970378160b3cd24110080ee0fc18d9f32e267d5171c7e9266f9eb",
     "Apgi/Basic.lean": "a88fef4d3efa63c9f9f5c948dd5ba1de3ea09d828ce8388ee83fa3d039e734a4",
     "Apgi/BoundedStability.lean": "05c543a4bd5e5aa06af1b9e3a5b8ef5a38bfd3c33ed18ee7152313c0ad665a23",
     "Apgi/Broadcast.lean": "e857bac000d9dfb782c4a451cd98b93f8200630d44b21fa25fc584c772004bd9",
@@ -86,7 +100,7 @@
     "Apgi/ReferenceEstimator.lean": "5323610f89c9cf5b9b081cf5c5d919bdfd3022c34a734db93e86c765590e3446",
     "Apgi/ReservoirMemory.lean": "fe204b7cbf8c560a880167234c0e88c458ccad07eb1a10e120e606cb9841a699",
     "Apgi/SmallGain.lean": "2c4143c40ee1180e3992049e0bde0b73297a64a25e487ef1ab33019668e97aea",
-    "Apgi/Spec.lean": "35dab83a6941035ec878d0fca9a1e761596b806515d84ca8e6228eeed784122d",
+    "Apgi/Spec.lean": "627816b81e0a359a7e348b6bced3adcbbf574d45b933c8dbed00ef86ef1a2542",
     "Apgi/Stability.lean": "b5762645ebebef74ddface9104c1cc0e069152c28f9bcd4ad780bf19ca028967",
     "Apgi/StochasticStability.lean": "1d9abf123561d0c0faebf205f91f377c81c3099e0a9c91ad843e2790ce77a04c",
     "Apgi/Strata.lean": "47b7fd87d57a99f4b1f5d3531cc2c0c8d48fbb7b75921963e0892469c85d87ba",

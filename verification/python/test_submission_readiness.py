@@ -40,6 +40,13 @@ def test_locked_record_keeps_its_version_line():
 
 
 def test_amendment2_files_are_never_content_ready():
+    """While B-14 is open; its closure (2026-12-28) removes the wording step."""
+    draft = {"version": "1.2", "marks": {}}
+    for dep in sorted(S.AMENDMENT2 - S.LOCKED):
+        assert any("B-14" in t for t in S.classify(dep, draft, 0, b14_closed=False)[1]), dep
+        assert not any("B-14" in t for t in S.classify(dep, draft, 0, b14_closed=True)[1]), dep
+    if "B-14" not in S.build()["open_release_gates"]:
+        return
     for f in S.build()["files"]:
         if f["deposit_file"] in S.AMENDMENT2 - S.LOCKED:
             assert f["state"] != "content-ready (release steps remain)", f["deposit_file"]

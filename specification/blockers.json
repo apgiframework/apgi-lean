@@ -272,9 +272,9 @@
       "id": "B-14",
       "blocker": "OSF Amendment 2",
       "closure_evidence": "R4 (before P0), R10 (before P1 steepness), R8 (before P4), the A2.6 data-admissibility errata (before P4 and P6), recovery readings",
-      "status": "Open (author: filed on OSF, osf.io/yk29g, 2026-12-09; closes at the Zenodo v1.2 release)",
+      "status": "Closed (filed on OSF, osf.io/yk29g, 2026-12-09; the digest is of the amendment document, not of the OSF page)",
       "artifacts": [
-        "Amendment 2 working draft (author's private doc, https://claude.ai/artifact/KoqCqBjwHTPNSG5Swghgqn)",
+        "verification/reports/release-manifest.json#osf_amendment_2 (filing record and document digest)",
         "specification/revisions.json#R4",
         "specification/revisions.json#R8",
         "specification/revisions.json#R10",
@@ -282,9 +282,9 @@
       ],
       "gate": {
         "decision_owner": "APGI",
-        "date": "2026-11-27",
-        "commit": null,
-        "decision": "R4, R8, R10, the OSF tier errata and the §17 gate and dispositions decided 2026-11-27 and drafted; the A2.6 errata A2-E1 to A2-E41 adopted at the author's instruction 2026-11-29 (A2-E3, the Protocol 4 rule, confirmed by the author 2026-11-29); the four A2.1-A2.4 values accepted by the author 2026-11-29 (the A2.2 atomoxetine values stay subject to the study physician and the IND/CTA). Author, 2026-12-09: Amendment 2 filed at osf.io/yk29g; no Protocol 0, 1 or 4 data have been collected before filing. B-14 closes when the author gives the amendment DOI",
+        "date": "2026-12-28",
+        "commit": "8dda234",
+        "decision": "R4, R8, R10, the OSF tier errata and the §17 gate and dispositions decided 2026-11-27 and drafted; the A2.6 errata A2-E1 to A2-E41 adopted at the author's instruction 2026-11-29 (A2-E3, the Protocol 4 rule, confirmed by the author 2026-11-29); the four A2.1-A2.4 values accepted by the author 2026-11-29 (the A2.2 atomoxetine values stay subject to the study physician and the IND/CTA). Author, 2026-12-09: Amendment 2 filed at osf.io/yk29g; no Protocol 0, 1 or 4 data have been collected before filing. Closed 2026-12-28 at the author's instruction: the author confirmed that the amendment keeps the registration DOI 10.17605/OSF.IO/YK29G and supplied the 16-page amendment document, whose sha256 is in the release manifest and whose corrected text for A2-E1 to A2-E53 equals hypotheses.json. DataCite shows the DOI record updated 2026-12-09. The OSF page itself was not captured: OSF refused automated access",
         "independent_reviewer": null
       },
       "record_status": "Proposed",

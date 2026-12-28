@@ -15,3 +15,11 @@ def test_f62_code_citations_name_one_tag_per_repository():
     pin = registry.load("known-conflicts.json")["production"]["commit"]
     assert cites["apgiframework/apgi-implementation"]["commit"] == pin
     assert "apgi-validation is not cited" in rel["code_citation_rule"]
+
+
+def test_b14_filing_record_is_in_the_manifest():
+    """SSOT v1.2 p. 78: B-14 closes with the filing record and its source digest in the release manifest."""
+    a = json.loads(MANIFEST.read_text(encoding="utf-8"))["osf_amendment_2"]
+    assert a["doi"] == "10.17605/OSF.IO/YK29G" and a["filed"] == "2026-12-09"
+    assert len(a["sha256"]) == 64 and "was not captured" in a["limitation"]
+    assert [e["id"] for e in registry.load("hypotheses.json")["errata"]] == [f"A2-E{i}" for i in range(1, 54)]

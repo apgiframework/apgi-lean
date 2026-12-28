@@ -42,6 +42,18 @@ def main() -> None:
                                            "scripts stay at apgi-framework v1.1.0; the v1.2 core and its verification are "
                                            "cited at their v1.2.0 tags. apgi-validation is not cited (application layer, "
                                            "TC-25).")},
+        # B-14: SSOT v1.2 p. 78 asks for the filing record and its source digest in this manifest.
+        "osf_amendment_2": {
+            "registration": "https://osf.io/yk29g", "doi": "10.17605/OSF.IO/YK29G", "filed": "2026-12-09",
+            "document": "APGI-OSF-Amendment-2.pdf", "pages": 16,
+            "sha256": "267f4b890219ce34e4dcbcef892b1e99087c023da827f70cf8e0b83bd531033d",
+            "supplied_by": "the author, 2026-12-28 (PDF created 2026-12-10T00:45:11Z)",
+            "checks": ["corrected text of errata A2-E1 to A2-E53 equals specification/hypotheses.json",
+                       "DataCite record of the DOI updated 2026-12-09T23:10:07Z"],
+            "limitation": "The digest is of the amendment document. The OSF page was not captured (OSF refuses "
+                          "automated access), so the document was not compared with the file OSF holds. "
+                          "The PDF was created 95 minutes after the last DataCite update of the DOI.",
+        },
         "licenses": {"text_and_records": "CC-BY-4.0", "data": "consent-compatible access terms (per dataset)"},
         "repositories": [
             {"name": "apgiframework/apgi-lean", "commit": "HEAD of main at release", "license": "MIT", "license_file": "LICENSE"},

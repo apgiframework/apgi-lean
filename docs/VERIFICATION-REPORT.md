@@ -17,15 +17,15 @@ describes the brain. An approval records an author's decision, not a truth.
 except CL-26, which is blocked by a missing SSOT equation, and its three open obligations
 (CL-53–CL-55). **The formal and computational
 layers are publication-quality for a v1.2 verification preprint.** The framework release waits
-on two author steps: the release tag (B-11) and the close of the Amendment 2 filing record (B-14). The
+on one author step: the release tag (B-11). The Amendment 2 filing record was closed on 2026-12-28 (B-14). The
 source re-pin to the published v1.2 files was accepted on 2026-12-28 (B-16).
 
 - Every proof builds with `lake build --wfail`. Each of the 463 theorems has a pinned axiom
   list within [propext, Classical.choice, Quot.sound]. The library has no sorry, admit or axiom
   declaration. CI also runs the independent `axiom-audit` (lean-action) over every `Apgi` declaration.
 - CI (GitHub Actions, "APGI verification") passed on `main` at 5261f7c.
-- 14 of the 18 SSOT release blockers are closed. B-07 and B-17 (external review) were waived by
-  the author on 2026-12-09 and not performed. B-11 and B-14 are the author's release steps.
+- 15 of the 18 SSOT release blockers are closed. B-07 and B-17 (external review) were waived by
+  the author on 2026-12-09 and not performed. B-11 is the author's release step.
 - Release corpus: 15 of the 20 v1.1 deposit files have a v1.2 draft, with 0 uncited
   corpus-pattern hits and 0 pin problems.
 - Extraction against the published v1.2 deposit (2026-12-28): 2,140 verified, 0 failed.
